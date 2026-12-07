@@ -1,0 +1,12 @@
+# dependencies
+node_modules/
+# test and tool output
+coverage/
+.cache/
+.scratch/
+# local noise
+.DS_Store
+*.log
+# python caches from slides/build-pptx.py
+__pycache__/
+*.pyc

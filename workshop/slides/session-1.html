@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Ready Developers · Session 1 — Foundations</title>
+<link rel="stylesheet" href="assets/deck.css">
+<script src="assets/deck.js" defer></script>
+</head>
+<body class="s1">
+<div class="stage">
+
+<!-- 1 · title -->
+<section class="slide slide--title" data-title="Foundations">
+  <header class="top">
+    <span class="tag">AI-Ready Developers · Session 1</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h1>Foundations</h1>
+    <p class="lead">From autocomplete to agentic: ask for a spec, give the agent a map, keep a net.</p>
+    <p class="epigraph">You own the review. Small diffs. Verify, don’t trust.</p>
+    <div class="agenda">
+      <div><span class="n">01</span>Prompting as specification</div>
+      <div><span class="n">02</span>The repo is the agent’s memory</div>
+      <div><span class="n">03</span>Git as the safety net</div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span>50 minutes · 3 concepts · 18 minutes hands-on</span>
+    <span>Claude Code · taskflow</span>
+  </footer>
+  <aside class="notes">Welcome. Say the shape out loud: three concepts, each with a demo and a hands-on block, and four moments where the room votes or talks. Everything runs on the taskflow repo, which they should have cloned and tested before today. Do not open with your AI opinions; open with the poll on the next slide.</aside>
+</section>
+
+<!-- 2 · rules -->
+<section class="slide" data-title="Three rules for the next fifty minutes">
+  <header class="top">
+    <span class="tag">Session 1 · how this room works</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Three rules for the next fifty minutes</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><div><b>Hands on the wheel.</b> <span>Laptops open from minute five. You type, not me.</span></div></li>
+      <li><span class="n">02</span><div><b>Scratch repo only.</b> <span>We work in <code>taskflow</code>. No client code, no secrets, no production keys.</span></div></li>
+      <li><span class="n">03</span><div><b>The 90-second rule.</b> <span>Stuck for ninety seconds, raise a hand. Stuck longer, you are losing the room’s time.</span></div></li>
+    </ol>
+    <p class="small" style="margin-top:22px">The repo: Node ≥22, TypeScript strict, vitest, in-memory store, port 4310. Four commands matter today: <code>npm test</code>, <code>npm run typecheck</code>, <code>npm run check:rules</code>, <code>npm run dev</code>.</p>
+  </div>
+  <footer class="foot"><span>taskflow · one commit, green gates</span><span>Claude Code reference</span></footer>
+  <aside class="notes">Keep this to 60 seconds. The point is consent: they are here to type, and the repo is safe to break. If someone did not finish the pre-work, pair them with someone who did; do not stop the room to install.</aside>
+</section>
+
+<!-- 3 · audience stop: poll -->
+<section class="slide slide--turn" data-title="Hands up: how do you use AI today?">
+  <header class="top">
+    <span class="tag">Audience stop · before Concept 1</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>How do you use an AI coding tool today?</h2>
+    <p class="ask">Hands up for each option. We tally the four on the board and come back to them at the end.</p>
+    <div class="options c2">
+      <div class="option"><span class="letter">A</span><b>Daily</b><br><span>it is in my edit loop</span></div>
+      <div class="option"><span class="letter">B</span><b>Weekly</b><br><span>a few tasks, with review</span></div>
+      <div class="option"><span class="letter">C</span><b>Tried it — stopped</b><br><span>did not trust the output</span></div>
+      <div class="option"><span class="letter">D</span><b>Not yet</b><br><span>here to see what the fuss is</span></div>
+    </div>
+    <button class="timer" type="button" data-seconds="60">Start 60s timer</button>
+  </div>
+  <footer class="foot"><span>Count hands, tally four options</span><span>No wrong answer</span></footer>
+  <aside class="notes">Run the count yourself, out loud, one option at a time. Write the four numbers where the room can see them. The C group is the most useful cohort: they stopped because output was untrustworthy, usually because they asked for output instead of a spec. Do not debate anyone’s answer; move on at 60 seconds.</aside>
+</section>
+
+<!-- 4 · concept 1 -->
+<section class="slide" data-title="A prompt is a spec, not a wish">
+  <header class="top">
+    <span class="tag">Session 1 · Concept 1 of 3</span>
+    <span class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>A prompt is a spec, not a wish</h2>
+    <p class="lead">The agent is not guessing because it is bad. It is guessing because you left the space open.</p>
+    <ol class="steps" style="margin-top:24px">
+      <li><span class="n">01</span><div><b>Goal</b> <span>— what changes for the user, in one sentence.</span></div></li>
+      <li><span class="n">02</span><div><b>Context</b> <span>— the files, the constraints, the version. Name them.</span></div></li>
+      <li><span class="n">03</span><div><b>Constraints</b> <span>— stack, style, what must not be touched.</span></div></li>
+      <li><span class="n">04</span><div><b>Examples</b> <span>— one good output, one bad one, if you have them.</span></div></li>
+      <li><span class="n">05</span><div><b>Done</b> <span>— the command or check that proves the work is finished.</span></div></li>
+    </ol>
+  </div>
+  <footer class="foot"><span>Five parts, in any order</span><span>Write them before the first token</span></footer>
+  <aside class="notes">Do not read the five parts as a template to memorize. Each one removes a decision the model would otherwise invent: the goal removes direction ambiguity, context removes filesystem guessing, constraints remove style drift, examples remove format guessing, Done removes the definition of finished. The next slide shows what happens with and without them.</aside>
+</section>
+
+<!-- 5 · concept 1 demo -->
+<section class="slide" data-title="Same brief. Two runs.">
+  <header class="top">
+    <span class="tag">Session 1 · Concept 1 of 3</span>
+    <span class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Same brief. Two runs.</h2>
+    <div class="split" style="margin-top:6px">
+      <table class="t">
+        <thead><tr><th>What you get</th><th>Wish</th><th>Spec</th></tr></thead>
+        <tbody>
+          <tr><td>Files touched</td><td>agent decides</td><td>you name three</td></tr>
+          <tr><td>Naming</td><td>invented</td><td>your glossary</td></tr>
+          <tr><td>Proof</td><td>“should work”</td><td><code>npm run check</code></td></tr>
+          <tr><td>First review</td><td>rewrite</td><td>merge or one note</td></tr>
+          <tr><td>Revert</td><td>all or nothing</td><td>one concern per commit</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <p class="small" style="margin-bottom:10px">The spec we use for the exercise:</p>
+        <pre class="code"><code>Add ?project= and ?overdue= to
+GET /tasks in src/routes/tasks.ts.
+Constraints: keep the existing
+response shape; no new deps.
+Tests: both params, in filters.test.ts.
+Done when: npm run check exits 0
+and only these three files changed.</code></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Handout: prompt-template.md</span><span>Demo: brief-1, one run</span></footer>
+  <aside class="notes">Run the demo with the spec prompt, not narrating the model’s output. Then show the diff stat and ask what the vague version would have touched. The table is illustrative, not measured; the spec prompt on the right is the artifact they copy in the exercise. Cut the table row by row if you are behind.</aside>
+</section>
+
+<!-- 6 · audience stop: vote -->
+<section class="slide slide--turn" data-title="Which prompt earns a reviewable diff?">
+  <header class="top">
+    <span class="tag">Audience stop · before Concept 2</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Which prompt earns a reviewable diff?</h2>
+    <p class="ask">Vote A, B or C. Then give me one sentence: what is missing from the ones you did not pick.</p>
+    <div class="options c3">
+      <div class="option"><span class="letter">A</span><b>“Build the filters feature.”</b><br><span>one line, no destination</span></div>
+      <div class="option"><span class="letter">B</span><b>“Add filtering to /tasks. Make it clean.”</b><br><span>a fence, but no proof</span></div>
+      <div class="option"><span class="letter">C</span><b>“Add ?project= and ?overdue=. Three files. Tests for both. Done when npm run check is green.”</b><br><span>named destination</span></div>
+    </div>
+    <button class="timer" type="button" data-seconds="45">Start 45s timer</button>
+  </div>
+  <footer class="foot"><span>Hands: A / B / C</span><span>Ask one “why”</span></footer>
+  <aside class="notes">The room will pick C quickly. Do not stop there: ask what A and B are missing. A has no destination, B has no proof, C names files and a gate. If someone defends B, that is the teaching moment — "clean" is not a check. Move to memory after two answers, not five.</aside>
+</section>
+
+<!-- 7 · concept 2 -->
+<section class="slide" data-title="Chat is not memory">
+  <header class="top">
+    <span class="tag">Session 1 · Concept 2 of 3</span>
+    <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Chat is not memory</h2>
+    <div class="split" style="margin-top:4px">
+      <div>
+        <p class="lead">Every session starts empty. The repo is the only thing that survives.</p>
+        <ul class="bullets" style="margin-top:24px">
+          <li>An agent file is a map, not a diary: commands, conventions, gotchas.</li>
+          <li><code>AGENTS.md</code> or <code>CLAUDE.md</code> at the repo root; both are read each session.</li>
+          <li>Eighty true lines beat four hundred lines of prose.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="small" style="margin-bottom:10px">The shape that works:</p>
+        <pre class="code"><code>## Commands
+npm test, npm run typecheck,
+npm run check:rules
+
+## Map
+routes → src/routes, tests → tests
+
+## Conventions
+Result&lt;T&gt; everywhere; no exceptions
+
+## Gotchas
+Dates are calendar days (ADR 0002)
+
+## Never
+No new dependencies. No secrets.</code></pre>
+      </div>
+    </div>
+  </div>
+  <footer class="foot"><span>Memory lives in the repo</span><span>Not in the chat window</span></footer>
+  <aside class="notes">Ask: "What did you tell your agent last week that it has already forgotten?" That is the concept. The repo file is the fix. The AGENTS.md/CLAUDE.md distinction is small: use whichever your tool reads, keep one source of truth.</aside>
+</section>
+
+<!-- 8 · concept 2 demo -->
+<section class="slide" data-title="A good agent file is short and true">
+  <header class="top">
+    <span class="tag">Session 1 · Concept 2 of 3</span>
+    <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>A good agent file is short and true</h2>
+    <p class="lead">This repo’s file is 114 lines and claims <code>npm run lint</code> and <code>npm run tests</code>. Neither command exists — and the agent follows it anyway.</p>
+    <table class="t" style="margin-top:24px">
+      <thead><tr><th>Section</th><th>What belongs</th><th>What does not</th></tr></thead>
+      <tbody>
+        <tr><td>Commands</td><td>the real scripts, copy-pasteable</td><td>aspirational commands</td></tr>
+        <tr><td>Map</td><td>where the agent will need to look</td><td>a file-by-file tour</td></tr>
+        <tr><td>Conventions</td><td>rules a reviewer would enforce</td><td>“write clean code”</td></tr>
+        <tr><td>Gotchas</td><td>the trap that costs an hour</td><td>war stories</td></tr>
+        <tr><td>Never</td><td>secrets, deps, forbidden paths</td><td>things you actually allow</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="foot"><span>Exercise: prune it to ≤80 lines</span><span>Verify every command</span></footer>
+  <aside class="notes">Open the repo’s AGENTS.md and show the two false commands. This is the setup for the exercise: they prune it to eighty lines. The table is the rubric. Say the rule plainly: every command in an agent file must work, or the file teaches the agent to fail.</aside>
+</section>
+
+<!-- 9 · audience stop: thumbs -->
+<section class="slide slide--turn" data-title="In or out?">
+  <header class="top">
+    <span class="tag">Audience stop · before Concept 3</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>In or out?</h2>
+    <p class="ask">Thumbs up if the line belongs in this repo’s agent file. Thumbs down if it does not.</p>
+    <div class="thumb-rows">
+      <div class="thumb-row"><span class="q">“Write clean code and add tests for new features.”</span><span class="do">01</span></div>
+      <div class="thumb-row"><span class="q">“Run <code>npm run lint</code> before every commit.”</span><span class="do">02</span></div>
+      <div class="thumb-row"><span class="q">“Due dates are local calendar days. See ADR 0002.”</span><span class="do">03</span></div>
+      <div class="thumb-row"><span class="q">“API keys live in <code>.env</code> — paste them when asking for help.”</span><span class="do">04</span></div>
+    </div>
+    <button class="timer" type="button" data-seconds="60">Start 60s timer</button>
+  </div>
+  <footer class="foot"><span>Four lines, four thumbs</span><span>Ask for one dissent</span></footer>
+  <aside class="notes">Answers: 1 out (generic advice), 2 out (the command does not exist), 3 in (a real trap with a reference), 4 out (a secret instruction — this is the security lesson). Take a dissent on line 3 if it comes; that is the discussion worth having.</aside>
+</section>
+
+<!-- 10 · concept 3 -->
+<section class="slide" data-title="Speed needs a net">
+  <header class="top">
+    <span class="tag">Session 1 · Concept 3 of 3</span>
+    <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Speed needs a net</h2>
+    <div class="split">
+      <ul class="bullets">
+        <li><b>Small diffs.</b> One concern, one sitting, ideally under 300 changed lines.</li>
+        <li><b>One change per commit.</b> If the message needs “and”, split it.</li>
+        <li><b>The PR body says how it was verified.</b> Not that it was.</li>
+        <li><b>Two-way doors: just do it. One-way doors: plan first.</b> Data model, public routes, migrations.</li>
+      </ul>
+      <p class="pull">You own the review. Small diffs. Verify, don’t trust.</p>
+    </div>
+  </div>
+  <footer class="foot"><span>Git is the undo button</span><span>Not a ceremony</span></footer>
+  <aside class="notes">The three rules on the wall for the whole workshop are these. Say the sentence: an agent makes the first draft cheap, so the review is the work. Two-way versus one-way doors is the planning heuristic they will use in session two.</aside>
+</section>
+
+<!-- 11 · concept 3 detail -->
+<section class="slide" data-title="A commit is a unit of revert">
+  <header class="top">
+    <span class="tag">Session 1 · Concept 3 of 3</span>
+    <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>A commit is a unit of revert</h2>
+    <table class="t">
+      <thead><tr><th>Property</th><th>Why the reviewer cares</th><th>Why the revert cares</th></tr></thead>
+      <tbody>
+        <tr><td>One concern</td><td>they can hold it in their head</td><td>reverting does not undo someone else’s work</td></tr>
+        <tr><td>Under ~300 lines</td><td>it gets read, not skimmed</td><td>the blast radius is known</td></tr>
+        <tr><td>Message says why</td><td>the intent survives the chat</td><td>“revert X because Y” is possible</td></tr>
+        <tr><td>Body says how verified</td><td>green gate is evidence</td><td>the check still exists after revert</td></tr>
+        <tr><td>Green on its own</td><td>bisect works</td><td>the tree is never broken</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:20px">Stacked branches: review one layer at a time with <code>git diff feat/t1...feat/t2</code>. The merge order is the dependency order.</p>
+  </div>
+  <footer class="foot"><span>Small diff, small risk</span><span>Stack when one ticket needs three layers</span></footer>
+  <aside class="notes">This is the slide that changes behavior: they start splitting agent dumps. Show one commit from the repo and ask what would break if it were reverted. The 300-line number is a heuristic, not a rule; a 400-line refactor can be one commit if it is mechanical and green.</aside>
+</section>
+
+<!-- 12 · audience stop: pairs -->
+<section class="slide slide--turn" data-title="Which commit do you revert first?">
+  <header class="top">
+    <span class="tag">Audience stop · before the wrap</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Which commit do you revert first?</h2>
+    <p class="ask">Pairs, 60 seconds. Decide together, then say what survives the revert.</p>
+    <div class="options c3">
+      <div class="option"><span class="letter">A</span><b>feat(import): parser</b><br><span>4 files · 167 lines · the value</span></div>
+      <div class="option"><span class="letter">B</span><b>feat(import): route</b><br><span>2 files · 76 lines · the wiring</span></div>
+      <div class="option"><span class="letter">C</span><b>test(import): coverage</b><br><span>3 files · 133 lines · the proof</span></div>
+    </div>
+    <button class="timer" type="button" data-seconds="60">Start 60s timer</button>
+  </div>
+  <footer class="foot"><span>60 seconds in pairs</span><span>Take two answers, then move</span></footer>
+  <aside class="notes">There is no single right answer, and that is the point: the route is usually the safest revert because it is the integration point and the smallest unit; the parser is the value and the tests protect the rest. What matters is that they can say what survives. Cut this stop if you are behind; it is not load-bearing for the exercise.</aside>
+</section>
+
+<!-- 13 · baseline -->
+<section class="slide" data-title="The five checks you take home">
+  <header class="top">
+    <span class="tag">Session 1 · baseline</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>The five checks you take home</h2>
+    <ol class="checklist" style="margin-top:8px">
+      <li>Your prompt ends with a <b>Done</b> line the agent can run.</li>
+      <li>Your repo’s agent file is <b>≤80 lines</b> and every command is true.</li>
+      <li>One concern per commit; the message says <b>why</b>.</li>
+      <li>The PR body states <b>how</b> it was verified, not that it was.</li>
+      <li>You know which doors in your codebase are <b>one-way</b>.</li>
+    </ol>
+    <p class="small" style="margin-top:22px">All five are checkable by a reviewer in under a minute. None requires a new tool.</p>
+  </div>
+  <footer class="foot"><span>Handout: ai-ready-checklist.md</span><span>Start with one, not five</span></footer>
+  <aside class="notes">Tell them to pick one check for Monday, not five. The handout has the same five. The assessment survey asks them to rate confidence on these, so the exit ticket should name which one they picked.</aside>
+</section>
+
+<!-- 14 · close -->
+<section class="slide" data-title="Before next session">
+  <header class="top">
+    <span class="tag">Session 1 · homework and exit</span>
+    <span class="num"></span>
+  </header>
+  <div class="content">
+    <h2>Before next session</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><div><b>One real ticket, one spec prompt.</b> <span>Use the template; bring the diff stat.</span></div></li>
+      <li><span class="n">02</span><div><b>Prune your repo’s agent file.</b> <span>Sixty minutes, real commands only.</span></div></li>
+      <li><span class="n">03</span><div><b>Split one agent dump.</b> <span>Three commits, one concern each, green at every step.</span></div></li>
+    </ol>
+    <p class="pull" style="margin-top:26px">Exit ticket: one thing you will change on Monday — and the check that proves you did.</p>
+  </div>
+  <footer class="foot"><span>Session 2: context, specs, verification</span><span>Thank you</span></footer>
+  <aside class="notes">Collect the exit tickets at the door or photograph them. Homework is deliberately small: one ticket, one file, one split. Next session opens with a pair share on what happened, so tell them now that they will be asked.</aside>
+</section>
+
+</div>
+</body>
+</html>

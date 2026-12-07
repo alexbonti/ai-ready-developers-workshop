@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Ready Developers · Slide decks</title>
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+:root {
+  --paper: #f2eee4;
+  --paper-2: #faf7ef;
+  --ink: #131417;
+  --muted: #5b5c62;
+  --line: #d5cdbc;
+  --line-strong: #a89f8d;
+  --s1: #1746c7;
+  --s2: #0b6a4f;
+  --s3: #96420f;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 64px 40px 96px; }
+h1 { font-size: 56px; line-height: 1; letter-spacing: -0.035em; margin: 0 0 16px; font-weight: 700; }
+.lead { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 760px; margin: 0 0 12px; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--paper-2); border: 1px solid var(--line); padding: 0.05em 0.3em; }
+
+/* deck table */
+.decks { margin-top: 44px; border-top: 1px solid var(--line-strong); }
+.deck {
+  display: grid;
+  grid-template-columns: 64px 1.15fr 1fr auto;
+  gap: 28px;
+  align-items: start;
+  padding: 26px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+.deck .n {
+  font-family: var(--mono); font-size: 15px; letter-spacing: 0.08em;
+  padding-top: 5px;
+}
+.deck.s1 .n { color: var(--s1); }
+.deck.s2 .n { color: var(--s2); }
+.deck.s3 .n { color: var(--s3); }
+.deck h2 { font-size: 27px; margin: 0 0 6px; letter-spacing: -0.015em; font-weight: 650; }
+.deck h2 a { color: inherit; text-decoration: none; }
+.deck h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.deck .sub { font-size: 15px; color: var(--muted); margin: 0; }
+.deck ul { list-style: none; margin: 2px 0 0; padding: 0; font-size: 15px; }
+.deck li { padding: 3px 0; color: var(--muted); }
+.deck li b { color: var(--ink); font-weight: 600; }
+.deck .acts { display: flex; flex-direction: column; gap: 8px; align-items: stretch; padding-top: 2px; min-width: 124px; }
+.deck .acts .btn { text-align: center; }
+.btn {
+  display: inline-block; border: 1px solid var(--ink); color: var(--ink);
+  text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+  padding: 9px 16px; white-space: nowrap;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.ghost { border-color: var(--line-strong); color: var(--muted); }
+.btn.ghost:hover { border-color: var(--ink); color: var(--ink); background: none; }
+
+/* notes */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; }
+h3 {
+  font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 14px; font-weight: 600;
+  padding-top: 12px; border-top: 1px solid var(--line-strong);
+}
+dl { margin: 0; font-size: 15px; }
+dt { font-family: var(--mono); font-size: 13px; color: var(--ink); margin-top: 12px; }
+dd { margin: 2px 0 0; color: var(--muted); }
+ol, ul.plain { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); }
+ol li, ul.plain li { padding: 4px 0; }
+ol li b, ul.plain li b { color: var(--ink); }
+footer { margin-top: 72px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer code { font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Slide decks</h1>
+  <p class="lead">Three 50-minute sessions, fourteen slides each, four audience stops per session — one before every concept and one before the wrap. Everything runs offline from this folder.</p>
+  <p class="lead" style="font-size:15px;margin-top:10px">AI-Ready Developers · facilitator kit</p>
+
+  <div class="decks">
+    <div class="deck s1">
+      <span class="n">01</span>
+      <div>
+        <h2><a href="session-1.html">Foundations</a></h2>
+        <p class="sub">Prompts as specs · repo memory · git as the safety net</p>
+      </div>
+      <ul>
+        <li><b>Poll:</b> how do you use AI today?</li>
+        <li><b>Vote:</b> which prompt earns a reviewable diff?</li>
+        <li><b>Thumbs:</b> in or out of the agent file?</li>
+        <li><b>Pairs:</b> which commit do you revert first?</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="session-1.html">Open deck</a>
+        <a class="btn ghost" href="export/session-1.pdf">PDF</a>
+        <a class="btn ghost" href="export/pptx/session-1.pptx">PowerPoint</a>
+      </div>
+    </div>
+
+    <div class="deck s2">
+      <span class="n">02</span>
+      <div>
+        <h2><a href="session-2.html">Advanced core</a></h2>
+        <p class="sub">Context engineering · spec to tickets · verification and trust</p>
+      </div>
+      <ul>
+        <li><b>Pairs:</b> one win, one fail</li>
+        <li><b>Shout:</b> keep, retrieve, isolate, or drop?</li>
+        <li><b>Pairs:</b> the one question you would ask first</li>
+        <li><b>Red team:</b> name one finding</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="session-2.html">Open deck</a>
+        <a class="btn ghost" href="export/session-2.pdf">PDF</a>
+        <a class="btn ghost" href="export/pptx/session-2.pptx">PowerPoint</a>
+      </div>
+    </div>
+
+    <div class="deck s3">
+      <span class="n">03</span>
+      <div>
+        <h2><a href="session-3.html">The multipliers</a></h2>
+        <p class="sub">Parallel delivery · evals and the retro loop · the leverage layer</p>
+      </div>
+      <ul>
+        <li><b>Poll:</b> which multiplier would change your week?</li>
+        <li><b>Spot:</b> which two tickets collide?</li>
+        <li><b>Vote:</b> rule or advice?</li>
+        <li><b>Write:</b> the prompt you keep retyping</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="session-3.html">Open deck</a>
+        <a class="btn ghost" href="export/session-3.pdf">PDF</a>
+        <a class="btn ghost" href="export/pptx/session-3.pptx">PowerPoint</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h3>Presenting</h3>
+      <dl>
+        <dt>→ / space</dt><dd>next slide; ← goes back</dd>
+        <dt>s</dt><dd>speaker notes for the current slide</dd>
+        <dt>o</dt><dd>overview, click any slide to jump</dd>
+        <dt>f</dt><dd>fullscreen — use this on the projector</dd>
+        <dt>p</dt><dd>print dialog → save as PDF</dd>
+      </dl>
+      <p class="lead" style="font-size:15px;margin-top:18px">The countdown chip on an audience stop starts the timer for that block; click it again to restart. Notes carry the facilitation script, not the slide text.</p>
+    </section>
+    <section>
+      <h3>Printing and sharing</h3>
+      <ul class="plain">
+        <li><b>PowerPoint:</b> <code>export/pptx/</code> has the same three decks as editable 16:9 <code>.pptx</code> files, with the speaker notes. They use Arial and Consolas so they open on any machine; the countdown chips and the overview are web-only. Regenerate them from the HTML with <code>python3 build-pptx.py</code> after a deck change.</li>
+        <li><b>PDF backup:</b> the <code>export/</code> folder has one PDF per deck, 16:9, one slide per page. Use it when the room machine cannot open a browser or the projector laptop dies. The four audience-stop pages stay dark; for paper, print the handouts, not the deck.</li>
+        <li><b>Print to PDF:</b> open a deck, press <code>p</code>, choose landscape and “save as PDF”. Notes and chrome are excluded automatically.</li>
+        <li><b>Edits:</b> slide content lives in <code>session-N.html</code>; the design system is <code>assets/deck.css</code>; navigation is <code>assets/deck.js</code>. Rebuild the PDFs with <code>rebuild-pdfs.sh</code> after any deck change. Keep the timings in <code>../sessions/</code> — the deck supports the run sheet, it does not replace it.</li>
+        <li><b>Offline:</b> the only binary assets are the two font files. No CDN, no network calls.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <p>Deck system for the AI-Ready Developers workshop · 1600×900 stage, scaled to any projector · print pages at 16:9 · fonts: Bricolage Grotesque (self-hosted).</p>
+    <p>Speaker notes are inside each <code>&lt;aside class="notes"&gt;</code>; the run sheets remain the timing authority.</p>
+  </footer>
+
+</div>
+</body>
+</html>

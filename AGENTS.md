@@ -94,9 +94,7 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
    (e.g. `src/domain/filter.ts` *(new)*).
 7. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.251" or a portable
    fallback. No invented flags or schemas.
-8. **Language and tone:** English (US), direct, no hype, no vendor pitch. Slide-visible copy is plain
-   language for a mixed audience: literal sentences, no metaphors or compressed slogans; technical
-   terms stay where developers need them and are explained once, with full detail in speaker notes.
+8. **Language and tone:** English (US), direct, no hype, no vendor pitch.
 9. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
 10. **Attendee-visible files never spoil the exercises:** no "seeded", "workshop", "exercise" or
     "facilitator" wording inside `starter-repo/`.
@@ -180,9 +178,6 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   HTML by `slides/build-pptx.py`; speaker notes carried across, Arial for portability.
 - 2026-12-07 — 3-slide overture (`slides/overture.html`) framing the method, the nine-concept arc
   and the artifacts; wired into the deck index, both export paths and the session run sheets.
-- 2026-12-07 — plain-language pass over the presentation: overture and all 42 session slides rewritten
-  for a mixed audience, session titles bridged to plain names (The basics / Better instructions / More
-  speed), index and outlines synced, PDFs and PPTX regenerated. Copy rule recorded in `slides/DESIGN.md`.
 
 ## Docs index
 

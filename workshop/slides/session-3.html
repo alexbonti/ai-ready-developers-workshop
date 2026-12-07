@@ -11,44 +11,44 @@
 <div class="stage">
 
 <!-- 1 · title -->
-<section class="slide slide--title" data-title="More speed">
+<section class="slide slide--title" data-title="The multipliers">
   <header class="top">
     <span class="tag">AI-Ready Developers · Session 3</span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h1>More speed</h1>
-    <p class="lead">Optional, and it adds up: more than one AI agent, a way to measure what got better, and a way to stop repeating yourself.</p>
-    <p class="epigraph">Nothing here is required. Everything here saves time again and again.</p>
+    <h1>The multipliers</h1>
+    <p class="lead">Optional and compounding: more than one agent, a way to measure, a way to stop repeating yourself.</p>
+    <p class="epigraph">Nothing here is required. Everything here compounds.</p>
     <div class="agenda">
-      <div><span class="n">01</span>More than one agent at once</div>
-      <div><span class="n">02</span>Measure what got better</div>
-      <div><span class="n">03</span>Write it once and reuse it</div>
+      <div><span class="n">01</span>Parallel delivery</div>
+      <div><span class="n">02</span>Evals and the retro loop</div>
+      <div><span class="n">03</span>The leverage layer</div>
     </div>
   </div>
   <footer class="foot">
     <span>50 minutes · 3 concepts · 20 minutes hands-on</span>
     <span>Claude Code · taskflow</span>
   </footer>
-  <aside class="notes">Name the optionality openly: you can ship without this session, and every month you skip it you re-explain the same things. Set the exit contract now: one change, one trigger, one date.</aside>
+  <aside class="notes">Name the optionality openly: you can ship without this session, and every month you skip it you re-explain the same things. Set the exit contract now: one multiplier, one trigger, one date.</aside>
 </section>
 
 <!-- 2 · three multipliers -->
-<section class="slide" data-title="Three ways to go faster. Pick one.">
+<section class="slide" data-title="Three multipliers, one pick">
   <header class="top">
     <span class="tag">Session 3 · the menu</span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>Three ways to go faster. Pick one.</h2>
+    <h2>Three multipliers, one pick</h2>
     <ol class="steps">
-      <li><span class="n">01</span><div><b>More than one agent.</b> <span>Run several agents without them colliding or creating a merge mess.</span></div></li>
-      <li><span class="n">02</span><div><b>Measurement.</b> <span>Small tests for AI output: know whether a change actually improved anything.</span></div></li>
-      <li><span class="n">03</span><div><b>Reuse.</b> <span>Write it once: saved instructions, an automatic rule, or a connection to your tools.</span></div></li>
+      <li><span class="n">01</span><div><b>Orchestration.</b> <span>More than one agent, without collisions or merge hell.</span></div></li>
+      <li><span class="n">02</span><div><b>Measurement.</b> <span>Evals and a retro loop: know whether a change improved anything.</span></div></li>
+      <li><span class="n">03</span><div><b>Leverage.</b> <span>Write it once: a skill, a hook, an MCP server.</span></div></li>
     </ol>
-    <p class="small" style="margin-top:22px">None is required. All three add up. Pick the one that saves you the most time this month, not the one that sounds most impressive.</p>
+    <p class="small" style="margin-top:22px">None is required. All three compound. Pick the one that saves you the most time this month, not the one that sounds most advanced.</p>
   </div>
-  <footer class="foot"><span>Pick one, set a reminder</span><span>Optional session</span></footer>
+  <footer class="foot"><span>Pick one, attach a trigger</span><span>Optional session</span></footer>
   <aside class="notes">Do not sell all three. The room picks one, and the poll on the next slide decides which exercise they care most about. If someone asks "can I do all three", yes — one per month.</aside>
 </section>
 
@@ -60,11 +60,11 @@
   </header>
   <div class="content">
     <h2>Which one would change your week?</h2>
-    <p class="ask">Hands for A, B or C. We tally on the board; the tally sets the default on your 30-day plan later.</p>
+    <p class="ask">Hands for A, B or C. We tally on the board; the tally sets the default on your 30-day card later.</p>
     <div class="options c3">
-      <div class="option"><span class="letter">A</span><b>More agents</b><br><span>work two tasks at once, cleanly</span></div>
+      <div class="option"><span class="letter">A</span><b>Orchestration</b><br><span>ship two tickets at once, cleanly</span></div>
       <div class="option"><span class="letter">B</span><b>Measurement</b><br><span>know if the change helped</span></div>
-      <div class="option"><span class="letter">C</span><b>Reuse</b><br><span>stop retyping the same prompt</span></div>
+      <div class="option"><span class="letter">C</span><b>Leverage</b><br><span>stop retyping the same prompt</span></div>
     </div>
     <button class="timer" type="button" data-seconds="45">Start 45s timer</button>
   </div>
@@ -73,39 +73,39 @@
 </section>
 
 <!-- 4 · concept 1 -->
-<section class="slide" data-title="Running several agents is a planning problem">
+<section class="slide" data-title="Parallelism is a scheduling problem">
   <header class="top">
     <span class="tag">Session 3 · Concept 1 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>Running several agents is a planning problem</h2>
+    <h2>Parallelism is a scheduling problem</h2>
     <ul class="bullets">
-      <li><b>A helper agent starts fresh.</b> It does not see your chat; give it the files it needs.</li>
-      <li><b>A separate folder with its own branch.</b> Same history, separate files, no collisions.</li>
-      <li><b>Agree on the shared parts before any agent starts.</b> Types, routes, error shape: five lines, not a meeting.</li>
-      <li><b>Only one agent may change a shared file.</b> <code>src/store/memory.ts</code>, <code>src/server.ts</code>, the test files.</li>
+      <li><b>A subagent has isolated context.</b> It does not inherit your chat; give it the files it needs.</li>
+      <li><b>A worktree gives it a checkout and a branch.</b> Same history, separate files, no collisions.</li>
+      <li><b>Write the contract before any agent starts.</b> Types, routes, error shape: five lines, not a meeting.</li>
+      <li><b>One owner per shared file.</b> <code>src/store/memory.ts</code>, <code>src/server.ts</code>, the test files.</li>
     </ul>
     <pre class="code" style="margin-top:20px"><code>git worktree add ../taskflow-t1 -b feat/filters-t1
 git worktree add ../taskflow-t2 -b feat/filters-t2 feat/filters-t1
 git worktree list                      # main + two worktrees
 git diff feat/filters-t1...feat/filters-t2   # only t2's concern</code></pre>
   </div>
-  <footer class="foot"><span>Agree first, then start the agents</span><span>Demo: two worktrees</span></footer>
+  <footer class="foot"><span>Contracts first, agents second</span><span>Demo: two worktrees</span></footer>
   <aside class="notes">Demo cue: add the two worktrees, then point at the three paths in git worktree list. The three-dot diff is the punchline: a stack with leaked files means the split was wrong. Say that out loud.</aside>
 </section>
 
 <!-- 5 · concept 1 done-contract -->
-<section class="slide" data-title="Tell each run how you will know it is done">
+<section class="slide" data-title="Give the run a done-contract">
   <header class="top">
     <span class="tag">Session 3 · Concept 1 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>Tell each run how you will know it is done</h2>
-    <p class="lead">An agent you cannot stop is not independent; it is out of control. A clear finish line is what lets you walk away.</p>
+    <h2>Give the run a done-contract</h2>
+    <p class="lead">An agent you cannot stop is not autonomous; it is loose. The contract is what lets you walk away.</p>
     <pre class="code" style="margin-top:22px"><code>claude --bg "Add saved filters. DONE WHEN: npm run check exits 0
   and only src/store/memory.ts, src/domain/filter.ts changed.
   Last line: DONE: &lt;files&gt;"
@@ -114,7 +114,7 @@ claude agents      # list background sessions
 claude logs &lt;id&gt;   # tail one; `claude attach &lt;id&gt;` to take it over</code></pre>
     <p class="small" style="margin-top:18px">Verified on Claude Code 2.1.251. Fallback: <code>claude -p "&lt;same prompt&gt;" &amp;</code>, or the same contract as the last message in an interactive session.</p>
   </div>
-  <footer class="foot"><span>Done means a command, not a feeling</span><span>Limit how many agents run at once</span></footer>
+  <footer class="foot"><span>Done means a command, not a vibe</span><span>Cap concurrent runs, not tokens</span></footer>
   <aside class="notes">Demo cue: start one background run on a real ticket, show the id, then keep teaching while it runs. The DONE WHEN paragraph is the whole trick. If --bg is rejected in their build, use the -p fallback; do not spend the room’s time on the flag.</aside>
 </section>
 
@@ -126,7 +126,7 @@ claude logs &lt;id&gt;   # tail one; `claude attach &lt;id&gt;` to take it over<
   </header>
   <div class="content">
     <h2>Spot the collision</h2>
-    <p class="ask">Three tasks. Two touch the same file. Which two, which file, and what do you do?</p>
+    <p class="ask">Three tickets. Two share a file. Which two, which file, and what do you do about it?</p>
     <div class="options c3">
       <div class="option"><span class="letter">T1</span><b>Saved filter model</b><br><span>src/store/memory.ts<br>src/domain/filter.ts</span></div>
       <div class="option"><span class="letter">T2</span><b>Apply a saved filter</b><br><span>src/routes/tasks.ts<br>src/server.ts</span></div>
@@ -134,49 +134,49 @@ claude logs &lt;id&gt;   # tail one; `claude attach &lt;id&gt;` to take it over<
     </div>
     <button class="timer" type="button" data-seconds="45">Start 45s timer</button>
   </div>
-  <footer class="foot"><span>T2 and T3 overlap</span><span>Merge them or run one after the other</span></footer>
-  <aside class="notes">Answer: T2 and T3 both own src/routes/tasks.ts. The fix is not a coordination meeting: merge the tasks, or run one after the other and let T3 wait. One owner per shared file is the rule; the room should say it before you do.</aside>
+  <footer class="foot"><span>T2 and T3 collide</span><span>Merge or serialize</span></footer>
+  <aside class="notes">Answer: T2 and T3 both own src/routes/tasks.ts. The fix is not a coordination meeting: merge the tickets, or serialize them and let T3 wait. One owner per shared file is the rule; the room should say it before you do.</aside>
 </section>
 
 <!-- 7 · concept 2 -->
-<section class="slide" data-title="You cannot improve what you do not measure">
+<section class="slide" data-title="You cannot improve what you don’t measure">
   <header class="top">
     <span class="tag">Session 3 · Concept 2 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>You cannot improve what you do not measure</h2>
+    <h2>You cannot improve what you don’t measure</h2>
     <ul class="bullets">
-      <li><b>One function.</b> Check a function’s output: the cheapest test to write.</li>
-      <li><b>One scenario.</b> Give a repo state and a request, expect a certain change: closest to real work.</li>
-      <li><b>A checklist.</b> Three to five criteria, scored by an AI or a person.</li>
-      <li><b>A set of real examples.</b> Ten or more real tasks with known-good changes; track how many pass over time.</li>
+      <li><b>Unit eval.</b> Assert on a function’s output: the cheapest case to write.</li>
+      <li><b>Scenario eval.</b> Given a repo state and a prompt, the expected diff: closest to real work.</li>
+      <li><b>Rubric or judge.</b> Three to five criteria, scored by a model or a human.</li>
+      <li><b>Golden set.</b> Ten or more real tickets with known-good diffs; track the pass rate over time.</li>
     </ul>
-    <p class="small" style="margin-top:20px">Five examples beat zero. Change one thing at a time so you know what moved the number.</p>
+    <p class="small" style="margin-top:20px">Five cases beat zero cases. Change one thing at a time so you know what moved the number.</p>
   </div>
   <footer class="foot"><span>Handout: eval-template.md</span><span>Exercise: write-evals</span></footer>
   <aside class="notes">Demo cue: the scorecard going from 2/5 to 5/5 after adding ADR 0001, the HTTP surface, and the spec template. The score is the story; do not narrate the cases one by one. Emphasise that the cases are cheap: five is enough to start.</aside>
 </section>
 
 <!-- 8 · concept 2 retro -->
-<section class="slide" data-title="Turn repeated corrections into rules">
+<section class="slide" data-title="Retro → ratchet">
   <header class="top">
     <span class="tag">Session 3 · Concept 2 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>Turn repeated corrections into rules</h2>
+    <h2>Retro → ratchet</h2>
     <ol class="steps">
       <li><span class="n">01</span><div><b>Read the transcript like a code review.</b> <span>Where did you correct the same thing twice?</span></div></li>
-      <li><span class="n">02</span><div><b>Find the repeated correction, then the cause.</b> <span>The prompt is only the symptom.</span></div></li>
-      <li><span class="n">03</span><div><b>Move it into the system.</b> <span>A lint rule, a line in the notes file, saved instructions, or an automatic rule: something the machine enforces.</span></div></li>
-      <li><span class="n">04</span><div><b>Lock it in.</b> <span>The rule stays and gets stricter; never relax it just to make a change pass.</span></div></li>
-      <li><span class="n">05</span><div><b>Track one number.</b> <span>Rework rate, comments per pull request, bugs that escaped, time to merge.</span></div></li>
+      <li><span class="n">02</span><div><b>Find the repeated correction, then the root cause.</b> <span>The prompt is the symptom.</span></div></li>
+      <li><span class="n">03</span><div><b>Push it down.</b> <span>Lint rule, doc line, skill, or hook: something the machine enforces.</span></div></li>
+      <li><span class="n">04</span><div><b>Ratchet it.</b> <span>The rule stays and gets stricter; it never gets relaxed to make a diff pass.</span></div></li>
+      <li><span class="n">05</span><div><b>Track one metric.</b> <span>Rework rate, comments per PR, escaped defects, time to merge.</span></div></li>
     </ol>
   </div>
-  <footer class="foot"><span>A retro with no new rule is just a meeting</span><span>Demo: new check-rules rule</span></footer>
+  <footer class="foot"><span>A retro without a guardrail is a meeting</span><span>Demo: new check-rules rule</span></footer>
   <aside class="notes">Demo cue: the new check-rules rule and its FAIL line. Name the metric the team will watch, one only. This is the slide that turns the workshop from prompting advice into process change.</aside>
 </section>
 
@@ -201,49 +201,49 @@ claude logs &lt;id&gt;   # tail one; `claude attach &lt;id&gt;` to take it over<
 </section>
 
 <!-- 10 · concept 3 -->
-<section class="slide" data-title="Tools that make it repeatable">
+<section class="slide" data-title="The leverage layer">
   <header class="top">
     <span class="tag">Session 3 · Concept 3 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>Tools that make it repeatable</h2>
+    <h2>The leverage layer</h2>
     <table class="t">
       <thead><tr><th>Tool</th><th>What it is</th><th>Where it lives</th></tr></thead>
       <tbody>
-        <tr><td>Saved instructions</td><td>a prompt you save and reuse; advice, reviewed like code</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td></tr>
-        <tr><td>Automatic rule</td><td>it always runs; the tool refuses, so the AI cannot skip it</td><td><code>.claude/settings.json</code> or a git hook</td></tr>
-        <tr><td>Tool connection</td><td>lets the AI use tools and data you already have</td><td>server settings, limited to this repo</td></tr>
-        <tr><td>Permissions</td><td>limits what can run without asking you</td><td><code>allow</code> / <code>deny</code> rules</td></tr>
+        <tr><td>Skill</td><td>a versioned prompt with a trigger; advice, reviewed like code</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td></tr>
+        <tr><td>Hook</td><td>deterministic enforcement: the tool refuses, not the agent</td><td><code>.claude/settings.json</code> or a git hook</td></tr>
+        <tr><td>MCP</td><td>reach tools and data you already have</td><td>server config, scoped to the repo</td></tr>
+        <tr><td>Permissions</td><td>bound what can run unattended</td><td><code>allow</code> / <code>deny</code> rules</td></tr>
       </tbody>
     </table>
-    <p class="small" style="margin-top:18px">Saved instructions are advice. Automatic rules are checks. Tool connections are reach. Permissions are the fence around all of it.</p>
+    <p class="small" style="margin-top:18px">Skills are advice. Hooks are gates. MCP is reach. Permissions are the fence around the whole thing.</p>
   </div>
-  <footer class="foot"><span>Write once, use every time</span><span>Exercise: skill-and-hook</span></footer>
-  <aside class="notes">Land the distinction: saved instructions ask nicely; an automatic rule cannot be ignored. Ask which repeated prompt to save, and which one needs an automatic rule. Do not demo three tools; demo one saved instruction and one automatic rule.</aside>
+  <footer class="foot"><span>Write once, apply every session</span><span>Exercise: skill-and-hook</span></footer>
+  <aside class="notes">Land the distinction: a skill asks nicely, a hook cannot be ignored. Ask which of their repeated prompts is a skill and which one actually needs a gate. Do not demo three tools; demo one skill and one hook.</aside>
 </section>
 
 <!-- 11 · concept 3 ladder -->
-<section class="slide" data-title="When to make it a rule">
+<section class="slide" data-title="What deserves enforcement">
   <header class="top">
     <span class="tag">Session 3 · Concept 3 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>When to make it a rule</h2>
+    <h2>What deserves enforcement</h2>
     <ol class="checklist">
-      <li><b>Write it down</b> in the notes file if it is background, not a rule.</li>
-      <li><b>Save it as instructions</b> if you have typed the same multi-step prompt twice.</li>
-      <li><b>Make it automatic</b> if skipping it once would be a real mistake.</li>
-      <li><b>Put it in CI</b> so people and agents get the same check.</li>
-      <li><b>Measure it</b>: a test before you change the prompt or the model.</li>
+      <li><b>Document it</b> in the agent file if it is context, not a rule.</li>
+      <li><b>Make it a skill</b> if you have typed the same multi-step prompt twice.</li>
+      <li><b>Make it a hook</b> if skipping it once would be a real mistake.</li>
+      <li><b>Put it in CI</b> so humans and agents get the same gate.</li>
+      <li><b>Measure it</b>: an eval before you change the prompt or the model.</li>
     </ol>
-    <p class="small" style="margin-top:20px">Each step costs more than the one before. That is why most things stop at a line in the notes file.</p>
+    <p class="small" style="margin-top:20px">Each step costs more than the one before. That is why most things stop at a line in the agent file.</p>
   </div>
-  <footer class="foot"><span>Use the cheapest tool that works</span><span>Not every rule needs to be automatic</span></footer>
-  <aside class="notes">This ladder is the answer to "should this be automatic?" Usually no: most things are just notes. An automatic rule is for the mistake that must never happen again. Ask the room for one thing from their week that belongs on step two or three.</aside>
+  <footer class="foot"><span>Cheapest tool that works</span><span>Not every rule needs a hook</span></footer>
+  <aside class="notes">This ladder is the answer to "should this be a hook?" No: most things are documentation. A hook is for the mistake that must never happen again. Ask the room for one thing from their week that belongs on rung two or three.</aside>
 </section>
 
 <!-- 12 · audience stop: name it -->
@@ -255,27 +255,27 @@ claude logs &lt;id&gt;   # tail one; `claude attach &lt;id&gt;` to take it over<
   <div class="content">
     <h2>Name the prompt you keep retyping</h2>
     <p class="ask">Thirty seconds alone: write the prompt you have pasted three or more times this month. Then two people read theirs out loud.</p>
-    <p class="pull">If you typed it three times, save it as instructions.</p>
+    <p class="pull">If you typed it three times, it is a skill.</p>
     <button class="timer" type="button" data-seconds="60">Start 60s timer</button>
   </div>
   <footer class="foot"><span>30 seconds alone, 30 together</span><span>Take two prompts</span></footer>
-  <aside class="notes">This is the raw material for the last exercise. Take two prompts out loud and ask the room: save it, or make it automatic? Most should be saved; the one that guards a dangerous command should be automatic. Keep the cards for the 30-day plan.</aside>
+  <aside class="notes">This is the raw material for the last exercise. Take two prompts out loud and ask the room: skill or hook? Most are skills; the one that guards a dangerous command is a hook. Keep the cards for the 30-day plan.</aside>
 </section>
 
 <!-- 13 · 30-day plan -->
-<section class="slide" data-title="30 days, one change">
+<section class="slide" data-title="30 days, one multiplier">
   <header class="top">
     <span class="tag">Session 3 · the commitment card</span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>30 days, one change</h2>
+    <h2>30 days, one multiplier</h2>
     <ol class="checklist bare">
-      <li><b>Day 1:</b> pick one change and set the trigger: which task, which day.</li>
-      <li><b>Week 1:</b> one real task with a clear finish line and merge order.</li>
+      <li><b>Day 1:</b> adopt one multiplier and attach the trigger — which ticket, which day.</li>
+      <li><b>Week 1:</b> one real ticket with a contract and a merge order.</li>
       <li><b>Week 2:</b> one background run, logged and reviewed.</li>
-      <li><b>Week 3:</b> five test cases before you change the prompt again.</li>
-      <li><b>Week 4:</b> a 30-minute review that ends with one new rule and one number to track.</li>
+      <li><b>Week 3:</b> a five-case scorecard before the next prompt change.</li>
+      <li><b>Week 4:</b> a 30-minute retro that ends in one guardrail and one metric.</li>
     </ol>
     <p class="small" style="margin-top:20px">Write the date. “Soon” is not a date.</p>
   </div>
@@ -284,19 +284,19 @@ claude logs &lt;id&gt;   # tail one; `claude attach &lt;id&gt;` to take it over<
 </section>
 
 <!-- 14 · close -->
-<section class="slide" data-title="The 30-day test">
+<section class="slide" data-title="The compounding test">
   <header class="top">
     <span class="tag">Session 3 · close</span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>The 30-day test</h2>
-    <p class="lead">In thirty days, can you show one run you did not watch, one number that moved, and one rule the machine enforces?</p>
-    <p class="pull" style="margin-top:28px">Before you leave: which change, which trigger, which review date.</p>
+    <h2>The compounding test</h2>
+    <p class="lead">In thirty days, can you show one run you did not babysit, one number that moved, and one rule the machine enforces?</p>
+    <p class="pull" style="margin-top:28px">Exit ticket: which multiplier, which trigger, which retro date.</p>
     <p class="small" style="margin-top:22px">If the answer is no, the session did not fail; the habit did. Pick one line and put it on the calendar before you leave.</p>
   </div>
-  <footer class="foot"><span>Thank you</span><span>You review the work</span></footer>
-  <aside class="notes">Close on the exit ticket, not on a summary. Three items: change, trigger, review date. Thank them and stop; do not add a bonus demo at the end, the room is done.</aside>
+  <footer class="foot"><span>Thank you</span><span>You own the review</span></footer>
+  <aside class="notes">Close on the exit ticket, not on a summary. Three items: multiplier, trigger, retro date. Thank them and stop; do not add a bonus demo at the end, the room is done.</aside>
 </section>
 
 </div>

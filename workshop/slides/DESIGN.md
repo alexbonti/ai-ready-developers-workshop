@@ -47,23 +47,13 @@ text sits at ≥7:1. Never introduce a second accent inside a deck.
 - Tracking: −0.035em on h1, −0.028em on h2, +0.1em on small caps labels.
 - Body measure stops at ~65–70 characters; no paragraph line runs wider than 1080 px.
 
-## Voice
-
-- Slide-visible copy is plain language for a mixed audience: one idea per line, literal nouns and verbs,
-  no metaphors or compressed slogans. If a sentence needs a second read, rewrite it.
-- Keep the technical words developers need (commit, branch, pull request, CI); explain each once, on the
-  slide where it first matters. Full detail lives in the speaker notes, run sheet and handouts.
-- Headlines state the point, not the concept name. The formal concept name stays in the run sheet,
-  outline and speaker notes.
-- Speaker notes may stay technical: they are for the facilitator, not the projector.
-
 ## Slide patterns
 
 | Pattern | Structure |
 |---|---|
 | Title | h1 + one-line lead + epigraph rule + three-part agenda + meta footer |
-| Overture | h2 + lead + "what we do / why" table, or the arc, or the artifacts table; no stops, no timer |
-| Arc | three stage columns on a shared rule: stage name, the question it answers, its three ideas, and what you can do at the end of it; one takeaway line under a full-width rule |
+| Overture | h2 + lead + "choice / habit it breaks" table, or the arc, or the artifact table; no stops, no timer |
+| Arc | three stage columns on a shared rule: stage name, the question it answers, its three concepts, and what the stage buys; one takeaway line under a full-width rule |
 | Concept | h2 + lead + numbered steps / bullets / table / split with code |
 | Audience stop | inverted ground (fills `#1d2027`, borders `#646a78`), h2 question, instruction line, A/B/C options or statement rows, filled countdown chip |
 | Recap | checklist of 5, one line each |

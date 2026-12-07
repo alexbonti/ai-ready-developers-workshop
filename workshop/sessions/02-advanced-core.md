@@ -39,7 +39,7 @@ Run sheet for the facilitator. Deck: `slides/session-2.html` (outline: `slides/s
 
 **Say (60 s).** "Welcome back. Three minutes of homework first: one win, one thing that failed, no theory. Then the plan. Three concepts, 21 minutes of hands-on. Today's capstone brief is `briefs/brief-2.md` — saved filters. You will meet that brief three times: grill it now, spec it now, build it in Session 3. What I want out of today is not enthusiasm, it's two habits: decide what goes into the window, and decide what would prove the output wrong. If you only remember one line, it's this: generation is cheap now, verification is the bottleneck."
 
-**Show.** Nothing on screen. Hand out `briefs/brief-2.md`. Write the three concept names on the board so the room sees the arc.
+**Show.** Nothing on screen, or flash `slides/overture.html` slide 2 for 20 seconds if the room needs the map. Hand out `briefs/brief-2.md`. Write the three concept names on the board so the room sees the arc.
 
 **Do.** Round-robin at five hands, 25 s each, hard cut at 3:00: "one win / one fail". Capture two failures on the board and revisit them in the C1 debrief — failures are usually context failures.
 

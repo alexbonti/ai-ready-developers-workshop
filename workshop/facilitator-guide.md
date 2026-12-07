@@ -147,22 +147,25 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents
 - A one-page room agenda per session (the timing table from the run sheet)
-- Decks: `slides/index.html` (HTML, nothing to install) and `slides/export/session-{1,2,3}.pdf` as
-  the offline backup
+- Decks: `slides/index.html` (HTML, nothing to install) and `slides/export/` PDFs as the offline
+  backup (the 3-slide overture plus the three session decks)
 
 ### Deck operation
 
 Open `slides/index.html` and present from the browser: `→`/space next, `←` back, `s` speaker notes,
-`o` overview, `f` fullscreen, `p` print to PDF. Each deck has **four audience stops** — one before
+`o` overview, `f` fullscreen, `p` print to PDF. Show the **3-slide overture**
+(`slides/overture.html`) before the 50:00 clock starts, or flash slide 2, the nine-concept arc, in
+the first minute if the room is already seated; it is orientation, not session content. Each
+session deck has **four audience stops** — one before
 each concept and one before the wrap — with a clickable 45–120 s countdown. The stops are already
 budgeted in the run sheet (they are the poll and debrief minutes); do not add them on top. The decks
 are facilitator-only: the vote answers and the red-team reveals are in their speaker notes. If you
 edit a deck, rebuild the PDFs with `slides/rebuild-pdfs.sh` and the PowerPoint copies with
 `python3 slides/build-pptx.py`.
 
-**PowerPoint fallback.** `slides/export/pptx/` holds the same three decks as editable 16:9 `.pptx`
-files with the speaker notes, for rooms that only have Office or for a facilitator who wants to edit
-live. They use Arial and Consolas rather than the deck's self-hosted Bricolage, so they look slightly
+**PowerPoint fallback.** `slides/export/pptx/` holds every deck, the overture included, as editable
+16:9 `.pptx` files with the speaker notes, for rooms that only have Office or for a facilitator who
+wants to edit live. They use Arial and Consolas rather than the deck's self-hosted Bricolage, so they look slightly
 plainer; the countdown chips are static labels there, so bring a phone timer. Regenerate after any
 deck edit instead of editing the `.pptx` by hand.
 

@@ -244,7 +244,7 @@ def hairline(slide, x, y, w, color, weight=0.75):
 
 def add_text(slide, x, y, w, h, tokens, size, color, *, bold=False, mono=False,
              align=PP_ALIGN.LEFT, ls=1.18, caps=False, spacing=0, anchor=MSO_ANCHOR.TOP,
-             muted_color=MUTED):
+             muted_color=MUTED, bold_color=None):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = box.text_frame
     tf.word_wrap = True
@@ -273,7 +273,13 @@ def add_text(slide, x, y, w, h, tokens, size, color, *, bold=False, mono=False,
             f.name = MONO if (mono or key[1]) else FONT
             f.size = Pt(size)
             f.bold = bold or key[0]
-            f.color.rgb = RGBColor.from_string(muted_color if key[2] else color)
+            if key[0] and bold_color:
+                ink = bold_color
+            elif key[2]:
+                ink = muted_color
+            else:
+                ink = color
+            f.color.rgb = RGBColor.from_string(ink)
             if spacing:
                 f._rPr.set("spc", str(int(spacing)))
     return box
@@ -566,6 +572,81 @@ def container_blocks(el):
     return sub_blocks(el)
 
 
+def block_arc(slide, blk, x, y, w, th):
+    stages = blk.xpath("./div[contains(@class,'arc-stage')]")
+    if not stages:
+        return 0
+    gap = 0.42
+    cw = (w - gap * (len(stages) - 1)) / len(stages)
+    ends = []
+    for i, st in enumerate(stages):
+        cx = x + i * (cw + gap)
+        cy = y
+        if slide is not None:
+            hairline(slide, cx, cy, cw, th["strong"])
+        cy += 0.16
+        h3 = st.xpath("./h3")
+        if h3:
+            t = tokens_of(runs_of(h3[0]))
+            h = block_height(t, cw, 19, 1.1)
+            if slide is not None:
+                add_text(slide, cx, cy, cw, h, t, 19, th["text"], bold=True, ls=1.1)
+            cy += h + 0.04
+        when = st.xpath("./span[contains(@class,'when')]")
+        if when:
+            t = tokens_of(runs_of(when[0]))
+            if slide is not None:
+                add_text(slide, cx, cy, cw, 0.18, t, 8.5, th["muted"], mono=True,
+                         caps=True, spacing=90, ls=1.0)
+            cy += 0.24
+        q = st.xpath("./p[contains(@class,'q')]")
+        if q:
+            t = tokens_of(runs_of(q[0]))
+            h = max(block_height(t, cw, 11.5, 1.35), 0.53)
+            if slide is not None:
+                add_text(slide, cx, cy, cw, h, t, 11.5, th["text2"], ls=1.35)
+            cy += h + 0.12
+        lst = st.xpath("./ol[contains(@class,'arc-concepts')]")
+        if lst:
+            for li in lst[0].xpath("./li"):
+                num_el = li.xpath("./span[contains(@class,'c')]")
+                num = plain(runs_of(num_el[0])) if num_el else ""
+                name = clean("".join(li.itertext()))
+                if num and name.startswith(num):
+                    name = name[len(num):].strip()
+                rh_raw = block_height([(name, {})], cw - 0.34, 11.5, 1.25)
+                rh = rh_raw + 0.10
+                if slide is not None:
+                    hairline(slide, cx, cy, cw, th["rule"])
+                    add_text(slide, cx, cy + 0.08, 0.28, 0.16, [(num, {})], 7.5,
+                             th["muted"], mono=True, spacing=60, ls=1.0)
+                    add_text(slide, cx + 0.30, cy + 0.07, cw - 0.32, rh - 0.14,
+                             [(name, {})], 11.5, th["text"], ls=1.25)
+                cy += rh
+            if slide is not None:
+                hairline(slide, cx, cy, cw, th["rule"])
+            cy += 0.06
+        buys = st.xpath("./p[contains(@class,'buys')]")
+        if buys:
+            t = tokens_of(runs_of(buys[0]))
+            h = block_height(t, cw, 10.2, 1.35, 0.10, 0.0)
+            if slide is not None:
+                add_text(slide, cx, cy + 0.10, cw, h - 0.10, t, 10.2, th["muted"],
+                         ls=1.35, bold_color=th["text"])
+            cy += h
+        ends.append(cy)
+    return max(ends) - y + 0.08
+
+
+def block_spine(slide, blk, x, y, w, th):
+    t = tokens_of(runs_of(blk))
+    h = block_height(t, w - 0.02, 15.6, 1.4)
+    if slide is not None:
+        hairline(slide, x, y, w, th["strong"])
+        add_text(slide, x, y + 0.14, w, h, t, 15.6, th["text2"], ls=1.4)
+    return h + 0.22
+
+
 def block_split(slide, blk, x, y, w, th):
     left_el, right_el = blk[0], blk[1]
     gap = 0.42
@@ -653,6 +734,8 @@ def dispatch(el):
         return "thumbs"
     if "options" in c:
         return "options"
+    if "arc" in c:
+        return "arc"
     if "split" in c:
         return "split"
     if "cols" in c:
@@ -666,6 +749,8 @@ def dispatch(el):
     if el.tag == "button" and "timer" in c:
         return "timer"
     if el.tag == "p":
+        if "spine" in c:
+            return "spine"
         if "ask" in c or "lead" in c:
             return "lead"
         return "small"
@@ -679,7 +764,7 @@ RENDERERS = {
     "steps": block_steps, "bullets": block_bullets, "checklist": block_checklist,
     "table": block_table, "code": block_code, "pull": block_pull, "options": block_options,
     "timer": block_timer, "thumbs": block_thumbs, "split": block_split, "cols": block_cols,
-    "rule": block_rule,
+    "arc": block_arc, "spine": block_spine, "rule": block_rule,
 }
 
 
@@ -829,8 +914,10 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     warnings = []
-    for n in (1, 2, 3):
-        warnings += build_deck(HERE / f"session-{n}.html", f"s{n}", check_only=args.check)
+    files = [("overture", "overture.html")] + [(f"session-{n}", f"session-{n}.html") for n in (1, 2, 3)]
+    for stem, name in files:
+        sess = "s1" if stem == "overture" else f"s{stem[-1]}"
+        warnings += build_deck(HERE / name, sess, check_only=args.check)
     if warnings:
         print("\nOVERFLOW WARNINGS", file=sys.stderr)
         for w in warnings:

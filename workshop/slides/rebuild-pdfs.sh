@@ -16,11 +16,11 @@ fi
 mkdir -p export
 BASE="file://$(pwd | sed 's/ /%20/g')"
 
-for n in 1 2 3; do
+for name in overture session-1 session-2 session-3; do
   "$CHROME" --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
     --no-first-run --user-data-dir="${TMPDIR:-/tmp}/deck-pdf-chrome" \
     --no-pdf-header-footer --virtual-time-budget=4000 \
-    --print-to-pdf="export/session-$n.pdf" \
-    "$BASE/session-$n.html" >/dev/null 2>&1
-  echo "wrote export/session-$n.pdf"
+    --print-to-pdf="export/$name.pdf" \
+    "$BASE/$name.html" >/dev/null 2>&1
+  echo "wrote export/$name.pdf"
 done

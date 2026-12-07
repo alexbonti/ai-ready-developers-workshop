@@ -96,10 +96,28 @@ footer code { font-size: 12px; }
 <div class="wrap">
 
   <h1>Slide decks</h1>
-  <p class="lead">Three 50-minute sessions, fourteen slides each, four audience stops per session — one before every concept and one before the wrap. Everything runs offline from this folder.</p>
+  <p class="lead">An overture, then three 50-minute sessions: fourteen slides each, four audience stops per session — one before every concept and one before the wrap. Everything runs offline from this folder.</p>
   <p class="lead" style="font-size:15px;margin-top:10px">AI-Ready Developers · facilitator kit</p>
 
   <div class="decks">
+    <div class="deck">
+      <span class="n">00</span>
+      <div>
+        <h2><a href="overture.html">Overture</a></h2>
+        <p class="sub">Why the room is shaped this way · nine concepts in three stages · what you leave with</p>
+      </div>
+      <ul>
+        <li><b>Why:</b> the habit each choice breaks</li>
+        <li><b>Path:</b> each stage buys the next</li>
+        <li><b>Proof:</b> the artifact and its check</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="overture.html">Open deck</a>
+        <a class="btn ghost" href="export/overture.pdf">PDF</a>
+        <a class="btn ghost" href="export/pptx/overture.pptx">PowerPoint</a>
+      </div>
+    </div>
+
     <div class="deck s1">
       <span class="n">01</span>
       <div>
@@ -173,8 +191,8 @@ footer code { font-size: 12px; }
     <section>
       <h3>Printing and sharing</h3>
       <ul class="plain">
-        <li><b>PowerPoint:</b> <code>export/pptx/</code> has the same three decks as editable 16:9 <code>.pptx</code> files, with the speaker notes. They use Arial and Consolas so they open on any machine; the countdown chips and the overview are web-only. Regenerate them from the HTML with <code>python3 build-pptx.py</code> after a deck change.</li>
-        <li><b>PDF backup:</b> the <code>export/</code> folder has one PDF per deck, 16:9, one slide per page. Use it when the room machine cannot open a browser or the projector laptop dies. The four audience-stop pages stay dark; for paper, print the handouts, not the deck.</li>
+        <li><b>PowerPoint:</b> <code>export/pptx/</code> has every deck, the overture included, as editable 16:9 <code>.pptx</code> files with the speaker notes. They use Arial and Consolas so they open on any machine; the countdown chips and the overview are web-only. Regenerate them from the HTML with <code>python3 build-pptx.py</code> after a deck change.</li>
+        <li><b>PDF backup:</b> the <code>export/</code> folder has one PDF per deck (overture included), 16:9, one slide per page. Use it when the room machine cannot open a browser or the projector laptop dies. The four audience-stop pages stay dark; for paper, print the handouts, not the deck.</li>
         <li><b>Print to PDF:</b> open a deck, press <code>p</code>, choose landscape and “save as PDF”. Notes and chrome are excluded automatically.</li>
         <li><b>Edits:</b> slide content lives in <code>session-N.html</code>; the design system is <code>assets/deck.css</code>; navigation is <code>assets/deck.js</code>. Rebuild the PDFs with <code>rebuild-pdfs.sh</code> after any deck change. Keep the timings in <code>../sessions/</code> — the deck supports the run sheet, it does not replace it.</li>
         <li><b>Offline:</b> the only binary assets are the two font files. No CDN, no network calls.</li>

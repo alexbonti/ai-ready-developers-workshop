@@ -41,7 +41,7 @@ Hands-on: 7 + 7 + 6 = **20 min**. Never cut below 18; cut talk instead.
 
 **Objective.** Name the three multipliers, get a baseline poll, and set the exit contract (one pick, one card at 0:46).
 **Say (60 s).** "Three things separate a team that uses AI from a team that ships with it. First, more than one agent working at once without stepping on each other. Second, measurement, so you can tell whether a change made things better or just different. Third, leverage — writing the prompt once, as a skill or a hook, instead of retyping it every Tuesday. None of these is required to be productive. All three compound: today's plan is next month's 20 minutes saved, every ticket. We will spend 50 minutes building one small version of each, then you pick the one you will still be doing in 30 days."
-**Show.** Slides 2–3: the three names, then the poll question. Nothing else on screen.
+**Show.** Slides 2–3: the three names, then the poll question. Flash overture slide 2 first only if the room needs the map; the arc is the same picture from Session 1.
 **Do.** Poll by show of hands: "which of the three would save you the most time this month?" Tally on the board. Ask two people for one sentence of why.
 **Debrief.** Read the tally back. "Most votes = the one most people will try — good default if you are torn. If you voted differently, that is your card at 0:46."
 **If it goes wrong.** Silent room: take a one-word answer per table and tally those. Running late: skip the two whys, keep the tally.

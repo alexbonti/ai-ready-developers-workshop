@@ -2,8 +2,8 @@
 
 A facilitator kit for a three-session, 50-minute-each, in-person workshop that teaches software
 developers to work with AI coding agents. The kit contains run sheets, exercise briefs, printable
-handouts, three HTML slide decks with PDF and PowerPoint exports, and a runnable starter repo
-(`taskflow`) that every exercise uses.
+handouts, four HTML decks (an overture plus three sessions) with PDF and PowerPoint exports, and a
+runnable starter repo (`taskflow`) that every exercise uses.
 
 ## Start here
 
@@ -36,6 +36,6 @@ The HTML decks are the design authority and need no build step. After editing a 
 
 ```bash
 cd workshop/slides
-./rebuild-pdfs.sh          # export/session-{1,2,3}.pdf
-python3 build-pptx.py      # export/pptx/session-{1,2,3}.pptx (needs python-pptx, lxml, Pillow)
+./rebuild-pdfs.sh          # export/{overture,session-1,session-2,session-3}.pdf
+python3 build-pptx.py      # export/pptx/{overture,session-1,session-2,session-3}.pptx (needs python-pptx, lxml, Pillow)
 ```

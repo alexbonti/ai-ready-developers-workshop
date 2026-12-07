@@ -18,6 +18,7 @@ Run sheet for the facilitator. Deck: `slides/session-1.html` (outline: `slides/s
 | Repo state | `taskflow` on `main`, `git status --porcelain` empty. If dirty, reset before doors open. |
 | Printouts | `handouts/prompt-template.md`, `handouts/pr-template.md`, `handouts/review-checklist.md`, `handouts/concept-cards.md`, `handouts/ai-ready-checklist.md`; one card per attendee for the exit ticket. |
 | Board | Pre-work "failed prompts" board. If empty, pairs use the examples inside `exercises/s1-prompt-makeover.md`. |
+| Screen | `slides/overture.html` open on the projector before the doors open: 3 slides on the method, the nine-concept arc and the artifacts. It runs before the clock; leave slide 2 up while people settle. |
 | Rehearse | C1 vague-vs-spec end to end once; save both `git diff --stat` outputs as the offline fallback. Print the two C1 diffs and `fixtures/agent-dump.patch`. |
 
 ## Timing at a glance
@@ -36,7 +37,7 @@ Run sheet for the facilitator. Deck: `slides/session-1.html` (outline: `slides/s
 
 **Say.** "Three rules for the next 50 minutes. One: hands on the wheel — laptops open for exercises, half-closed while I talk. Two: scratch repo only — everything today runs in `taskflow`; no client repos, no production code, no secrets. Three: the 90-second rule — stuck for 90 seconds, raise a hand; we debug in public. Quick poll, hands up: who uses an AI coding tool daily? weekly? tried it and stopped? Good — that is the real distribution. This is `taskflow`: a small task API, Node 22 plus TypeScript strict, vitest, in-memory store, port 4310. Three concepts: how you ask, where the agent keeps its memory, how you keep every change undoable. Reference tool is Claude Code; the ideas are tool-agnostic."
 
-**Show.**
+**Show.** Overture first, before the clock: `slides/overture.html` slides 1–2 while people settle; if the room is already seated at 0:00, show slide 2 for 40 seconds and start the timer afterwards. Then the rules slide.
 
 ```bash
 npm test                 # 4 test files, ≥14 tests, 0 failing

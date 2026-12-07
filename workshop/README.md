@@ -123,7 +123,7 @@ facilitator-guide.md       pre-work, room setup, timing recovery, assessment, ri
 sessions/                  minute-by-minute run sheets (commands, expected output, cut lists)
 exercises/                 one brief per concept: inputs, steps, output, hint, stretch, solution
 handouts/                  printable cards and templates used in the room
-slides/                    three HTML decks (14 slides, 4 audience stops) + PDF/PPTX exports
+slides/                    four HTML decks (overture + 3 sessions, 4 stops each) + PDF/PPTX exports
 starter-repo/              the taskflow repo attendees work in
 internal/                  FACILITATOR ONLY: seeded faults, answers, timing audit. Never ship it.
 ```

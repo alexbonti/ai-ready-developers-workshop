@@ -27,6 +27,8 @@ content, delivered inside the teach windows).
 - Every concept has one exercise file with: timebox, grouping, output artifact, goal, inputs, 4–6
   steps, success signal, hint, stretch, debrief questions, facilitator notes (solution sketch + what
   bad looks like). 9 exercises for 9 concepts.
+- A 3-slide overture deck (`slides/overture.html`, no stops) frames the method and the nine-concept
+  arc before the clock; it takes no minutes from any session.
 - Every session has a rendered 14-slide HTML deck with speaker notes and four audience stops (one
   before each concept, one before the wrap), plus a one-page deck outline; PDF exports are in
   `slides/export/`.
@@ -35,14 +37,16 @@ content, delivered inside the teach windows).
 
 ## Slides
 
-| Session | Slides | Audience stops (s) | Stop total | Backup |
+| Deck | Slides | Audience stops (s) | Stop total | Backup |
 |---|---|---|---|---|
+| Overture | 3 | — | — | `slides/export/overture.pdf` |
 | 1 | 14 | 60 / 45 / 60 / 60 | 3:45 | `slides/export/session-1.pdf` |
 | 2 | 14 | 120 / 60 / 60 / 90 | 5:30 | `slides/export/session-2.pdf` |
 | 3 | 14 | 45 / 45 / 45 / 60 | 3:15 | `slides/export/session-3.pdf` |
 
-Each deck also has an editable PowerPoint mirror in `slides/export/pptx/` (14 slides, same order,
-speaker notes carried over); `python3 slides/build-pptx.py --check` must exit 0 after any copy edit.
+The overture and each session deck also have an editable PowerPoint mirror in `slides/export/pptx/`
+(3 and 14 slides, same order, speaker notes carried over); `python3 slides/build-pptx.py --check`
+must exit 0 after any copy edit.
 
 The stop times come out of the teach and debrief windows already timed in the run sheets; they are not
 added to the 50:00. Deck order is mirrored in `slides/session-N.md`; speaker notes live only in the

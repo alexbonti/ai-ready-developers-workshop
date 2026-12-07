@@ -11,9 +11,10 @@ If this guide disagrees with a run sheet or a test, trust the executable source 
 ## What this is
 
 A facilitator kit for a three-session, 50-minutes-each workshop that teaches software developers to
-work with AI coding agents. It contains markdown run sheets, exercise briefs, handouts, three rendered HTML slide decks, and one
-runnable starter repo (`taskflow`) that every exercise uses. There is no build step
-at the kit root: the artifacts are content plus one small npm project.
+work with AI coding agents. It contains markdown run sheets, exercise briefs, handouts, four
+rendered HTML decks (a 3-slide overture plus three session decks), and one runnable starter repo
+(`taskflow`) that every exercise uses. There is no build step at the kit root: the artifacts are
+content plus one small npm project.
 
 - Stack: Markdown (kit) · Node ≥22, TypeScript strict, vitest, npm, zero runtime deps (starter repo).
 - Entry points: `workshop/README.md`, `workshop/sessions/*.md`, `workshop/starter-repo/package.json`.
@@ -47,8 +48,8 @@ The decks open directly from disk with no build step. After editing a deck, rege
 backups:
 
 ```bash
-cd workshop/slides && ./rebuild-pdfs.sh   # Chrome headless -> export/session-{1,2,3}.pdf
-cd workshop/slides && python3 build-pptx.py  # HTML -> export/pptx/session-{1,2,3}.pptx
+cd workshop/slides && ./rebuild-pdfs.sh   # Chrome headless -> export/overture.pdf + export/session-{1,2,3}.pdf
+cd workshop/slides && python3 build-pptx.py  # HTML -> export/pptx/{overture,session-1,session-2,session-3}.pptx
 workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebuild starter-repo/.git
 ```
 
@@ -69,7 +70,7 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 | `workshop/sessions/` | Minute-by-minute run sheets: timing, script, demos, cut lists, answer keys |
 | `workshop/exercises/` | One brief per concept: inputs, steps, success signal, hint, stretch, solutions |
 | `workshop/handouts/` | Printable cards and templates used in the room (prompt, spec, PR, review, eval, retro) |
-| `workshop/slides/` | Three rendered HTML decks (14 slides, 4 audience stops each), shared `assets/` (CSS, JS, fonts), `index.html` landing page, outlines, PDF and PPTX exports, `build-pptx.py` |
+| `workshop/slides/` | Four rendered HTML decks: a 3-slide overture (no stops) plus three 14-slide sessions (4 audience stops each), shared `assets/` (CSS, JS, fonts), `index.html` landing page, outlines, PDF and PPTX exports, `build-pptx.py` |
 | `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, briefs, ADRs, patch fixtures |
 | `workshop/internal/` | Facilitator-only: repo contract, seeded faults, answers, timing audit |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
@@ -100,7 +101,9 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 11. **Decks carry the interaction; the run sheet carries the clock.** Each session has 14 slides and
     exactly 4 audience stops (one before each concept, one before the wrap), 45–120 s each, taken from
     the teach/debrief windows already in the run sheet — never added to the 50:00. Decks are
-    facilitator-only: vote answers and red-team reveals live in speaker notes.
+    facilitator-only: vote answers and red-team reveals live in speaker notes. The separate overture
+    (`slides/overture.html`, 3 slides, no stops) frames the method and the arc before the clock; it is
+    orientation, not session content, and takes no minutes from any session.
 
 ## Conventions
 
@@ -109,8 +112,9 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   → facilitator notes.
 - Exercise skeleton: timebox/grouping/output → goal → inputs → steps → artifact → success signal →
   hint → stretch → debrief → facilitator notes (solution sketch + what bad looks like).
-- Deck skeleton: 14 slides, 4 audience stops, speaker notes in `<aside class="notes">`; ~4:00 of
-  talking per deck. Open `workshop/slides/index.html`; keys are `←/→`, `s`, `o`, `f`, `p`.
+- Deck skeleton: session decks are 14 slides with 4 audience stops; the overture is 3 slides with no
+  stops. Speaker notes live in `<aside class="notes">`; ~4:00 of talking per session deck. Open
+  `workshop/slides/index.html`; keys are `←/→`, `s`, `o`, `f`, `p`.
 - Demos that write files run in a `/tmp` copy; `starter-repo/` stays clean for the git exercises.
 - Keep the workshop at 9 concepts / 3 run sheets. Anything extra goes to the parking lot or
   `workshop/README.md` "Customize it".
@@ -125,12 +129,12 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
   `git -C workshop/starter-repo log --oneline` shows `cb80394 chore: initial commit` and the tree is
   clean.
-- Deck check: 14 `.slide` and 4 `.slide--turn` per deck, every slide has `.notes`, each
-  `export/session-N.pdf` has 14 pages, `python3 slides/build-pptx.py --check` exits 0, and
-  `index.html` links resolve.
+- Deck check: each session deck has 14 `.slide` and 4 `.slide--turn`; the overture has 3 slides and
+  0 `.slide--turn`; every slide has `.notes`; the PDFs have 3 and 14 pages; `python3
+  slides/build-pptx.py --check` exits 0; `index.html` links resolve.
 - Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
   tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract,
-  three decks at 14 slides / 4 stops, three PDFs at 14 pages. See `workshop/internal/timing-audit.md`.
+  the overture at 3 slides / 0 stops, three session decks at 14 slides / 4 stops, four PDFs (3 + 14 + 14 + 14 pages). See `workshop/internal/timing-audit.md`.
 
 ## Gotchas
 
@@ -172,6 +176,8 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   a design system (`slides/DESIGN.md`) and a PDF rebuild script.
 - 2026-12-07 — editable PowerPoint versions of all three decks (`export/pptx/`), generated from the
   HTML by `slides/build-pptx.py`; speaker notes carried across, Arial for portability.
+- 2026-12-07 — 3-slide overture (`slides/overture.html`) framing the method, the nine-concept arc
+  and the artifacts; wired into the deck index, both export paths and the session run sheets.
 
 ## Docs index
 

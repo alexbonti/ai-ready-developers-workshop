@@ -1,6 +1,7 @@
 # Slide deck design system
 
-Status: built 2026-12-07 against the three Session decks. Applies to `workshop/slides/`.
+Status: built 2026-12-07 against the overture and the three Session decks. Applies to
+`workshop/slides/`.
 
 ## The world
 
@@ -51,6 +52,8 @@ text sits at ≥7:1. Never introduce a second accent inside a deck.
 | Pattern | Structure |
 |---|---|
 | Title | h1 + one-line lead + epigraph rule + three-part agenda + meta footer |
+| Overture | h2 + lead + "choice / habit it breaks" table, or the arc, or the artifact table; no stops, no timer |
+| Arc | three stage columns on a shared rule: stage name, the question it answers, its three concepts, and what the stage buys; one takeaway line under a full-width rule |
 | Concept | h2 + lead + numbered steps / bullets / table / split with code |
 | Audience stop | inverted ground (fills `#1d2027`, borders `#646a78`), h2 question, instruction line, A/B/C options or statement rows, filled countdown chip |
 | Recap | checklist of 5, one line each |
@@ -68,7 +71,7 @@ the run sheet — never add it to the 50-minute budget.
 
 The PDF is a screen backup: the four audience stops stay inverted and print as solid ink fields
 (`print-color-adjust: exact` keeps them from turning blank when background graphics are off). For
-paper, print the handouts, not the deck. `rebuild-pdfs.sh` regenerates the three PDFs.
+paper, print the handouts, not the deck. `rebuild-pdfs.sh` regenerates the four PDFs (overture plus three sessions).
 
 ## Motion
 
@@ -87,8 +90,9 @@ for `prefers-reduced-motion` and in print.
 
 ## PowerPoint export
 
-`export/pptx/session-{1,2,3}.pptx` are generated, not hand-built. `build-pptx.py` reads
-`session-N.html` with lxml and re-lays the same copy and speaker notes onto native 16:9 slides
+`export/pptx/{overture,session-1,session-2,session-3}.pptx` are generated, not hand-built.
+`build-pptx.py` reads `overture.html` and `session-N.html` with lxml and re-lays the same copy and
+speaker notes onto native 16:9 slides
 (13.333 × 7.5 in), keeping the paper ground, hairlines, per-session accent, stop slides and notes.
 Editing a deck means editing the HTML, then re-running the generator:
 

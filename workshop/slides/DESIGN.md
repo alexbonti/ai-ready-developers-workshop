@@ -53,7 +53,7 @@ text sits at ≥7:1. Never introduce a second accent inside a deck.
 |---|---|
 | Title | h1 + one-line lead + epigraph rule + three-part agenda + meta footer |
 | Overture | h2 + lead + "choice / habit it breaks" table, or the arc, or the artifact table; no stops, no timer |
-| Arc | three stage columns on a shared rule: stage name, the question it answers, its three concepts, and what the stage buys; one takeaway line under a full-width rule |
+| Arc | three stage columns on a shared rule: stage name, the question it answers, its three ideas, and what you can do at the end of it; one takeaway line under a full-width rule |
 | Concept | h2 + lead + numbered steps / bullets / table / split with code |
 | Audience stop | inverted ground (fills `#1d2027`, borders `#646a78`), h2 question, instruction line, A/B/C options or statement rows, filled countdown chip |
 | Recap | checklist of 5, one line each |

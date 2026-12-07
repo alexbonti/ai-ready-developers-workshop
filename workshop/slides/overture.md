@@ -7,11 +7,11 @@ session. `export/overture.pdf` and `export/pptx/overture.pptx` are the offline c
 
 | # | Slide | Kind | Time |
 |---|---|---|---|
-| 01 | Why this room is shaped like this | content · method | — |
-| 02 | Nine concepts, three stages | content · the arc | — |
-| 03 | What you leave with | content · artifacts | — |
+| 01 | Why the workshop works this way | content · method | — |
+| 02 | What we will cover, in order | content · the arc | — |
+| 03 | What you will have made | content · artifacts | — |
 
-Slide 2 is the one to reuse at the start of Sessions 2 and 3: it shows every concept and the
-dependency between the stages, so the room can see what is behind them and what is next. Timings
+Slide 2 is the one to reuse at the start of Sessions 2 and 3: it shows every idea and the
+order they come in, so the room can see what is behind them and what is next. Timings
 stay in the session run sheets; this deck is presented before or around the clock, never instead of
 a concept.

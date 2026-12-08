@@ -110,7 +110,7 @@ Point at the diff size, whether a test file appears, and whether the plan names 
 
 **Objective.** Pairs turn one retyped prompt into a skill and prove it loads from a normal sentence.
 
-**Say.** "Treat Claude as an engineering partner, not autocomplete. Most of what makes that work is a few habits written down once: ask before building, test before code, reproduce before guessing. A skill is a short file Claude loads by itself when the task matches its description. The description decides when it loads, so write it in the words you actually type. There are big public collections — Matt Pocock's skills, Garry Tan's gstack, Jesse Vincent's Superpowers — and none of them is the best one. They fit different ways of working. Nobody installs a stack and becomes an expert: you add one skill when a pain repeats, use it for a week, edit it when it misfires, and delete what you do not use, because every installed skill's description sits in your context."
+**Say.** "Treat Claude as an engineering partner, not autocomplete. Most of what makes that work is a few habits written down once: ask before building, test before code, reproduce before guessing. A skill is a short file Claude loads by itself when the task matches its description. The description decides when it loads, so write it in the words you actually type. There are big public collections — Matt Pocock's skills, Addy Osmani's agent-skills, Lauren Tan's pstack — and none of them is the best one. They fit different ways of working. Nobody installs a stack and becomes an expert: you add one skill when a pain repeats, use it for a week, edit it when it misfires, and delete what you do not use, because every installed skill's description sits in your context."
 
 **Show.** Slides "What a skill looks like", "Skills worth stealing", "Three popular stacks", "Grow your kit". Then, live:
 
@@ -196,7 +196,7 @@ Session 2 opens with a pair share on what happened.
 
 **What to watch for.** Pairs skipping the plan in C1; skills that are a paragraph of advice in C2; `AGENTS.md` getting longer in C3. Name the behaviour out loud; do not take the keyboard.
 
-**On the public skill collections.** Present them neutrally. `mattpocock/skills`: small composable engineering skills you can install as a plugin or copy in and edit. `garrytan/gstack`: role-based commands for plan review, browser QA and shipping. `obra/superpowers`: a strict brainstorm → plan → TDD → review pipeline. The point is the choice, not the brand: pick by task and working style, install little, read what you install, and do not run two full stacks side by side.
+**On the public skill collections.** Present them neutrally. `mattpocock/skills`: small composable engineering skills you can install as a plugin or copy in and edit. `addyosmani/agent-skills`: lifecycle skills from define to ship, with a slash command per stage. Lauren Tan's `pstack`: the skills she uses daily at Cursor, driven by a `poteto-mode` router that picks a playbook, calls other skills and verifies the work; the official package is a Cursor plugin, and community ports (for example `pstack-claude`) bring it to Claude Code. The point is the choice, not the brand: pick by task and working style, install little, read what you install, and do not run two full stacks side by side.
 
 **Exercise answers — prompt makeover.** See `exercises/s1-prompt-makeover.md`.
 

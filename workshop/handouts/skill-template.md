@@ -34,5 +34,6 @@ Add one skill when a pain repeats, use it for a week, edit it when it misfires, 
 do not use. Every installed skill's description is in context every session.
 
 Collections worth reading (pick by your task, none is best): `mattpocock/skills` (small, editable
-engineering skills), `garrytan/gstack` (role-based review, QA and ship commands), `obra/superpowers`
-(one strict brainstorm → plan → TDD → review pipeline).
+engineering skills), `addyosmani/agent-skills` (the whole lifecycle, define → plan → build → verify →
+review → ship, with a command per stage), Lauren Tan's `pstack` (one mode that routes to the right
+playbook and checks the work; a Cursor plugin with community ports for Claude Code).

@@ -53,7 +53,7 @@ keep the model in its sharp zone while you work.
 - **C1 · A prompt is a spec, not a wish** — goal, context, constraints, examples, definition of done;
   the *why*; plan before code; one change per turn.
 - **C2 · Skills over prompts** — a retyped prompt becomes a `SKILL.md`; the description is the
-  trigger; public collections (Matt Pocock's skills, gstack, Superpowers) compared, none is best;
+  trigger; public collections (Matt Pocock's skills, Addy Osmani's agent-skills, Lauren Tan's pstack) compared, none is best;
   grow your kit one skill at a time.
 - **C3 · Context is a budget, not a capacity** — sharp zone vs dumber and costlier; a 150–200k budget
   per piece of work; size the task to the session; subagents for wide reading; agent file and memory

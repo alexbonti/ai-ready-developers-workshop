@@ -133,7 +133,7 @@ facilitator-guide.md       pre-work, room setup, timing recovery, assessment, ri
 runbooks/                  FACILITATOR: one per module — script, timings, demos, cut lists, lab answers
 workbooks/                 ATTENDEES: one per module — setup and hands-on labs (templates inline)
 starter-repo/              the taskflow repo attendees work in
-internal/                  FACILITATOR ONLY: seeded faults, answers, timing audit. Never ship it.
+internal/                  FACILITATOR ONLY: seeded faults, answers, build scripts. Never ship it.
 ```
 
 **Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow: the starter repo

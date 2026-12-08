@@ -2,8 +2,7 @@
 
 Read this first, then only the files a task touches. Deep docs: `workshop/README.md` (program and
 philosophy), `workshop/facilitator-guide.md` (running a cohort), `workshop/internal/repo-spec.md`
-(authoritative starter-repo contract and seeded faults), `workshop/internal/timing-audit.md`
-(verification record).
+(authoritative starter-repo contract and seeded faults).
 
 If this guide disagrees with a runbook or a test, trust the executable source (`starter-repo` tests,
 `scripts/check-rules.mjs`) and fix the guide.
@@ -59,7 +58,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | Change or review a module | `workshop/README.md` → `workshop/runbooks/module-N.md` → `workshop/workbooks/module-N.md` → `workshop/internal/repo-spec.md` |
 | Change the starter repo or a fixture | `workshop/internal/repo-spec.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
 | Change a lab | the lab in `workbooks/module-N.md` (attendee steps) and its "answers" in `runbooks/module-N.md`, together |
-| Run a cohort | `workshop/facilitator-guide.md` → the module runbook → `internal/timing-audit.md` |
+| Run a cohort | `workshop/facilitator-guide.md` → the module runbook |
 | Add a concept | Module plan in `workshop/README.md` → runbook → workbook (lab) → deck, in that order |
 
 ## Architecture map
@@ -69,7 +68,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | `workshop/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
 | `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, briefs, ADRs, patch fixtures |
-| `workshop/internal/` | Facilitator-only: repo contract, seeded faults, answers, timing audit |
+| `workshop/internal/` | Facilitator-only: repo contract (seeded faults, mutation answers), starter-repo bundle and restore script, attendee-repo build script |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
 | `workshop/facilitator-guide.md` | Pre-work, room setup, timing recovery, risks, assessment, tool swaps |
 
@@ -129,7 +128,6 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   clean.
 - Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
   tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract.
-  See `workshop/internal/timing-audit.md` (its deck sections describe the retired HTML decks).
 
 ## Gotchas
 
@@ -151,7 +149,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   "Add sorting…" passes every `brief-1` check because the agent finds `briefs/brief-1.md` (and
   recovers it from git history if deleted). Vague prompts build working code; Lab 1.1 therefore
   measures the agent's *unstated decisions*, and its default prompt ("Add search…") has no brief.
-  Hidden acceptance test: `workshop/internal/acceptance/brief-1.acceptance.test.ts`.
+  The measured numbers are in the Module 1 runbook, under Lab 1.1 answers.
 - **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite
   claim, the missing `npm run lint`, and sometimes the `isOverdue` date logic. Run sheets say to park
   them; never confirm the date logic before Session 2's kill-a-mutant lab.
@@ -195,4 +193,3 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 - Program and design: `workshop/README.md`
 - Facilitation: `workshop/facilitator-guide.md`
 - Repo contract and answers: `workshop/internal/repo-spec.md`
-- Verification record: `workshop/internal/timing-audit.md`

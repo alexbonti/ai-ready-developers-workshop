@@ -39,4 +39,4 @@ Then `cd workshop/starter-repo && npm ci`.
 ## Facilitator-only material
 
 `workshop/internal/` holds the seeded faults, answer keys, the repo contract, the attendee-repo
-build script and the timing audit. `workshop/runbooks/` holds lab answers. Never ship either.
+build script and the starter-repo bundle. `workshop/runbooks/` holds lab answers. Never ship either.

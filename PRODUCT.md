@@ -42,7 +42,7 @@ into guardrails.
 |---|---|---|
 | Runbooks (facilitator), workbooks (attendees), Claude Slides decks | Read / Experience | used in a live room and printed; the deck is projected |
 | `starter-repo` | Operate | synthetic, offline, green gates; teaching material, not a product |
-| `internal/` | none (never shipped) | seeded faults, answers, timing audit |
+| `internal/` | none (never shipped) | seeded faults, answers, build scripts |
 
 ## Constraints
 

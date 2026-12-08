@@ -89,11 +89,12 @@
     </ul>
     <pre class="code" style="margin-top:20px"><code>git worktree add ../taskflow-t1 -b feat/filters-t1
 git worktree add ../taskflow-t2 -b feat/filters-t2 feat/filters-t1
+npm --prefix ../taskflow-t1 ci --offline   # no shared node_modules
 git worktree list                      # main + two worktrees
 git diff feat/filters-t1...feat/filters-t2   # only t2's concern</code></pre>
   </div>
   <footer class="foot"><span>Contracts first, agents second</span><span>Demo: two worktrees</span></footer>
-  <aside class="notes">Demo cue: add the two worktrees, then point at the three paths in git worktree list. The three-dot diff is the punchline: a stack with leaked files means the split was wrong. Say that out loud.</aside>
+  <aside class="notes">Demo cue: add the two worktrees, then point at the three paths in git worktree list. Install deps in the worktree before any agent runs there, or its npm run check fails with tsc not found and no done-contract can pass. The three-dot diff is the punchline: a stack with leaked files means the split was wrong. Say that out loud.</aside>
 </section>
 
 <!-- 5 · concept 1 done-contract -->

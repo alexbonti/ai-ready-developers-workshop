@@ -99,6 +99,15 @@
     if (notesPanel.classList.contains('is-open')) renderNotes();
   }
 
+  // Past the last slide, a deck may hand off to the next one: <body data-next="session-1.html">.
+  function advance() {
+    if (index === slides.length - 1 && document.body.dataset.next) {
+      location.href = document.body.dataset.next;
+      return;
+    }
+    go(index + 1);
+  }
+
   function renderNotes() {
     const source = slides[index].querySelector('.notes');
     notesPanel.querySelector('.notes-body').textContent = source
@@ -119,7 +128,7 @@
 
     if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown' || key === ' ') {
       event.preventDefault();
-      go(index + 1);
+      advance();
     } else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') {
       event.preventDefault();
       go(index - 1);
@@ -148,7 +157,7 @@
   /* click anywhere on the left/right quarter to navigate (optional, pointer only) */
   document.addEventListener('click', (event) => {
     if (event.target.closest('.timer, .overview, .notes-panel, a, button')) return;
-    if (event.clientX > window.innerWidth * 0.85) go(index + 1);
+    if (event.clientX > window.innerWidth * 0.85) advance();
     if (event.clientX < window.innerWidth * 0.15) go(index - 1);
   });
 
@@ -157,4 +166,10 @@
   const fromHash = Number(String(location.hash).replace('#', ''));
   index = Number.isFinite(fromHash) && fromHash >= 1 ? Math.min(fromHash - 1, slides.length - 1) : 0;
   slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+
+  // Typing #N in the address bar jumps to slide N without a reload.
+  window.addEventListener('hashchange', () => {
+    const n = Number(String(location.hash).replace('#', ''));
+    if (Number.isInteger(n) && n >= 1) go(n - 1);
+  });
 })();

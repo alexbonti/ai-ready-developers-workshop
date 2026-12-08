@@ -11,7 +11,7 @@ minutes to the 50.
 | 02 | Three rules for the next fifty minutes | content | — |
 | 03 | How do you use an AI coding tool today? | audience stop · hands up | 60 s |
 | 04 | A prompt is a spec, not a wish | content · C1 | — |
-| 05 | Same brief. Two runs. | content · C1 demo | — |
+| 05 | The wish works. Who decided? | content · C1 demo | — |
 | 06 | Which prompt earns a reviewable diff? | audience stop · vote | 45 s |
 | 07 | Chat is not memory | content · C2 | — |
 | 08 | A good agent file is short and true | content · C2 demo | — |

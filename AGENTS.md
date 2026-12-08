@@ -89,7 +89,7 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
    (sessions may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 33 tracked files.
+   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 34 tracked files.
 5. **Fixtures apply cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417);
    `review-me.patch` fails rules 2 and 3 while tests stay green. Never leave either applied.
 6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
@@ -100,7 +100,7 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 8. **Language and tone:** English (US), direct, no hype, no vendor pitch.
 9. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
 10. **Attendee-visible files never spoil the exercises:** no "seeded", "workshop", "exercise" or
-    "facilitator" wording inside `starter-repo/`.
+    "facilitator" wording inside `starter-repo/` or `handouts/` — both ship in the public repo.
 11. **Decks carry the interaction; the run sheet carries the clock.** The current decks are Claude
     Slides artifacts (24 / 19 / 15 slides); the HTML decks in `workshop/slides/` still describe the
     previous flow and the rest of this rule applies to them until they are rebuilt. Each session has 14 slides and
@@ -129,8 +129,10 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 - Fast loop for the repo: `cd workshop/starter-repo && npm run check`.
 - Before handoff: the full acceptance list in `workshop/internal/repo-spec.md` §Acceptance, plus
   `git apply --check` on both fixtures, plus the timing table sums, plus a grep for `TODO(verify)`.
-- Attendee distribution check: build the attendee bundle from `starter-repo/` + `handouts/` only;
-  confirm it contains no `sessions/`, `exercises/`, `slides/`, `internal/` or root `AGENTS.md`.
+- Attendee distribution check: `workshop/internal/build-attendee-repo.sh <empty-dir>` builds the
+  public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add handouts`,
+  44 tracked files, gates green, no `sessions/`, `exercises/`, `slides/`, `internal/` or root `AGENTS.md`, and no
+  "seeded/workshop/exercise/facilitator" wording anywhere in it, handouts included.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
   `git -C workshop/starter-repo log --oneline` shows `cb80394 chore: initial commit` and the tree is
   clean.
@@ -157,6 +159,14 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   on one tree gives a state nobody designed.
 - **Worktree demos create sibling directories** (`../taskflow-t1`); rehearse in `/tmp` so the kit
   folder stays clean.
+- **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337: a vague
+  "Add sorting…" passes every `brief-1` check because the agent finds `briefs/brief-1.md` (and
+  recovers it from git history if deleted). Vague prompts build working code; Lab 1.1 therefore
+  measures the agent's *unstated decisions*, and its default prompt ("Add search…") has no brief.
+  Hidden acceptance test: `workshop/internal/acceptance/brief-1.acceptance.test.ts`.
+- **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite
+  claim, the missing `npm run lint`, and sometimes the `isOverdue` date logic. Run sheets say to park
+  them; never confirm the date logic before Session 2's kill-a-mutant lab.
 - **Live output drifts with the model.** Every live demo has a committed fallback (patch, diff stat,
   fixture output); use it instead of re-running for a clean take.
 - **`node_modules/` is installed locally but gitignored.** Keep it for offline cohorts; never commit.
@@ -175,6 +185,10 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 
 ## Recent milestones
 
+- 2026-12-08 — attendee repo published as github.com/giatinhuynh/taskflow (public template, built by
+  `internal/build-attendee-repo.sh`, handouts unreadable by the agent); Lab 1.1 rebuilt around the
+  agent's decision list after measuring vague vs. spec prompts; `handouts/lab-steps.md` covers the
+  new flow's labs.
 - 2026-12-08 — new flow: Session 1 prompting → skills → context; Session 2 the seven-step loop
   (measure, grill, prove); Session 3 bigger-than-one-session work, parallel and overnight runs,
   compounding memory. New exercises (`s1-first-skill`, `s2-write-probe`, `s2-kill-a-mutant`,

@@ -8,7 +8,7 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 | Item | When | Owner |
 |---|---|---|
 | Claude Code installed, authenticated, and a test prompt run | 48h before S1 | attendee |
-| `starter-repo/` copied, `npm ci`, `npm test` green | 48h before S1 | attendee |
+| `taskflow` cloned from github.com/giatinhuynh/taskflow, `npm ci`, `npm test` green | 48h before S1 | attendee |
 | One page of context read (the AI-ready checklist) | 48h before S1 | attendee |
 | One prompt that failed, posted to the shared board | 48h before S1 | attendee |
 | Licenses / seat count confirmed | 1 week before | organizer |
@@ -24,8 +24,9 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 >
 > 1. Install Claude Code and sign in. Run `claude` in a terminal and ask it "what is this repo?" in an
 >    empty folder — you just need to see it answer.
-> 2. Download the workshop repo, then: `cd starter-repo && npm ci && npm test`. It should finish
->    green in under a minute.
+> 2. Get the practice repo and check it runs:
+>    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
+>    It should finish green in under a minute. Make a `notes` folder next to it: `mkdir ../notes`.
 > 3. Read `handouts/ai-ready-checklist.md` — we will use it at the end of the session.
 > 4. Reply to the shared board with **one prompt that did not work for you** (paste it, redact
 >    anything confidential). We will rewrite a few of them live.
@@ -35,10 +36,10 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 **Gate:** if fewer than 80% completed pre-work, run the first 10 minutes as a setup clinic and cut
 the C1 exercise to a demo. Do not let setup eat a concept.
 
-**If you cloned the kit from git** (rather than assembling the attendee zip): run
+**If you cloned the kit from git:** run
 `internal/restore-starter-repo.sh` once. Git cannot store the nested starter repo, so its one-commit
 history travels as `internal/starter-repo.bundle`; the script rebuilds `starter-repo/.git` and leaves
-the tree clean. Do this before you snapshot the attendee folder.
+the tree clean. Do this before you rebuild the attendee repo.
 
 ## 2. Room setup
 
@@ -223,6 +224,10 @@ portable fallback (git hook, npm script) in the exercise.
 3. Refresh each demo against the current model and Claude Code version before the next cohort; note
    the date and version in the run sheet.
 4. Update the cut list from the feedback; cut what did not land, not what was fun.
-5. Build two bundles before distributing. **Facilitator bundle** = the whole `workshop/` folder.
-   **Attendee bundle** = `starter-repo/` + `handouts/` only. Never ship `internal/`, and never ship
-   `sessions/`, `exercises/` or `slides/` — they contain the seeded faults, answer keys and solutions.
+5. Attendees get one thing: the public repo **github.com/giatinhuynh/taskflow**. It is the starter
+   repo (commit 1, `chore: initial commit`) plus a second commit, `docs: add handouts`, that adds
+   `handouts/` and a `Read(handouts/**)` deny rule so the agent never reads the lab steps (verified
+   on Claude Code 2.1.337). Never ship `internal/`, `sessions/`, `exercises/` or `slides/` — they hold
+   the seeded faults, answer keys and solutions. After changing the starter repo or any handout,
+   rebuild with `internal/build-attendee-repo.sh <empty-dir>`, check it, then replace the GitHub
+   repo's `main` with it (a force push: do it before a cohort clones, never during one).

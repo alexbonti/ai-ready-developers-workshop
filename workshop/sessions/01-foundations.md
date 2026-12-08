@@ -20,14 +20,14 @@ The arc: **prompt engineering → building skills → managing context.** A good
 | Repo state | `taskflow` on `main`, `git status --porcelain` empty. |
 | Printouts | `handouts/prompt-template.md`, `handouts/skill-template.md`, `handouts/concept-cards.md` (cards 1.1–1.3), `handouts/ai-ready-checklist.md`; one card per attendee for the exit ticket. |
 | Board | Pre-work "failed prompts" board. If empty, pairs use the examples inside `exercises/s1-prompt-makeover.md`. |
-| Rehearse | C1 vague-vs-spec end to end once; save both `git diff --stat` outputs as the offline fallback. For C2, have one working skill in `.claude/skills/` on the demo laptop and test that it loads from a fresh session. For C3, open a long session beforehand so you can show a real context % number. |
+| Rehearse | C1 vague run and decision question end to end once; save the decision list as the offline fallback. For C2, have one working skill in `.claude/skills/` on the demo laptop and test that it loads from a fresh session. For C3, open a long session beforehand so you can show a real context % number. |
 
 ## Timing at a glance
 
 | Time | Min | Segment | Mode | Output |
 |---|---|---|---|---|
 | 0:00–0:04 | 4 | Open: what you should already know, rules, poll | group | Shared baseline, repo running |
-| 0:04–0:17 | 13 | **C1 A prompt is a spec** | teach 2 · demo 2 · pair 6 · debrief 3 | `prompt-v2.md`, two diff stat lines |
+| 0:04–0:17 | 13 | **C1 A prompt is a spec** | teach 2 · demo 2 · pair 6 · debrief 3 | `../notes/prompt-v2.md`, v1 and v2 decision counts |
 | 0:17–0:32 | 15 | **C2 Skills over prompts** | teach 4 · pair 8 · debrief 3 | one `SKILL.md` that loads on its own |
 | 0:32–0:46 | 14 | **C3 Context is a budget** | teach 5 · pair 6 · debrief 3 | `AGENTS.md` ≤80 lines, three gotchas |
 | 0:46–0:50 | 4 | Wrap: takeaways, homework, exit ticket | group | Filled exit cards |
@@ -53,54 +53,46 @@ npm run check            # typecheck + check:rules + test, all green
 
 ## C1 — A prompt is a spec, not a wish — 0:04–0:17 (13 min)
 
-**Objective.** Pairs rewrite one bad prompt into a spec, run the best version, and see the difference in diff size and first-try success.
+**Objective.** Pairs run a vague prompt, get the agent to list the decisions it made on its own, and rewrite the prompt until no decision is one they'd reject.
 
-**Say.** "A prompt is a specification, not a wish. 'Add sorting to tasks' leaves the agent guessing: sort by what, which direction, what about missing dates, do tests change? It does not ask — it picks, confidently. Five parts fix that: goal, context, constraints, examples, definition of done. Give the why — 'the dashboard needs priority order' changes what the agent optimizes for. Ask for a plan before code: plans are cheap, diffs are not. And one change per turn, so you can tell which change broke the tests."
+**Say.** "Let's be honest about the model first: a vague prompt no longer gets you broken code. It gets you working code with a dozen product decisions nobody asked you about. Is a blank search an error? Are archived tasks included? Which files may it touch? It does not ask — it picks, sensibly, and you meet those choices in review or in production. A prompt is a specification because otherwise the agent writes the specification for you, invisibly. Five parts fix that: goal, context, constraints, examples, definition of done. And one question shows you what you left out: *list every decision you made that I did not specify.*"
 
 **Show.**
 
 ```bash
-cat briefs/brief-1.md
 git status --porcelain        # must be empty
 ```
 
-Run 1, in Claude Code on clean `main`: **"Add sorting to the tasks endpoint."** Then:
+In Claude Code on clean `main`: **"Add search to the tasks endpoint."** Nothing in the repo describes search, so every choice is the agent's. When it finishes:
 
 ```bash
-git diff --stat              # record file count
-npm test                     # green? did anything cover sorting?
-git restore .                # restore before run 2; remove any new files shown by git status
+git diff --stat               # usually 4–5 files, often README.md too
+npm test                      # green: the code works
 ```
 
-Run 2, same brief, spec prompt:
+Then, in the same conversation:
 
 ```text
-Goal: add sorting to GET /tasks.
-Context: taskflow, Node ≥22, TypeScript strict, vitest, in-memory store. Read AGENTS.md and briefs/brief-1.md.
-Constraints: support ?sort=priority|dueDate; priority high first; keep default order when the parameter
-is absent; unknown sort → 400 in the usual error shape; compose with projectId and status filters; no new
-dependencies; one change per turn.
-Examples: ?sort=priority → high, normal, low. ?sort=dueDate → earliest first, undated last; cover the same-priority tie case with a test.
-Done: npm test green (both sorts, tie case, filter composition), npm run typecheck clean, npm run check:rules green.
-Show me the plan before editing.
+List every decision you made in that change that my request did not specify. One line each.
 ```
 
-Then `git diff --stat`, `npm test`, `npm run typecheck`.
+Read three lines out loud and ask the room "who would have chosen differently?" Good ones to pick: archived tasks are included; a blank `q` returns the whole list; no pagination. Then `git restore . && git clean -fd`.
 
-Expected shape, not exact counts:
+Measured on Claude Code 2.1.337, 2026-12-08 (expect the shape, not exact counts):
 
-| Run | Files changed | Tests | First try? |
+| Prompt | Checks | Files | Decisions made for you |
 |---|---|---|---|
-| Vague | usually 1–3, often no test file | green but sorting uncovered | no: one sort key, wrong priority order, or a default sort nobody asked for |
-| Spec | `src/routes/tasks.ts` + `tests/tasks.test.ts` | green, both keys covered | yes: plan matches brief |
+| "Add search to the tasks endpoint." (2 runs) | green, tests added | 4–5; one run also edited `README.md` | 16 each, nearly identical between runs |
+| "Add sorting to the tasks endpoint." (4 runs) | green; passed all 8 hidden `brief-1` checks | 5; every run edited `README.md` | ~20, most taken from `briefs/brief-1.md`, which it found on its own |
+| Five-part spec for sorting (2 runs) | green; all 8 hidden checks | 4, as the spec implied | only small details |
 
-Point at the diff size, whether a test file appears, and whether the plan names both `?sort=` values before any edit.
+Point at the right-hand column, not at the diff. Keep the sorting row for later in the session: "It found the brief by itself. Written-down intent in the repo answered the questions the prompt didn't." C3 comes back to that.
 
-**Do.** `exercises/s1-prompt-makeover.md`, 6 min, pairs driver/navigator with a swap at 3:00. Output: `prompt-v2.md` plus one diff stat line. Call "3 minutes left" and "swap" out loud.
+**Do.** `exercises/s1-prompt-makeover.md`, 6 min, pairs driver/navigator with a swap at 3:00. Output: `../notes/prompt-v2.md` with v1 and v2 decision counts. Call "3 minutes left" and "swap" out loud.
 
-**Debrief.** "What did the vague prompt actually build?" Expected: a different feature, one sort key, a response-shape change, or no tests. **Takeaway:** the agent is rarely under-specified about code; it is under-specified about intent.
+**Debrief.** "How many decisions did v1 make that you never mentioned, and how many did you disagree with?" Expected: 15–20 decisions, a handful of ✗, and at least one ? that surprised the pair. **Takeaway:** the agent rarely gets the code wrong; it gets *your intent* wrong where you left it unstated. The decision list is the cheapest way to find those gaps.
 
-**If it goes wrong.** Failure mode: the agent confidently solves a different problem. Recovery: stop, ask for the plan only, restate the definition of done, `git restore .`, rerun. If the model is slow, pair reviews the prompt against the five parts before running it.
+**If it goes wrong.** The model is slow: start the vague run before you finish the Say, then read the decision list. The agent asks a clarifying question instead of building: that is the right behavior — answer it, and point out that every answer is a line for the spec. The agent mentions the README's SQLite claim, the missing `npm run lint`, or the date logic in `isOverdue`: "good catch, write it down" and move on; do not confirm the date logic, it sits next to a Session 2 mutant.
 
 ---
 
@@ -168,15 +160,15 @@ Expected: `wc -l` around 120; `grep` shows the invented lint command; `npm run l
 
 | Behind by | Drop | Keep |
 |---|---|---|
-| ~2 min | C1: run only the spec prompt live; show the vague run from the printout | C1 exercise and debrief |
+| ~2 min | C1: skip the live vague run; read the saved decision list | C1 exercise and debrief |
 | ~3 min | C2: skip the "Three popular stacks" slide; one line on it in the debrief | the first-skill exercise |
 | ~5 min | C3: the "In or out?" poll and the memory slide | the zone bar and the AGENTS.md prune |
 
-Never cut: the spec prompt in C1, testing the skill from a fresh session in C2, and the exit ticket.
+Never cut: the decision question in C1, testing the skill from a fresh session in C2, and the exit ticket.
 
 ## If the demo fails
 
-- **C1 (model slow or unavailable):** show the two pre-captured `git diff --stat` printouts and ask which came from the spec prompt.
+- **C1 (model slow or unavailable):** read the saved decision list from rehearsal and have the room mark each line ✓ / ✗ / ?.
 - **C2:** pairs write skills on paper and swap; the other pair predicts which requests would load each one.
 - **C3:** every command is local; the zone bar and the agent-file demo need no model.
 
@@ -194,7 +186,7 @@ Session 2 opens with a pair share on what happened.
 
 ## Facilitator notes
 
-**What to watch for.** Pairs skipping the plan in C1; skills that are a paragraph of advice in C2; `AGENTS.md` getting longer in C3. Name the behaviour out loud; do not take the keyboard.
+**What to watch for.** Pairs rewriting the prompt before reading the decision list in C1; skills that are a paragraph of advice in C2; `AGENTS.md` getting longer in C3. Name the behaviour out loud; do not take the keyboard.
 
 **On the public skill collections.** Present them neutrally. `mattpocock/skills`: small composable engineering skills you can install as a plugin or copy in and edit. `addyosmani/agent-skills`: lifecycle skills from define to ship, with a slash command per stage. Lauren Tan's `pstack`: the skills she uses daily at Cursor, driven by a `poteto-mode` router that picks a playbook, calls other skills and verifies the work; the official package is a Cursor plugin, and community ports (for example `pstack-claude`) bring it to Claude Code. The point is the choice, not the brand: pick by task and working style, install little, read what you install, and do not run two full stacks side by side.
 

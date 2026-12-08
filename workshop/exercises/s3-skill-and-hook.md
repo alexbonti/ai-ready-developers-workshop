@@ -1,65 +1,186 @@
 # S3 · Skill and hook
 
-**Timebox:** 6 min (hard stop at 0:43) · **Grouping:** pairs — one writes the skill, one writes the hook, then swap review · **Output artifact:** a PR with `.claude/skills/<name>/SKILL.md`, a committed guardrail (`.githooks/pre-commit`, optionally a Claude Code hook), and two proof lines in the PR body: the skill fired, the hook blocked.
+**Time:** 6 min (hard stop at 0:43) · **Who:** pairs. One writes the skill, one writes the hook, then
+you swap and review each other's. · **You'll hand in:** a commit on the `skill-and-hook` branch with
+`.claude/skills/<name>/SKILL.md`, a committed guardrail (`.githooks/pre-commit`, and optionally a
+Claude Code hook), and two proof lines in `../notes/pr-body.md`: the skill fired, the hook blocked.
 
 ## Goal
 
-Take one thing your team does repeatedly and stop re-explaining it: package it as a skill (versioned prompt with a trigger) and enforce the mechanical part with a hook (a gate the tool cannot skip). Then prove both and put them through the review checklist like any other code.
+Pick one thing your team does again and again, and stop explaining it every time.
 
-## Inputs
+- Save it as a **skill**: a prompt stored in the repo, with a trigger line that tells the agent when
+  to use it. Because it is a file in git, it has versions like any code.
+- Enforce the mechanical part with a **hook**: a script that runs at a fixed moment (here, before a
+  commit) and blocks the action when a check fails. Neither you nor the agent can skip it.
 
-- Repo: `starter-repo/` (`taskflow`), every command from its root. `.claude/settings.json` — the permissions allowlist example already in the repo; add a `hooks` key only if you take the Claude-native route.
-- `scripts/check-rules.mjs` — the deterministic guardrail that already exists; your hook calls it rather than reinventing it.
-- `handouts/review-checklist.md` for the PR review, `handouts/concept-cards.md` (card 3.3), `handouts/skill-template.md`.
-- Pick a task you have prompted at least twice, or harden the skill you wrote in `exercises/s1-first-skill.md`: verify the repo, write a saved-filters spec, red-team a patch (`fixtures/review-me.patch`), or write the `AGENTS.md` delta for a PR.
+Then prove both work, and review them with the review checklist like any other code.
+
+## What you need
+
+- The repo: `starter-repo/` (`taskflow`). Run every command from its root.
+- `.claude/settings.json`: the example list of allowed commands already in the repo. Add a `hooks`
+  key only if you take the Claude Code route in step 3.
+- `scripts/check-rules.mjs`: the repo's existing guardrail (a check a machine runs every time, with
+  the same result for the same code). Your hook calls it; don't rewrite it.
+- `handouts/review-checklist.md` for the review, `handouts/concept-cards.md` (card 3.3),
+  `handouts/skill-template.md`.
+- A task you have prompted at least twice, or the skill you wrote in `exercises/s1-first-skill.md`
+  (harden it). Options:
+  - verify the repo,
+  - write a saved-filters spec,
+  - red-team a patch (`fixtures/review-me.patch`),
+  - write the `AGENTS.md` change for a PR.
 
 ## Steps
 
-1. **Name it in three words and write the trigger (30 s).** The `description:` line is the trigger — what the task is *and* when to use it. No trigger, no skill.
-2. **Write the skill (2 min).** Create `.claude/skills/<name>/SKILL.md`, ≤ 40 lines: frontmatter `name` + `description`, then numbered steps and an output contract. Canonical frontmatter `example — verify against your installed version`:
+1. **Name it in three words and write the trigger (30 s).** The `description:` line is the trigger.
+   It says what the task is *and* when to use it. With no trigger, the agent never uses the skill.
+
+2. **Write the skill (2 min).** Create `.claude/skills/<name>/SKILL.md`, 40 lines or fewer. It starts
+   with **frontmatter**: a short block between `---` lines at the top of the file that holds `name`
+   and `description`. After that come numbered steps, and the exact output the skill must end with.
+   Standard frontmatter (`example — verify against your installed version`):
+
    ```md
    ---
    name: taskflow-verify
    description: Run the three repo gates before a commit or PR and report pass/fail. Use when asked to verify, before commit, or before opening a PR.
    ---
    ```
-   Body: `1. npm run typecheck` → `2. npm run check:rules` → `3. npm test` → stop on first failure with file:line → print `verify: PASS` or `verify: FAIL <gate>`. If your version ignores skill frontmatter, the same steps work pasted as a plain prompt — keep the file in the PR either way.
-3. **Write the hook (2 min).** Portable fallback first — it always works: commit `.githooks/pre-commit` (`node scripts/check-rules.mjs` or exit 1), `chmod +x .githooks/pre-commit`, `git config core.hooksPath .githooks`. The same 3-line pattern blocks a dangerous command: check the command line and `exit 1` before it runs (e.g. `git push --force`). Canonical Claude Code hook (add to `.claude/settings.json`; verified on 2.1.251, re-check on another build):
+
+   Body, in order:
+   1. `npm run typecheck`
+   2. `npm run check:rules`
+   3. `npm test`
+   4. Stop at the first failure and report the file and line.
+   5. Print `verify: PASS` or `verify: FAIL <gate>`.
+
+   If your version ignores skill frontmatter, the same steps work pasted as a normal prompt. Keep the
+   file in the commit either way.
+
+3. **Write the hook (2 min).** Start with the portable version. It always works, with any tool.
+
+   ```bash
+   mkdir -p .githooks
+   printf '#!/bin/sh\nnode scripts/check-rules.mjs || exit 1\n' > .githooks/pre-commit
+   ```
+
+   ```bash
+   chmod +x .githooks/pre-commit
+   ```
+
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+
+   Commit `.githooks/pre-commit`. The same short pattern can block a dangerous command: check the
+   command line and `exit 1` before it runs (for example `git push --force`).
+
+   **Claude Code version (optional).** Add this to `.claude/settings.json` (verified on 2.1.251;
+   check again on another build):
+
    ```json
    { "hooks": { "PreToolUse": [ { "matcher": "Bash",
      "hooks": [ { "type": "command", "command": "node .claude/hooks/guard-commit.mjs" } ] } ] } }
    ```
-   `guard-commit.mjs` reads the tool JSON on stdin, exits 2 to block when the command is a `git commit` and `node scripts/check-rules.mjs` fails (or a `git push --force`); a handler can also return `hookSpecificOutput.permissionDecision: "deny"` instead of exiting 2. If the schema differs in your version, keep the git hook and say so in the PR.
-4. **Prove both (1 min).** Ask the agent for the task and watch it use the skill steps; then append a bare `// TODO later` to `src/domain/task.ts`, `git add -A`, `git commit -m wip` → blocked with a readable message. Restore with `git reset && git restore src/domain/task.ts`.
-5. **PR and review (30 s).** Branch, commit, open the PR with both proof lines, then run `handouts/review-checklist.md` on it yourself. A skill is code: check the trigger, the steps, and the output contract.
 
-## Output artifact
+   `guard-commit.mjs` reads the tool call as JSON on stdin. It exits 2 to block when:
+   - the command is a `git commit` and `node scripts/check-rules.mjs` fails, or
+   - the command is a `git push --force`.
 
-A PR containing the skill file, the hook (and either `core.hooksPath` config instructions or the settings change), and a PR body with: `skill fired: <how you saw it>`, `hook blocked: <exit code + message>`, `restore: <command>`.
+   Instead of exiting 2, a handler can also return
+   `hookSpecificOutput.permissionDecision: "deny"`. If the format differs in your version, keep the
+   git hook and say so in the PR body.
 
-## Success signal
+4. **Prove both work (1 min).**
+   - *Skill:* ask the agent for the task and watch it follow the skill's steps.
+   - *Hook:* try to commit a line that breaks a rule:
 
-The skill is ≤ 40 lines with a trigger sentence and an output contract; the hook refuses a real bad commit with exit 1 and a message a human understands; a teammate can reproduce both proofs from the PR body alone.
+     ```bash
+     echo "// TODO later" >> src/domain/task.ts
+     git add -A
+     git commit -m wip
+     ```
 
-## Hint
+     The commit is refused with a readable message:
+     `FAIL rule-4 every TODO has an owner (1 compliant, 1 bare)`. Undo it:
 
-A skill is "when X, do exactly these steps and produce exactly this". If it needs judgment, it is documentation; if it must never be skipped, it is a hook. Do not put the same instruction in both — the skill can call the hook's command, but the enforcement lives in the hook.
+     ```bash
+     git reset && git restore src/domain/task.ts
+     ```
 
-## Stretch
+5. **Commit and review (30 s).** Commit on a `skill-and-hook` branch. Write both proof lines in
+   `../notes/pr-body.md`. Nobody pushes during the labs, so there is no real PR; the commit plus this file
+   stand in for one. Then review it yourself with `handouts/review-checklist.md`. A skill is code:
+   check the trigger, the steps, and the output it promises.
 
-Add one MCP server so the agent reaches a tool or data source you already have, read-only. Canonical shape (`example — verify against your installed version`; file location differs between versions — project or user scope):
+## What you'll have at the end
+
+A commit containing:
+
+- the skill file,
+- the hook, plus either the `core.hooksPath` setup instructions or the `.claude/settings.json`
+  change.
+
+And a PR body in `../notes/pr-body.md` with three lines:
+
+- `skill fired: <how you saw it>`
+- `hook blocked: <exit code + message>`
+- `restore: <command>`
+
+## How you know it worked
+
+- The skill is 40 lines or fewer, has a trigger sentence, and says exactly what it prints at the end.
+- The hook refuses a real bad commit with exit 1 and a message a person can understand.
+- A teammate can repeat both proofs from the PR body alone.
+
+## If people get stuck
+
+A skill says: "when X happens, do exactly these steps and produce exactly this." If the task needs
+judgment, it is documentation. If it must never be skipped, it is a hook. Don't put the same
+instruction in both. The skill can call the hook's command, but the enforcement lives in the hook.
+
+## If they finish early
+
+Add one **MCP server**, read-only. An MCP server is a small program that gives the agent access to a
+tool or data source you already have. Standard shape (`example — verify against your installed
+version`; where the file lives differs between versions, project or user scope):
+
 ```json
 { "mcpServers": { "docs": { "type": "stdio", "command": "node", "args": ["<path/to/your-server.mjs>"] } } }
 ```
-Portable fallback: expose the same data as an npm script or CLI and let the agent call it with Bash — same outcome, no schema risk. Grant read access first; write access after you have seen it fail safely once.
 
-## Debrief questions
+Portable fallback: offer the same data as an npm script or a command-line tool, and let the agent run
+it with Bash. Same result, and no risk of a wrong config format. Give read access first. Give write
+access only after you have seen it fail safely once.
 
-1. What did you choose to *enforce* rather than document, and why that one?
+## Questions for the debrief
+
+1. What did you choose to *enforce* rather than write down, and why that one?
 2. Who reviews skills on your team, and when do they get deleted?
-3. Did writing the skill expose a step you always do by hand and never wrote down?
+3. Did writing the skill reveal a step you always do by hand but never wrote down?
 
 ## Facilitator notes
 
-**Solution sketch — skill.** `name: taskflow-verify`; steps are the three npm gates in order with a stop rule and a one-line output contract. Healthy: ~20 lines. **Hook.** Portable: 3-line `.githooks/pre-commit` above. Claude-native: `PreToolUse` + Bash matcher + a guard script that exits 2 on a blocked `git commit`; if it does not fire, the git hook is the submission.
-**What bad looks like.** A 200-line skill restating `AGENTS.md`; a skill with no `description` trigger (never fires); a hook that runs the full test suite on every keystroke; "we documented it in Notion"; a new internal framework with its own config file and no owner; permissions left wide open so the hook never gets a chance to matter.
+**Solution sketch: skill.** `name: taskflow-verify`. The steps are the three npm gates in order, a
+rule to stop at the first failure, and a one-line output. A healthy skill is about 20 lines.
+
+**Solution sketch: hook.** Portable: the 3-line `.githooks/pre-commit` above. Claude Code version:
+`PreToolUse` + a `Bash` matcher + a guard script that exits 2 on a blocked `git commit`. If it does
+not fire, the git hook is the submission.
+
+**What bad looks like.**
+
+- A 200-line skill that repeats `AGENTS.md`.
+- A skill with no `description` trigger, so it never fires.
+- A hook that runs the full test suite on every keystroke.
+- "We documented it in Notion."
+- A new internal framework with its own config file and no owner.
+- Permissions left wide open, so the hook never gets a chance to matter.
+
+**Clean up** (to switch the hook off afterwards):
+
+```bash
+git config --unset core.hooksPath
+```

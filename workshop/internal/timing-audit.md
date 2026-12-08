@@ -13,7 +13,7 @@ Hands-on = exercise minutes only (teach, demo and debrief excluded).
 |---|---|---|---|---|---|---|---|---|
 | 1 Foundations | 4 | 14 | 14 | 14 | 4 | **50** | 18 | 3 |
 | 2 Advanced core | 3 | 15 | 15 | 13 | 4 | **50** | 21 | 3 |
-| 3 Differentiators | 3 | 15 | 15 | 13 | 4 | **50** | 20 | 3 |
+| 3 Multipliers | 3 | 15 | 15 | 13 | 4 | **50** | 20 | 3 |
 
 Checks: every block starts where the previous one ends; no session has a gap, an overlap, or a
 segment after 0:50. Slide time is not counted in the 50 minutes (4:00 / 4:05 / 4:00 of slide
@@ -61,7 +61,7 @@ HTML. Slides are facilitator-only — the vote answers and red-team reveals are 
 | `npm run typecheck` | clean, exit 0 |
 | `npm run check:rules` | exit 0, rule-3 comment ratio **10.2%** (56/548) |
 | `PORT=4310 npm run dev` + `curl /health` | `{"ok":true}` |
-| git state | one commit `cb80394`, clean tree, 33 tracked files |
+| git state | one commit `c17dd9b`, clean tree, 34 tracked files (2026-12-08: `.gitattributes` added — LF everywhere, so the patches apply without whitespace warnings under `core.autocrlf=true`) |
 | `git apply --check fixtures/agent-dump.patch` | exit 0 |
 | `git apply --check fixtures/review-me.patch` | exit 0 |
 
@@ -95,3 +95,19 @@ Claude Code 2.1.251: `/init`, `/compact`, `/context` ("Context Usage"), `permiss
 - **Slides are outlines, by design.** Rendering a deck is out of scope for this kit.
 - **Attendee bundle is `starter-repo/` + `handouts/` only.** `sessions/`, `exercises/`, `slides/` and
   this folder contain answer keys, seeded faults and solutions; ship them to facilitators only.
+
+## Prompt calibration — 2026-12-08 (Claude Code 2.1.337, default model)
+
+Ten `claude -p` runs on fresh `taskflow` copies, scored with `internal/acceptance/brief-1.acceptance.test.ts`
+(8 checks encoding every line of `briefs/brief-1.md`).
+
+| Prompt | Runs | Gates | brief-1 checks | Files | Unstated decisions |
+|---|---|---|---|---|---|
+| "Add sorting to the tasks endpoint." | 2 | green, 28 tests | 8/8 | 5, README edited | ~22; agent cited brief-1 unasked |
+| same, `briefs/brief-1.md` deleted | 2 | green, 28 tests | 8/8 | 5, README edited | ~20; agent recovered brief-1 from git |
+| Five-part spec (run sheet C1) | 2 | green, 28 tests | 8/8 | 4 | — |
+| "add filters feature for me" | 2 | unchanged (no code) | — | 0 | ~14; read brief-2, stopped at a design |
+| "Add search to the tasks endpoint." | 2 | green, 27 tests | — | 4–5 | 16 each, nearly identical |
+
+Conclusion: vague prompts no longer fail on code. Lab 1.1, slide 5 and the C1 demo now measure the
+decisions the agent made that the prompt did not specify.

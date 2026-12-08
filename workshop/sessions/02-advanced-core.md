@@ -52,7 +52,7 @@ cat .claude/settings.json      # hooks.SessionStart → bash scripts/probe.sh (y
 
 Hook schema: `hooks` → `SessionStart` → a group with an inner `hooks` array of `{"type":"command","command":...}`; plain stdout with exit 0 is added to Claude's context (verified against the Claude Code hooks docs, December 2026; check on your installed version).
 
-**Do.** `exercises/s2-write-probe.md`, 7 min, pairs. `taskflow` has no remote, so a good probe says "could not check push state".
+**Do.** `exercises/s2-write-probe.md`, 7 min, pairs. Attendee clones have `origin` but `wip/probe-demo` is on no remote, and the probe does not fetch, so a good probe flags the branch and says "could not check: remote may be stale".
 
 **Debrief.** "What did your first version say about push state?" Expected: "0 unpushed", which is wrong. **Takeaway:** silence must never look like green.
 

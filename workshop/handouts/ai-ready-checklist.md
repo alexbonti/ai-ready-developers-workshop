@@ -1,8 +1,8 @@
 # AI-ready checklist
 
-Use it three times: at the start of the workshop (honest baseline), at the end of each session (what
-you can now do), and two weeks later (what actually stuck). Tick the box only if you did it in a real
-repo, not in the workshop sandbox.
+Use it three times: before Session 1 (honest baseline), at the end of each session (what you can now
+do), and two weeks later (what actually stuck). Tick the box only if you did it in a real repo, not
+in the practice repo.
 
 ## Session 1 — foundations
 

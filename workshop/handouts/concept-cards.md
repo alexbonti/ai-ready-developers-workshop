@@ -10,15 +10,18 @@ The three rules: **you own the review; small diffs; verify, don't trust.**
 
 ## 1.1 · A prompt is a spec, not a wish (Session 1)
 
-**Idea:** when the agent guesses, it is usually because your prompt left a gap.
+**Idea:** a vague prompt still gets working code, plus a dozen product decisions nobody asked you
+about. Every gap in the prompt is a decision the agent makes for you.
 
 **Use it when:** any change bigger than a one-line fix, and always when you catch yourself writing
 "make it better".
 
 **Three moves:** goal and the *why*; context, constraints and an example; a definition of done that a
-command can check. Ask for the plan before any edit.
+command can check. Ask for the plan before any edit. To find the gaps, ask: "List every decision you
+made that my request did not specify."
 
-**Failure mode:** the agent confidently solves a different problem.
+**Failure mode:** green tests on a feature that behaves the way the agent chose, not the way you
+would have.
 
 **Monday action:** rewrite your next prompt with the five-part template in `prompt-template.md`.
 

@@ -1,46 +1,54 @@
-# Review checklist for agent-generated code
+# Review checklist for agent-written code
 
-Print one per attendee. Use it in Session 1 (commit review), Session 2 (red-team), Session 3 (skill
-review). The goal is not to read every line; it is to catch what an agent cannot catch about itself.
+A checklist for reviewing a change an agent wrote. You use it in three labs: 1.3 (review your
+neighbor's commits and PR body), 2.3 (review `fixtures/review-me.patch`) and 3.3 (review your
+partner's skill and hook). Go through each section and tick what holds. You don't need to read every
+line; look for the things an agent can't spot in its own work.
 
-## Correctness
+## Correctness — does it do the right thing?
 
-- [ ] There is a test that would fail without this change (or a manual reproduction in the PR body).
-- [ ] The happy path and at least one edge case are covered.
-- [ ] The change matches the stated behavior, not a plausible interpretation of it.
-- [ ] Errors are handled at the boundary; no swallowed exceptions.
+- [ ] There is a test that would fail without this change (or the PR body shows how to reproduce
+      the problem by hand).
+- [ ] The normal case and at least one edge case are covered.
+- [ ] The change does exactly what was asked, not something close to it that only sounds right.
+- [ ] Errors are handled where data enters the system (for example, at the HTTP route). No errors
+      are caught and silently ignored.
 
-## Scope
+## Scope — does it do only what was asked?
 
-- [ ] The diff matches the PR's "What" — no drive-by refactors, renames or formatting churn.
-- [ ] Nothing outside the declared paths changed.
-- [ ] New dependencies, if any, are justified and reviewed.
-- [ ] The "Out of scope" list from the ticket is respected.
+**Scope** is the set of files and behavior a change is allowed to touch.
 
-## System (the part most reviewers skip)
+- [ ] The diff matches the "What" in the PR body. No unrelated refactors, renames or formatting changes.
+- [ ] Nothing changed outside the paths the PR or ticket named.
+- [ ] Any new dependency has a stated reason and has been reviewed.
+- [ ] The ticket's **Out of scope** list (what this change must not do) is respected.
 
-- [ ] If this pattern appeared once, is it about to appear fifty times? If yes, add a rule.
-- [ ] Is there a convention here that exists only in someone's head? Write it down.
-- [ ] Could a lint rule, type, or test make this class of bug impossible?
-- [ ] Are comments explaining *why*, or are they fig leaves for a workaround?
+## The bigger picture (the part most reviewers skip)
+
+- [ ] If this pattern shows up once, will it soon show up fifty times? If yes, add a rule.
+- [ ] Does the code rely on a convention that only exists in someone's head? Write it down.
+- [ ] Could a lint rule, a type or a test make this kind of bug impossible?
+- [ ] Do the code comments explain *why*? Or do they just cover up a workaround?
 
 ## Security and trust
 
-- [ ] No secrets, tokens or credentials in the diff.
-- [ ] External input (repo files, dependencies, web content, issue text) was not treated as
-      instructions.
-- [ ] File paths, shell commands and outbound URLs constructed from input are validated.
-- [ ] Permissions used by the agent were the minimum needed for this task.
+- [ ] No secrets, tokens or passwords in the diff.
+- [ ] Text from outside (repo files, dependencies, web pages, issue text) was not followed as if it
+      were instructions. Text written to steer an agent this way is called **prompt injection**.
+- [ ] File paths, shell commands and URLs built from user input are checked before use.
+- [ ] The agent had only the permissions this task needed.
 
-## One-way doors (slow down here)
+## One-way doors — slow down here
 
-- [ ] Data migration is additive and reversible.
-- [ ] External service calls have timeouts, retries and a kill switch.
-- [ ] The security window (auth, permissions, secrets) is not widened.
+A **one-way door** is a change that is expensive or impossible to undo. Review these with extra care.
 
-## Comment format
+- [ ] Data changes (migrations) only add things, and can be reversed.
+- [ ] Calls to outside services have timeouts, retries and a way to switch them off quickly.
+- [ ] Access is not widened: auth, permissions and secrets give no one more than before.
 
-Use a severity prefix so the author knows what blocks the merge:
+## How to write a comment
+
+Start each comment with a label, so the author knows what must be fixed before merging:
 
 ```
 blocking:   correctness, security, data loss
@@ -50,9 +58,21 @@ question:   I might be missing context
 praise:     this is the pattern I want more of
 ```
 
+- **`blocking:`** — must be fixed before merge. The code is wrong, unsafe, or can lose data.
+- **`should-fix:`** — fix it in this PR unless there is a good reason not to.
+- **`nit:`** — a small thing. The author may ignore it.
+- **`question:`** — you are not sure; ask instead of judging.
+- **`praise:`** — say what was done well, so it happens again.
+
+A good comment names the file and line, says what goes wrong, and suggests the smallest fix.
+For example, on a made-up sorting change (`briefs/brief-1.md`):
+`should-fix: src/routes/tasks.ts line 42 — unknown sort values are ignored; return 400 instead.`
+
 ## After the review
 
-Pick **one** recurring comment and turn it into a deterministic guardrail: a lint rule, a test, a
-line in `AGENTS.md`, or a fix to a skill. If you wrote the same comment twice, it is now a rule.
+Pick **one** comment that keeps coming up. Turn it into a **guardrail**: a check a machine runs every
+time, so nobody has to remember it. That can be a lint rule, a test, a line in `AGENTS.md`, or a fix
+to a skill. If you wrote the same comment twice, it is now a rule.
 
-*Reviewing the system, not the lines: if the pattern is wrong, fix the environment that produced it.*
+*Don't only fix the lines. If the same mistake keeps appearing, fix whatever keeps producing it: the
+docs, tests, rules or prompts the agent works from.*

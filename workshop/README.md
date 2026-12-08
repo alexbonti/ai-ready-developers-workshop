@@ -101,7 +101,8 @@ comment-ratio landmine. It ships three feature briefs and two patch fixtures use
 It runs offline, has no runtime dependencies, and installs in under a minute:
 
 ```bash
-cd starter-repo
+git clone https://github.com/giatinhuynh/taskflow.git   # attendees; facilitators: cd starter-repo
+cd taskflow
 npm ci
 npm test          # green
 npm run check:rules
@@ -134,8 +135,8 @@ starter-repo/              the taskflow repo attendees work in
 internal/                  FACILITATOR ONLY: seeded faults, answers, timing audit. Never ship it.
 ```
 
-**Two bundles.** Attendees get `starter-repo/` and `handouts/` only. Facilitators get the whole
-folder. `sessions/`, `exercises/`, `slides/` and `internal/` contain the seeded faults, answer keys
+**Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow: the starter repo
+plus `handouts/`, built by `internal/build-attendee-repo.sh`. Facilitators get the whole folder. `sessions/`, `exercises/`, `slides/` and `internal/` contain the seeded faults, answer keys
 and solutions — do not ship them to the room.
 
 ## Sources and attribution

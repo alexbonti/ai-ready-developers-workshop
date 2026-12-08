@@ -1,54 +1,148 @@
 # S1 · Prompt makeover
 
-**Timebox:** 6 min · **Pairing:** pairs, driver and navigator, swap at 3:00 · **Output artifact:** `prompt-v2.md` plus one `git diff --stat` line
+**Time:** 6 min · **Who:** pairs, driver and navigator, swap at 3:00 · **You'll hand in:** `../notes/prompt-v2.md` with two decision counts in it
+
+The driver types. The navigator reads, checks, and says what comes next. `../notes/` is a folder
+next to the repo, not inside it, so the resets below never delete the notes.
 
 ## Goal
 
-Turn one bad prompt from the pre-work board into a specification the agent can act on, run it once against `taskflow`, and measure whether the first attempt matched the intent.
+See what a vague prompt really costs with a strong agent. The code usually works. The cost is the
+product decisions the agent makes for you without telling you. You run a vague prompt, ask the agent
+to list those decisions, and rewrite the prompt until it makes none you'd reject.
 
-## Inputs
+## What you need
 
-- The pre-work "failed prompts" board. If it is empty, use one of the examples in the facilitator notes.
-- `handouts/prompt-template.md` — the five-part skeleton: goal, context, constraints, examples, definition of done.
-- `briefs/brief-1.md` — worked example: add sorting to `GET /tasks`.
-- A clean `main`: `git status --porcelain` empty, `npm test` green.
+- A vague prompt. Default: **"Add search to the tasks endpoint."** Nothing in the repo describes
+  search, so the agent has to decide everything itself. A prompt from the pre-work "failed prompts"
+  board works too.
+- `handouts/prompt-template.md`. It lists the five parts of a complete prompt: goal, context,
+  constraints, examples, definition of done.
+- A clean `main` branch: `git status --porcelain` prints nothing.
 - Claude Code open in the repo.
 
 ## Steps
 
-1. **Pick one prompt** (1 min). Choose a prompt where the agent built something you did not ask for. Paste it into `prompt-v2.md` unchanged.
-2. **Diagnose the gap** (1 min). Mark which of the five parts is missing: goal, context, constraints, examples, definition of done.
-3. **Rewrite** (2 min). Fill all five parts. Add the *why* — one sentence of business context. End with "Show me the plan before editing. One change per turn."
-4. **Run it** (1 min). On clean `main`, send the prompt. Read the plan before any edit. If the plan ignores a constraint, correct it once, then let the agent proceed.
-5. **Measure** (1 min). Record `git diff --stat`, then `npm test` and `npm run typecheck`. Mark first-try success: did the first plan match the intent?
-6. **Reset.** `git restore .` and remove any new files shown by `git status`, so the next pair starts clean.
+1. **Run the vague prompt as it is** (1:30). Paste it into `../notes/prompt-v2.md`, then into
+   `claude`. Let the agent finish. It usually takes under a minute.
+2. **Ask for its decisions** (1:00). In the same conversation, send:
 
-## Output artifact
+   ```text
+   List every decision you made in that change that my request did not specify. One line each.
+   ```
 
-`prompt-v2.md` containing the original prompt, the rewritten prompt, the `git diff --stat` line, and one closing line: "First try matched / did not match because …".
+   Copy the list into your notes. Expect 15 to 20 lines.
+3. **Mark each decision** (1:00). Put one mark next to each line:
+   - **✓** — you'd have chosen the same.
+   - **✗** — you'd have chosen differently.
+   - **?** — you didn't know it was a decision.
 
-## Success signal
+   Write the totals, for example `v1: 17 decisions, 4 ✗, 3 ?`.
+4. **Rewrite the prompt** (1:30). Use the five parts. Turn every ✗ and ? into a sentence in the
+   constraints or examples. Add one sentence on *why* the change matters. Then reset and run it:
 
-A reviewer can execute your v2 without asking you a question; the agent needs at most one clarification; the diff stays inside the requested area and the gates pass.
+   ```bash
+   git restore . && git clean -fd
+   ```
 
-## Hint
+   Paste the new prompt into a **new** `claude` session, so the first run doesn't influence it.
+5. **Ask again and count** (0:30). Send the same decision question. Mark the new list and write
+   `v2: __ decisions, __ ✗, __ ?`.
+6. **Reset**, so the next lab starts clean:
 
-If you cannot write the definition of done without running the code, you are still missing a constraint.
+   ```bash
+   git restore . && git clean -fd
+   ```
 
-## Stretch
+## What you'll have at the end
 
-Run the original bad prompt and your v2 against the same starting commit, with `git restore .` between them. Write a two-line comparison: files touched, and which of the five parts explains the difference.
+`../notes/prompt-v2.md`, containing:
 
-## Debrief questions
+- the vague prompt and its marked decision list, with the v1 totals,
+- the rewritten prompt and its marked list, with the v2 totals,
+- one closing line: *"The decision that surprised us most was … "*.
 
-1. Which part did the most work — constraints, examples, or the definition of done?
-2. When the agent's plan ignored a constraint, was it missing or just buried?
-3. What would you move into `AGENTS.md` so this prompt could be shorter next time?
+## How you know it worked
+
+- v2 has no ✗ left. A few new ✓ decisions are fine: the agent will always fill in small details.
+- Someone else could run your v2 and get the same behavior without asking you anything.
+
+## If people get stuck
+
+- Pick the three ✗ decisions that matter most and write only those into v2. Three is enough to see the
+  count move.
+- If the agent's list is short, ask: *"What did you decide about empty input, archived tasks, and
+  files outside the route?"*
+
+## If they finish early
+
+Run **"Add sorting to the tasks endpoint."** in a fresh session after a reset, then ask the same
+decision question. Look at where the answers came from. Write one line on what that tells you about
+the repo.
+
+## Questions for the debrief
+
+1. How many decisions did v1 make that your prompt never mentioned? How many did you disagree with?
+2. Which ✗ would a reviewer have caught by reading the diff, and which would have shipped?
+3. Where did the agent get its answers when your prompt was silent?
+4. Which of your v2 sentences belong in the repo, so the next vague prompt gets them for free?
 
 ## Facilitator notes
 
-**Solution sketch.** For `brief-1`, a workable v2 says: goal — add sorting to `GET /tasks`; context — Node ≥22, TypeScript strict, vitest, in-memory store, read `AGENTS.md`; constraints — support `?sort=priority|dueDate`, high priority first, keep the default order when the parameter is absent, unknown sort returns a 400 in the usual error shape, sorting composes with the `projectId` and `status` filters, no new dependencies, one change per turn; examples — `?sort=priority` returns high, normal, low, and `?sort=dueDate` returns earliest first with undated tasks last, equal values stable; definition of done — `npm test` green with tests for both sorts, the tie case and filter composition, `npm run typecheck` clean, `npm run check:rules` green. The plan should name `src/routes/tasks.ts` and `tests/tasks.test.ts` before any edit.
+**Why the lab is built this way.** We measured it on 2026-12-08 with Claude Code 2.1.337: eight vague
+runs and two spec runs on `taskflow`.
 
-**What bad looks like.** A longer version of the same wish — "add sorting, make it clean and robust, add tests" — with no `?sort=` values, no ordering rule, no default behavior, no done criteria. It yields a confident diff that answers a different question, which is exactly the failure mode this concept targets.
+- **The code worked every time.** Every run that wrote code kept all checks green and added tests.
+  (The two "add filters" runs stopped at a design instead.) A lab that expects
+  "the vague prompt builds the wrong thing" falls flat with a current model, so this lab measures
+  decisions instead of bugs.
+- **The vague runs made 15 to 20 unstated decisions each.** Two runs of "Add search to the tasks
+  endpoint." made almost the same choices. The point is not that the agent is random. The point is
+  that it decided for you.
+- **The agent reads the repo for answers.** "Add sorting to the tasks endpoint." passed all eight
+  hidden acceptance checks for `briefs/brief-1.md`. The agent found the brief on its own and said so.
+  With the brief deleted, it recovered the file from git history. That is the bridge to Concept 2:
+  the repo is the spec too.
+- **Scope.** Five of the six vague runs that wrote code also edited `README.md`, which nobody asked for. The spec runs
+  touched only the files the prompt implied.
 
-**Watch for.** Pairs pasting a real client prompt or a prompt with secrets; ask them to replace identifiers. Pairs who skip the plan and go straight to edits: stop them at step 4; the measurement is the point.
+**Decisions to expect for "Add search to the tasks endpoint."** These came up in both measured runs.
+The first five are the ones pairs most often mark ✗ or ?:
+
+- Archived tasks are included in the results.
+- A blank `q` is ignored and returns the whole list, instead of a 400 or an empty list.
+- Only `title` is searched, not project names or other fields.
+- There is no pagination or result limit.
+- A public type (`TaskFilter`) gained a field without the ADR that `AGENTS.md` asks for (one run
+  pointed this out itself).
+- The parameter is `q`, on `GET /tasks`, not a new endpoint.
+- Matching is a case-insensitive substring match, with no accent handling.
+- `q` combines with `projectId` and `status` using AND.
+- Results keep the existing order, with no relevance ranking.
+
+**A good v2** names the parameter, the fields searched, what happens with blank input, whether archived
+tasks count, the error for bad input, the files to touch and not touch, and a definition of done
+(`npm run check` passes, with tests for each rule). The v2 decision list then shows only small ✓ items.
+
+**What bad looks like.**
+
+- A longer version of the same wish ("add search, make it robust and well tested") that resolves none
+  of the ✗ lines. The v2 count barely moves.
+- Accepting the list without reading it, so every line gets a ✓.
+- Running v2 in the same conversation as v1, so it copies its own first answer.
+
+**Example vague prompts** for the board, and what each one shows:
+
+- "Add search to the tasks endpoint." Nothing in the repo describes it, so every decision is the agent's.
+- "Add sorting to the tasks endpoint." The agent finds `briefs/brief-1.md` and follows it.
+- "add filters feature for me." The agent finds `briefs/brief-2.md`, often stops at a design instead of
+  writing code, and makes a dozen product decisions in that design. Save it for Session 2's grill.
+
+**What to watch for.**
+
+- **The agent mentions problems it noticed in the repo:** the README claims SQLite, `AGENTS.md`
+  names scripts that don't exist, and sometimes the `isOverdue` date logic. Say "good catch, write it
+  down", and move on. Do not confirm or discuss the date logic: Session 2's kill-a-mutant lab works next to it.
+- Pairs pasting a real client prompt, or a prompt with secrets in it. Ask them to replace the names
+  and identifiers.
+- Pairs who skip step 3. Marking the list is the lab.

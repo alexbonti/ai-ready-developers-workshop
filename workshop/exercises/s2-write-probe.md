@@ -9,10 +9,14 @@ what it could not measure, and run it automatically at the start of every sessio
 
 ## Inputs
 
-- `taskflow` (`starter-repo/`). It has **no git remote**, which is the point: a good probe must say
-  "cannot check push state" instead of reporting "nothing unpushed".
+- `taskflow`, as attendees cloned it from GitHub: it has an `origin` remote, and the branch you
+  create in step 1 is on no remote. A good probe flags that branch as unpushed, and says what it
+  could not check (it does not fetch, so it cannot know whether `origin` has moved) instead of
+  reporting "nothing unpushed". In the kit's own `starter-repo/` there is no remote at all; the
+  probe should then say "could not check push state: no remote configured".
 - `.claude/settings.json` — you will add a `SessionStart` hook next to the existing permissions.
-- Claude Code open in `starter-repo/`.
+- Claude Code open in `taskflow/`. Start the dev server in a second terminal
+  (`PORT=4310 npm run dev`) so the port check has something to find.
 
 ## Steps
 
@@ -50,8 +54,9 @@ The script, its output from step 4, and the line from its **Could not check** se
 
 ## Success signal
 
-The probe finds all four pieces of mess, and it says it cannot check push state because there is no
-remote, instead of printing "0 unpushed".
+The probe finds all four pieces of mess (untracked file, `wip/probe-demo` on no remote, the stash,
+the server on 4310), and its **Could not check** section is honest: no fetch, so `origin` may be
+stale (or no remote at all), instead of printing "0 unpushed".
 
 ## Hint
 
@@ -61,7 +66,7 @@ run.
 ## Stretch
 
 Add `git branch -r --contains <sha>` for each local branch tip once a remote exists (add a bare repo
-as a fake remote: `git init --bare /tmp/origin.git && git remote add origin /tmp/origin.git`). Push
+as a second remote: `git init --bare ../origin-test.git && git remote add test ../origin-test.git`). Push
 one branch and check the probe tells them apart.
 
 ## Debrief questions
@@ -73,7 +78,8 @@ one branch and check the probe tells them apart.
 ## Facilitator notes
 
 **Answer sketch.** `git status --porcelain` (dirty), `git for-each-ref refs/heads` plus
-`git remote` (branches; if there is no remote, print "could not check: no remote configured"),
+`git branch -r --contains` per branch tip plus `git remote` (branches; with no remote, print "could
+not check: no remote configured"; with one, add "not fetched: remote may be stale"),
 `git stash list` (stashes), `lsof -i :4310` or `ss -ltn` (port; if neither tool exists, say so).
 The trap the deck names: `git log @{u}..HEAD` only checks the checked-out branch against its
 upstream, so `wip/probe-demo` is invisible to it.

@@ -96,39 +96,36 @@
 </section>
 
 <!-- 5 · concept 1 demo -->
-<section class="slide" data-title="Same brief. Two runs.">
+<section class="slide" data-title="The wish works. Who decided?">
   <header class="top">
     <span class="tag">Session 1 · Concept 1 of 3</span>
     <span class="rail" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
     <span class="num"></span>
   </header>
   <div class="content">
-    <h2>Same brief. Two runs.</h2>
+    <h2>The wish works. Who decided?</h2>
     <div class="split" style="margin-top:6px">
       <table class="t">
-        <thead><tr><th>What you get</th><th>Wish</th><th>Spec</th></tr></thead>
+        <thead><tr><th>What we measured</th><th>Wish</th><th>Spec</th></tr></thead>
         <tbody>
-          <tr><td>Files touched</td><td>agent decides</td><td>you name three</td></tr>
-          <tr><td>Naming</td><td>invented</td><td>your glossary</td></tr>
-          <tr><td>Proof</td><td>“should work”</td><td><code>npm run check</code></td></tr>
-          <tr><td>First review</td><td>rewrite</td><td>merge or one note</td></tr>
-          <tr><td>Revert</td><td>all or nothing</td><td>one concern per commit</td></tr>
+          <tr><td>Tests and checks</td><td>green</td><td>green</td></tr>
+          <tr><td>Files touched</td><td>4–5, often README</td><td>the ones it named</td></tr>
+          <tr><td>Decisions made for you</td><td>15–20</td><td>small details</td></tr>
+          <tr><td>“Archived tasks count?”</td><td>the agent chose</td><td>you chose</td></tr>
+          <tr><td>Found in review</td><td>some, maybe</td><td>nothing left to find</td></tr>
         </tbody>
       </table>
       <div>
-        <p class="small" style="margin-bottom:10px">The spec we use for the exercise:</p>
-        <pre class="code"><code>Add ?project= and ?overdue= to
-GET /tasks in src/routes/tasks.ts.
-Constraints: keep the existing
-response shape; no new deps.
-Tests: both params, in filters.test.ts.
-Done when: npm run check exits 0
-and only these three files changed.</code></pre>
+        <p class="small" style="margin-bottom:10px">Ask this after every vague run:</p>
+        <pre class="code"><code>List every decision you made
+in that change that my request
+did not specify. One line each.</code></pre>
+        <p class="small" style="margin-top:14px">Mark each line ✓ same · ✗ different · ? didn’t know.</p>
       </div>
     </div>
   </div>
-  <footer class="foot"><span>Handout: prompt-template.md</span><span>Demo: brief-1, one run</span></footer>
-  <aside class="notes">Run the demo with the spec prompt, not narrating the model’s output. Then show the diff stat and ask what the vague version would have touched. The table is illustrative, not measured; the spec prompt on the right is the artifact they copy in the exercise. Cut the table row by row if you are behind.</aside>
+  <footer class="foot"><span>Measured on Claude Code 2.1.337</span><span>Demo: one vague run + its decisions</span></footer>
+  <aside class="notes">Run “Add search to the tasks endpoint.” live, show that the tests are green, then ask the decision question and read three lines aloud: archived tasks included, blank search returns everything, no pagination. Ask who would have chosen differently. The table is measured (eight vague runs, two spec runs, 2026-12-08), not illustrative. If the agent mentions the README, the missing lint script or the date logic, say “good catch, write it down” and move on — do not confirm the date logic.</aside>
 </section>
 
 <!-- 6 · audience stop: vote -->
@@ -304,7 +301,7 @@ No new dependencies. No secrets.</code></pre>
     <button class="timer" type="button" data-seconds="60">Start 60s timer</button>
   </div>
   <footer class="foot"><span>60 seconds in pairs</span><span>Take two answers, then move</span></footer>
-  <aside class="notes">There is no single right answer, and that is the point: the route is usually the safest revert because it is the integration point and the smallest unit; the parser is the value and the tests protect the rest. What matters is that they can say what survives. Cut this stop if you are behind; it is not load-bearing for the exercise.</aside>
+  <aside class="notes">There is no single right answer, and that is the point: the route is usually the one to pull because it is the integration point and the smallest unit — but not on its own: the tests import the route, so reverting B alone breaks typecheck. Revert C then B, newest first, and the parser survives. What matters is that they can say what survives and what has to go with it. Cut this stop if you are behind; it is not load-bearing for the exercise.</aside>
 </section>
 
 <!-- 13 · baseline -->

@@ -5,7 +5,7 @@
 This is your script for the session. Attendees never see it.
 
 - **Deck:** the Module 1 Claude Slides deck.
-- **Attendee labs:** `workbooks/module-1.md`, one page: setup, labs 1.1–1.3, the three cards and the AI-ready checklist.
+- **Attendee labs:** `workbooks/module-1.md`, one page: setup, then labs 1.1–1.3.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 
 **The story of the session:** first, write a good prompt. Then stop retyping it: save it as a skill.
@@ -17,7 +17,7 @@ Then keep Claude sharp while it works: manage the context.
 |---|---|
 | Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass). All of this is at the top of `module-1.md`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so you can show a real context %. |
-| Print | `workbooks/module-1.md` (it includes cards 1.1–1.3 and the checklist), one exit card each. |
+| Print | `workbooks/module-1.md`, one exit card each. |
 
 ## Timing
 

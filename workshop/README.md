@@ -126,7 +126,7 @@ npm run dev       # http://localhost:4310
 README.md                  this program
 facilitator-guide.md       pre-work, room setup, timing recovery, assessment, risks
 runbooks/                  FACILITATOR: one per module — script, timings, demos, cut lists, lab answers
-workbooks/                 ATTENDEES: one per module — setup, lab steps, templates, cards, checklist
+workbooks/                 ATTENDEES: one per module — setup and hands-on labs (templates inline)
 starter-repo/              the taskflow repo attendees work in
 internal/                  FACILITATOR ONLY: seeded faults, answers, timing audit. Never ship it.
 ```

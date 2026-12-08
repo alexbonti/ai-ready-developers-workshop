@@ -1,6 +1,6 @@
 # Module 2 · Measure, decide, prove
 
-Everything you need for Session 2 is on this page: three labs, one optional lab, and the cards. Work
+Everything you need for Session 2 is on this page: three labs and one optional lab. Work
 top to bottom.
 
 Today is about the three steps people skip: check the real state of the repo before you trust it,
@@ -477,59 +477,3 @@ A good comment names the file and line, says what goes wrong, and suggests the s
   git status           # proves nothing was left behind
   ```
 
----
-
-## Cards
-
-### 2.1 · Measure, never read
-
-**Idea:** if a command can answer it, never take it from prose: not a handoff, a memory file or a
-ticket comment. Each claim was true when written; then the world moved.
-
-**Use it when:** starting a session, resuming work, or reading any note that describes state.
-
-**Three moves:** run a probe at session start (dirty files, branches, stashes, services); make the
-probe say what it could not check; when writing a note, write the command instead of the answer.
-
-**Failure mode:** trusting the obvious one-liner. `git log @{u}..HEAD` only sees the checked-out
-branch; `git branch -r --contains <sha>` is the honest check.
-
-**Monday action:** add a `SessionStart` probe to one real repo.
-
-### 2.2 · Grill the plan, pin the language
-
-**Idea:** most bad output is an unresolved decision. Resolve decisions before code, and fix the words
-so the model stops inventing synonyms.
-
-**Use it when:** a request is ambiguous, or the same thing has three names in the codebase.
-
-**Three moves:** grill one question at a time (Claude looks facts up, asks you only for decisions);
-put new terms in a glossary and real decisions in ADRs; cut the spec into tickets that each fit one
-session.
-
-**Failure mode:** the model makes product decisions silently, in code.
-
-**Monday action:** grill your next feature before any code and keep the spec.
-
-### 2.3 · Prove it
-
-**Idea:** a green suite proves nothing on its own. "Tested" means you broke the code and a test went
-red.
-
-**Use it when:** before you accept "done", and before you start debugging.
-
-**Three moves:** agree the seams before tests and build one vertical slice per red → green cycle; for
-bugs, no theory until one command goes red; mutate a guard and check a test catches it. Rules that
-matter go in settings and hooks, not prose.
-
-**Failure mode:** tests that check the recorded value instead of the real one, and survive every
-mutant.
-
-**Monday action:** mutate one function in your repo and count the survivors.
-
----
-
-## Before you leave
-
-- Open [module-1.md](module-1.md) and re-score the AI-ready checklist, Session 2 part. Tick a box only
-  if you've done it in a real repo.

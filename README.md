@@ -8,8 +8,8 @@ workbook for attendees, and every lab runs in the same small starter repo (`task
 
 - `workshop/runbooks/module-{1,2,3}.md` — the facilitator's script: timings, what to say, demos,
   cut lists, and every lab's answers. Attendees never see these.
-- `workshop/workbooks/module-{1,2,3}.md` — what attendees use: setup, lab steps, templates, cards
-  and the AI-ready checklist. No answers.
+- `workshop/workbooks/module-{1,2,3}.md` — what attendees use: setup and the hands-on labs, with
+  the templates they fill in. No answers.
 - `workshop/README.md` — the program and the design rules.
 - `workshop/facilitator-guide.md` — pre-work, room setup, timing recovery, risks.
 - `workshop/starter-repo/` — the `taskflow` repo every lab uses (Node ≥22).

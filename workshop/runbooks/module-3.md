@@ -6,7 +6,7 @@ This is your script for the session. Attendees never see it.
 
 - **Deck:** the Module 3 Claude Slides deck (15 slides).
 - **Attendee labs:** `workbooks/module-3.md`, one page: what to bring, labs 3.1–3.3 with their
-  templates, and the three cards.
+  templates.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 
 **The story of the session:** Session 1 said a context window is a budget. This session is what you
@@ -29,7 +29,7 @@ want what you learn to stick. Nothing here is required; everything here compound
 | Repo state | `taskflow` on `main`, clean; `git worktree list` shows one path. Rehearse worktrees in `/tmp`. |
 | Attendee input | The feature they brought. Fallback feature: `briefs/brief-3.md` (CSV bulk import). Lab 3.2 of the workbook has tickets T1–T3 as the default; attendees may use their own from Module 2, Lab 2.2 if they kept them. |
 | Your laptop | One map for `brief-3`, one worktree pair, and one background run with a done-contract, all rehearsed. |
-| Print | `workbooks/module-3.md` (it has the map, handoff and skill templates, a short review checklist, and cards 3.1–3.3), 30-day cards, one exit card each. |
+| Print | `workbooks/module-3.md` (it has the map, handoff and skill templates, and a short review checklist), 30-day cards, one exit card each. |
 
 ## Timing
 
@@ -293,9 +293,6 @@ look-back?"
 | Week 2 | Run two tickets in parallel worktrees, or one handoff between sessions. |
 | Week 3 | One overnight run, reviewed the next morning. |
 | Week 4 | Write the traps you hit into memory or the vault, with Why and How to apply. |
-
-Two weeks after the session, they re-score the AI-ready checklist at the bottom of
-`workbooks/module-1.md`.
 
 ## If you're running late
 

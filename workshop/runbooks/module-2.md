@@ -5,8 +5,7 @@
 This is your script for the session. Attendees never see it.
 
 - **Deck:** the Module 2 Claude Slides deck (19 slides).
-- **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1, 2.2 and 2.3, plus 2.4 (optional),
-  then the cards.
+- **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1, 2.2 and 2.3, plus 2.4 (optional).
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 
 **The story of the session:** every piece of work goes through the same seven steps: **measure,
@@ -31,7 +30,7 @@ trust, decide before you build, and prove it after you build.
 | Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green. Setup is at the top of `workbooks/module-1.md`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | On a `/tmp` copy, run the `isOverdue` `<` → `<=` mutation once and confirm 24/24 stays green, so you can show a surviving mutant live. |
-| Print | `workbooks/module-2.md` (labs and cards 2.1–2.3), one exit card each. |
+| Print | `workbooks/module-2.md`, one exit card each. |
 
 ## Timing
 

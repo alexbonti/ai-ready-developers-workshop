@@ -9,7 +9,6 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 |---|---|---|
 | Claude Code installed, authenticated, and a test prompt run | 48h before S1 | attendee |
 | `taskflow` cloned from github.com/giatinhuynh/taskflow, `npm ci`, `npm test` green | 48h before S1 | attendee |
-| One page of context read (the AI-ready checklist) | 48h before S1 | attendee |
 | One prompt that failed, posted to the shared board | 48h before S1 | attendee |
 | Licenses / seat count confirmed | 1 week before | organizer |
 | Pairs decided (senior + junior, two laptops per pair) | 1 week before | facilitator |
@@ -27,9 +26,7 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 > 2. Get the practice repo and check it runs:
 >    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
 >    It should finish green in under a minute.
-> 3. Open `workbooks/module-1.md` in the repo and score yourself on the AI-ready checklist at the
->    bottom. We will use it at the end of the session.
-> 4. Reply to the shared board with **one prompt that did not work for you** (paste it, redact
+> 3. Reply to the shared board with **one prompt that did not work for you** (paste it, redact
 >    anything confidential). We will rewrite a few of them live.
 >
 > If any step fails, reply to this email before the session — do not debug it in the room.
@@ -142,9 +139,8 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 
 ## 8. Print and materials list
 
-- `workbooks/module-N.md` — one per attendee per session. Each holds the setup, every lab, the
-  templates the labs use, the module's three concept cards; Module 1's also holds the AI-ready
-  checklist.
+- `workbooks/module-N.md` — one per attendee per session. Each holds the setup reminder and
+  every lab, with the templates the labs use. Nothing else.
 - Your `runbooks/module-N.md` — the script and the answers. Never hand it out.
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents

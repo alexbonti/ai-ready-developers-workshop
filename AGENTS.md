@@ -60,14 +60,14 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | Change the starter repo or a fixture | `workshop/internal/repo-spec.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
 | Change a lab | the lab in `workbooks/module-N.md` (attendee steps) and its "answers" in `runbooks/module-N.md`, together |
 | Run a cohort | `workshop/facilitator-guide.md` → the module runbook → `internal/timing-audit.md` |
-| Add a concept | Module plan in `workshop/README.md` → runbook → workbook (lab, card) → deck, in that order |
+| Add a concept | Module plan in `workshop/README.md` → runbook → workbook (lab) → deck, in that order |
 
 ## Architecture map
 
 | Path | Responsibility |
 |---|---|
 | `workshop/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
-| `workshop/workbooks/` | Attendees, one per module: setup, lab steps, templates inside the labs, concept cards; Module 1 adds the AI-ready checklist. Shipped in the public repo |
+| `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, briefs, ADRs, patch fixtures |
 | `workshop/internal/` | Facilitator-only: repo contract, seeded faults, answers, timing audit |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
@@ -110,7 +110,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   Say/Show/Lab/Debrief and "### Lab N.x answers" → cut list → if the demo fails → homework → exit
   ticket → facilitator notes.
 - Workbook skeleton: title → lab table → setup or reminder → how every lab works → each lab as
-  What and why / Steps / Done when / Stuck?, templates inline → Cards → checklist pointer. Every
+  What and why / Steps / Done when / Stuck?, templates inline. Nothing but hands-on. Every
   command a lab needs is on the page.
 - Demos that write files run in a `/tmp` copy; `starter-repo/` stays clean for the git exercises.
 - Keep the workshop at 9 concepts / 3 runbooks / 3 workbooks. Anything extra goes to the parking lot or

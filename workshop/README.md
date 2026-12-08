@@ -2,12 +2,13 @@
 
 A three-session, hands-on workshop for software developers. Each session is **50 minutes**, teaches
 **exactly three concepts**, and spends at least **18 minutes with hands on the keyboard**. By the end,
-a developer can prompt an agent like a spec, give it durable project memory, keep the work revertable,
-run it through a real delivery pipeline, verify it, and measure whether any of it is helping.
+a developer can prompt an agent like a spec, turn repeated prompts into skills, keep the model inside
+its context budget, measure state instead of trusting notes, prove the work with tests that catch
+real bugs, and plan work that is bigger than one session.
 
 It is not a tool tour. The reference tool is Claude Code, but every concept is portable: the repo
-memory is `AGENTS.md`/`CLAUDE.md`, the harness is git and tests, the leverage layer is skills, hooks
-and evals.
+memory is `AGENTS.md`/`CLAUDE.md`, the harness is git and tests, the leverage layer is skills and
+hooks.
 
 ## Who it is for
 
@@ -23,8 +24,8 @@ and evals.
 2. **50:00 hard stop.** Every concept is 5 minutes of teach/demo, 6–8 minutes of practice, 3 minutes
    of debrief. Each session has a named cut list for when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
-4. **One repo, one feature, three passes.** Attendees meet the same messy `taskflow` repo in Session
-   1, spec it in Session 2, and parallelize and measure it in Session 3.
+4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Session 1, measure,
+   spec and mutation-test it in Session 2, and map and parallelize a feature on it in Session 3.
 5. **Artifact per session.** People leave with something committed or written, not with notes.
 
 The three rules on the wall, repeated every session: **you own the review; small diffs; verify,
@@ -34,56 +35,61 @@ don't trust.**
 
 | Session | Theme | Concepts | Take-home artifact |
 |---|---|---|---|
-| 1 | Foundations: from autocomplete to agentic | 1. Prompting that survives a real repo · 2. The repo is the agent's memory · 3. Git as the safety net | `AGENTS.md` ≤80 lines + 3 reviewable commits |
-| 2 | Advanced core: working with agents at depth | 1. Context engineering · 2. Domain language → spec → tickets · 3. Verification and trust | 1-page spec + 3 tickets + red-team review notes |
-| 3 | Differentiators (optional, compounding) | 1. Orchestration and parallel delivery · 2. Evals and the retro loop · 3. The leverage layer | 1 skill + 1 hook + 5 evals + 30-day plan |
+| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | `prompt-v2.md` + one `SKILL.md` + `AGENTS.md` ≤80 lines |
+| 2 | The loop and measurement | 1. Measure, never read · 2. Grill the plan, pin the language · 3. Prove it | a session-start probe + spec and 3 tickets + one killed mutant |
+| 3 | The Multipliers (optional, compounding) | 1. Work bigger than one session · 2. Parallel and unattended · 3. Memory that compounds | `map.md` + a parallel plan + a skill with a hook + 30-day card |
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
 
-## Session 1 — Foundations (50 min)
+The decks are Claude Slides artifacts (Module 1: 24 slides, Module 2: 19, Module 3: 15). The HTML
+decks in `slides/` reflect the previous flow and have not been rebuilt for this one.
 
-**Outcome:** you can get a useful, reviewable change out of an agent without losing control of the
-repo.
+## Session 1 — Claude Foundations (50 min)
 
-- **C1 · Prompting as specification** — goal, context, constraints, examples, definition of done; the
-  *why* over the *what*; plan before code; one change per turn.
-- **C2 · The repo is the agent's memory** — `AGENTS.md` vs `CLAUDE.md`, what belongs, `/init`, memory
-  hygiene, permissions. The repo ships a bloated file to prune.
-- **C3 · Git as the safety net** — small diffs, one logical change per commit, PR bodies that say how
-  it was verified, stacked diffs, two-way vs one-way doors.
+**Outcome:** you can get a useful change out of an agent, stop re-prompting the same discipline, and
+keep the model in its sharp zone while you work.
 
-**Artifact:** a ≤80-line `AGENTS.md` and a multi-hundred-line agent dump split into three reviewable
-commits.
+- **C1 · A prompt is a spec, not a wish** — goal, context, constraints, examples, definition of done;
+  the *why*; plan before code; one change per turn.
+- **C2 · Skills over prompts** — a retyped prompt becomes a `SKILL.md`; the description is the
+  trigger; public collections (Matt Pocock's skills, gstack, Superpowers) compared, none is best;
+  grow your kit one skill at a time.
+- **C3 · Context is a budget, not a capacity** — sharp zone vs dumber and costlier; a 150–200k budget
+  per piece of work; size the task to the session; subagents for wide reading; agent file and memory
+  short and true (decisions, not state).
 
-## Session 2 — Advanced core (50 min)
+**Artifact:** a rewritten prompt, one skill that loads on its own, and a ≤80-line `AGENTS.md`.
 
-**Outcome:** you can take an ambiguous request from conversation to shipped, verified code without
-the agent inventing the product.
+## Session 2 — The loop and measurement (50 min)
 
-- **C1 · Context engineering** — the window as a budget; smart zone/dumb zone; compaction after the
-  conversation becomes a document; a fresh subagent per problem; retrieval over stuffing.
-- **C2 · Domain language → spec → tickets** — grilling, `GLOSSARY.md`, ADRs, a one-page spec, tickets
-  that fit one context window, decision-space reduction, two-way vs one-way doors.
-- **C3 · Verification and trust** — tests as the harness, automated vs human review, reviewing the
-  system instead of every line, prompt injection, secrets and permissions, when to slow down.
+**Outcome:** you can run every piece of work through the same seven steps — measure, grill, pin the
+language, prototype, build test-first, prove it, commit with approval — and you never take state from
+prose.
 
-**Artifact:** a one-page spec, three tickets with acceptance criteria and blockers, and three review
-comments from red-teaming a planted PR.
+- **C1 · Measure, never read** — a `SessionStart` probe that reports what is true now and what it
+  could not check; the `git log @{u}..HEAD` trap.
+- **C2 · Grill the plan, pin the language** — one question at a time, glossary and ADRs, a spec and
+  tickets that fit one session.
+- **C3 · Prove it** — seams before tests, a feedback loop before debugging, mutation testing,
+  guardrails in settings and hooks, commits that are safe to undo.
 
-## Session 3 — Differentiators (50 min)
+**Artifact:** a probe, a spec with three tickets, and a test that kills a surviving mutant.
 
-**Outcome:** you can run more than one agent without creating merge hell, and turn your own review
-comments into guardrails that make the next feature cheaper.
+## Session 3 — The Multipliers (50 min)
 
-- **C1 · Orchestration and parallel delivery** — subagents, git worktrees, parallel tickets, stacked
-  PRs and merge order, background/AFK runs with a done-contract, model and effort selection.
-- **C2 · Evals and the retro loop** — behavioral evals, golden sets, rubrics, retro over session
-  transcripts, review comments → ratcheted lint rules, metrics that matter.
-- **C3 · The leverage layer** — versioned skills and commands, hooks for deterministic enforcement,
-  MCP for tools and data, a team "home repo", reviewing skills like code.
+**Outcome:** you can plan work bigger than one session, run agents in parallel or overnight without
+losing control, and make what you learn compound.
 
-**Artifact:** one skill, one guardrail hook, five evals, and a written 30-day plan.
+- **C1 · Work bigger than one session** — a map of decision tickets, the frontier, plan don't do,
+  handoff, spec → tickets → implement.
+- **C2 · Parallel and unattended** — worktrees, the rebase trap, side sessions vs subagents, a local
+  process rig, overnight runs that never push.
+- **C3 · Memory that compounds** — traps with Why and How to apply, a knowledge vault, skills plus
+  hooks; who to follow and what to read.
+
+**Artifact:** `map.md`, a parallel plan with one background run, a skill with a hook, and a 30-day
+card.
 
 ## The through-line repo
 
@@ -113,7 +119,7 @@ npm run dev       # http://localhost:4310
    in `slides/export/pptx/` with speaker notes; the countdown chips there are static labels, so bring
    a timer. Follow the session run sheet, keep a visible countdown, use the cut list instead of
    running long, collect exit tickets.
-4. **After** — send the artifact checklist, the follow-up survey at two weeks, and the retro prompt.
+4. **After** — send the artifact checklist and the follow-up survey at two weeks.
 
 ## What is in this kit
 

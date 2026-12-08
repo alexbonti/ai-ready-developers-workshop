@@ -10,7 +10,7 @@ Turn the three saved-filters tickets you wrote in Session 2 into a plan three ag
 
 - Your three tickets from `exercises/s2-grill-to-tickets.md`. If you missed Session 2, use the fallback below — it is the canonical decomposition of `briefs/brief-2.md`.
 - Repo: `starter-repo/` (`taskflow`), every command runs from its root. `git status --porcelain` is empty and `git worktree list` shows one path.
-- `handouts/concept-cards.md` (card 3.1), `handouts/eval-template.md` (only if you want the plan to double as an eval case).
+- `handouts/concept-cards.md` (card 3.2), `handouts/map-template.md` if you mapped the feature first.
 
 **Fallback tickets** (use only if you do not have your Session 2 ones; paths marked *new* do not exist yet; doors follow the Session 2 ticket shape):
 

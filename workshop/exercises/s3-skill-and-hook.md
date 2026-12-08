@@ -10,8 +10,8 @@ Take one thing your team does repeatedly and stop re-explaining it: package it a
 
 - Repo: `starter-repo/` (`taskflow`), every command from its root. `.claude/settings.json` — the permissions allowlist example already in the repo; add a `hooks` key only if you take the Claude-native route.
 - `scripts/check-rules.mjs` — the deterministic guardrail that already exists; your hook calls it rather than reinventing it.
-- `handouts/review-checklist.md` for the PR review, `handouts/concept-cards.md` (card 3.3).
-- Pick a task you have prompted at least twice: verify the repo, write a saved-filters spec, red-team a patch (`fixtures/review-me.patch`), or write the `AGENTS.md` delta for a PR.
+- `handouts/review-checklist.md` for the PR review, `handouts/concept-cards.md` (card 3.3), `handouts/skill-template.md`.
+- Pick a task you have prompted at least twice, or harden the skill you wrote in `exercises/s1-first-skill.md`: verify the repo, write a saved-filters spec, red-team a patch (`fixtures/review-me.patch`), or write the `AGENTS.md` delta for a PR.
 
 ## Steps
 

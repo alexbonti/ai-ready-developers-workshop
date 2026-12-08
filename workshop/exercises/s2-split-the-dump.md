@@ -1,4 +1,4 @@
-# S1 · Split the dump
+# S2 · Split the dump
 
 **Timebox:** 6 min — 4 min split, 2 min swap and review · **Pairing:** pairs, then swap screens with a neighboring pair · **Output artifact:** three commits, a PR body, two review comments
 

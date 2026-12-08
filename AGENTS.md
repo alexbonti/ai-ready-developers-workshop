@@ -41,8 +41,8 @@ git apply --check fixtures/agent-dump.patch   # 4 files, 417 insertions
 git apply --check fixtures/review-me.patch    # 4 files, 85 insertions, 1 deletion
 ```
 
-`review-me.patch` is intentionally red: applied, tests stay green and `check:rules` exits 1. That is
-the red-team exercise, not a bug.
+`review-me.patch` is intentionally red: applied, tests stay green and `check:rules` exits 1. It was
+the red-team exercise in the previous flow and is kept as stretch material, not a bug.
 
 The decks open directly from disk with no build step. After editing a deck, regenerate the PDF
 backups:
@@ -80,8 +80,11 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 
 1. **Session shape:** exactly 3 concepts per session, 50:00 total, ≥18 minutes hands-on, a named cut
    list. Timing tables must sum to 50 and never extend past 0:50.
-2. **Session 1 scope is fixed:** prompting as specification, repo memory (`AGENTS.md`/`CLAUDE.md`),
-   git as the safety net. Sessions 2 and 3 must not repeat those concepts.
+2. **Session scopes are fixed (flow of 2026-12-08):** Session 1 = a prompt is a spec, skills over
+   prompts, context is a budget (incl. `AGENTS.md`/memory). Session 2 = measure never read, grill and
+   pin the language, prove it (incl. guardrails and commit splitting). Session 3 = work bigger than
+   one session, parallel and unattended, memory that compounds. No concept is taught in two sessions;
+   later sessions may only point back.
 3. **`workshop/internal/` never ships** and must not be referenced from attendee-facing files
    (sessions may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
@@ -98,7 +101,9 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 9. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
 10. **Attendee-visible files never spoil the exercises:** no "seeded", "workshop", "exercise" or
     "facilitator" wording inside `starter-repo/`.
-11. **Decks carry the interaction; the run sheet carries the clock.** Each session has 14 slides and
+11. **Decks carry the interaction; the run sheet carries the clock.** The current decks are Claude
+    Slides artifacts (24 / 19 / 15 slides); the HTML decks in `workshop/slides/` still describe the
+    previous flow and the rest of this rule applies to them until they are rebuilt. Each session has 14 slides and
     exactly 4 audience stops (one before each concept, one before the wrap), 45–120 s each, taken from
     the teach/debrief windows already in the run sheet — never added to the 50:00. Decks are
     facilitator-only: vote answers and red-team reveals live in speaker notes. The separate overture
@@ -169,6 +174,13 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   `--check` after copy edits and fix any overflow it reports rather than hand-editing the .pptx.
 
 ## Recent milestones
+
+- 2026-12-08 — new flow: Session 1 prompting → skills → context; Session 2 the seven-step loop
+  (measure, grill, prove); Session 3 bigger-than-one-session work, parallel and overnight runs,
+  compounding memory. New exercises (`s1-first-skill`, `s2-write-probe`, `s2-kill-a-mutant`,
+  `s3-map-a-feature`), split-the-dump moved to Session 2, context-triage / red-team / evals retired,
+  new handouts (skill, map, handoff templates), concept cards and run sheets rewritten. Starter repo
+  unchanged.
 
 - 2026-12-07 — kit built end to end; starter repo, both patch fixtures, 9 exercises, 3 run sheets,
   handouts, facilitator guide and timing audit verified.

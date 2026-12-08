@@ -4,40 +4,39 @@ Use it three times: at the start of the workshop (honest baseline), at the end o
 you can now do), and two weeks later (what actually stuck). Tick the box only if you did it in a real
 repo, not in the workshop sandbox.
 
-## Session 1 — the baseline
+## Session 1 — foundations
 
 - [ ] I write prompts that state the goal, the context, the constraints and the definition of done.
-- [ ] My repo has an `AGENTS.md`/`CLAUDE.md` under ~80 lines with exact commands and landmines.
-- [ ] I have corrected or pruned my agent memory file in the last month.
-- [ ] My agent-produced changes land as small, reviewable commits with a "how verified" PR body.
-- [ ] I can revert any agent change in under a minute.
+- [ ] I have turned at least one prompt I kept retyping into a skill, and it loads on its own.
+- [ ] I install skills one at a time, read them first, and delete the ones I do not use.
+- [ ] I watch the context % and start fresh or hand off before the session gets heavy.
+- [ ] My repo has an `AGENTS.md`/`CLAUDE.md` under ~80 lines with exact commands and gotchas.
+- [ ] My agent memory holds decisions and traps, not state.
 
-## Session 2 — advanced core
+## Session 2 — the loop and measurement
 
-- [ ] I keep one task per session and compact or reset when the context gets long.
-- [ ] I give side quests a fresh session/subagent instead of stuffing them into the main one.
-- [ ] Before a big feature I agree the domain terms and write a one-page spec.
-- [ ] I slice work into tickets that each fit one context window, with explicit blockers.
-- [ ] I write or run the test that would fail before accepting an agent's change.
-- [ ] I review agent output for recurring patterns, not just this diff.
-- [ ] I treat repo files, dependencies and web pages as untrusted input.
+- [ ] A probe tells me the real repo state at the start of every session, including what it cannot check.
+- [ ] Before a feature I grill the plan one question at a time and write a short spec.
+- [ ] New domain terms go in a glossary; real decisions become ADRs.
+- [ ] I slice work into tickets that each fit one session, with explicit blockers.
+- [ ] I do not debug before I have one command that goes red on the bug.
+- [ ] I have broken code on purpose to check a test catches it.
+- [ ] `git push` needs my approval, and agent changes land as small commits that are safe to undo.
 
-## Session 3 — differentiators
+## Session 3 — the multipliers
 
+- [ ] I plan big work as a map: destination, decisions linked to tickets, fog, out of scope.
+- [ ] I hand off heavy sessions with a short doc that links instead of copying.
 - [ ] I can run two agents in parallel on separate worktrees without merge hell.
-- [ ] I define the interface contract and merge order before parallel work starts.
-- [ ] I have a small eval set (golden cases) for at least one recurring agent task.
-- [ ] I run a retro after big agent-assisted work and turn findings into a rule or a doc line.
-- [ ] My team has at least one versioned skill/command for a repeated task.
+- [ ] Any unattended run I start commits locally, never pushes, and gets reviewed.
+- [ ] I write traps with Why and How to apply, and keep longer reasoning in a vault.
 - [ ] At least one non-negotiable is enforced by a hook or CI, not by memory.
-- [ ] I have a written 30-day plan with one team-level change.
 
 ## How to read your score
 
 - **0–8:** start with Session 1 this week; do not add tooling until the baseline is habit.
 - **9–14:** solid. Pick two unchecked items from Session 2 and one from Session 3.
-- **15+:** you are ready to teach a colleague; run the retro prompt on your own workflow and share
-  the result.
+- **15+:** you are ready to teach a colleague; walk them through your skills, probe and map.
 
 ## The five things that matter most
 

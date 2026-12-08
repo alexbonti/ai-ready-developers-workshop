@@ -112,14 +112,14 @@ concept.
 can do it with help, 5 = I can teach it.
 
 1. Write a prompt that reliably yields a reviewable change
-2. Create and maintain `AGENTS.md`/`CLAUDE.md`
-3. Structure commits and PRs for review and revert
-4. Manage context (compaction, fresh sessions, subagents)
+2. Turn a repeated prompt into a skill that loads on its own
+3. Keep a session inside its context budget (fresh sessions, handoffs, subagents)
+4. Check repo state with commands instead of notes
 5. Turn an ambiguous request into a spec and tickets
-6. Review AI-generated code critically
-7. Spot prompt-injection and permission risks
-8. Run more than one agent without merge hell
-9. Write evals and turn review comments into guardrails
+6. Show that a test catches a deliberate bug (mutation)
+7. Keep rules that matter in settings and hooks, and commits safe to undo
+8. Plan work bigger than one session as a map of tickets
+9. Run more than one agent, or an overnight run, without losing control
 
 **Post (end of Session 3).** Same nine items. Target: mean **+1 point**; no item below 3.
 
@@ -130,8 +130,8 @@ can do it with help, 5 = I can teach it.
 
 **Two-week follow-up (5 questions).**
 1. Did you apply the session artifact to a real repo? (yes / partly / no)
-2. Which habit stuck? (prompt template / `AGENTS.md` / commit hygiene / context hygiene / spec +
-   tickets / review / evals / skills)
+2. Which habit stuck? (prompt template / skills / context budget / probe / spec + tickets /
+   mutation testing / maps and handoffs / parallel worktrees / memory and vault)
 3. What broke?
 4. What would you cut or add?
 5. Would you recommend the workshop to a teammate? (1–5)
@@ -142,8 +142,8 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 
 - `handouts/concept-cards.md` — nine cards, one per concept (print 2-up, one set per pair)
 - `handouts/ai-ready-checklist.md` — one per attendee
-- `handouts/prompt-template.md`, `spec-template.md`, `pr-template.md`, `review-checklist.md`,
-  `eval-template.md`, `retro-prompt.md` — one per attendee
+- `handouts/prompt-template.md`, `skill-template.md`, `spec-template.md`, `pr-template.md`,
+  `review-checklist.md`, `map-template.md`, `handoff-template.md` — one per attendee
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents
 - A one-page room agenda per session (the timing table from the run sheet)
@@ -151,6 +151,11 @@ Keep the raw responses; they are the input to the next cohort's cut list.
   backup (the 3-slide overture plus the three session decks)
 
 ### Deck operation
+
+**Current decks.** The three session decks for the current flow are Claude Slides artifacts (Module 1:
+24 slides, Module 2: 19, Module 3: 15), presented from Claude or exported to PowerPoint or PDF from
+there. The HTML decks and exports in `slides/` describe the previous flow and are kept for reference
+until they are rebuilt; the notes below apply to them.
 
 Open `slides/index.html` and present from the browser: `→`/space next, `←` back, `s` speaker notes,
 `o` overview, `f` fullscreen, `p` print to PDF. Show the **3-slide overture**

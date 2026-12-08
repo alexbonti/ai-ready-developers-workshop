@@ -8,154 +8,152 @@ The three rules: **you own the review; small diffs; verify, don't trust.**
 
 ---
 
-## 1.1 · Prompting as specification (Session 1)
+## 1.1 · A prompt is a spec, not a wish (Session 1)
 
-**Idea:** a prompt is a spec, not a wish. The agent is not reading your mind; it is reading your
-constraints.
+**Idea:** when the agent guesses, it is usually because your prompt left a gap.
 
 **Use it when:** any change bigger than a one-line fix, and always when you catch yourself writing
 "make it better".
 
-**Three moves:** state the goal and the *why*; give context (files, current behavior, constraints);
-define done (tests, typecheck, diff size, what must not change).
+**Three moves:** goal and the *why*; context, constraints and an example; a definition of done that a
+command can check. Ask for the plan before any edit.
 
-**Failure mode:** the agent confidently solves a different problem. The fix is a smaller prompt, not
-a bigger one.
+**Failure mode:** the agent confidently solves a different problem.
 
 **Monday action:** rewrite your next prompt with the five-part template in `prompt-template.md`.
 
 ---
 
-## 1.2 · The repo is the agent's memory (Session 1)
+## 1.2 · Skills over prompts (Session 1)
 
-**Idea:** durable knowledge belongs in files the agent reads every session, not in a chat you close.
+**Idea:** a prompt you keep retyping is a skill waiting to be written. A skill is a short file Claude
+loads by itself when the task matches its description.
 
-**Use it when:** starting a repo, onboarding an agent, or repeating the same correction twice.
+**Use it when:** you have typed the same instruction three times, or the agent keeps skipping the
+same step (asking first, testing first, reproducing first).
 
-**Three moves:** keep `AGENTS.md`/`CLAUDE.md` under ~80 lines with exact commands, an architecture
-map, conventions and landmines; prune it when it grows; delete rules nobody follows.
+**Three moves:** write the description as "Use when …" in your own words; keep the body to steps and
+a stop condition; test it from a fresh session without naming it.
 
-**Failure mode:** the file rots into documentation nobody reads, and the agent ignores all of it.
+**Failure mode:** installing a whole stack on day one and not knowing which skill fired or why. No
+collection is best; grow your kit one skill at a time and delete what you do not use.
 
-**Monday action:** add one gotcha and one exact command to your repo's agent file.
-
----
-
-## 1.3 · Git as the safety net (Session 1)
-
-**Idea:** agent velocity is only safe if every change is revertable and every diff is reviewable.
-
-**Use it when:** an agent produces more than one logical change, or you cannot explain the diff in
-one sentence.
-
-**Three moves:** one logical change per commit; PRs under ~400 lines; a PR body that says how it was
-verified. Mark one-way doors (data, external services, security) and slow down there.
-
-**Failure mode:** one giant commit that cannot be bisected or reverted.
-
-**Monday action:** split your next agent change into reviewable commits before you open the PR.
+**Monday action:** write one skill from `skill-template.md` for the prompt you retype most.
 
 ---
 
-## 2.1 · Context engineering (Session 2)
+## 1.3 · Context is a budget, not a capacity (Session 1)
 
-**Idea:** output quality is a function of what is in the window. More context is not better context.
+**Idea:** the model is sharpest early in the window. As it fills, it loses earlier decisions, reasons
+less well, and every turn costs more because the whole context is re-sent.
 
-**Use it when:** a session gets long, the agent repeats itself, or it "forgets" a decision from 30
-turns ago.
+**Use it when:** a session is getting long, or you are about to paste a lot of files or logs.
 
-**Three moves:** keep one task per session; compact right after the conversation becomes a document;
-give a side quest a fresh subagent instead of stuffing it into the main window.
+**Three moves:** finish a piece of work inside roughly 150–200k tokens, then start fresh or hand off;
+keep the agent file and memory short and true (decisions, not state); send wide searches and heavy
+reading to subagents so only conclusions come back.
 
-**Failure mode:** context bloat silently produces worse work at higher cost, and nobody notices until
-review.
+**Failure mode:** one marathon session that drifts, forgets what it agreed, and gets expensive.
 
-**Monday action:** measure your next long session and pick the point where you should have compacted.
-
----
-
-## 2.2 · Domain language → spec → tickets (Session 2)
-
-**Idea:** you cannot implement what you cannot name. Agree the words, then the destination, then the
-slices.
-
-**Use it when:** the request is ambiguous, the feature is big, or two people describe it differently.
-
-**Three moves:** grill the idea one question at a time and write the terms down (`GLOSSARY.md`,
-ADRs); write a one-page spec as the destination; cut it into tickets that each fit one context window
-with explicit blockers.
-
-**Failure mode:** the agent makes product decisions you never approved, and they are plausible.
-
-**Monday action:** before your next big prompt, spend ten minutes naming things and writing the spec.
+**Monday action:** watch the context % on your next task and note where you started a fresh session.
 
 ---
 
-## 2.3 · Verification and trust (Session 2)
+## 2.1 · Measure, never read (Session 2)
 
-**Idea:** generation is cheap; verification is the bottleneck. Review the system that produced the
-code, not only the code.
+**Idea:** if a command can answer it, never take it from prose: not a handoff, a memory file or a
+ticket comment. Each claim was true when written; then the world moved.
 
-**Use it when:** always. Especially when the diff is large and looks right.
+**Use it when:** starting a session, resuming work, or reading any note that describes state.
 
-**Three moves:** write or run the test that would fail before you accept the change; review for
-patterns that will recur (then add a rule); treat repo content, dependencies and web pages as
-untrusted input.
+**Three moves:** run a probe at session start (dirty files, branches, stashes, services); make the
+probe say what it could not check; when writing a note, write the command instead of the answer.
 
-**Failure mode:** rubber-stamping a large diff because it is formatted well.
+**Failure mode:** trusting the obvious one-liner. `git log @{u}..HEAD` only sees the checked-out
+branch; `git branch -r --contains <sha>` is the honest check.
 
-**Monday action:** add one deterministic check to your review checklist this week.
-
----
-
-## 3.1 · Orchestration and parallel delivery (Session 3)
-
-**Idea:** multiple agents are a scheduling problem, not a prompting problem.
-
-**Use it when:** the work splits along file boundaries and each slice has a clear contract.
-
-**Three moves:** one worktree and one ticket per agent; define the interface and merge order before
-starting; give background runs a done-contract (tests green, diff size, what to do on failure).
-
-**Failure mode:** parallel agents edit the same files and you spend the afternoon resolving merges.
-
-**Monday action:** pick one ticket and split it into two independent, contract-bound slices.
+**Monday action:** add a `SessionStart` probe to one real repo.
 
 ---
 
-## 3.2 · Evals and the retro loop (Session 3)
+## 2.2 · Grill the plan, pin the language (Session 2)
 
-**Idea:** you cannot improve what you do not measure. Your review comments are the raw material for
-the next guardrail.
+**Idea:** most bad output is an unresolved decision. Resolve decisions before code, and fix the words
+so the model stops inventing synonyms.
 
-**Use it when:** you change prompts, models or skills; or the same review comment appears twice.
+**Use it when:** a request is ambiguous, or the same thing has three names in the codebase.
 
-**Three moves:** keep a small golden set of cases with expected properties; run it before and after
-the change; turn recurring comments into a lint rule, a doc line, or a skill fix.
+**Three moves:** grill one question at a time (Claude looks facts up, asks you only for decisions);
+put new terms in a glossary and real decisions in ADRs; cut the spec into tickets that each fit one
+session.
 
-**Failure mode:** endless prompt tweaking with no measurement and no memory.
+**Failure mode:** the model makes product decisions silently, in code.
 
-**Monday action:** write five evals for your most common agent task, and one rule from last week's
-review.
-
----
-
-## 3.3 · The leverage layer (Session 3)
-
-**Idea:** repeated prompts should become versioned artifacts; repeated mistakes should become
-deterministic checks.
-
-**Use it when:** you have pasted the same prompt three times, or reviewed the same mistake twice.
-
-**Three moves:** turn the prompt into a small skill/command in the repo; enforce the non-negotiable
-with a hook (block, format, run the check); review skills like code, with owners and versions.
-
-**Failure mode:** building an internal framework nobody maintains.
-
-**Monday action:** write one 30-line skill for a task your team repeats.
+**Monday action:** grill your next feature before any code and keep the spec.
 
 ---
 
-*Sources: the advanced cards are informed by Matt Pocock's "21,000-line feature" walkthrough
-([video](https://www.youtube.com/watch?v=jVBlkOF8sHk),
-[write-up](https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n)).*
+## 2.3 · Prove it (Session 2)
+
+**Idea:** a green suite proves nothing on its own. "Tested" means you broke the code and a test went
+red.
+
+**Use it when:** before you accept "done", and before you start debugging.
+
+**Three moves:** agree the seams before tests and build one vertical slice per red → green cycle; for
+bugs, no theory until one command goes red; mutate a guard and check a test catches it. Rules that
+matter go in settings and hooks, not prose.
+
+**Failure mode:** tests that check the recorded value instead of the real one, and survive every
+mutant.
+
+**Monday action:** mutate one function in your repo and count the survivors.
+
+---
+
+## 3.1 · Work bigger than one session (Session 3)
+
+**Idea:** a context window is a hard budget, so plan large work as a map of decision tickets, each
+small enough for one session.
+
+**Use it when:** a feature will not fit in one session, or a session is getting heavy.
+
+**Three moves:** one map file (destination, decisions linked to tickets, fog, out of scope); work the
+frontier, one ticket per session; hand off with links, not copies.
+
+**Failure mode:** starting to code halfway through planning, so half-made decisions get made by the
+model.
+
+**Monday action:** map one feature with `map-template.md`.
+
+---
+
+## 3.2 · Parallel and unattended (Session 3)
+
+**Idea:** more than one agent works only when each has its own files, its own done-contract, and a
+human review at the end.
+
+**Use it when:** you have independent tickets, or work that can run overnight.
+
+**Three moves:** a git worktree per task; independent work to a side session, results you need now to
+a subagent; overnight runs commit locally, never push, and get reviewed in the morning.
+
+**Failure mode:** two agents editing the same file, or an unattended run that pushed.
+
+**Monday action:** run two tickets in parallel worktrees and merge them in order.
+
+---
+
+## 3.3 · Memory that compounds (Session 3)
+
+**Idea:** what you learn should make the next feature cheaper. Short facts go in memory; longer
+reasoning goes in a vault; repeated mechanics become a skill plus a hook.
+
+**Use it when:** you correct the agent the same way twice, or a trap costs you an afternoon.
+
+**Three moves:** write each trap with *Why* and *How to apply*; keep runbooks, decisions and handoffs
+in a plain-Markdown vault outside the repos; enforce the mechanical part of a skill with a hook.
+
+**Failure mode:** memory used as a status board, full of state that went stale.
+
+**Monday action:** write the three traps you hit this month, with Why and How to apply.

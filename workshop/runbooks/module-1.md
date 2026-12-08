@@ -58,8 +58,9 @@ Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
 
 We measured this on 2026-12-08 with Claude Code 2.1.337 (eight lazy runs, two good ones).
 
-- **The code worked every time.** The lazy runs passed all checks and added tests. That's why the lab
-  counts choices, not bugs.
+- **The code works.** The lazy runs added tests and the tests pass. That's why the lab counts choices,
+  not bugs. Some runs also break `check:rules` (an `as` cast in `src/routes/tasks.ts`, seen on
+  2.1.339), so run `npm run check` in the debrief: a passing test suite isn't the whole check.
 - **Each lazy run made 15 to 20 choices.** Two runs of the search prompt made almost the same ones.
   The point isn't that Claude is random; it's that it decided for you.
 - **Choices pairs usually mark ✗ or ?:** archived tasks show up in results; an empty search returns

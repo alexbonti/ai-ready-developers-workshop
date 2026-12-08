@@ -1,41 +1,42 @@
 # AI-Ready Developers workshop kit
 
-A facilitator kit for a three-session, 50-minute-each, in-person workshop that teaches software
-developers to work with AI coding agents. The kit contains run sheets, exercise briefs, printable
-handouts, four HTML decks (an overture plus three sessions) with PDF and PowerPoint exports, and a
-runnable starter repo (`taskflow`) that every exercise uses.
+A facilitator kit for a three-module, 50-minute-each, in-person workshop that teaches software
+developers to work with AI coding agents. Each module has one runbook for the facilitator and one
+workbook for attendees, and every lab runs in the same small starter repo (`taskflow`).
 
 ## Start here
 
-- `workshop/README.md` — the program, the design rules, the three session summaries.
-- `workshop/facilitator-guide.md` — pre-work, room setup, timing recovery, risks, tool swaps.
-- `workshop/sessions/` — minute-by-minute run sheets.
-- `workshop/slides/index.html` — open in a browser to present; PDF and PPTX backups in `workshop/slides/export/`.
-- `workshop/starter-repo/` — the `taskflow` repo attendees work in (Node ≥22).
+- `workshop/runbooks/module-{1,2,3}.md` — the facilitator's script: timings, what to say, demos,
+  cut lists, and every lab's answers. Attendees never see these.
+- `workshop/workbooks/module-{1,2,3}.md` — what attendees use: setup, lab steps, templates, cards
+  and the AI-ready checklist. No answers.
+- `workshop/README.md` — the program and the design rules.
+- `workshop/facilitator-guide.md` — pre-work, room setup, timing recovery, risks.
+- `workshop/starter-repo/` — the `taskflow` repo every lab uses (Node ≥22).
 
-## After cloning
+The slide decks are Claude Slides artifacts, one per module; they are not stored in this repo.
 
-`workshop/starter-repo/` is its own git repo with one commit, which the Session 1 git exercises need.
-Git cannot store a nested repository, so the history travels as a bundle. Run this once after cloning:
+## What attendees get
+
+Attendees clone the public repo **github.com/giatinhuynh/taskflow**: the starter repo plus
+`workbooks/`. Rebuild it after changing the starter repo or a workbook:
+
+```bash
+workshop/internal/build-attendee-repo.sh <empty-dir>
+```
+
+## After cloning this kit
+
+`workshop/starter-repo/` is its own git repo with one commit, which the git labs need. Git cannot
+store a nested repository, so the history travels as a bundle. Run this once after cloning:
 
 ```bash
 workshop/internal/restore-starter-repo.sh
 ```
 
-That rebuilds `workshop/starter-repo/.git` and leaves the tree clean. Then `cd workshop/starter-repo && npm ci`.
+Then `cd workshop/starter-repo && npm ci`.
 
 ## Facilitator-only material
 
-`workshop/internal/` holds the seeded faults, answer keys, repo contract and timing audit. It is in
-this repo for facilitators; it is not part of the bundle you hand to attendees. Attendees get
-`workshop/starter-repo/` and `workshop/handouts/` only.
-
-## Slides
-
-The HTML decks are the design authority and need no build step. After editing a deck, regenerate:
-
-```bash
-cd workshop/slides
-./rebuild-pdfs.sh          # export/{overture,session-1,session-2,session-3}.pdf
-python3 build-pptx.py      # export/pptx/{overture,session-1,session-2,session-3}.pptx (needs python-pptx, lxml, Pillow)
-```
+`workshop/internal/` holds the seeded faults, answer keys, the repo contract, the attendee-repo
+build script and the timing audit. `workshop/runbooks/` holds lab answers. Never ship either.

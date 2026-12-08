@@ -1,6 +1,6 @@
 # Facilitator guide
 
-Everything the run sheets assume but do not repeat: pre-work, room setup, roles, timing recovery,
+Everything the runbooks assume but do not repeat: pre-work, room setup, roles, timing recovery,
 failure playbook, assessment, and the tool-swap table. Read this once before the first cohort.
 
 ## 1. What you need before the first session
@@ -27,7 +27,8 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 > 2. Get the practice repo and check it runs:
 >    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
 >    It should finish green in under a minute. Make a `notes` folder next to it: `mkdir ../notes`.
-> 3. Read `handouts/ai-ready-checklist.md` — we will use it at the end of the session.
+> 3. Open `workbooks/module-1.md` in the repo and score yourself on the AI-ready checklist at the
+>    bottom. We will use it at the end of the session.
 > 4. Reply to the shared board with **one prompt that did not work for you** (paste it, redact
 >    anything confidential). We will rewrite a few of them live.
 >
@@ -46,12 +47,12 @@ the tree clean. Do this before you rebuild the attendee repo.
 - Tables for pairs, not rows: attendees must be able to turn a screen to a neighbor.
 - One shared screen visible from every seat; the facilitator's laptop mirrored, font size ≥ 18pt in
   the terminal.
-- Decks: open `slides/index.html` on the presenting laptop and go fullscreen (`f`); keep
-  `slides/export/*.pdf` on the same machine as the fallback if the browser misbehaves.
+- Decks: open the module's Claude Slides deck on the presenting laptop; keep a PDF export of it on
+  the same machine as the fallback if the browser misbehaves.
 - Visible countdown timer (phone, projector, or a browser tab). Start it at 50:00 and never pause it.
 - Power strips: agent sessions drain laptops faster than people expect.
 - Wifi plus a phone hotspot as backup; a local-only fallback path is in §6.
-- Printed handouts and sticky notes for parking-lot questions.
+- Printed workbooks and sticky notes for parking-lot questions.
 - A helper who roams during exercises and can unblock a laptop in under 60 seconds.
 
 ## 3. Roles
@@ -76,7 +77,7 @@ The sessions are designed at 50:00 with no slack. Protect them by moving work, n
 - If you are **8 minutes behind**, move the last concept's exercise to homework and say so explicitly.
 - Never start a new concept after 0:36 in Session 1, 0:33 in Session 2, 0:33 in Session 3.
 
-Each run sheet has its own **cut list**. Use it; do not improvise a shorter version of the same
+Each runbook has its own **cut list**. Use it; do not improvise a shorter version of the same
 concept.
 
 ## 5. Facilitation patterns
@@ -141,39 +142,16 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 
 ## 8. Print and materials list
 
-- `handouts/concept-cards.md` — nine cards, one per concept (print 2-up, one set per pair)
-- `handouts/ai-ready-checklist.md` — one per attendee
-- `handouts/prompt-template.md`, `skill-template.md`, `spec-template.md`, `pr-template.md`,
-  `review-checklist.md`, `map-template.md`, `handoff-template.md` — one per attendee
+- `workbooks/module-N.md` — one per attendee per session. Each holds the setup, every lab, the
+  templates the labs use, the module's three concept cards; Module 1's also holds the AI-ready
+  checklist.
+- Your `runbooks/module-N.md` — the script and the answers. Never hand it out.
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents
-- A one-page room agenda per session (the timing table from the run sheet)
-- Decks: `slides/index.html` (HTML, nothing to install) and `slides/export/` PDFs as the offline
-  backup (the 3-slide overture plus the three session decks)
-
-### Deck operation
-
-**Current decks.** The three session decks for the current flow are Claude Slides artifacts (Module 1:
-24 slides, Module 2: 19, Module 3: 15), presented from Claude or exported to PowerPoint or PDF from
-there. The HTML decks and exports in `slides/` describe the previous flow and are kept for reference
-until they are rebuilt; the notes below apply to them.
-
-Open `slides/index.html` and present from the browser: `→`/space next, `←` back, `s` speaker notes,
-`o` overview, `f` fullscreen, `p` print to PDF. Show the **3-slide overture**
-(`slides/overture.html`) before the 50:00 clock starts, or flash slide 2, the nine-concept arc, in
-the first minute if the room is already seated; it is orientation, not session content. Each
-session deck has **four audience stops** — one before
-each concept and one before the wrap — with a clickable 45–120 s countdown. The stops are already
-budgeted in the run sheet (they are the poll and debrief minutes); do not add them on top. The decks
-are facilitator-only: the vote answers and the red-team reveals are in their speaker notes. If you
-edit a deck, rebuild the PDFs with `slides/rebuild-pdfs.sh` and the PowerPoint copies with
-`python3 slides/build-pptx.py`.
-
-**PowerPoint fallback.** `slides/export/pptx/` holds every deck, the overture included, as editable
-16:9 `.pptx` files with the speaker notes, for rooms that only have Office or for a facilitator who
-wants to edit live. They use Arial and Consolas rather than the deck's self-hosted Bricolage, so they look slightly
-plainer; the countdown chips are static labels there, so bring a phone timer. Regenerate after any
-deck edit instead of editing the `.pptx` by hand.
+- A one-page room agenda per session (the timing table from the runbook)
+- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 19, Module 3: 15), plus a PDF
+  export of each as the offline backup. Answers and poll reveals live in the speaker notes, so the
+  decks are facilitator-only.
 
 ## 9. Tool swap table
 
@@ -219,15 +197,15 @@ portable fallback (git hook, npm script) in the exercise.
 
 ## 11. After the workshop
 
-1. Send the repo, the handouts, and the 30-day plan card.
+1. Send the repo link, the workbooks, and the 30-day plan card.
 2. Run the two-week follow-up; publish a one-page summary to the cohort.
 3. Refresh each demo against the current model and Claude Code version before the next cohort; note
-   the date and version in the run sheet.
+   the date and version in the runbook.
 4. Update the cut list from the feedback; cut what did not land, not what was fun.
 5. Attendees get one thing: the public repo **github.com/giatinhuynh/taskflow**. It is the starter
-   repo (commit 1, `chore: initial commit`) plus a second commit, `docs: add handouts`, that adds
-   `handouts/` and a `Read(handouts/**)` deny rule so the agent never reads the lab steps (verified
-   on Claude Code 2.1.337). Never ship `internal/`, `sessions/`, `exercises/` or `slides/` — they hold
-   the seeded faults, answer keys and solutions. After changing the starter repo or any handout,
+   repo (commit 1, `chore: initial commit`) plus a second commit, `docs: add workbooks`, that adds
+   `workbooks/` and a `Read(workbooks/**)` deny rule so the agent never reads the lab steps (verified
+   on Claude Code 2.1.337). Never ship `internal/` or `runbooks/` — they hold the seeded faults,
+   answer keys and solutions. After changing the starter repo or any workbook,
    rebuild with `internal/build-attendee-repo.sh <empty-dir>`, check it, then replace the GitHub
    repo's `main` with it (a force push: do it before a cohort clones, never during one).

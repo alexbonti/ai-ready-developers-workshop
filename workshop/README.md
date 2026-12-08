@@ -42,8 +42,9 @@ don't trust.**
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
 
-The decks are Claude Slides artifacts (Module 1: 24 slides, Module 2: 19, Module 3: 15). The HTML
-decks in `slides/` reflect the previous flow and have not been rebuilt for this one.
+The decks are Claude Slides artifacts (Module 1: 28 slides, Module 2: 19, Module 3: 15); they are not
+stored in this repo. Each module has one runbook (`runbooks/module-N.md`, facilitator) and one
+workbook (`workbooks/module-N.md`, attendees).
 
 ## Session 1 — Claude Foundations (50 min)
 
@@ -114,11 +115,8 @@ npm run dev       # http://localhost:4310
 1. **Two weeks before** — send pre-work (install Claude Code, clone the repo, run the tests, read the
    one-page primer, submit one prompt that failed). See `facilitator-guide.md`.
 2. **One week before** — confirm licenses and laptops; decide pairs (senior + junior); print the
-   handouts; run each demo once and time it.
-3. **In the room** — open `slides/index.html` and present from the browser (`←`/`→` to move, `s` notes,
-   `f` fullscreen, `p` to print or save a PDF). If the room insists on PowerPoint, the same decks are
-   in `slides/export/pptx/` with speaker notes; the countdown chips there are static labels, so bring
-   a timer. Follow the session run sheet, keep a visible countdown, use the cut list instead of
+   workbooks; run each demo once and time it.
+3. **In the room** — present the module's Claude Slides deck. Follow the module runbook, keep a visible countdown, use the cut list instead of
    running long, collect exit tickets.
 4. **After** — send the artifact checklist and the follow-up survey at two weeks.
 
@@ -127,17 +125,16 @@ npm run dev       # http://localhost:4310
 ```
 README.md                  this program
 facilitator-guide.md       pre-work, room setup, timing recovery, assessment, risks
-sessions/                  minute-by-minute run sheets (commands, expected output, cut lists)
-exercises/                 one brief per concept: inputs, steps, output, hint, stretch, solution
-handouts/                  printable cards and templates used in the room
-slides/                    four HTML decks (overture + 3 sessions, 4 stops each) + PDF/PPTX exports
+runbooks/                  FACILITATOR: one per module — script, timings, demos, cut lists, lab answers
+workbooks/                 ATTENDEES: one per module — setup, lab steps, templates, cards, checklist
 starter-repo/              the taskflow repo attendees work in
 internal/                  FACILITATOR ONLY: seeded faults, answers, timing audit. Never ship it.
 ```
 
 **Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow: the starter repo
-plus `handouts/`, built by `internal/build-attendee-repo.sh`. Facilitators get the whole folder. `sessions/`, `exercises/`, `slides/` and `internal/` contain the seeded faults, answer keys
-and solutions — do not ship them to the room.
+plus `workbooks/`, built by `internal/build-attendee-repo.sh`. Facilitators get the whole folder.
+`runbooks/` and `internal/` contain the seeded faults, answer keys and solutions — do not ship them
+to the room.
 
 ## Sources and attribution
 

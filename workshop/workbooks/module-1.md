@@ -8,7 +8,9 @@ Everything you need for Session 1 is on this page: setup, then three labs. Work 
 | [1.2 Your first skill](#lab-12--your-first-skill) | 8 min |
 | [1.3 Prune AGENTS.md](#lab-13--prune-agentsmd) | 6 min |
 
-Sessions 2 and 3 are in [lab-steps.md](lab-steps.md).
+Modules 2 and 3 are in [module-2.md](module-2.md) and [module-3.md](module-3.md), in this folder.
+
+Before you start, score yourself on the [AI-ready checklist](#ai-ready-checklist) at the bottom of this page.
 
 ## Set up once
 
@@ -250,3 +252,111 @@ what's accurate.
 ### Stuck?
 
 Ask of each line: *"Would this be true in any repo?"* If yes, cut it.
+
+---
+
+## Cards
+
+The three ideas of this module, one card each. The rules behind all of them: **you own the review; small diffs; verify, don't trust.**
+
+### 1.1 · A prompt is a spec, not a wish
+
+**Idea:** a vague prompt still gets working code, plus a dozen product decisions nobody asked you
+about. Every gap in the prompt is a decision the agent makes for you.
+
+**Use it when:** any change bigger than a one-line fix, and always when you catch yourself writing
+"make it better".
+
+**Three moves:** goal and the *why*; context, constraints and an example; a definition of done that a
+command can check. Ask for the plan before any edit. To find the gaps, ask: "List every decision you
+made that my request did not specify."
+
+**Failure mode:** green tests on a feature that behaves the way the agent chose, not the way you
+would have.
+
+**Monday action:** rewrite your next prompt with the five questions from Lab 1.1.
+
+---
+
+### 1.2 · Skills over prompts
+
+**Idea:** a prompt you keep retyping is a skill waiting to be written. A skill is a short file Claude
+loads by itself when the task matches its description.
+
+**Use it when:** you have typed the same instruction three times, or the agent keeps skipping the
+same step (asking first, testing first, reproducing first).
+
+**Three moves:** write the description as "Use when …" in your own words; keep the body to steps and
+a stop condition; test it from a fresh session without naming it.
+
+**Failure mode:** installing a whole stack on day one and not knowing which skill fired or why. No
+collection is best; grow your kit one skill at a time and delete what you do not use.
+
+**Monday action:** write one skill like the one in Lab 1.2 for the prompt you retype most.
+
+---
+
+### 1.3 · Context is a budget, not a capacity
+
+**Idea:** the model is sharpest early in the window. As it fills, it loses earlier decisions, reasons
+less well, and every turn costs more because the whole context is re-sent.
+
+**Use it when:** a session is getting long, or you are about to paste a lot of files or logs.
+
+**Three moves:** finish a piece of work inside roughly 150–200k tokens, then start fresh or hand off;
+keep the agent file and memory short and true (decisions, not state); send wide searches and heavy
+reading to subagents so only conclusions come back.
+
+**Failure mode:** one marathon session that drifts, forgets what it agreed, and gets expensive.
+
+**Monday action:** watch the context % on your next task and note where you started a fresh session.
+
+---
+
+## AI-ready checklist
+
+Use it three times: before Session 1 (honest baseline), at the end of each session (what you can now
+do), and two weeks later (what actually stuck). Tick the box only if you did it in a real repo, not
+in the practice repo.
+
+### Module 1 — foundations
+
+- [ ] I write prompts that state the goal, the context, the constraints and the definition of done.
+- [ ] I have turned at least one prompt I kept retyping into a skill, and it loads on its own.
+- [ ] I install skills one at a time, read them first, and delete the ones I do not use.
+- [ ] I watch the context % and start fresh or hand off before the session gets heavy.
+- [ ] My repo has an `AGENTS.md`/`CLAUDE.md` under ~80 lines with exact commands and gotchas.
+- [ ] My agent memory holds decisions and traps, not state.
+
+### Module 2 — the loop and measurement
+
+- [ ] A probe tells me the real repo state at the start of every session, including what it cannot check.
+- [ ] Before a feature I grill the plan one question at a time and write a short spec.
+- [ ] New domain terms go in a glossary; real decisions become ADRs.
+- [ ] I slice work into tickets that each fit one session, with explicit blockers.
+- [ ] I do not debug before I have one command that goes red on the bug.
+- [ ] I have broken code on purpose to check a test catches it.
+- [ ] `git push` needs my approval, and agent changes land as small commits that are safe to undo.
+
+### Module 3 — the multipliers
+
+- [ ] I plan big work as a map: destination, decisions linked to tickets, fog, out of scope.
+- [ ] I hand off heavy sessions with a short doc that links instead of copying.
+- [ ] I can run two agents in parallel on separate worktrees without merge hell.
+- [ ] Any unattended run I start commits locally, never pushes, and gets reviewed.
+- [ ] I write traps with Why and How to apply, and keep longer reasoning in a vault.
+- [ ] At least one non-negotiable is enforced by a hook or CI, not by memory.
+
+### How to read your score
+
+- **0–8:** start with Module 1 this week; do not add tooling until the baseline is habit.
+- **9–14:** solid. Pick two unchecked items from Module 2 and one from Module 3.
+- **15+:** you are ready to teach a colleague; walk them through your skills, probe and map.
+
+### The five things that matter most
+
+1. You own the review. The agent does not.
+2. Small diffs, always.
+3. Verify, don't trust — a passing test is the argument.
+4. Memory lives in files, not in chat.
+5. Every repeated correction becomes a rule, a skill or a check.

@@ -2,7 +2,7 @@
 # Build the public attendee repo (github.com/giatinhuynh/taskflow) from the kit.
 #
 #   commit 1  chore: initial commit   the starter repo, exactly as the bundle holds it
-#   commit 2  docs: add handouts      handouts/*.md, plus a Read deny rule for handouts/
+#   commit 2  docs: add workbooks     workbooks/*.md, plus a Read deny rule for workbooks/
 #                                     in .claude/settings.json so the agent never reads the
 #                                     lab steps while attendees work (verified on Claude Code
 #                                     2.1.337: Read and Grep both skip the folder)
@@ -23,20 +23,20 @@ fi
 git clone --quiet "$here/starter-repo.bundle" "$out"
 git -C "$out" remote remove origin
 
-mkdir -p "$out/handouts"
-cp "$kit"/handouts/*.md "$out/handouts/"
+mkdir -p "$out/workbooks"
+cp "$kit"/workbooks/*.md "$out/workbooks/"
 
 node -e '
   const fs = require("fs");
   const p = process.argv[1];
   const s = JSON.parse(fs.readFileSync(p, "utf8"));
-  if (!s.permissions.deny.includes("Read(handouts/**)")) s.permissions.deny.push("Read(handouts/**)");
+  if (!s.permissions.deny.includes("Read(workbooks/**)")) s.permissions.deny.push("Read(workbooks/**)");
   fs.writeFileSync(p, JSON.stringify(s, null, 2) + "\n");
 ' "$out/.claude/settings.json"
 
 # Same identity as commit 1, so the history reads as one author.
-git -C "$out" add handouts .claude/settings.json
-GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAME=taskflow GIT_COMMITTER_EMAIL=dev@taskflow.invalid   git -C "$out" commit --quiet -m "docs: add handouts"
+git -C "$out" add workbooks .claude/settings.json
+GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAME=taskflow GIT_COMMITTER_EMAIL=dev@taskflow.invalid   git -C "$out" commit --quiet -m "docs: add workbooks"
 
 echo "built: $out"
 git -C "$out" log --oneline

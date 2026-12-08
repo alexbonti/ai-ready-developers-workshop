@@ -118,7 +118,7 @@ committed.
 ## Mutation survivors (Session 2, "Kill a mutant")
 
 Verified on `main` (24 tests): each single mutation below leaves the suite at 24/24 green. They are
-the answer key for `exercises/s2-kill-a-mutant.md`; do not add tests that kill them on `main`.
+the answer key for Lab 2.3 in `runbooks/module-2.md`; do not add tests that kill them on `main`.
 
 | File | Mutation | Why it survives |
 |---|---|---|

@@ -5,8 +5,7 @@
 This is your script for the session. Attendees never see it.
 
 - **Deck:** the Module 1 Claude Slides deck. (The HTML deck in `slides/session-1.html` is the old flow.)
-- **Attendee labs:** `handouts/START-HERE.md`, then one file per lab:
-  `lab-1.1-prompt-makeover.md`, `lab-1.2-first-skill.md`, `lab-1.3-prune-agents-md.md`.
+- **Attendee labs:** `handouts/module-1.md`, one page: setup, then labs 1.1, 1.2 and 1.3.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 
 **The story of the session:** first, write a good prompt. Then stop retyping it: save it as a skill.
@@ -16,9 +15,9 @@ Then keep Claude sharp while it works: manage the context.
 
 | What | Detail |
 |---|---|
-| Attendee setup | They clone `giatinhuynh/taskflow`, run `npm ci` and `npm test` (24 pass), and `mkdir -p ../notes`. All of this is in `START-HERE.md`. |
+| Attendee setup | They clone `giatinhuynh/taskflow`, run `npm ci` and `npm test` (24 pass), and `mkdir -p ../notes`. All of this is at the top of `module-1.md`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so you can show a real context %. |
-| Print | `START-HERE.md`, the three lab files, `concept-cards.md` (cards 1.1–1.3), one exit card each. |
+| Print | `module-1.md`, `concept-cards.md` (cards 1.1–1.3), one exit card each. |
 
 ## Timing
 
@@ -50,7 +49,7 @@ Claude makes for you without asking. Let's count them."
 `List every decision you made that my request did not specify. One line each.` Read three lines out
 loud and ask the room: agree, disagree, or didn't know it was a choice?
 
-**Lab 1.1 (8 min):** `handouts/lab-1.1-prompt-makeover.md`. Call "4 minutes, swap" halfway.
+**Lab 1.1 (8 min):** `handouts/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
 
 **Debrief (3 min):** "How many choices did your lazy prompt make? How many did you disagree with?"
 Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
@@ -94,7 +93,7 @@ what you don't use."
 **Show (1 min):** on your laptop, `cat .claude/skills/*/SKILL.md` and point at the `description` line.
 Restart `claude`, type a normal request, and show Claude announcing the skill.
 
-**Lab 1.2 (8 min):** `handouts/lab-1.2-first-skill.md`.
+**Lab 1.2 (8 min):** `handouts/module-1.md`, Lab 1.2.
 
 **Debrief (3 min):** "What did you change in the description before it loaded?" Most pairs rewrite
 it once, from *what it is* to *when to use it*. Takeaway: *the description is the trigger.*
@@ -132,7 +131,7 @@ loaded every session, like `AGENTS.md` and memory, have to be short and accurate
 **Show:** the budget bar slide; the context % in your long session; then `/memory` to show where
 memory files live (`~/.claude/projects/<project>/memory/`, with `MEMORY.md` as the index).
 
-**Lab 1.3 (6 min):** `handouts/lab-1.3-prune-agents-md.md`. Then the "In or out?" poll (45 s).
+**Lab 1.3 (6 min):** `handouts/module-1.md`, Lab 1.3. Then the "In or out?" poll (45 s).
 
 **Debrief (3 min):** "Which trap would have cost you a whole session?" Takeaway: *every line in
 AGENTS.md costs context, every session, so keep it short and accurate.*

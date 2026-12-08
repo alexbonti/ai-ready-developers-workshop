@@ -185,8 +185,8 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
 
 ## Recent milestones
 
-- 2026-12-08 — Session 1 simplified: one short attendee file per lab (`handouts/START-HERE.md`,
-  `lab-1.1-…`, `lab-1.2-…`, `lab-1.3-…`), plain wording, templates inside the lab; facilitator answers
+- 2026-12-08 — Session 1 simplified: one attendee page for the module
+  (`handouts/module-1.md`: setup plus labs 1.1–1.3), plain wording, templates inside the lab; facilitator answers
   merged into `sessions/01-foundations.md`; `exercises/s1-*` removed; Lab 1.1 is 8 min. Sessions 2
   and 3 still use `handouts/lab-steps.md` and `exercises/` until they get the same treatment.
 

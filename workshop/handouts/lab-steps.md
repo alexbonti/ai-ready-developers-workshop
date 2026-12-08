@@ -1,6 +1,6 @@
 # Lab steps
 
-Labs for Sessions 2 and 3. Session 1 labs are in their own files; see [START-HERE.md](START-HERE.md). Each one follows the same
+Labs for Sessions 2 and 3. Session 1 (setup and labs 1.1–1.3) is in [module-1.md](module-1.md). Each one follows the same
 shape:
 
 - **What you'll do** — one sentence.
@@ -64,7 +64,7 @@ Anything you want to keep from inside the repo, copy to `../notes` first.
 
 ## Session 1
 
-The Session 1 labs each have their own short file: [lab-1.1-prompt-makeover.md](lab-1.1-prompt-makeover.md), [lab-1.2-first-skill.md](lab-1.2-first-skill.md) and [lab-1.3-prune-agents-md.md](lab-1.3-prune-agents-md.md). Start with [START-HERE.md](START-HERE.md).
+Setup and the Session 1 labs are all in [module-1.md](module-1.md). Start there.
 
 ---
 

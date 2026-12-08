@@ -1,6 +1,6 @@
 # AI-Ready Developers
 
-A three-session, hands-on workshop for software developers. Each session is **50 minutes**, teaches
+A three-module, hands-on workshop for software developers. Each module is a **50-minute** session that teaches
 **exactly three concepts**, and spends at least **18 minutes with hands on the keyboard**. By the end,
 a developer can prompt an agent like a spec, turn repeated prompts into skills, keep the model inside
 its context budget, measure state instead of trusting notes, prove the work with tests that catch
@@ -33,20 +33,21 @@ don't trust.**
 
 ## Program at a glance
 
-| Session | Theme | Concepts | Take-home artifact |
+| Module | Theme | Concepts | Hands-on labs (in `workbooks/module-N.md`) |
 |---|---|---|---|
-| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | `prompt-v2.md` + one `SKILL.md` + `AGENTS.md` ≤80 lines |
-| 2 | The loop and measurement | 1. Measure, never read · 2. Grill the plan, pin the language · 3. Prove it | a session-start probe + spec and 3 tickets + one killed mutant |
-| 3 | The Multipliers (optional, compounding) | 1. Work bigger than one session · 2. Parallel and unattended · 3. Memory that compounds | `map.md` + a parallel plan + a skill with a hook + 30-day card |
+| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md |
+| 2 | The loop and measurement | 1. Measure, never read · 2. Grill the plan, pin the language · 3. Prove it | 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Kill a mutant · 2.4 Split the dump (optional) |
+| 3 | The Multipliers (optional, compounding) | 1. Work bigger than one session · 2. Parallel and unattended · 3. Memory that compounds | 3.1 Map a feature · 3.2 Parallel tickets · 3.3 Skill and hook |
+
+Each module has two files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script with
+every lab's answers, and the **workbook** (`workbooks/module-N.md`) is the attendee's page of
+hands-on labs, with the templates they fill in. The decks are Claude Slides artifacts (Module 1: 28
+slides, Module 2: 19, Module 3: 15); they are not stored in this repo.
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
 
-The decks are Claude Slides artifacts (Module 1: 28 slides, Module 2: 19, Module 3: 15); they are not
-stored in this repo. Each module has one runbook (`runbooks/module-N.md`, facilitator) and one
-workbook (`workbooks/module-N.md`, attendees).
-
-## Session 1 — Claude Foundations (50 min)
+## Module 1 — Claude Foundations (50 min)
 
 **Outcome:** you can get a useful change out of an agent, stop re-prompting the same discipline, and
 keep the model in its sharp zone while you work.
@@ -60,9 +61,10 @@ keep the model in its sharp zone while you work.
   per piece of work; size the task to the session; subagents for wide reading; agent file and memory
   short and true (decisions, not state).
 
+**Labs:** 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md.
 **Artifact:** a rewritten prompt, one skill that loads on its own, and a ≤80-line `AGENTS.md`.
 
-## Session 2 — The loop and measurement (50 min)
+## Module 2 — The loop and measurement (50 min)
 
 **Outcome:** you can run every piece of work through the same seven steps — measure, grill, pin the
 language, prototype, build test-first, prove it, commit with approval — and you never take state from
@@ -75,9 +77,10 @@ prose.
 - **C3 · Prove it** — seams before tests, a feedback loop before debugging, mutation testing,
   guardrails in settings and hooks, commits that are safe to undo.
 
+**Labs:** 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Kill a mutant · 2.4 Split the dump (optional).
 **Artifact:** a probe, a spec with three tickets, and a test that kills a surviving mutant.
 
-## Session 3 — The Multipliers (50 min)
+## Module 3 — The Multipliers (50 min)
 
 **Outcome:** you can plan work bigger than one session, run agents in parallel or overnight without
 losing control, and make what you learn compound.
@@ -89,15 +92,16 @@ losing control, and make what you learn compound.
 - **C3 · Memory that compounds** — traps with Why and How to apply, a knowledge vault, skills plus
   hooks; who to follow and what to read.
 
-**Artifact:** `map.md`, a parallel plan with one background run, a skill with a hook, and a 30-day
-card.
+**Labs:** 3.1 Map a feature · 3.2 Parallel tickets · 3.3 Skill and hook.
+**Artifact:** a feature map, a parallel plan with one background run, a skill with a hook, and a
+30-day card.
 
 ## The through-line repo
 
 `starter-repo/` is a small task/project HTTP API (`taskflow`, Node + TypeScript, in-memory, port
 4310). It is deliberately imperfect in ways that mirror real repos: a timezone bug in the archive
 path, duplicated validation, an untested endpoint, a bloated `AGENTS.md`, a stale `README`, and a
-comment-ratio landmine. It ships three feature briefs and two patch fixtures used by the exercises.
+comment-ratio landmine. It ships three feature briefs and two patch fixtures used by the labs.
 
 It runs offline, has no runtime dependencies, and installs in under a minute:
 
@@ -112,13 +116,14 @@ npm run dev       # http://localhost:4310
 
 ## Run it
 
-1. **Two weeks before** — send pre-work (install Claude Code, clone the repo, run the tests, read the
-   one-page primer, submit one prompt that failed). See `facilitator-guide.md`.
+1. **Two weeks before** — send pre-work (install Claude Code, clone the repo, run the tests, submit
+   one prompt that failed). See `facilitator-guide.md`.
 2. **One week before** — confirm licenses and laptops; decide pairs (senior + junior); print the
    workbooks; run each demo once and time it.
-3. **In the room** — present the module's Claude Slides deck. Follow the module runbook, keep a visible countdown, use the cut list instead of
+3. **In the room** — present the module's Claude Slides deck and follow its runbook. Attendees work
+   from their workbook in the cloned repo. Keep a visible countdown, use the cut list instead of
    running long, collect exit tickets.
-4. **After** — send the artifact checklist and the follow-up survey at two weeks.
+4. **After** — send the follow-up survey at two weeks.
 
 ## What is in this kit
 
@@ -143,7 +148,7 @@ The advanced concepts are informed by Matt Pocock's walkthrough
 [accompanying write-up](https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n):
 grilling with docs and domain language, the smart zone/dumb zone, spec → tickets, AFK implementation,
 stacked diffs, reviewing the system, retro and ratcheting lint. The [skills repo](https://github.com/mattpocock/skills)
-is MIT-licensed; the exercises here are written from scratch for this workshop, not copied.
+is MIT-licensed; the labs here are written from scratch for this workshop, not copied.
 
 ## Success metrics
 
@@ -158,6 +163,6 @@ is MIT-licensed; the exercises here are written from scratch for this workshop, 
   for Codex) and the skill/hook syntax. `facilitator-guide.md` has the swap table.
 - **Another language?** Replace `starter-repo/` with an equivalent small service; the seeded faults
   are listed in `internal/repo-spec.md` and transfer directly.
-- **Shorter?** Run Sessions 1 and 2 only; Session 3 is explicitly optional.
-- **Longer?** Add a fourth session that is a full capstone: one ambiguous brief, end to end, with
+- **Shorter?** Run Modules 1 and 2 only; Module 3 is explicitly optional.
+- **Longer?** Add a fourth module that is a full capstone: one ambiguous brief, end to end, with
   each attendee driving their own repo.

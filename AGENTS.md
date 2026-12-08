@@ -131,7 +131,7 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   `git apply --check` on both fixtures, plus the timing table sums, plus a grep for `TODO(verify)`.
 - Attendee distribution check: `workshop/internal/build-attendee-repo.sh <empty-dir>` builds the
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add handouts`,
-  44 tracked files, gates green, no `sessions/`, `exercises/`, `slides/`, `internal/` or root `AGENTS.md`, and no
+  48 tracked files, gates green, no `sessions/`, `exercises/`, `slides/`, `internal/` or root `AGENTS.md`, and no
   "seeded/workshop/exercise/facilitator" wording anywhere in it, handouts included.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
   `git -C workshop/starter-repo log --oneline` shows `cb80394 chore: initial commit` and the tree is
@@ -184,6 +184,11 @@ workshop/internal/restore-starter-repo.sh     # after cloning the kit repo: rebu
   `--check` after copy edits and fix any overflow it reports rather than hand-editing the .pptx.
 
 ## Recent milestones
+
+- 2026-12-08 — Session 1 simplified: one short attendee file per lab (`handouts/START-HERE.md`,
+  `lab-1.1-…`, `lab-1.2-…`, `lab-1.3-…`), plain wording, templates inside the lab; facilitator answers
+  merged into `sessions/01-foundations.md`; `exercises/s1-*` removed; Lab 1.1 is 8 min. Sessions 2
+  and 3 still use `handouts/lab-steps.md` and `exercises/` until they get the same treatment.
 
 - 2026-12-08 — attendee repo published as github.com/giatinhuynh/taskflow (public template, built by
   `internal/build-attendee-repo.sh`, handouts unreadable by the agent); Lab 1.1 rebuilt around the

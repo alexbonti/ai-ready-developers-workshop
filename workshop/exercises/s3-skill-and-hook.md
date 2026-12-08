@@ -25,7 +25,7 @@ Then prove both work, and review them with the review checklist like any other c
   the same result for the same code). Your hook calls it; don't rewrite it.
 - `handouts/review-checklist.md` for the review, `handouts/concept-cards.md` (card 3.3),
   `handouts/skill-template.md`.
-- A task you have prompted at least twice, or the skill you wrote in `exercises/s1-first-skill.md`
+- A task you have prompted at least twice, or the skill attendees wrote in Lab 1.2 (`handouts/lab-1.2-first-skill.md`)
   (harden it). Options:
   - verify the repo,
   - write a saved-filters spec,

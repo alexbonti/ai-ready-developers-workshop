@@ -26,7 +26,7 @@ failure playbook, assessment, and the tool-swap table. Read this once before the
 >    empty folder — you just need to see it answer.
 > 2. Get the practice repo and check it runs:
 >    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
->    It should finish green in under a minute. Make a `notes` folder next to it: `mkdir ../notes`.
+>    It should finish green in under a minute.
 > 3. Open `workbooks/module-1.md` in the repo and score yourself on the AI-ready checklist at the
 >    bottom. We will use it at the end of the session.
 > 4. Reply to the shared board with **one prompt that did not work for you** (paste it, redact

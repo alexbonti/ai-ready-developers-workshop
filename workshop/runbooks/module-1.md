@@ -15,7 +15,7 @@ Then keep Claude sharp while it works: manage the context.
 
 | What | Detail |
 |---|---|
-| Attendee setup | They clone `giatinhuynh/taskflow`, run `npm ci` and `npm test` (24 pass), and `mkdir -p ../notes`. All of this is at the top of `module-1.md`. |
+| Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass). All of this is at the top of `module-1.md`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so you can show a real context %. |
 | Print | `workbooks/module-1.md` (it includes cards 1.1–1.3 and the checklist), one exit card each. |
 

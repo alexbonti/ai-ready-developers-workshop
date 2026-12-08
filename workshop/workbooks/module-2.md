@@ -13,8 +13,7 @@ settle the decisions before anyone builds, and prove the tests catch bugs after 
 | [2.3 Kill a mutant](#lab-23--kill-a-mutant) | 7 min |
 | [2.4 Split the dump (optional)](#lab-24--split-the-dump-optional) | 6 min |
 
-**Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone and
-the same `../notes` folder.
+**Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone.
 
 **To undo all changes in the repo** (between labs, or when you get stuck):
 
@@ -27,7 +26,8 @@ git restore . && git clean -fd
 - You work in **pairs** (Lab 2.2 uses groups of three). One person types (the driver). The other
   reads, checks and says what's next (the navigator). Swap halfway.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
-- Run every command from the `taskflow` folder. Anything you write by hand goes in `../notes/`.
+- Run every command from the `taskflow` folder. Keep anything you write by hand in your editor or on
+  paper, not in the repo. Undoing the repo between labs deletes new files.
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
 
 ---
@@ -98,13 +98,12 @@ session. A check that stays silent must never look like a pass.
    What state is this repo in?
    ```
 
-   Claude should answer from the probe's output (branch, stash, file, port), not by guessing. Copy
-   its answer, the probe output, and the **Could not check** lines into `../notes/probe.md`.
+   Claude should answer from the probe's output (branch, stash, file, port), not by guessing. Write
+   down its answer, the probe output, and the **Could not check** lines.
 
 5. **Clean up** (1 min). Stop the server in the second terminal with `Ctrl+C`, then:
 
    ```bash
-   cp scripts/probe.sh ../notes/        # keep a copy
    git stash drop
    git branch -D wip/probe-demo
    rm notes.txt
@@ -146,12 +145,12 @@ vague feature request: ask the product owner one sharp question at a time until 
 decisions are written down. Then you cut it into three tickets. All of this happens before anyone
 writes code.
 
-The request is `briefs/brief-2.md` (saved filters). Keep your spec: Session 3 builds on it.
+The request is `briefs/brief-2.md` (saved filters). If you keep your spec, Session 3 can build on it.
 
 ### Steps
 
 1. **0:00–0:30 · Set up.** Pick roles. Everyone skims `briefs/brief-2.md`; don't solve it yet. The
-   scribe copies the spec headings below into `../notes/spec.md`.
+   scribe copies the spec headings below into their editor.
 
 2. **0:30–6:00 · Grill.**
    - *Griller:* ask **one question at a time**. No lists, no "and also". Start with the decision that
@@ -292,7 +291,7 @@ notice. If they stay green, the mutation "survived", and you write the test that
    npm test
    ```
 
-   Write in `../notes/mutant.md`: the mutation, and red or green. Red? Undo it with
+   Write down the mutation, and red or green. Red? Undo it with
    `git restore src/` and pick another target.
 
 4. **Green means it survived** (4 min). Start `claude` and type:
@@ -315,11 +314,10 @@ notice. If they stay green, the mutation "survived", and you write the test that
    git diff src/          # must print nothing
    git status --short     # only your new or changed test file
    npm run check
-   git diff tests/ > ../notes/mutant-test.diff
    ```
 
-   `git diff` doesn't show brand-new files. If the test is in a new file, copy that file to
-   `../notes/` instead. Then undo before the next lab.
+   Show your partner `git diff tests/`. It doesn't show brand-new files, so if the test is in a new
+   file, open that file instead. Then undo before the next lab.
 
 ### Done when
 
@@ -391,7 +389,7 @@ and undone one at a time. One giant commit can't.
 
    `git status` should be clean and `npm run check` should pass.
 
-5. **Write the PR body** (30 s) in `../notes/pr-body.md`, using the template below. The reason for
+5. **Write the PR body** (30 s) in your editor, using the template below. The reason for
    the feature is in `briefs/brief-3.md`. Even split into three, about 400 lines is a lot for one
    reviewer, so name the follow-up PR you'd move part of it into.
 
@@ -533,6 +531,5 @@ mutant.
 
 ## Before you leave
 
-- Keep `../notes/spec.md`. Session 3 starts from those three tickets.
 - Open [module-1.md](module-1.md) and re-score the AI-ready checklist, Session 2 part. Tick a box only
   if you've done it in a real repo.

@@ -28,7 +28,7 @@ trust, decide before you build, and prove it after you build.
 
 | What | Detail |
 |---|---|
-| Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green, `../notes` next to it. Setup is at the top of `workbooks/module-1.md`. |
+| Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green. Setup is at the top of `workbooks/module-1.md`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | On a `/tmp` copy, run the `isOverdue` `<` → `<=` mutation once and confirm 24/24 stays green, so you can show a surviving mutant live. |
 | Print | `workbooks/module-2.md` (labs and cards 2.1–2.3), one exit card each. |
@@ -121,8 +121,8 @@ session."
 
 **Show:** the grill-and-pin slide. Open `GLOSSARY.md` and show the ambiguous term; open one ADR.
 
-**Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Trios: product owner, griller, scribe. They
-keep `../notes/spec.md` for Session 3. Call the time marks out loud: 0:30 grill, 6:00 tickets, 7:00
+**Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Trios: product owner, griller, scribe. Call the
+time marks out loud: 0:30 grill, 6:00 tickets, 7:00
 make them checkable, 7:30 swap.
 
 **Debrief (3 min):** "Which decision would Claude have made differently from you?" Takeaway: *decide
@@ -287,7 +287,7 @@ it make impossible?"
 **Homework:**
 1. Add a `SessionStart` probe to one real repo, including what it can't check (20 min).
 2. Mutate one function in a real test suite; bring the number of survivors (20 min).
-3. Bring a feature too big for one session, plus today's spec and tickets. Session 3 maps it.
+3. Bring a feature too big for one session. Session 3 maps it.
 
 ## If you're running late
 

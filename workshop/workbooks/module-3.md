@@ -3,9 +3,8 @@
 Everything you need for Session 3 is on this page: three labs, with every template you fill in. Work
 top to bottom.
 
-**Bring with you:** `../notes/spec.md` and your three tickets from Module 2, Lab 2.2, and a feature
-from your own work that is too big for one agent session. No feature? Use `briefs/brief-3.md` in the
-repo (CSV bulk import). Missed Module 2? Lab 3.2 has tickets you can use.
+**Bring with you:** a feature from your own work that is too big for one agent session. No feature?
+Use `briefs/brief-3.md` in the repo (CSV bulk import). Lab 3.2 has tickets ready for you.
 
 | Lab | Time |
 |---|---|
@@ -27,7 +26,8 @@ git restore . && git clean -fd
 - Lab 3.1 is in **groups of three**, each with a role. Labs 3.2 and 3.3 are in **pairs**: one person
   types (the driver), the other reads, checks and says what's next (the navigator).
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
-- Everything you write goes in `../notes/`, so undoing the repo never deletes it.
+- Keep anything you write in your editor or on paper, not in the repo. Undoing the repo between labs
+  deletes new files.
 
 ---
 
@@ -44,8 +44,8 @@ blockers are all closed. A session picks one frontier ticket, resolves it, updat
 
 ### Steps
 
-1. **Set up** (before the clock). The mapper copies the template below into `../notes/map.md`. Use
-   your own feature and your `spec.md`, or `briefs/brief-3.md`.
+1. **Set up** (before the clock). The mapper copies the template below into their editor. Use your
+   own feature, or `briefs/brief-3.md`. Keep the map open for the debrief.
 
 2. **Destination** (1 min). One or two lines: what is true when this is done, from the user's side.
 
@@ -101,14 +101,14 @@ Rules for the map:
 
 - [ ] The map has Destination, Decisions, Fog and Out of scope, plus a ticket list with blockers.
 - [ ] Nothing in Decisions is missing a link.
-- [ ] A teammate could open `map.md` cold, pick the circled ticket, and know what to decide without
+- [ ] A teammate could open the map cold, pick the circled ticket, and know what to decide without
       asking you.
 
 ### Stuck?
 
 - Writing code-shaped detail ("use a Map keyed by …")? You've left planning. The map is done when
   nothing is left to decide, not when the design is complete.
-- Finished early? Write `../notes/HANDOFF.md` for a fresh session that will resolve the circled
+- Finished early? Write a handoff for a fresh session that will resolve the circled
   ticket. Use the handoff template below.
 
 ### The handoff template
@@ -150,7 +150,8 @@ branch). Then you start one agent in the background and walk away.
 
 ### Your tickets
 
-Use your three from Module 2, Lab 2.2, or these (*new* = the file doesn't exist yet). A **one-way
+Use these tickets, or your own from Module 2, Lab 2.2 if you kept them (*new* = the file doesn't
+exist yet). A **one-way
 door** is a decision that's expensive to undo (data shape, public API); a **two-way door** is one you
 can simply change later.
 
@@ -169,7 +170,7 @@ can simply change later.
    git worktree list        # one line
    ```
 
-2. **Agree the contract first** (1 min). At the top of `../notes/parallel-plan.md`, write five lines
+2. **Agree the contract first** (1 min). At the top of your plan, in your editor, write five lines
    that every ticket can rely on. Fill in the blanks. No agent starts until these exist:
 
    ```text
@@ -292,14 +293,8 @@ must-never-skip part with a hook.
    git switch -c skill-and-hook
    ```
 
-2. **Write the skill** (2 min). Either harden the skill you saved in Module 1, Lab 1.2:
-
-   ```bash
-   mkdir -p .claude/skills
-   cp -r ../notes/<name> .claude/skills/
-   ```
-
-   …or create a new `.claude/skills/<name>/SKILL.md`, 40 lines or fewer, from the template below.
+2. **Write the skill** (2 min). Create a new `.claude/skills/<name>/SKILL.md`, 40 lines or fewer, from
+   the template below, or rewrite the one from Module 1, Lab 1.2 if you still have it.
 
    The `description:` line is the trigger: it says what the skill does *and* when to use it. Either
    way, the skill must say exactly what it prints at the end. (This format is verified on Claude Code
@@ -352,7 +347,7 @@ must-never-skip part with a hook.
    git commit -m "chore: add skill and pre-commit rules hook"
    ```
 
-   In `../notes/pr-body.md`, write three lines:
+   In your editor, write three lines for the PR body:
 
    ```text
    skill fired: <how you saw it>

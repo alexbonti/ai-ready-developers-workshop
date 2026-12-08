@@ -27,7 +27,7 @@ want what you learn to stick. Nothing here is required; everything here compound
 | What | Detail |
 |---|---|
 | Repo state | `taskflow` on `main`, clean; `git worktree list` shows one path. Rehearse worktrees in `/tmp`. |
-| Attendee input | The feature they brought, plus `../notes/spec.md` and their tickets from Module 2, Lab 2.2. Fallback feature: `briefs/brief-3.md` (CSV bulk import). Fallback tickets are in Lab 3.2 of the workbook. |
+| Attendee input | The feature they brought. Fallback feature: `briefs/brief-3.md` (CSV bulk import). Lab 3.2 of the workbook has tickets T1–T3 as the default; attendees may use their own from Module 2, Lab 2.2 if they kept them. |
 | Your laptop | One map for `brief-3`, one worktree pair, and one background run with a done-contract, all rehearsed. |
 | Print | `workbooks/module-3.md` (it has the map, handoff and skill templates, a short review checklist, and cards 3.1–3.3), 30-day cards, one exit card each. |
 
@@ -98,7 +98,7 @@ and no fog. It reads as a plan and hides every question the model will then answ
 **Watch for:** code-shaped detail ("use a Map keyed by idempotencyKey"). That means they've left
 planning. A skeptic who never pushes anything to Fog isn't doing the job.
 
-**Finished early:** they write `../notes/HANDOFF.md` for the circled ticket. A good one is all links
+**Finished early:** they write a handoff for the circled ticket. A good one is all links
 (ticket, spec, decisions, commits), one next step written test-first, the skills to load, and a
 command to check first. Nothing pasted in, and no state like "tests pass".
 
@@ -215,8 +215,8 @@ never be skipped with a hook. A rule written only in prose is a suggestion."
 **Show:** the vault slide, then `scripts/check-rules.mjs` as the gate a hook can call: same code,
 same result, every time.
 
-**Lab 3.3 (6 min):** `workbooks/module-3.md`, Lab 3.3. Pairs. Many will harden the skill they saved
-in Module 1, Lab 1.2 (it's in `../notes/`). Hard stop at 0:42.
+**Lab 3.3 (6 min):** `workbooks/module-3.md`, Lab 3.3. Pairs. Some will rewrite the skill from
+Module 1, Lab 1.2 if they still have it. Hard stop at 0:42.
 
 **Debrief (2 min):** "Did the hook block something the skill alone would have let through?"
 Takeaway: *skills teach, hooks enforce.*
@@ -235,7 +235,7 @@ Claude Code version is `PreToolUse` + a `Bash` matcher + a guard script that exi
 `hookSpecificOutput.permissionDecision: "deny"` instead of exiting 2. If the Claude Code hook doesn't
 fire, the git hook is the submission.
 
-**The PR body** in `../notes/pr-body.md` has three lines: `skill fired: …`, `hook blocked: exit 1,
+**The PR body** has three lines: `skill fired: …`, `hook blocked: exit 1,
 FAIL rule-4 …`, and `restore: git reset && git restore src/domain/task.ts`. A teammate should be able
 to repeat both proofs from it alone.
 

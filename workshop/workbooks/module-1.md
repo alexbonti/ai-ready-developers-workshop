@@ -21,11 +21,7 @@ git clone https://github.com/giatinhuynh/taskflow.git
 cd taskflow
 npm ci
 npm test               # should end with: Tests  24 passed (24)
-mkdir -p ../notes      # your notes go here, next to the repo
 ```
-
-**Why `../notes`?** Between labs you undo all changes in the repo. Notes kept outside the repo are
-never deleted.
 
 **To undo all changes in the repo** (between labs, or when you get stuck):
 
@@ -39,6 +35,8 @@ git restore . && git clean -fd
   (the navigator). Swap halfway.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
+- Keep anything you write (prompts, counts, notes) in your editor or on paper, not in the repo.
+  Undoing the repo between labs deletes new files.
 
 ---
 
@@ -59,7 +57,7 @@ choices for you. In this lab you find those choices, then write a prompt that ma
    Add search to the tasks endpoint.
    ```
 
-   Let it finish. Copy the prompt into `../notes/prompt.md`.
+   Let it finish. Write the prompt down.
 
 2. **Ask what it chose for you.** In the same session, type:
 
@@ -68,7 +66,7 @@ choices for you. In this lab you find those choices, then write a prompt that ma
    ```
 
    You'll get 15 to 20 lines, like *"Only the task title is searched"* or *"Archived tasks show up in
-   results"*. Copy them into your notes.
+   results"*. Copy them down.
 
 3. **Mark each line.**
    - ✓ = you agree
@@ -104,7 +102,7 @@ End with: *"Show me your plan before you change anything."*
 ### Done when
 
 - [ ] Your better prompt has no ✗ left. A few new ✓ are fine.
-- [ ] Your notes have both prompts and both counts.
+- [ ] You have both prompts and both counts written down.
 - [ ] You can say which choice surprised you most.
 
 ### Stuck?
@@ -170,13 +168,7 @@ that it loads without you naming it.
    - Type `/plan-first` to check the skill itself works.
    - Then rewrite the description using the words you just typed, restart, and try again.
 
-5. **Save it before you undo**, because undoing deletes new files:
-
-   ```bash
-   cp -r .claude/skills/plan-first ../notes/
-   ```
-
-   In `../notes/skill.md`, write: *"It loaded when I typed: …"*
+5. **Write down:** *"It loaded when I typed: …"*
 
 ### Done when
 

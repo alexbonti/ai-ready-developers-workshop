@@ -111,7 +111,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   ticket → facilitator notes.
 - Workbook skeleton: title → lab table → setup or reminder → how every lab works → each lab as
   What and why / Steps / Done when / Stuck?, templates inline → Cards → checklist pointer. Every
-  command a lab needs is on the page; written work goes to `../notes/`.
+  command a lab needs is on the page.
 - Demos that write files run in a `/tmp` copy; `starter-repo/` stays clean for the git exercises.
 - Keep the workshop at 9 concepts / 3 runbooks / 3 workbooks. Anything extra goes to the parking lot or
   `workshop/README.md` "Customize it".

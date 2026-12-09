@@ -1,50 +1,38 @@
-From c5b6ee8dc6ad0a9925671a3345dd6e71c4a068a3 Mon Sep 17 00:00:00 2001
-From: t <t@t.invalid>
-Date: Wed, 9 Dec 2026 14:47:53 +1100
-Subject: [PATCH] feat(filters): save a filter and get it back
-
----
- fixtures/sample-requests.http | 10 ++++
- src/routes/filters.ts         | 47 ++++++++++++++++++
- src/server.ts                 |  2 +
- src/store/memory.ts           | 17 +++++++
- tests/filters.test.ts         | 91 +++++++++++++++++++++++++++++++++++
- 5 files changed, 167 insertions(+)
- create mode 100644 src/routes/filters.ts
- create mode 100644 tests/filters.test.ts
-
 diff --git a/fixtures/sample-requests.http b/fixtures/sample-requests.http
-index 147f4f8..9b3aab5 100644
+index 147f4f8..ce7c134 100644
 --- a/fixtures/sample-requests.http
 +++ b/fixtures/sample-requests.http
-@@ -55,3 +55,13 @@ POST {{base}}/archive/run
+@@ -38,6 +38,16 @@ GET {{base}}/tasks?projectId={{createProject.response.body.id}}
+ ### List tasks that are still open
+ GET {{base}}/tasks?status=todo
  
- ### Delete it
- DELETE {{base}}/tasks/{{createTask.response.body.id}}
-+
 +### Save a filter
-+# @name saveFilter
++# @name createFilter
 +POST {{base}}/filters
 +Content-Type: application/json
 +
-+{ "name": "Open Platform work", "projectId": "{{createProject.response.body.id}}", "status": "todo" }
++{ "name": "Platform in progress", "projectId": "{{createProject.response.body.id}}", "status": "doing" }
 +
-+### Get the saved filter back
-+GET {{base}}/filters/{{saveFilter.response.body.id}}
++### Apply the saved filter
++GET {{base}}/tasks?filter={{createFilter.response.body.id}}
++
+ ### Read one task
+ GET {{base}}/tasks/{{createTask.response.body.id}}
+ 
 diff --git a/src/routes/filters.ts b/src/routes/filters.ts
 new file mode 100644
-index 0000000..926fa91
+index 0000000..8f20b06
 --- /dev/null
 +++ b/src/routes/filters.ts
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,33 @@
 +import { isTaskStatus } from '../domain/task.js';
 +import type { Route } from '../http/router.js';
-+import { badRequest, created, json, notFound } from '../http/respond.js';
++import { badRequest, created } from '../http/respond.js';
 +import { isRecord, readString } from '../shared/result.js';
 +import { store, type TaskFilter } from '../store/memory.js';
 +
-+// Saved filter routes. A saved filter is a named set of the criteria that
-+// `GET /tasks` accepts.
++// Saved filter routes. A saved filter stores a named set of `GET /tasks`
++// criteria; clients apply it with `GET /tasks?filter=<id>`.
 +
 +export const filterRoutes: Route[] = [
 +  {
@@ -56,34 +44,40 @@ index 0000000..926fa91
 +      const name = (readString(context.body, 'name') ?? '').trim();
 +      if (name.length === 0) return badRequest('name is required');
 +
-+      // A criterion of the wrong type is rejected rather than skipped: dropping
-+      // it would save a filter that matches more than the client asked for.
 +      const criteria: TaskFilter = {};
-+      const { projectId, status } = context.body;
-+      if (projectId !== undefined) {
-+        if (typeof projectId !== 'string') return badRequest('projectId must be a string');
-+        criteria.projectId = projectId;
++      const projectId = readString(context.body, 'projectId');
++      if (projectId !== null) criteria.projectId = projectId;
++
++      const status = readString(context.body, 'status');
++      if (status !== null && !isTaskStatus(status)) {
++        return badRequest('status must be one of todo, doing, done');
 +      }
-+      if (status !== undefined) {
-+        if (typeof status !== 'string' || !isTaskStatus(status)) {
-+          return badRequest('status must be one of todo, doing, done');
-+        }
-+        criteria.status = status;
-+      }
++      if (status !== null) criteria.status = status;
 +
 +      return created(store.createFilter(name, criteria));
 +    },
 +  },
-+  {
-+    method: 'GET',
-+    path: '/filters/:id',
-+    handler: (context) => {
-+      const filter = store.findFilter(context.params.id ?? '');
-+      if (filter === undefined) return notFound('filter not found');
-+      return json(200, filter);
-+    },
-+  },
 +];
+diff --git a/src/routes/tasks.ts b/src/routes/tasks.ts
+index 62ddb4e..373092a 100644
+--- a/src/routes/tasks.ts
++++ b/src/routes/tasks.ts
+@@ -33,6 +33,15 @@ export const taskRoutes: Route[] = [
+     method: 'GET',
+     path: '/tasks',
+     handler: (context) => {
++      const savedFilterId = context.query.get('filter');
++      if (savedFilterId !== null) {
++        // TODO(owner): decide whether ?filter= may be combined with ?projectId=
++        // or ?status=. For now the saved filter's criteria are used on their own.
++        const savedFilter = store.findFilter(savedFilterId);
++        if (savedFilter === undefined) return notFound('saved filter not found');
++        return json(200, store.listTasks(savedFilter.criteria));
++      }
++
+       const projectId = context.query.get('projectId');
+       const status = context.query.get('status');
+ 
 diff --git a/src/server.ts b/src/server.ts
 index 24e12f0..a594647 100644
 --- a/src/server.ts
@@ -105,22 +99,28 @@ index 24e12f0..a594647 100644
  
  export function createApp(): Server {
 diff --git a/src/store/memory.ts b/src/store/memory.ts
-index c0c6eb6..06a1ef3 100644
+index c0c6eb6..61a9fd9 100644
 --- a/src/store/memory.ts
 +++ b/src/store/memory.ts
-@@ -12,6 +12,11 @@ export type TaskFilter = {
+@@ -12,19 +12,43 @@ export type TaskFilter = {
    status?: TaskStatus;
  };
  
-+export type SavedFilter = TaskFilter & {
+-// TODO(platform): replace the two maps with a persistence layer once the
++export type SavedFilter = {
 +  id: string;
 +  name: string;
++  criteria: TaskFilter;
++  createdAt: string;
 +};
 +
- // TODO(platform): replace the two maps with a persistence layer once the
++// TODO(platform): replace the maps with a persistence layer once the
  // HTTP contract stops moving.
- // The store is process-local: two maps, one for projects and one for tasks.
-@@ -21,10 +26,22 @@ export type TaskFilter = {
+-// The store is process-local: two maps, one for projects and one for tasks.
++// The store is process-local: three maps, for projects, tasks and saved filters.
+ // Callers never receive references to mutable internals, they get plain
+ // records back and write them through `saveTask`.
+ 
  class MemoryStore {
    private projects = new Map<string, Project>();
    private tasks = new Map<string, Task>();
@@ -132,23 +132,28 @@ index c0c6eb6..06a1ef3 100644
 +    this.filters.clear();
 +  }
 +
-+  findFilter(id: string): SavedFilter | undefined {
-+    return this.filters.get(id);
-+  }
-+
 +  createFilter(name: string, criteria: TaskFilter): SavedFilter {
-+    const filter: SavedFilter = { ...criteria, id: newId('flt'), name };
++    const filter: SavedFilter = {
++      id: newId('flt'),
++      name,
++      criteria,
++      createdAt: new Date().toISOString(),
++    };
 +    this.filters.set(filter.id, filter);
 +    return filter;
++  }
++
++  findFilter(id: string): SavedFilter | undefined {
++    return this.filters.get(id);
    }
  
    listProjects(): Project[] {
 diff --git a/tests/filters.test.ts b/tests/filters.test.ts
 new file mode 100644
-index 0000000..856fef5
+index 0000000..a85bc9b
 --- /dev/null
 +++ b/tests/filters.test.ts
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,102 @@
 +import type { Server } from 'node:http';
 +import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 +import { createApp } from '../src/server.js';
@@ -172,7 +177,7 @@ index 0000000..856fef5
 +  return response.json() as Promise<T>;
 +}
 +
-+type SavedFilter = { id: string; name: string; projectId?: string; status?: string };
++const jsonHeaders = { 'content-type': 'application/json' };
 +
 +describe('saved filters', () => {
 +  let server: Server;
@@ -193,53 +198,61 @@ index 0000000..856fef5
 +    store.reset();
 +  });
 +
-+  it('saves a filter and gets it back by id', async () => {
-+    const saveResponse = await fetch(`${baseUrl}/filters`, {
++  async function post(path: string, payload: Record<string, unknown>): Promise<Response> {
++    return fetch(`${baseUrl}${path}`, {
 +      method: 'POST',
-+      headers: { 'content-type': 'application/json' },
-+      body: JSON.stringify({ name: 'Open support work', projectId: 'prj_support', status: 'todo' }),
-+    });
-+    const saved = await readJson<SavedFilter>(saveResponse);
-+
-+    expect(saveResponse.status).toBe(201);
-+    expect(saved.id).toMatch(/^flt_/);
-+
-+    const getResponse = await fetch(`${baseUrl}/filters/${saved.id}`);
-+
-+    expect(getResponse.status).toBe(200);
-+    expect(await readJson<SavedFilter>(getResponse)).toEqual({
-+      id: saved.id,
-+      name: 'Open support work',
-+      projectId: 'prj_support',
-+      status: 'todo',
-+    });
-+  });
-+
-+  it('returns not_found for an unknown filter id', async () => {
-+    const response = await fetch(`${baseUrl}/filters/flt_missing`);
-+    const body = await readJson<{ error: { code: string } }>(response);
-+
-+    expect(response.status).toBe(404);
-+    expect(body.error.code).toBe('not_found');
-+  });
-+
-+  it.each([
-+    ['a blank name', { name: '   ' }],
-+    ['an unknown status', { name: 'Late', status: 'late' }],
-+    ['a non-string status', { name: 'Late', status: 5 }],
-+    ['a non-string projectId', { name: 'Late', projectId: 5 }],
-+  ])('rejects %s', async (_case, payload) => {
-+    const response = await fetch(`${baseUrl}/filters`, {
-+      method: 'POST',
-+      headers: { 'content-type': 'application/json' },
++      headers: jsonHeaders,
 +      body: JSON.stringify(payload),
 +    });
-+    const body = await readJson<{ error: { code: string } }>(response);
++  }
 +
-+    expect(response.status).toBe(400);
-+    expect(body.error.code).toBe('bad_request');
++  async function createProject(name: string): Promise<string> {
++    const project = await readJson<{ id: string }>(await post('/projects', { name }));
++    return project.id;
++  }
++
++  it('applies a saved filter to the task list', async () => {
++    const roadmapId = await createProject('Roadmap');
++    const supportId = await createProject('Support');
++    await post('/tasks', { projectId: roadmapId, title: 'Roadmap item' });
++    await post('/tasks', { projectId: supportId, title: 'Support item' });
++
++    const saveResponse = await post('/filters', { name: 'Support', projectId: supportId });
++    const filter = await readJson<{ id: string; name: string }>(saveResponse);
++
++    expect(saveResponse.status).toBe(201);
++    expect(filter.id).toMatch(/^flt_/);
++    expect(filter.name).toBe('Support');
++
++    const response = await fetch(`${baseUrl}/tasks?filter=${filter.id}`);
++    const tasks = await readJson<{ title: string }[]>(response);
++
++    expect(response.status).toBe(200);
++    expect(tasks.map((task) => task.title)).toEqual(['Support item']);
++  });
++
++  it('applies a saved status filter', async () => {
++    const projectId = await createProject('Roadmap');
++    const started = await readJson<{ id: string }>(
++      await post('/tasks', { projectId, title: 'Started item' }),
++    );
++    await post('/tasks', { projectId, title: 'Queued item' });
++    await fetch(`${baseUrl}/tasks/${started.id}`, {
++      method: 'PATCH',
++      headers: jsonHeaders,
++      body: JSON.stringify({ status: 'doing' }),
++    });
++
++    const filter = await readJson<{ id: string }>(await post('/filters', { name: 'In progress', status: 'doing' }));
++    const response = await fetch(`${baseUrl}/tasks?filter=${filter.id}`);
++    const tasks = await readJson<{ title: string }[]>(response);
++
++    expect(tasks.map((task) => task.title)).toEqual(['Started item']);
++  });
++
++  it('returns 404 for an unknown saved filter', async () => {
++    const response = await fetch(`${baseUrl}/tasks?filter=flt_missing`);
++
++    expect(response.status).toBe(404);
 +  });
 +});
--- 
-2.51.1.windows.1
-

@@ -51,7 +51,7 @@ git -C "$out" add GLOSSARY.md docs/adr
 git -C "$out" commit --quiet -m "docs: glossary and ADR for saved filters (Lab 2.2)"
 git -C "$out" apply "$sol/slice.patch"
 git -C "$out" add -A
-git -C "$out" commit --quiet -m "feat(filters): save a filter and get it back (Lab 2.4)"
+git -C "$out" commit --quiet -m "feat(filters): save a filter and apply it with GET /tasks?filter=<id> (Lab 2.4)"
 mkdir -p "$out/.claude/agents"
 cp "$sol/reviewer.md" "$out/.claude/agents/reviewer.md"
 git -C "$out" add .claude/agents/reviewer.md

@@ -239,8 +239,10 @@ checks a value against itself, or one that passes before the code exists, proves
   `?filter=` lookup in `src/routes/tasks.ts`, wiring in `src/server.ts`, and
   `fixtures/sample-requests.http`. Combining `?filter=` with other criteria was left as a
   `TODO(owner):`.
-- **The `solutions` branch** shows a different valid first slice (save a filter and read it back by
-  id). Either is fine; what matters is one slice and one red-to-green cycle.
+- **The `solutions` branch** holds this fallback slice (the measured run above, with the store
+  comment updated to "three maps"), as commit "feat(filters): save a filter and apply it with
+  `GET /tasks?filter=<id>`". Other first slices are fine too; what matters is one slice and one
+  red-to-green cycle.
 - **What Claude decided alone in our run** (worth asking about in the debrief): filters are shared,
   duplicate names are allowed, `projectId` isn't checked against existing projects.
 - **`/tdd` asks about the seam first** (measured on 2.1.340): before any test it proposed testing at
@@ -307,12 +309,16 @@ a claim.*
   the current branch's **committed** `HEAD`, on a new branch `proof`. Anything uncommitted, including
   a freshly copied skill, is not there; that's why the skills are committed in setup and Labs 2.2 and 2.4 commit. The worktree has no
   `node_modules`; Claude either runs `npm ci` or uses the main checkout's.
-- **What the report held on our slice:** red then green (5 of 6 new tests failed without the source
-  change); a deliberate break (removing the status check turned "rejects an unknown status" red); the
-  server on port 4311 with `curl` for 201, 404 and 400; `npm run check` with 30 of 30 tests; and
-  "could not check": `npm run lint` doesn't exist, no hostile or large payloads.
-- **It also found real gaps:** the unknown-id test passes without the feature, and saving an
-  untrimmed name broke no test. Good debrief material: proof finds what review missed.
+- **What the report held on the fallback slice** (the `solutions` branch's `proof/report.html`,
+  measured 2026-12-09 on 2.1.340): red then green (all 3 new tests failed with `src/` set back to
+  `main`); a deliberate break (dropping the saved `status` turned "applies a saved status filter"
+  red); the server on port 4311 with `curl` for 201, the filtered list, 404 and 400; `npm run check`
+  with 27 of 27 tests; and "could not check": the `.http` file in a REST client, the docs against
+  the code, other platforms.
+- **It also found real gaps:** turning off "name is required" left all 27 tests green (no
+  failure-path test for `POST /filters`); `?filter=X&status=todo` ignores `status` silently (the
+  open `TODO(owner)`); a filter can be saved for a project that doesn't exist. Good debrief
+  material: proof finds what review missed.
 - **The `<` → `<=` demo** for the proof-page slide: on a scratch copy, change `isOverdue`'s `<` to
   `<=` and run `npm test`; it stays 24/24 green. A deliberate break no test catches is a finding.
 - **Cleanup:** the run left its dev server running once; Claude found and stopped it. If port 4311

@@ -4,7 +4,7 @@
 
 This is your script for the session. Attendees never see it.
 
-- **Deck:** the Module 2 Claude Slides deck (28 slides).
+- **Deck:** the Module 2 Claude Slides deck (30 slides).
 - **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1 to 2.8.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 - **Solutions branch:** the public repo's `solutions` branch has the Lab 2.2 glossary entries and ADR 0003,

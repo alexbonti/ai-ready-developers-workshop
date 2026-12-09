@@ -43,7 +43,7 @@ don't trust.**
 Each module has two files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script with
 every lab's answers, and the **workbook** (`workbooks/module-N.md`) is the attendee's page of
 hands-on labs, with the templates they fill in. The decks are Claude Slides artifacts (Module 1: 28
-slides, Module 2: 28, Module 3: 15); they are not stored in this repo.
+slides, Module 2: 30, Module 3: 15); they are not stored in this repo.
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.

@@ -146,7 +146,7 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents
 - A one-page room agenda per session (the timing table from the runbook)
-- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 28, Module 3: 15), plus a PDF
+- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 30, Module 3: 15), plus a PDF
   export of each as the offline backup. Answers and poll reveals live in the speaker notes, so the
   decks are facilitator-only.
 

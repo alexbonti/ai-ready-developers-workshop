@@ -104,7 +104,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
     public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
     use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
 11. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 28 slides, Module 2: 28, Module 3: 15), facilitator-only (answers and poll
+    artifacts (Module 1: 28 slides, Module 2: 30, Module 3: 15), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
     minutes — never added to the session's total.
 

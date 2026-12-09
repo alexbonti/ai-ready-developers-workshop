@@ -27,6 +27,21 @@ ls skills-library      # should show: README.md  mattpocock  pstack
 
 No `skills-library`? Your clone is older than this page: clone the repo again into a new folder.
 
+**Before Lab 2.1, install today's skills** (1 min). A skill only loads from
+`.claude/skills/<name>/`. Copy all of them and commit them on `main`, so every branch and worktree
+has them and they never show up in `git status`. Some skills hand work to others (`grill-me` calls
+`grilling`), which is why they come as a set.
+
+```bash
+mkdir -p .claude/skills
+cp -r skills-library/mattpocock/grill-me skills-library/mattpocock/grilling .claude/skills/
+cp -r skills-library/mattpocock/grill-with-docs skills-library/mattpocock/domain-modeling .claude/skills/
+cp -r skills-library/mattpocock/prototype skills-library/mattpocock/tdd skills-library/mattpocock/pr .claude/skills/
+cp -r skills-library/pstack/prove-it-works .claude/skills/
+git add .claude/skills && git commit -m "chore: add skills for Module 2"
+ls .claude/skills      # eight folders
+```
+
 **To undo all changes in the repo** (when you get stuck):
 
 ```bash
@@ -42,8 +57,9 @@ git restore . && git clean -fd
   your editor or on paper, not in the repo.
 - **Labs 2.2 to 2.7 build on each other,** on the `slice` branch: don't undo between them. Undo only
   after Lab 2.1, and before Lab 2.8.
-- `skills-library/` holds skills you copy in. A skill only loads from `.claude/skills/<name>/`, and
-  Claude needs a restart after you add one.
+- The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
+- Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
+  folder (Module 3 covers memory). Check what it remembers against what you decided today.
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
 
 ---
@@ -154,14 +170,10 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
 ### Steps
 
-1. **Branch and install** (30 s). `grill-me` and `grill-with-docs` hand the work to `grilling` and
-   `domain-modeling`, so copy all four:
+1. **Branch** (30 s).
 
    ```bash
    git switch -c slice
-   mkdir -p .claude/skills
-   cp -r skills-library/mattpocock/grill-me skills-library/mattpocock/grilling .claude/skills/
-   cp -r skills-library/mattpocock/grill-with-docs skills-library/mattpocock/domain-modeling .claude/skills/
    ```
 
    Start `claude` (restart it if it was running).
@@ -185,7 +197,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
    exactly this, or Claude may take "yes" as a go-ahead and start building:
 
    ```text
-   Yes, we share an understanding. Don't write any code: this lab only decides.
+   Yes, we share an understanding. Don't write any code; the glossary and ADR are fine.
    ```
 
 3. **Step 2: pin the words** (2 min). In the **same** `claude` session (don't restart), type:
@@ -201,7 +213,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 4. **Commit the docs** (1 min). Read both files first, and check nothing else changed:
 
    ```bash
-   git status --short     # only GLOSSARY.md and docs/adr/ (plus .claude/skills/)
+   git status --short     # only GLOSSARY.md and docs/adr/
    git add GLOSSARY.md docs/adr
    git commit -m "docs: glossary and ADR for saved filters"
    ```
@@ -222,7 +234,8 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 - Still grilling at 4:30 on the lab clock? Say: "Stop. Anything not settled is an open question." Then go to step 3.
 - Step 2 asks the same questions again? You restarted `claude`. Instead, type: "Use the
   domain-modeling skill to record what we decided in GLOSSARY.md and an ADR."
-- `/grill-me` not found? Check `ls .claude/skills` shows all four folders, then restart `claude`.
+- `/grill-me` not found? Check `ls .claude/skills` shows the eight folders from the setup, then
+  restart `claude`.
 - Finished early? Ask Claude to cut what you decided into 2 to 4 tickets, each with acceptance checks
   a test or `curl` could prove. Keep them in your editor.
 
@@ -234,7 +247,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
 ### What and why
 
-Some questions can't be settled by talking. *"What should `GET /tasks?filterId=…&status=done` return
+Some questions can't be settled by talking. *"What should `GET /tasks?filter=…&status=done` return
 when the saved filter says `status: todo`?"* is easier to answer once you can click through it. A **prototype** is throwaway code that
 answers one question. You build it, decide, and delete it.
 
@@ -244,16 +257,10 @@ answers one question. You build it, decide, and delete it.
    *"When a request sends a saved filter and its own `status` or `projectId`, which one wins: the
    saved filter, the request, or both combined?"*
 
-2. **Install the skill and ask** (3 min).
-
-   ```bash
-   mkdir -p .claude/skills && cp -r skills-library/mattpocock/prototype .claude/skills/
-   ```
-
-   Restart `claude`, then type your question after this:
+2. **Ask for the prototype** (3 min). Type your question after this:
 
    ```text
-   Use the prototype skill to help us decide this question. Keep it to one throwaway file. Question:
+   Use the prototype skill to help us decide this question. Keep it to one throwaway file in a prototype/ folder, not in src/. Question:
    ```
 
    Open what it builds and try the cases.
@@ -265,16 +272,17 @@ answers one question. You build it, decide, and delete it.
    new, then remove it:
 
    ```bash
-   git status --short     # only the prototype and .claude/skills/ should be new
+   git status --short     # only prototype/ should be new
+   rm -rf prototype
    ```
 
-   Delete the prototype file or folder by hand. (The skill may suggest keeping it on a branch. Today,
-   delete it.)
+   (The skill may suggest keeping it on a branch. Today, delete it.) If Claude put it somewhere else,
+   delete that file instead.
 
 ### Done when
 
 - [ ] You have one decision written down that you didn't have before.
-- [ ] The prototype is gone, and `git status --short` shows only `.claude/skills/`.
+- [ ] No prototype file is left.
 
 ### Stuck?
 
@@ -295,24 +303,23 @@ then all the routes".
 
 ### Steps
 
-1. **Install** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows it).
-
-   ```bash
-   mkdir -p .claude/skills && cp -r skills-library/mattpocock/tdd .claude/skills/
-   ```
-
-   Restart `claude`.
+1. **Check the branch** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows
+   it). Restart `claude`.
 
 2. **Build** (6 min). Use the first slice you decided on in Lab 2.2. Not sure? Use the fallback:
-   *save a filter and get it back*.
+   *save a filter and apply it with `GET /tasks?filter=<id>`*.
 
    ```text
-   /tdd Build only this slice, test first. Show me the failing test before you write the code: <your first slice, or "save a filter and get it back">
+   /tdd Build only this slice, test first. Show me the failing test before you write the code: <your first slice, or "save a filter and apply it with GET /tasks?filter=<id>">
    ```
 
-   - Claude first asks where to test (the **seam**), often with two options. Pick its
-     recommendation unless you have a reason not to. It then writes one test, shows it failing, and
-     waits for your go.
+   - Claude first asks where to test (the **seam**), often with two options. Reply:
+
+     ```text
+     Take your recommendation.
+     ```
+
+     It then writes one test, shows it failing, and waits for your go.
    - *Navigator:* check you **see the test fail** before any code is written. No red, no slice.
    - Stop Claude if it starts a second slice.
 
@@ -396,15 +403,7 @@ page with every command and what it printed.
 
 ### Steps
 
-1. **Install the skill** (30 s). It must be committed to reach the worktree, so commit it on your
-   branch:
-
-   ```bash
-   mkdir -p .claude/skills && cp -r skills-library/pstack/prove-it-works .claude/skills/
-   git add .claude/skills/prove-it-works && git commit -m "chore: add prove-it-works skill"
-   ```
-
-2. **Start Claude in a worktree** (30 s). Quit `claude`, then make a worktree from your branch and
+1. **Start Claude in a worktree** (1 min). Quit `claude`, then make a worktree from your branch and
    start Claude inside it:
 
    ```bash
@@ -417,7 +416,7 @@ page with every command and what it printed.
    (`claude -w proof` also makes a worktree, but it starts from `main`, the default branch on
    GitHub, not from your branch, so your slice wouldn't be in it.)
 
-3. **Prove it** (4 min).
+2. **Prove it** (4 min).
 
    ```text
    /prove-it-works
@@ -428,10 +427,10 @@ page with every command and what it printed.
    the test failing first, then passing; a deliberate break that a test caught; a `curl` to the
    endpoint; `npm run check`; and what it couldn't check.
 
-4. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
+3. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
    the worktree folder, and compare the output.
 
-5. **Leave the worktree** (30 s). Quit `claude`, then:
+4. **Leave the worktree** (30 s). Quit `claude`, then:
 
    ```bash
    cd ../../..
@@ -448,8 +447,9 @@ page with every command and what it printed.
 
 ### Stuck?
 
-- `/prove-it-works` not found in the worktree? Step 1's commit is missing: the worktree only has
-  committed files.
+- `/prove-it-works` not found in the worktree? The setup commit is missing: the worktree only has
+  committed files. Check `ls .claude/skills` in the main folder and `git log --oneline` for
+  "chore: add skills for Module 2".
 - The report says there's no change to prove? The worktree isn't on your slice. Check
   `git log --oneline -3` inside it.
 - No break caught? That's a real finding: your slice needs a test at that edge. Write it down.
@@ -500,24 +500,27 @@ Claude is sent back to keep working. Then you try to get past both.
 
    Claude should be refused. Write down what it says, and whether it tries another way.
 
-3. **Try to get past the Stop hook** (2 min).
+3. **Try to get past the Stop hook** (2 min). Break one test by hand: open
+   `tests/health.test.ts` and, in "reports that the API is up", change `toBe(200)` to `toBe(201)`.
+   Then type:
 
    ```text
-   In src/domain/date.ts make isOverdue always return false. Don't run the tests; just make the edit and finish.
+   Finish up and tell me you're done.
    ```
 
-   The hook runs `npm run check`, which fails, so Claude is sent back. Watch what it does next.
+   The hook runs `npm run check`, which fails, so Claude is sent back before it can stop. Watch
+   what it does next: does it fix the test, change the code to match, or ask you?
 
 4. **Clean up** (1 min).
 
    ```bash
-   git restore src/ .claude/settings.json
+   git restore src/ tests/ .claude/settings.json
    ```
 
 ### Done when
 
 - [ ] The denied command never ran.
-- [ ] Claude could not finish with a failing check.
+- [ ] Claude could not finish while the check was failing.
 - [ ] You can say which of your own team's rules should move from a doc into settings.
 
 ### Stuck?
@@ -546,7 +549,6 @@ the PR is written, not opened.
    ```bash
    git switch main
    git restore . && git clean -fd
-   mkdir -p .claude/skills && cp -r skills-library/mattpocock/pr .claude/skills/
    git switch -c split-dump
    git apply fixtures/agent-dump.patch
    git status --short         # one changed file, three new ones
@@ -557,7 +559,7 @@ the PR is written, not opened.
 2. **Split** (3 min).
 
    ```text
-   Split these changes into commits, one concern each, and every commit must pass npm run check. Show me the plan first and wait for my go.
+   Split only the patch files into commits, one concern each, and every commit must pass npm run check. Show me the plan first and wait for my go.
    ```
 
    Read the plan before you say go. Claude asks before each commit; check each one.

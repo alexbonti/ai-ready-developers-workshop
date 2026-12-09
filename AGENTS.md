@@ -165,7 +165,12 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   `git worktree add .claude/worktrees/proof`, which starts from the current committed `HEAD`. Either
   way, uncommitted files are not in the worktree and it has no `node_modules`.
 - **A bare "yes" at the end of `/grill-me` can start a build.** Lab 2.2's reply is scripted: "Yes, we
-  share an understanding. Don't write any code: this lab only decides." Measured on 2.1.340.
+  share an understanding. Don't write any code; the glossary and ADR are fine." Measured on 2.1.340.
+- **Module 2's skills are installed once, committed on `main`, before Lab 2.1** (workbook setup), so
+  `.claude/skills/` never shows in `git status`, stays out of Lab 2.8's split, and reaches Lab 2.6's
+  worktree. The starter repo itself still ships without them (Module 1 must not see them).
+- **A machine with the `mattpocock-skills` plugin has these skills at user level too.** Re-measure skill
+  labs with `claude -p --setting-sources project,local` so only the repo's copies load.
 - **Headless runs (`claude -p`) can't answer prompts:** an `ask` rule becomes a refusal, writes into
   `.claude/` are refused even when allowed, and skills that stop to ask (`/tdd`'s seam question)
   need a follow-up `claude -p -c`. Re-measure labs with that in mind.

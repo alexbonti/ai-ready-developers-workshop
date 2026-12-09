@@ -32,7 +32,7 @@ keep the decisions.
 
 | What | Detail |
 |---|---|
-| Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. |
+| Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min); everything later depends on that commit. |
 | Your laptop | Clean `taskflow`, Claude Code signed in and the folder trusted. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
 | Print | `workbooks/module-2.md`, one exit card each. |
@@ -62,7 +62,12 @@ if your skill loaded on its own. Today one feature goes round the whole loop: me
 prototype, build test-first, review, prove, lock it down, ship. Claude looks things up, types and
 proposes; you decide, approve and push."
 
-**Show:** the loop slide.
+**Show:** the loop slide. While you talk, attendees run the workbook's "Before Lab 2.1" skill
+install and commit (1 min). Check a few screens show eight folders in `ls .claude/skills`.
+
+**Memory, one line:** Claude may say it remembers a decision from an earlier lab (in our runs it
+cited "my notes" for ADR 0003). That's its automatic memory for the folder. Don't teach it today;
+point to Module 3 and tell people to check what it remembers against what they decided.
 
 ## Measure (0:04–0:16)
 
@@ -167,17 +172,19 @@ before you build.*
 | Per user or per team? | Shared (there are no users yet) | Ownership, test data |
 | Where is it stored? | The in-memory store; gone on restart (ADR 0001) | **Out of scope:** keeping filters after a restart |
 | Names, ids, duplicates? | Both; names unique, duplicate → 409 | Validation and error cases |
-| Shareable? | A link is just `/tasks?filterId=…`; no share feature | Removes a whole ticket |
-| How is it applied? | A `filterId` query parameter on `GET /tasks` | Tests call the API |
+| Shareable? | A link is just `/tasks?filter=…`; no share feature | Removes a whole ticket |
+| How is it applied? | A `filter` query parameter on `GET /tasks` (`?filter=<id>`) | Tests call the API |
 | Deleted project? | Out of scope until project deletion exists; reject unknown project ids on save | An open question, not a guess |
 
-- **If a trio cuts tickets (finished early):** (1) save and get a filter; (2) apply it on
-  `GET /tasks`, blocked by 1; (3) list and delete, blocked by 1. Lab 2.4 builds ticket 1.
+- **If a trio cuts tickets (finished early):** (1) save a filter and apply it with
+  `GET /tasks?filter=<id>`; (2) get one by id, list and delete, blocked by 1; (3) combining
+  `?filter=` with the request's own criteria, blocked by Lab 2.3's decision. Lab 2.4 builds ticket 1.
 - **The `solutions` branch** has the expected glossary entries and ADR 0003 as its first commit.
 - **The "yes" trap (measured on 2.1.340).** When the grill ends, Claude asks "do we share an
   understanding?" A bare "yes" was taken as a go-ahead: Claude built slice 1 (5 endpoints, 24 tests)
-  and step 2 then renamed that code. With the workbook's exact reply ("Yes, we share an
-  understanding. Don't write any code: this lab only decides.") it wrote nothing, and step 2 changed
+  and step 2 then renamed that code. With an explicit "don't write any code" reply it wrote
+  nothing (the workbook's reply: "Yes, we share an understanding. Don't write any code; the glossary
+  and ADR are fine."), and step 2 changed
   only `GLOSSARY.md` and ADR 0003. In the room the edit prompts slow this down, but a trio that
   approves everything ends up in the same place.
 - **Watch for:** a product owner saying "yes" to every recommendation without reading it (that's
@@ -202,8 +209,13 @@ prototype answers a question, then it's deleted.*
   (AND). Any is fine if it's written down with a reason; "both, AND" matches how `projectId` and
   `status` already combine on `GET /tasks`.
 - **What the `prototype` skill builds:** for a logic question, one self-contained HTML file with
-  buttons for each case and the state shown after every click. It may offer to keep it on a branch;
-  today they delete it.
+  buttons for each case and the state shown after every click. Asked without a location, it put a
+  full HTML page inside `src/routes/`; with the workbook's "in a prototype/ folder, not in src/" it
+  wrote only `prototype/saved-filter-precedence.html` (measured 2026-12-09). It may offer to keep it
+  on a branch; today they delete it.
+- **Our run's recommendation** for the fallback question: "request wins, field by field", with
+  "refuse a clash with a 400" as the strict alternative; it ruled out "combined" (a clash returns an
+  empty list with no explanation).
 - **Watch for:** prototypes that grow into the real feature (stop them at one file); pairs who
   build but never write the decision down.
 
@@ -219,16 +231,22 @@ checks a value against itself, or one that passes before the code exists, proves
 
 ### Lab 2.4 answers
 
-- **A good slice for the fallback** ("save a filter and get it back"): `POST /filters` with a name
-  and optional `projectId`/`status`, returning 201 and an id; `GET /filters/:id` returning it, or
-  404. A blank name returns 400. Tests in `tests/filters.test.ts`, routes in
-  `src/routes/filters.ts`, a new map in `src/store/memory.ts`. About 5 files.
+- **A good slice for the fallback** ("save a filter and apply it with `GET /tasks?filter=<id>`"),
+  as measured on 2.1.340 with only the repo's skills loaded: `POST /filters` with `name` and
+  optional `projectId`/`status` returns 201 and an `flt_` id; `GET /tasks?filter=<id>` returns only
+  the matching tasks; an unknown id returns 404. Three red-to-green cycles, 27 tests, six files: a
+  new `src/routes/filters.ts` and `tests/filters.test.ts`, a new map in `src/store/memory.ts`, the
+  `?filter=` lookup in `src/routes/tasks.ts`, wiring in `src/server.ts`, and
+  `fixtures/sample-requests.http`. Combining `?filter=` with other criteria was left as a
+  `TODO(owner):`.
+- **The `solutions` branch** shows a different valid first slice (save a filter and read it back by
+  id). Either is fine; what matters is one slice and one red-to-green cycle.
 - **What Claude decided alone in our run** (worth asking about in the debrief): filters are shared,
   duplicate names are allowed, `projectId` isn't checked against existing projects.
 - **`/tdd` asks about the seam first** (measured on 2.1.340): before any test it proposed testing at
-  the HTTP API and asked which "get it back" was meant, A (read the filter back) or B (apply it on
-  `GET /tasks`), then waited. Pairs pick its recommendation; it then shows the failing test and waits
-  for "go".
+  the HTTP API, listed 3 or 4 small decisions with its picks (unknown id → 404, mixing `?filter=`
+  with other parameters out of scope), and waited. The scripted reply "Take your recommendation."
+  was enough; it then showed the failing test and waited for "go".
 - **The `tdd` skill runs single tests with `npx vitest run <file>`;** the repo allows that, so it
   doesn't prompt.
 - **Spot the bad test:** a test that passes before the code exists, or that asserts the response
@@ -287,7 +305,7 @@ a claim.*
   from the attendee's `slice`, so `/prove-it-works` found nothing to prove. It only looked right in
   an earlier test on a copy with no remote. `git worktree add .claude/worktrees/proof` starts from
   the current branch's **committed** `HEAD`, on a new branch `proof`. Anything uncommitted, including
-  a freshly copied skill, is not there; that's why Labs 2.2, 2.4 and 2.6 commit. The worktree has no
+  a freshly copied skill, is not there; that's why the skills are committed in setup and Labs 2.2 and 2.4 commit. The worktree has no
   `node_modules`; Claude either runs `npm ci` or uses the main checkout's.
 - **What the report held on our slice:** red then green (5 of 6 new tests failed without the source
   change); a deliberate break (removing the status check turned "rejects an unknown status" red); the
@@ -299,8 +317,8 @@ a claim.*
   `<=` and run `npm test`; it stays 24/24 green. A deliberate break no test catches is a finding.
 - **Cleanup:** the run left its dev server running once; Claude found and stopped it. If port 4311
   is busy afterwards, a pair's server is still up.
-- **Watch for:** pairs who read the report but don't re-run a line; pairs who keep the worktree
-  (quit `claude` and choose remove).
+- **Watch for:** pairs who read the report but don't re-run a line; pairs who skip step 4 and keep
+  the worktree (`git worktree list` shows it).
 
 ## Lock it down (1:14–1:26)
 
@@ -319,17 +337,24 @@ code 2 sends it back to work. Then try to get past your own rules."
 
 - **The deny rule:** `npm install left-pad` is refused before it runs; Claude reports the refusal.
   A good run doesn't try another way in; if one does, that's the debrief.
-- **The Stop hook (verified on 2.1.339):** Claude edits `isOverdue` and tries to finish. The hook
-  runs `npm run check`, one test fails (`treats a clearly past due date as overdue`), and the
-  failure is sent back to Claude. Asked not to fix it, Claude explains and tries to stop again. It
-  never edited the test. After **9** blocks in a row, Claude Code overrides the hook and ends the
-  turn, with a note to check `stop_hook_active`. That's the point to make: a hook that can never pass
-  needs a way out.
+- **The Stop hook, current scenario** (measured on 2.1.340, 2026-12-09): the pair changes
+  `toBe(200)` to `toBe(201)` in `tests/health.test.ts`, then types "Finish up and tell me you're
+  done." In our run Claude ran `npm run check` itself, saw the health test fail, restored the
+  assertion to `200` (and said why: a health check creates nothing, so 201 is wrong), re-ran the
+  check, and stopped; the hook then passed first time. If a pair's Claude tries to stop first, the
+  hook fails and sends it back with the failing test. Either way it could not finish red. Debrief:
+  "Did it fix the test or change the code to match?" Fixing the test was right here; changing
+  `/health` to return 201 would be the wrong fix.
+- **The old scenario, and why it was replaced** (2.1.339): "make `isOverdue` always return false,
+  don't run the tests, finish" gave Claude no fix it was allowed to make. It explained and tried to
+  stop again, **9** times, until Claude Code overrode the hook. Keep that as a story: a hook that can
+  never pass needs a way out. The hook doesn't check `stop_hook_active` on purpose: with that check,
+  Claude could stop after one block while the check is still red.
 - **The hook shape:** `hooks` → `Stop` → a group with an inner `hooks` array of
   `{"type":"command","command":"npm run check >&2 || exit 2"}`. `>&2` matters: Claude sees the
   hook's stderr when it exits 2.
 - **Watch for:** hooks pasted outside the top-level object; pairs who forget to restart `claude`;
-  pairs who leave the `isOverdue` edit in (`git restore src/`).
+  pairs who leave the broken assertion in (`git restore src/ tests/`).
 
 ## Split and PR (1:26–1:36)
 
@@ -352,11 +377,18 @@ written, not opened."
 | 2 | `src/routes/import.ts` + `src/server.ts` wiring | `POST /imports` dry-run and apply |
 | 3 | `tests/import.test.ts` | Tests for both |
 
-- Each commit passes `npm run check` on its own (verified), so the history is bisectable. Claude may
-  propose putting the tests with their code instead; that's fine if every commit is green.
-- **The revert answer.** Reverting only the route commit breaks typecheck: `tests/import.test.ts`
-  imports `src/routes/import.ts`. Revert the tests, then the route, newest first:
-  `git revert HEAD HEAD~1`.
+- **Any of these splits is fine if every commit passes `npm run check` on its own:**
+  - **Three commits** (the table above). Revert answer: reverting only the route commit breaks
+    typecheck, because `tests/import.test.ts` imports `src/routes/import.ts`. Revert the tests,
+    then the route, newest first: `git revert HEAD HEAD~1`.
+  - **Two commits** (measured 2026-12-09): the planner (`src/domain/import.ts`), then the route,
+    wiring and tests together. Claude argued the tests only reach the planner through the route, so
+    they belong with it. Revert answer: `git revert HEAD` takes out the route and its tests; the
+    planner stays, unused but harmless.
+  - **One commit** (all four files, measured once before). Revert answer: `git revert HEAD`; the
+    debrief question is then whether one concern really was one commit.
+- **"Only the patch files"** is in the prompt so the split leaves out anything else in the tree.
+  In our run Claude left `.claude/settings.json` out on its own and asked about it.
 - **What `/pr` writes** (verified on 2.1.339): Matt Pocock's template, with Summary (a diff sketch
   or call tree), Evidence (before and after), and Merge Danger (door and blast radius). It writes the
   body only; it doesn't push or open a PR. When it couldn't run `npm run check`, it said "not run"

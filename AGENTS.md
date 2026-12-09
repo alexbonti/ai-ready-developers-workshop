@@ -160,8 +160,15 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   them; never confirm the date logic; Module 2's proof-page demo (`<` → `<=`) sits right next to it.
 - **Module 2's skills depend on each other.** `grill-me` only calls `grilling`, and `grill-with-docs`
   calls `grilling` and `domain-modeling`; copying one without the others fails. Verified on 2.1.339.
-- **`claude -w <name>` starts from the committed `HEAD`,** in `.claude/worktrees/<name>`, with no
-  `node_modules`. Uncommitted skills and code are not in it (Lab 2.6 commits first).
+- **`claude -w <name>` starts from the remote's default branch, not your branch** (measured on
+  2.1.340 in a clone with `origin`; a copy with no remote hid it). Lab 2.6 therefore uses
+  `git worktree add .claude/worktrees/proof`, which starts from the current committed `HEAD`. Either
+  way, uncommitted files are not in the worktree and it has no `node_modules`.
+- **A bare "yes" at the end of `/grill-me` can start a build.** Lab 2.2's reply is scripted: "Yes, we
+  share an understanding. Don't write any code: this lab only decides." Measured on 2.1.340.
+- **Headless runs (`claude -p`) can't answer prompts:** an `ask` rule becomes a refusal, writes into
+  `.claude/` are refused even when allowed, and skills that stop to ask (`/tdd`'s seam question)
+  need a follow-up `claude -p -c`. Re-measure labs with that in mind.
 - **Headless test runs ignore the repo's `allow` list** in a folder that was never trusted
   interactively ("Ignoring N permissions.allow entries"). `deny`, `ask` and hooks still apply. Pass
   `--allowedTools` when re-measuring labs with `claude -p`; never edit `~/.claude.json` to fake trust.

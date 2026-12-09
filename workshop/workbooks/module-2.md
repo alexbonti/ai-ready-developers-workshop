@@ -181,7 +181,12 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
    - *Checker:* writes each settled decision in your editor, and stops the room if Claude decides
      something nobody answered.
 
-   It ends when nothing is left to decide and Claude asks if you share an understanding. Say yes.
+   It ends when nothing is left to decide and Claude asks if you share an understanding. Answer
+   exactly this, or Claude may take "yes" as a go-ahead and start building:
+
+   ```text
+   Yes, we share an understanding. Don't write any code: this lab only decides.
+   ```
 
 3. **Step 2: pin the words** (2 min). In the **same** `claude` session (don't restart), type:
 
@@ -193,9 +198,10 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
    may write the docs. Answer, then approve the file edits. It adds terms to `GLOSSARY.md` and writes
    a new ADR, `docs/adr/0003-….md`.
 
-4. **Commit the docs** (1 min). Read both files first. Then:
+4. **Commit the docs** (1 min). Read both files first, and check nothing else changed:
 
    ```bash
+   git status --short     # only GLOSSARY.md and docs/adr/ (plus .claude/skills/)
    git add GLOSSARY.md docs/adr
    git commit -m "docs: glossary and ADR for saved filters"
    ```
@@ -205,12 +211,14 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 - [ ] `GLOSSARY.md` has a **Saved filter** entry.
 - [ ] A new ADR in `docs/adr/` says saved filters are shared with the whole team, and that users are
       out of scope.
-- [ ] Both are committed on the `slice` branch.
+- [ ] Both are committed on the `slice` branch, and no code changed.
 - [ ] The checker can name one decision Claude would have made differently on its own.
 
 ### Stuck?
 
 - Claude asks many questions at once? Answer the first three and say "next round".
+- Claude asks to edit files in `src/` or `tests/`? Say no: this lab only decides. Already happened?
+  `git restore src tests && git clean -fd src tests`.
 - Still grilling at 4:30 on the lab clock? Say: "Stop. Anything not settled is an open question." Then go to step 3.
 - Step 2 asks the same questions again? You restarted `claude`. Instead, type: "Use the
   domain-modeling skill to record what we decided in GLOSSARY.md and an ADR."
@@ -239,7 +247,7 @@ answers one question. You build it, decide, and delete it.
 2. **Install the skill and ask** (3 min).
 
    ```bash
-   cp -r skills-library/mattpocock/prototype .claude/skills/
+   mkdir -p .claude/skills && cp -r skills-library/mattpocock/prototype .claude/skills/
    ```
 
    Restart `claude`, then type your question after this:
@@ -290,7 +298,7 @@ then all the routes".
 1. **Install** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows it).
 
    ```bash
-   cp -r skills-library/mattpocock/tdd .claude/skills/
+   mkdir -p .claude/skills && cp -r skills-library/mattpocock/tdd .claude/skills/
    ```
 
    Restart `claude`.
@@ -302,6 +310,9 @@ then all the routes".
    /tdd Build only this slice, test first. Show me the failing test before you write the code: <your first slice, or "save a filter and get it back">
    ```
 
+   - Claude first asks where to test (the **seam**), often with two options. Pick its
+     recommendation unless you have a reason not to. It then writes one test, shows it failing, and
+     waits for your go.
    - *Navigator:* check you **see the test fail** before any code is written. No red, no slice.
    - Stop Claude if it starts a second slice.
 
@@ -389,15 +400,22 @@ page with every command and what it printed.
    branch:
 
    ```bash
-   cp -r skills-library/pstack/prove-it-works .claude/skills/
+   mkdir -p .claude/skills && cp -r skills-library/pstack/prove-it-works .claude/skills/
    git add .claude/skills/prove-it-works && git commit -m "chore: add prove-it-works skill"
    ```
 
-2. **Start Claude in a worktree** (30 s). Quit `claude`, then:
+2. **Start Claude in a worktree** (30 s). Quit `claude`, then make a worktree from your branch and
+   start Claude inside it:
 
    ```bash
-   claude -w proof
+   git worktree add .claude/worktrees/proof
+   cd .claude/worktrees/proof
+   git log --oneline -3      # your slice should be on top
+   claude
    ```
+
+   (`claude -w proof` also makes a worktree, but it starts from `main`, the default branch on
+   GitHub, not from your branch, so your slice wouldn't be in it.)
 
 3. **Prove it** (4 min).
 
@@ -406,14 +424,20 @@ page with every command and what it printed.
    ```
 
    Claude may run `npm ci` first (a new worktree has no `node_modules`). It writes the report to
-   `.claude/worktrees/proof/proof/report.html` and tells you the path. It shows each check's real
-   output: the test failing first, then passing; a deliberate break that a test caught;
-   a `curl` to the endpoint; `npm run check`; and what it couldn't check.
+   `proof/report.html` in the worktree and tells you the path. It shows each check's real output:
+   the test failing first, then passing; a deliberate break that a test caught; a `curl` to the
+   endpoint; `npm run check`; and what it couldn't check.
 
 4. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
-   `.claude/worktrees/proof`, and compare the output.
+   the worktree folder, and compare the output.
 
-5. **Leave the worktree** (30 s). Quit `claude`; when it asks, remove the worktree.
+5. **Leave the worktree** (30 s). Quit `claude`, then:
+
+   ```bash
+   cd ../../..
+   git worktree remove --force .claude/worktrees/proof
+   git branch -D proof
+   ```
 
 ### Done when
 
@@ -426,6 +450,8 @@ page with every command and what it printed.
 
 - `/prove-it-works` not found in the worktree? Step 1's commit is missing: the worktree only has
   committed files.
+- The report says there's no change to prove? The worktree isn't on your slice. Check
+  `git log --oneline -3` inside it.
 - No break caught? That's a real finding: your slice needs a test at that edge. Write it down.
 
 ---
@@ -520,7 +546,7 @@ the PR is written, not opened.
    ```bash
    git switch main
    git restore . && git clean -fd
-   cp -r skills-library/mattpocock/pr .claude/skills/
+   mkdir -p .claude/skills && cp -r skills-library/mattpocock/pr .claude/skills/
    git switch -c split-dump
    git apply fixtures/agent-dump.patch
    git status --short         # one changed file, three new ones

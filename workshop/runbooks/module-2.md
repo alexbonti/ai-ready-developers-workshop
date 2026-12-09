@@ -34,7 +34,7 @@ keep the decisions.
 |---|---|
 | Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in and the folder trusted. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
-| Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `claude -w proof` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
+| Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
 | Print | `workbooks/module-2.md`, one exit card each. |
 
 ## Timing
@@ -174,8 +174,15 @@ before you build.*
 - **If a trio cuts tickets (finished early):** (1) save and get a filter; (2) apply it on
   `GET /tasks`, blocked by 1; (3) list and delete, blocked by 1. Lab 2.4 builds ticket 1.
 - **The `solutions` branch** has the expected glossary entries and ADR 0003 as its first commit.
+- **The "yes" trap (measured on 2.1.340).** When the grill ends, Claude asks "do we share an
+  understanding?" A bare "yes" was taken as a go-ahead: Claude built slice 1 (5 endpoints, 24 tests)
+  and step 2 then renamed that code. With the workbook's exact reply ("Yes, we share an
+  understanding. Don't write any code: this lab only decides.") it wrote nothing, and step 2 changed
+  only `GLOSSARY.md` and ADR 0003. In the room the edit prompts slow this down, but a trio that
+  approves everything ends up in the same place.
 - **Watch for:** a product owner saying "yes" to every recommendation without reading it (that's
-  Claude deciding); trios who restart `claude` between the two steps; docs left uncommitted (Lab 2.6's
+  Claude deciding); trios who restart `claude` between the two steps; code in `git status` before the
+  docs commit (`git restore src tests && git clean -fd src tests`); docs left uncommitted (Lab 2.6's
   worktree only sees commits).
 
 ## Prototype (0:29–0:39)
@@ -218,6 +225,10 @@ checks a value against itself, or one that passes before the code exists, proves
   `src/routes/filters.ts`, a new map in `src/store/memory.ts`. About 5 files.
 - **What Claude decided alone in our run** (worth asking about in the debrief): filters are shared,
   duplicate names are allowed, `projectId` isn't checked against existing projects.
+- **`/tdd` asks about the seam first** (measured on 2.1.340): before any test it proposed testing at
+  the HTTP API and asked which "get it back" was meant, A (read the filter back) or B (apply it on
+  `GET /tasks`), then waited. Pairs pick its recommendation; it then shows the failing test and waits
+  for "go".
 - **The `tdd` skill runs single tests with `npx vitest run <file>`;** the repo allows that, so it
   doesn't prompt.
 - **Spot the bad test:** a test that passes before the code exists, or that asserts the response
@@ -271,11 +282,13 @@ a claim.*
 
 ### Lab 2.6 answers
 
-- **How the worktree works** (verified on 2.1.339): `claude -w proof` creates
-  `.claude/worktrees/proof` on a new branch `worktree-proof`, from the **committed** `HEAD`. Anything
-  uncommitted, including a freshly copied skill, is not there; that's why Labs 2.4 and 2.6 commit.
-  The worktree has no `node_modules`, so Claude runs `npm ci` first (needs the npm cache when
-  offline).
+- **Why `git worktree add`, not `claude -w`** (measured on 2.1.340, 2026-12-09): on a clone of the
+  public repo, `claude -w proof` started its worktree from `main` (the remote's default branch), not
+  from the attendee's `slice`, so `/prove-it-works` found nothing to prove. It only looked right in
+  an earlier test on a copy with no remote. `git worktree add .claude/worktrees/proof` starts from
+  the current branch's **committed** `HEAD`, on a new branch `proof`. Anything uncommitted, including
+  a freshly copied skill, is not there; that's why Labs 2.2, 2.4 and 2.6 commit. The worktree has no
+  `node_modules`; Claude either runs `npm ci` or uses the main checkout's.
 - **What the report held on our slice:** red then green (5 of 6 new tests failed without the source
   change); a deliberate break (removing the status check turned "rejects an unknown status" red); the
   server on port 4311 with `curl` for 201, 404 and 400; `npm run check` with 30 of 30 tests; and

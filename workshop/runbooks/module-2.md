@@ -94,12 +94,22 @@ which is wrong. Takeaway: *silence must never look like green.*
 - **A good probe uses:** `git status --porcelain`; `git for-each-ref refs/heads` then
   `git branch -r --contains <tip>` per branch, plus `git remote`; `git stash list`; `lsof -i :4310`
   or `ss -ltn`, and if neither exists, it says so.
-- **It should find all four pieces of mess:** `notes.txt`, `wip/probe-demo` on no remote, the stash,
-  and the server on 4310.
-- **Watch for:** probes that print nothing when a check fails; pairs who skip the mess (every probe
-  looks correct on a clean repo); hooks pasted outside the top-level object (make them run the
-  `node -e "JSON.parse(…)"` check).
-- **After the lab,** pairs undo (`git restore . && git clean -fd`) so Lab 2.2 starts clean.
+- **It should find all four pieces of mess** that `bash scripts/mess.sh` makes, the same for every
+  pair: `notes.txt` (untracked), `wip/probe-demo` (one commit, on no remote), the stash "probe demo",
+  and a server on port 4310 (run detached; its pid is in `.scratch/mess-server.pid`).
+  `bash scripts/tidy.sh` removes exactly those four and nothing else, and is safe to run twice.
+- **Our run on Windows (2.1.339):** with the workbook's prompt, Claude wrote a 40-line probe that
+  asked each remote with `git ls-remote` (10-second limit), fell back from `lsof` to `ss` to
+  `netstat` for the port (only `netstat` exists in Git Bash), and found all four. It asked before
+  editing `.claude/settings.json` (a protected file) and suggested a 60-second hook timeout.
+- **Windows pairs:** a probe that only tries `lsof` or `ss` reports nothing on the port. That's the
+  lesson in miniature: it should say "could not check: no lsof or ss", not stay silent.
+- **Watch for:** probes that print nothing when a check fails; pairs who test in the same session
+  (the hook only runs at start-up); hooks pasted outside the top-level object (make them run the
+  `node -e "JSON.parse(…)"` check); pairs who forget `tidy.sh`, leaving a server on 4310 that
+  breaks Lab 2.6's `curl`.
+- **After the lab,** pairs run `bash scripts/tidy.sh`, then `git restore . && git clean -fd` to drop
+  the probe and hook, so Lab 2.2 starts clean.
 
 ## Grill (0:16–0:29)
 

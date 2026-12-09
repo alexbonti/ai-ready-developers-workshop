@@ -8,7 +8,7 @@ it, lock the rules in, and ship it as small commits with a PR.
 
 | Lab | Time |
 |---|---|
-| [2.1 Write a probe](#lab-21--write-a-probe) | 7 min |
+| [2.1 Write and test a probe](#lab-21--write-and-test-a-probe) | 7 min |
 | [2.2 Grill to tickets](#lab-22--grill-to-tickets) | 8 min |
 | [2.3 Prototype to decide](#lab-23--prototype-to-decide) | 6 min |
 | [2.4 Build one slice test-first](#lab-24--build-one-slice-test-first) | 8 min |
@@ -48,7 +48,7 @@ git restore . && git clean -fd
 
 ---
 
-## Lab 2.1 · Write a probe
+## Lab 2.1 · Write and test a probe
 
 **7 min · pairs · swap who types at 3:30**
 
@@ -56,74 +56,46 @@ git restore . && git clean -fd
 
 Notes, handoffs and memory files were true when someone wrote them. A command tells you what's true
 now. In this lab you get Claude to write a **probe**: a script that reports the real state of the
-repo, including what it could *not* check. Then you run it automatically at the start of every
-session. A check that stays silent must never look like a pass.
+repo, including what it could *not* check, and a hook that runs it at the start of every session.
+Then you test it on a messy repo. A check that stays silent must never look like a pass.
 
 ### Steps
 
-1. **Make some mess** (1 min). The probe needs something to find:
+1. **Ask Claude for the probe and the hook** (3 min). Start `claude` and type:
 
-   ```bash
-   git switch -c wip/probe-demo
-   git commit --allow-empty -m "wip: local only"
-   git switch main
-   echo "scratch" > notes.txt
-   git stash push -u -m "probe demo" && echo "scratch" > notes.txt
+   ```text
+   Write scripts/probe.sh, under 40 lines, no new packages. It prints: dirty and untracked files; every local branch and whether it exists on a remote; stashes; anything listening on port 4310. It ends with a "Could not check" section. Then add a SessionStart hook to .claude/settings.json that runs bash scripts/probe.sh.
    ```
 
-   In a **second terminal**, in the same folder, start the server so something is listening:
-
-   ```bash
-   PORT=4310 npm run dev
-   ```
-
-   You now have a local-only branch, a stash, an untracked file, and a process on port 4310.
-
-2. **Ask Claude for the probe** (3 min). Start `claude` and ask for `scripts/probe.sh` that prints:
-   - dirty and untracked files,
-   - every local branch, and whether each one exists on a remote,
-   - stashes,
-   - anything listening on port 4310,
-
-   and ends with a **Could not check** section. Under 40 lines, no new packages. Run it:
+   Claude asks before it edits `.claude/settings.json`; say yes. Then run the probe once yourself:
 
    ```bash
    bash scripts/probe.sh
    ```
 
-3. **Run it at session start** (1 min). Open `.claude/settings.json`. Add a `hooks` key next to the
-   `permissions` key, inside the outer `{ }` (put a comma after the `permissions` block):
-
-   ```json
-   "hooks": {
-     "SessionStart": [
-       { "hooks": [ { "type": "command", "command": "bash scripts/probe.sh" } ] }
-     ]
-   }
-   ```
-
-   Check the file is still valid JSON (no output means it's fine):
+2. **Make the mess** (30 s). Quit `claude`, then:
 
    ```bash
-   node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json'))"
+   bash scripts/mess.sh
    ```
 
-4. **Prove it** (1 min). Quit `claude`, start it again, and ask:
+   It always makes the same four things: a branch that is on no remote (`wip/probe-demo`), a stash,
+   an untracked file (`notes.txt`), and a server listening on port 4310.
+
+3. **Test it in a new session** (2 min). Start `claude` again, so the hook runs, and ask:
 
    ```text
    What state is this repo in?
    ```
 
    Claude should answer from the probe's output (branch, stash, file, port), not by guessing. Write
-   down its answer, the probe output, and the **Could not check** lines.
+   down its answer and the **Could not check** lines.
 
-5. **Clean up** (1 min). Stop the server in the second terminal with `Ctrl+C`, then:
+4. **Tidy up** (1 min). Quit `claude`, then clear the mess and undo the probe and hook:
 
    ```bash
-   git stash drop
-   git branch -D wip/probe-demo
-   rm notes.txt
-   git restore .claude/settings.json && git clean -fd
+   bash scripts/tidy.sh
+   git restore . && git clean -fd
    ```
 
 ### Done when
@@ -134,6 +106,24 @@ session. A check that stays silent must never look like a pass.
 
 ### Stuck?
 
+- Claude's answer doesn't mention the probe? Check the hook is in `.claude/settings.json`, next to
+  `permissions`, and that the file is still valid JSON (no output means it's fine):
+
+  ```bash
+  node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json'))"
+  ```
+
+  The hook should look like this:
+
+  ```json
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "bash scripts/probe.sh" } ] }
+    ]
+  }
+  ```
+
+- `mess.sh` says the mess is already there? Run `bash scripts/tidy.sh` first.
 - Remove one piece of mess and run the probe again. If the output looks just as "clean" as before,
   that check is silent when it should speak.
 - Finished early? Add a fake remote, push one branch, and check the probe tells pushed and

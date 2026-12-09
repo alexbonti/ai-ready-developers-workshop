@@ -89,7 +89,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 58 tracked files.
+   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 60 tracked files.
 5. **Fixtures apply cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417);
    `review-me.patch` fails rules 2 and 3 while tests stay green. Never leave either applied.
 6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
@@ -129,7 +129,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
-  `git -C workshop/starter-repo log --oneline` shows `cf36d12 chore: initial commit` and the tree is
+  `git -C workshop/starter-repo log --oneline` shows `175cbe8 chore: initial commit` and the tree is
   clean.
 - Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
   tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract.

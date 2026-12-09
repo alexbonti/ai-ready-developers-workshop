@@ -66,6 +66,8 @@ fixtures/review-me.patch         applies cleanly to main
 fixtures/injected-note.md        harmless prompt-injection sample
 fixtures/sample-requests.http    curl/http examples for the API
 scripts/check-rules.mjs          deterministic guardrail
+scripts/mess.sh                  Lab 2.1: makes a local-only branch, a stash, notes.txt, a server on 4310
+scripts/tidy.sh                  Lab 2.1: removes exactly what mess.sh made
 .claude/settings.json            deny / ask / allow lists (no hooks: Lab 2.7 adds the Stop hook)
 skills-library/                  third-party skills to copy in, MIT: mattpocock/ (8 skills),
                                  pstack/ (create-verification-skill, plus our prove-it-works)

@@ -121,7 +121,7 @@ checker stops the room if Claude decides alone. Then, in the same session, pin t
 **Show:** the grill slide. Open `GLOSSARY.md` and show the ambiguous "archive"; open one ADR.
 
 **Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Trios: product owner, driver, checker. Call
-"stop grilling, pin the words" at 4:30 and "commit" at 7:00.
+"stop grilling, pin the words" at 4:30 and "commit" at 6:30.
 
 **Debrief (2 min):** "Which decision would Claude have made differently from you?" Takeaway: *decide
 before you build.*

@@ -9,13 +9,13 @@ it, lock the rules in, and ship it as small commits with a PR.
 | Lab | Time |
 |---|---|
 | [2.1 Write and test a probe](#lab-21--write-and-test-a-probe) | 7 min |
-| [2.2 Grill to tickets](#lab-22--grill-to-tickets) | 8 min |
-| [2.3 Prototype to decide](#lab-23--prototype-to-decide) | 6 min |
+| [2.2 Grill and have a glossary](#lab-22--grill-and-have-a-glossary) | 8 min |
+| [2.3 Make a prototype to decide](#lab-23--make-a-prototype-to-decide) | 6 min |
 | [2.4 Build one slice test-first](#lab-24--build-one-slice-test-first) | 8 min |
 | [2.5 Build your reviewer](#lab-25--build-your-reviewer) | 6 min |
 | [2.6 Send Claude to prove it](#lab-26--send-claude-to-prove-it) | 7 min |
 | [2.7 Lock it down](#lab-27--lock-it-down) | 7 min |
-| [2.8 Split it, then PR it](#lab-28--split-it-then-pr-it) | 6 min |
+| [2.8 Split a big patch then create PRs](#lab-28--split-a-big-patch-then-create-prs) | 6 min |
 
 **Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone. Check
 it has the skills library:
@@ -139,7 +139,7 @@ Then you test it on a messy repo. A check that stays silent must never look like
 
 ---
 
-## Lab 2.2 · Grill to tickets
+## Lab 2.2 · Grill and have a glossary
 
 **8 min · groups of three: product owner, driver, checker** (in a pair, the driver also checks)
 
@@ -211,7 +211,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 ### Stuck?
 
 - Claude asks many questions at once? Answer the first three and say "next round".
-- Still grilling at 4:00? Say: "Stop. Anything not settled is an open question." Then go to step 3.
+- Still grilling at 4:30 on the lab clock? Say: "Stop. Anything not settled is an open question." Then go to step 3.
 - Step 2 asks the same questions again? You restarted `claude`. Instead, type: "Use the
   domain-modeling skill to record what we decided in GLOSSARY.md and an ADR."
 - `/grill-me` not found? Check `ls .claude/skills` shows all four folders, then restart `claude`.
@@ -220,7 +220,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
 ---
 
-## Lab 2.3 · Prototype to decide
+## Lab 2.3 · Make a prototype to decide
 
 **6 min · pairs · swap who types at 3:00**
 
@@ -502,7 +502,7 @@ Claude is sent back to keep working. Then you try to get past both.
 
 ---
 
-## Lab 2.8 · Split it, then PR it
+## Lab 2.8 · Split a big patch then create PRs
 
 **6 min · pairs, then swap screens with the pair next to you**
 

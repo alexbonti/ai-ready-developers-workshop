@@ -37,7 +37,7 @@ don't trust.**
 | Module | Theme | Concepts | Hands-on labs (in `workbooks/module-N.md`) |
 |---|---|---|---|
 | 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md |
-| 2 | Measure, decide, build, prove | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split it, then PR it |
+| 2 | Measure, decide, build, prove | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
 | 3 | The Multipliers (optional, compounding) | 1. Work bigger than one session · 2. Parallel and unattended · 3. Memory that compounds | 3.1 Map a feature · 3.2 Parallel tickets · 3.3 Skill and hook |
 
 Each module has two files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script with
@@ -79,9 +79,9 @@ yourself, and show proof instead of claims.
 - **Lock it down and ship** — deny/ask/allow lists and a Stop hook; a big change split into commits,
   and the PR body written with `/pr`.
 
-**Labs:** 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Prototype to decide · 2.4 Build one slice
-test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split it,
-then PR it.
+**Labs:** 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice
+test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch
+then create PRs.
 **Artifact:** a probe, tickets, a committed slice with a reviewer and a proof report, a Stop hook, and
 a split change with its PR body.
 **Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).

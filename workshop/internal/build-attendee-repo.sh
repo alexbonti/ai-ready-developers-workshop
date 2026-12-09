@@ -7,6 +7,9 @@
 #                                     lab steps while attendees work (verified on Claude Code
 #                                     2.1.337: Read and Grep both skip the folder)
 #
+#   branch solutions                  Module 2 answers on top of main: the Lab 2.4 slice, the
+#                                     Lab 2.5 reviewer, a Lab 2.6 proof report, the Lab 2.7 rules
+#
 # Usage: internal/build-attendee-repo.sh <empty-output-dir>
 # It never pushes. Review the result, then push it yourself (see facilitator-guide.md).
 set -euo pipefail
@@ -38,6 +41,35 @@ node -e '
 git -C "$out" add workbooks .claude/settings.json
 GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAME=taskflow GIT_COMMITTER_EMAIL=dev@taskflow.invalid   git -C "$out" commit --quiet -m "docs: add workbooks"
 
+# Branch "solutions": Module 2 lab answers on top of main, one commit each, from workshop/solutions/.
+export GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAME=taskflow GIT_COMMITTER_EMAIL=dev@taskflow.invalid
+sol="$kit/solutions"
+git -C "$out" switch --quiet -c solutions
+git -C "$out" apply "$sol/slice.patch"
+git -C "$out" add -A
+git -C "$out" commit --quiet -m "feat(filters): save a filter and get it back (Lab 2.4)"
+mkdir -p "$out/.claude/agents"
+cp "$sol/reviewer.md" "$out/.claude/agents/reviewer.md"
+git -C "$out" add .claude/agents/reviewer.md
+git -C "$out" commit --quiet -m "chore: add the reviewer subagent (Lab 2.5)"
+mkdir -p "$out/proof"
+cp "$sol/report.html" "$out/proof/report.html"
+git -C "$out" add -f proof/report.html
+git -C "$out" commit --quiet -m "docs: sample proof report for the slice (Lab 2.6)"
+node -e '
+  const fs = require("fs");
+  const p = process.argv[1];
+  const s = JSON.parse(fs.readFileSync(p, "utf8"));
+  s.permissions.deny.push("Bash(npm install:*)");
+  s.hooks = { Stop: [ { hooks: [ { type: "command", command: "npm run check >&2 || exit 2" } ] } ] };
+  fs.writeFileSync(p, JSON.stringify(s, null, 2) + "\n");
+' "$out/.claude/settings.json"
+git -C "$out" add .claude/settings.json
+git -C "$out" commit --quiet -m "chore: deny rule and Stop hook (Lab 2.7)"
+git -C "$out" switch --quiet main
+
 echo "built: $out"
+echo "solutions branch:"
+git -C "$out" log --oneline main..solutions
 git -C "$out" log --oneline
 echo "tracked files: $(git -C "$out" ls-files | wc -l | tr -d ' ')"

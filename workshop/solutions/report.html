@@ -1,0 +1,303 @@
+<!doctype html><meta charset="utf-8"><title>Proof: saved filters</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:2em auto;padding:0 1em}
+pre{background:#f4f4f4;padding:10px;overflow-x:auto;white-space:pre-wrap}.cmd{background:#e8eefc}
+h2 span{font-size:.7em;padding:2px 8px;border-radius:4px;color:#fff}.pass{background:#17703a}.fail{background:#b3261e}.skipped{background:#777}</style>
+<h1>Proof: save a filter and get it back</h1>
+<p><b>Changed</b> (main...HEAD, no uncommitted work): <code>POST /filters</code>, <code>GET /filters/:id</code>, an in-memory filter map, 6 tests, sample requests. The branch also adds the prove-it-works skill file.</p>
+<p><b>Result:</b> checks 1 to 4 passed. Check 5 lists what was not covered.</p>
+<p><b>Findings:</b></p><ul>
+<li>"returns not_found for an unknown filter id" passes without the change, because an unmatched route also returns 404 and the test only checks status and code. 5 of 6 tests go red.</li>
+<li>Saving the untrimmed name leaves all 6 tests green: trimming of the stored name is untested.</li>
+<li><code>POST /filters</code> accepts a projectId that does not exist (<code>prj_nope</code>, 201).</li></ul>
+<p><b>Re-run by hand:</b></p><pre class="cmd">npm run check</pre>
+<p>Setup: <code>npm ci</code> (there was no node_modules; npm reported 3 vulnerabilities, 1 moderate and 2 critical).</p>
+
+<h2><span class="pass">PASS</span> 1. Red, then green</h2><p>Source reverted, tests kept.</p><p>Command</p><pre class="cmd">git restore --source=main --staged --worktree -- src
+git status --short</pre><p>Output</p><pre>D  src/routes/filters.ts
+M  src/server.ts
+M  src/store/memory.ts
+</pre><p>Command</p><pre class="cmd">NO_COLOR=1 npx vitest run tests/filters.test.ts --reporter=verbose</pre><p>Output</p><pre>
+ RUN  v3.2.7 taskflow/.claude/worktrees/proof
+
+ × tests/filters.test.ts &gt; saved filters &gt; saves a filter and gets it back by id 54ms
+   → expected 404 to be 201 // Object.is equality
+ ✓ tests/filters.test.ts &gt; saved filters &gt; returns not_found for an unknown filter id 6ms
+ × tests/filters.test.ts &gt; saved filters &gt; rejects a blank name 21ms
+   → expected 404 to be 400 // Object.is equality
+ × tests/filters.test.ts &gt; saved filters &gt; rejects an unknown status 5ms
+   → expected 404 to be 400 // Object.is equality
+ × tests/filters.test.ts &gt; saved filters &gt; rejects a non-string status 10ms
+   → expected 404 to be 400 // Object.is equality
+ × tests/filters.test.ts &gt; saved filters &gt; rejects a non-string projectId 17ms
+   → expected 404 to be 400 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/filters.test.ts &gt; saved filters &gt; saves a filter and gets it back by id
+AssertionError: expected 404 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 404
+
+ ❯ tests/filters.test.ts:53:33
+     51|     const saved = await readJson&lt;SavedFilter&gt;(saveResponse);
+     52| 
+     53|     expect(saveResponse.status).toBe(201);
+       |                                 ^
+     54|     expect(saved.id).toMatch(/^flt_/);
+     55| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/filters.test.ts &gt; saved filters &gt; rejects a blank name
+ FAIL  tests/filters.test.ts &gt; saved filters &gt; rejects an unknown status
+ FAIL  tests/filters.test.ts &gt; saved filters &gt; rejects a non-string status
+ FAIL  tests/filters.test.ts &gt; saved filters &gt; rejects a non-string projectId
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/filters.test.ts:88:29
+     86|     const body = await readJson&lt;{ error: { code: string } }&gt;(response);
+     87| 
+     88|     expect(response.status).toBe(400);
+       |                             ^
+     89|     expect(body.error.code).toBe('bad_request');
+     90|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 passed (6)
+   Start at  14:49:38
+   Duration  1.13s (transform 165ms, setup 0ms, collect 215ms, tests 135ms, environment 0ms, prepare 230ms)
+
+exit 1
+</pre><p>Source restored (empty status).</p><p>Command</p><pre class="cmd">git restore --source=HEAD --staged --worktree -- src
+git status --short</pre><p>Output</p><pre>(no output)</pre><p>Command</p><pre class="cmd">NO_COLOR=1 npx vitest run tests/filters.test.ts --reporter=verbose</pre><p>Output</p><pre>
+ RUN  v3.2.7 taskflow/.claude/worktrees/proof
+
+ ✓ tests/filters.test.ts &gt; saved filters &gt; saves a filter and gets it back by id 40ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; returns not_found for an unknown filter id 3ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a blank name 6ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects an unknown status 15ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a non-string status 3ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a non-string projectId 11ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:49:44
+   Duration  1.18s (transform 193ms, setup 0ms, collect 254ms, tests 97ms, environment 0ms, prepare 377ms)
+
+exit 0
+</pre>
+
+<h2><span class="pass">PASS</span> 2. Deliberate break</h2><p>Break A, made in an editor: drop the status value check.</p><p>Command</p><pre class="cmd">git diff</pre><p>Output</p><pre>diff --git a/src/routes/filters.ts b/src/routes/filters.ts
+index 926fa91..5ef69aa 100644
+--- a/src/routes/filters.ts
++++ b/src/routes/filters.ts
+@@ -26,7 +26,7 @@ export const filterRoutes: Route[] = [
+         criteria.projectId = projectId;
+       }
+       if (status !== undefined) {
+-        if (typeof status !== 'string' || !isTaskStatus(status)) {
++        if (typeof status !== 'string') {
+           return badRequest('status must be one of todo, doing, done');
+         }
+         criteria.status = status;
+</pre><p>One test turns red.</p><p>Command</p><pre class="cmd">NO_COLOR=1 npx vitest run tests/filters.test.ts --reporter=verbose</pre><p>Output</p><pre>
+ RUN  v3.2.7 taskflow/.claude/worktrees/proof
+
+ ✓ tests/filters.test.ts &gt; saved filters &gt; saves a filter and gets it back by id 44ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; returns not_found for an unknown filter id 20ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a blank name 15ms
+ × tests/filters.test.ts &gt; saved filters &gt; rejects an unknown status 15ms
+   → expected 201 to be 400 // Object.is equality
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a non-string status 15ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a non-string projectId 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/filters.test.ts &gt; saved filters &gt; rejects an unknown status
+AssertionError: expected 201 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 201
+
+ ❯ tests/filters.test.ts:88:29
+     86|     const body = await readJson&lt;{ error: { code: string } }&gt;(response);
+     87| 
+     88|     expect(response.status).toBe(400);
+       |                             ^
+     89|     expect(body.error.code).toBe('bad_request');
+     90|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  14:49:53
+   Duration  1.31s (transform 206ms, setup 0ms, collect 266ms, tests 145ms, environment 0ms, prepare 404ms)
+
+exit 1
+</pre><p>Undone.</p><p>Command</p><pre class="cmd">git restore src/routes/filters.ts
+git status --short
+git diff main...HEAD --stat</pre><p>Output</p><pre> .claude/skills/prove-it-works/SKILL.md | 52 +++++++++++++++++++
+ fixtures/sample-requests.http          | 10 ++++
+ src/routes/filters.ts                  | 47 ++++++++++++++++++
+ src/server.ts                          |  2 +
+ src/store/memory.ts                    | 17 +++++++
+ tests/filters.test.ts                  | 91 ++++++++++++++++++++++++++++++++++
+ 6 files changed, 219 insertions(+)
+</pre><p>Break B, made in an editor: store the raw name.</p><p>Command</p><pre class="cmd">git diff</pre><p>Output</p><pre>diff --git a/src/routes/filters.ts b/src/routes/filters.ts
+index 926fa91..bdeb2f1 100644
+--- a/src/routes/filters.ts
++++ b/src/routes/filters.ts
+@@ -32,7 +32,7 @@ export const filterRoutes: Route[] = [
+         criteria.status = status;
+       }
+ 
+-      return created(store.createFilter(name, criteria));
++      return created(store.createFilter(String(context.body.name), criteria));
+     },
+   },
+   {
+</pre><p><b>Nothing turns red.</b></p><p>Command</p><pre class="cmd">NO_COLOR=1 npx vitest run tests/filters.test.ts --reporter=verbose</pre><p>Output</p><pre>
+ RUN  v3.2.7 taskflow/.claude/worktrees/proof
+
+ ✓ tests/filters.test.ts &gt; saved filters &gt; saves a filter and gets it back by id 39ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; returns not_found for an unknown filter id 17ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a blank name 16ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects an unknown status 16ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a non-string status 14ms
+ ✓ tests/filters.test.ts &gt; saved filters &gt; rejects a non-string projectId 15ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:50:01
+   Duration  1.10s (transform 163ms, setup 0ms, collect 215ms, tests 139ms, environment 0ms, prepare 262ms)
+
+exit 0
+</pre><p>Undone (empty status).</p><p>Command</p><pre class="cmd">git restore src/routes/filters.ts
+git status --short</pre><p>Output</p><pre>(no output)</pre>
+
+<h2><span class="pass">PASS</span> 3. The real path</h2><p>Port 4311 was free beforehand.</p><p>Command</p><pre class="cmd">PORT=4311 npm run dev</pre><p>Output</p><pre>
+&gt; taskflow@0.1.0 dev
+&gt; tsx watch src/server.ts
+
+taskflow listening on http://localhost:4311
+</pre><p>Command</p><pre class="cmd">curl -s -i --retry 20 --retry-delay 1 --retry-connrefused localhost:4311/health</pre><p>Output</p><pre>HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 03:50:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}</pre><p>Command</p><pre class="cmd">curl -s -i -X POST localhost:4311/filters -H 'content-type: application/json' -d '{"name":"  Open work  ","projectId":"prj_nope","status":"todo"}'</pre><p>Output</p><pre>HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 03:50:09 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"projectId":"prj_nope","status":"todo","id":"flt_0408c2c2","name":"Open work"}</pre><p>The id comes from the POST above; use your own when re-running.</p><p>Command</p><pre class="cmd">curl -s -i localhost:4311/filters/flt_0408c2c2</pre><p>Output</p><pre>HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 03:50:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"projectId":"prj_nope","status":"todo","id":"flt_0408c2c2","name":"Open work"}</pre><p>Command</p><pre class="cmd">curl -s -i localhost:4311/filters/flt_missing</pre><p>Output</p><pre>HTTP/1.1 404 Not Found
+content-type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 03:50:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"not_found","message":"filter not found"}}</pre><p>Command</p><pre class="cmd">curl -s -i -X POST localhost:4311/filters -H 'content-type: application/json' -d '{"name":"Late","status":"late"}'</pre><p>Output</p><pre>HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 03:50:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"bad_request","message":"status must be one of todo, doing, done"}}</pre><p>Command</p><pre class="cmd">curl -s -i -X POST localhost:4311/filters -H 'content-type: application/json' -d '{not json'</pre><p>Output</p><pre>HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 03:50:11 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"bad_request","message":"request body must be valid JSON"}}</pre><p>Stopping the background task did not stop the server.</p><p>Command</p><pre class="cmd">netstat -ano | grep ':4311 .*LISTENING'</pre><p>Output</p><pre>  TCP    0.0.0.0:4311           0.0.0.0:0              LISTENING       31200
+  TCP    [::]:4311              [::]:0                 LISTENING       31200
+</pre><p>PID 5200 was confirmed to be this worktree's tsx watcher.</p><p>Command</p><pre class="cmd">taskkill //T //F //PID 5200</pre><p>Output</p><pre>SUCCESS: The process with PID 30232 (child process of PID 31200) has been terminated.
+SUCCESS: The process with PID 31200 (child process of PID 5200) has been terminated.
+SUCCESS: The process with PID 5200 (child process of PID 23320) has been terminated.
+</pre><p>Command</p><pre class="cmd">netstat -ano | grep ':4311 .*LISTENING' || echo "port 4311 free"</pre><p>Output</p><pre>port 4311 free
+</pre>
+
+<h2><span class="pass">PASS</span> 4. Full gate</h2><p>Command</p><pre class="cmd">npm run check</pre><p>Output</p><pre>
+&gt; taskflow@0.1.0 check
+&gt; npm run typecheck &amp;&amp; npm run check:rules &amp;&amp; npm test
+
+
+&gt; taskflow@0.1.0 typecheck
+&gt; tsc --noEmit
+
+
+&gt; taskflow@0.1.0 check:rules
+&gt; node scripts/check-rules.mjs
+
+check-rules: 12 TypeScript files under src/
+PASS rule-1 no console.log outside the listen line (0 found)
+PASS rule-2 no "as" type assertions outside src/shared (0 found)
+PASS rule-3 comment ratio 9.9% (60/606 lines, limit 15.0%)
+PASS rule-4 every TODO has an owner (1 compliant, 0 bare)
+All rules passed.
+
+&gt; taskflow@0.1.0 test
+&gt; vitest run
+
+
+ RUN  v3.2.7 taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 6ms
+ ✓ tests/health.test.ts (3 tests) 92ms
+ ✓ tests/projects.test.ts (4 tests) 142ms
+ ✓ tests/filters.test.ts (6 tests) 170ms
+ ✓ tests/tasks.test.ts (13 tests) 509ms
+
+ Test Files  5 passed (5)
+      Tests  30 passed (30)
+   Start at  14:50:19
+   Duration  1.62s (transform 411ms, setup 0ms, collect 1.08s, tests 920ms, environment 2ms, prepare 1.45s)
+
+exit 0
+</pre>
+
+<h2><span class="skipped">SKIPPED</span> 5. What was not checked</h2><p>AGENTS.md asks for lint, but there is no such script, so nothing was linted.</p><p>Command</p><pre class="cmd">npm run lint</pre><p>Output</p><pre>npm error Missing script: "lint"
+npm error
+npm error Did you mean this?
+npm error   npm link # Symlink a package folder
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: ~/.npm/_logs/2026-12-09T03_50_22_418Z-debug-0.log
+exit 1
+</pre><ul><li><code>fixtures/sample-requests.http</code> was not run in a REST client.</li>
+<li>Only two hand-made breaks; this is not full mutation testing.</li>
+<li>Persistence across restarts (the store is in memory), concurrency and large or hostile payloads were not tested.</li>
+<li>Applying a saved filter to <code>GET /tasks</code> was not tested; the change adds only save and get.</li>
+<li>The npm audit findings were not investigated.</li></ul>

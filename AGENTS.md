@@ -19,6 +19,7 @@ content plus one small npm project.
 - Entry points: `workshop/README.md`, `workshop/runbooks/module-N.md`, `workshop/starter-repo/package.json`.
 - Primary outputs: facilitator materials + a `taskflow` repo with one clean commit and green gates.
 - Not shipped to attendees: `workshop/internal/`, `workshop/runbooks/` and this file.
+  `workshop/solutions/` ships, deliberately, as the public repo's `solutions` branch.
 
 ## Commands
 
@@ -68,6 +69,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | `workshop/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
 | `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, briefs, ADRs, patch fixtures |
+| `workshop/solutions/` | Module 2 answers (slice patch, `reviewer.md`, sample proof report) that the build script turns into the public repo's `solutions` branch |
 | `workshop/internal/` | Facilitator-only: repo contract (seeded faults, mutation answers), starter-repo bundle and restore script, attendee-repo build script |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
 | `workshop/facilitator-guide.md` | Pre-work, room setup, timing recovery, risks, assessment, tool swaps |

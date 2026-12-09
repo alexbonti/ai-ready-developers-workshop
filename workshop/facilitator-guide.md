@@ -205,4 +205,10 @@ portable fallback (git hook, npm script) in the exercise.
    on Claude Code 2.1.337). Never ship `internal/` or `runbooks/` — they hold the seeded faults,
    answer keys and solutions. After changing the starter repo or any workbook,
    rebuild with `internal/build-attendee-repo.sh <empty-dir>`, check it, then replace the GitHub
-   repo's `main` with it (a force push: do it before a cohort clones, never during one).
+   repo's `main` with it (a force push: do it before a cohort clones, never during one), and
+   force-push its `solutions` branch too.
+
+   The public repo also has a **`solutions`** branch: Module 2's answers on top of `main`, one commit
+   per lab (the Lab 2.4 slice, the Lab 2.5 reviewer, a sample Lab 2.6 `proof/report.html`, the Lab
+   2.7 deny rule and Stop hook). The build script makes it from `workshop/solutions/`. It's public:
+   point stuck pairs at it after a lab, never before (`git diff main solutions -- <path>`).

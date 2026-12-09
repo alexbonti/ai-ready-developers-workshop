@@ -7,6 +7,9 @@ This is your script for the session. Attendees never see it.
 - **Deck:** the Module 2 Claude Slides deck (28 slides).
 - **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1 to 2.8.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
+- **Solutions branch:** the public repo's `solutions` branch has a finished Lab 2.4 slice, the Lab
+  2.5 `reviewer.md`, a sample Lab 2.6 `proof/report.html` and the Lab 2.7 rules, one commit each.
+  Use it as your demo fallback, and point stuck pairs at it only after a lab.
 
 **The story of the session:** one feature, saved filters, goes all the way round the loop. Measure
 the real state, grill the request into tickets, settle what talk can't with a prototype, build one

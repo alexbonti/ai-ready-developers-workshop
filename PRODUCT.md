@@ -6,7 +6,7 @@ and `workshop/facilitator-guide.md` (delivery). Per module: `workshop/runbooks/`
 
 ## What it is
 
-A three-session, in-person workshop (3 × 50 minutes, max 3 concepts each) that teaches software
+A three-session, in-person workshop (Modules 1 and 3: 50 minutes, max 3 concepts; Module 2: about 100 minutes, 8 short labs) that teaches software
 developers to work with AI coding agents. The reference tool is Claude Code; the shared artifact is
 `taskflow`, a small deliberately imperfect TypeScript repo. The kit ships everything the facilitator
 needs: program, one runbook and one workbook per module, and a verified starter repo. The decks are
@@ -46,7 +46,7 @@ into guardrails.
 
 ## Constraints
 
-- 50:00 hard stop per session; max 3 concepts; cut lists exist so the clock wins.
+- A hard stop per session (50:00, or 100:00 for Module 2); cut lists exist so the clock wins.
 - Offline and dependency-free at runtime: the labs need no network once the repo is installed.
 - No company code, secrets, or production data anywhere in the materials.
 - English (US), direct tone, no hype, no vendor pitch.

@@ -82,7 +82,7 @@ prompt in the same session (it copies its first answer).
 
 **If Claude mentions problems in the repo** (the README says SQLite, `AGENTS.md` lists `npm run lint`,
 or the `isOverdue` date logic): say "good catch, write it down" and move on. Never confirm the date
-logic; Session 2's mutation lab sits right next to it.
+logic; Session 2's proof-page demo sits right next to it.
 
 ## Part 2 — Skills over prompts (0:19–0:33)
 

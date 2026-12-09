@@ -1,21 +1,33 @@
-# Module 2 · Measure, decide, prove
+# Module 2 · Measure, decide, build, prove
 
-Everything you need for Session 2 is on this page: three labs and one optional lab. Work
-top to bottom.
+Everything you need for Session 2 is on this page: eight labs, top to bottom.
 
-Today is about the three steps people skip: check the real state of the repo before you trust it,
-settle the decisions before anyone builds, and prove the tests catch bugs after you build.
+Today one feature goes all the way round the loop: check the real state of the repo, grill the
+request into tickets, settle what the grill couldn't, build one slice test-first, review it, prove
+it, lock the rules in, and ship it as small commits with a PR.
 
 | Lab | Time |
 |---|---|
 | [2.1 Write a probe](#lab-21--write-a-probe) | 7 min |
 | [2.2 Grill to tickets](#lab-22--grill-to-tickets) | 8 min |
-| [2.3 Kill a mutant](#lab-23--kill-a-mutant) | 7 min |
-| [2.4 Split the dump (optional)](#lab-24--split-the-dump-optional) | 6 min |
+| [2.3 Prototype to decide](#lab-23--prototype-to-decide) | 6 min |
+| [2.4 Build one slice test-first](#lab-24--build-one-slice-test-first) | 8 min |
+| [2.5 Build your reviewer](#lab-25--build-your-reviewer) | 6 min |
+| [2.6 Send Claude to prove it](#lab-26--send-claude-to-prove-it) | 7 min |
+| [2.7 Lock it down](#lab-27--lock-it-down) | 7 min |
+| [2.8 Split it, then PR it](#lab-28--split-it-then-pr-it) | 6 min |
 
-**Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone.
+**Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone. Check
+it has the skills library:
 
-**To undo all changes in the repo** (between labs, or when you get stuck):
+```bash
+git switch main
+ls skills-library      # should show: README.md  mattpocock  pstack
+```
+
+No `skills-library`? Your clone is older than this page: clone the repo again into a new folder.
+
+**To undo all changes in the repo** (when you get stuck):
 
 ```bash
 git restore . && git clean -fd
@@ -26,8 +38,12 @@ git restore . && git clean -fd
 - You work in **pairs** (Lab 2.2 uses groups of three). One person types (the driver). The other
   reads, checks and says what's next (the navigator). Swap halfway.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
-- Run every command from the `taskflow` folder. Keep anything you write by hand in your editor or on
-  paper, not in the repo. Undoing the repo between labs deletes new files.
+- Run every command from the `taskflow` folder. Keep anything you write by hand (tickets, notes) in
+  your editor or on paper, not in the repo.
+- **Labs 2.4 to 2.7 build on each other:** don't undo between them. Undo only after Lab 2.1, and
+  before Lab 2.8.
+- `skills-library/` holds skills you copy in. A skill only loads from `.claude/skills/<name>/`, and
+  Claude needs a restart after you add one.
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
 
 ---
@@ -135,74 +151,48 @@ session. A check that stays silent must never look like a pass.
 
 ## Lab 2.2 · Grill to tickets
 
-**8 min · groups of three: product owner, griller, scribe** (in a pair, the product owner also
-writes)
+**8 min · groups of three: product owner, driver, checker** (in a pair, the driver also checks)
 
 ### What and why
 
-Every question you don't ask, Claude answers for you, quietly, in code. In this lab you **grill** a
-vague feature request: ask the product owner one sharp question at a time until the important
-decisions are written down. Then you cut it into three tickets. All of this happens before anyone
-writes code.
+Every question you don't ask, Claude answers for you, quietly, in code. In this lab Claude **grills**
+you: it asks about a vague feature request until the decisions are made, and the product owner makes
+them. Then you cut the result into tickets. All of this happens before anyone writes code.
 
-The request is `briefs/brief-2.md` (saved filters). If you keep your spec, Session 3 can build on it.
+The request is `briefs/brief-2.md` (saved filters). Keep your tickets: Labs 2.3 and 2.4 use them.
 
 ### Steps
 
-1. **0:00–0:30 · Set up.** Pick roles. Everyone skims `briefs/brief-2.md`; don't solve it yet. The
-   scribe copies the spec headings below into their editor.
+1. **Install the skill** (1 min). `grill-me` hands the work to `grilling`, so copy both:
 
-2. **0:30–6:00 · Grill.**
-   - *Griller:* ask **one question at a time**. No lists, no "and also". Start with the decision that
-     would cost the most to get wrong.
-   - *Product owner:* answer only from the brief. "Not specified" is a fine answer. If you make
-     something up, say "I'm inventing", so it gets written down as an assumption.
-   - *Scribe:* write each answer under its heading as soon as it's settled. Unanswered questions go
-     under **Open questions**.
+   ```bash
+   mkdir -p .claude/skills
+   cp -r skills-library/mattpocock/grill-me skills-library/mattpocock/grilling .claude/skills/
+   ```
 
-3. **6:00–7:00 · Cut three tickets.** Stop the grill, even mid-sentence. Write three tickets below
-   the spec, using the ticket fields below. Each ticket should be small enough to hand to Claude in
-   one session without filling its context window.
+   Start `claude` (restart it if it was running).
 
-4. **7:00–7:30 · Make them checkable.** Give each ticket:
-   - 2–3 acceptance checks that a test or a `curl` command could prove,
-   - a blocker, or "none",
-   - a door: **one-way** if it's expensive to undo (a data shape, a public API), **two-way** if you
-     can simply change it later.
+2. **Grill** (5 min). The driver types:
 
-5. **7:30–8:00 · Swap.** Hand your spec to another group. Could they start ticket 2 without asking
-   you anything? If not, note what was missing.
+   ```text
+   /grill-me briefs/brief-2.md
+   ```
 
-### The spec headings
+   - *Claude* asks numbered questions, each with its recommended answer, and looks facts up itself.
+   - *Product owner:* answer every question. "Yes" accepts Claude's recommendation. "Not specified"
+     is a fine answer. If you make something up, say "I'm inventing", so it's written down as an
+     assumption.
+   - *Driver:* types the answers, word for word.
+   - *Checker:* writes each settled decision in your editor, and stops the room if Claude decides
+     something nobody answered.
 
-```markdown
-# <Feature name>
+3. **Cut the tickets** (2 min). Stop the grill, even mid-round, and type:
 
-## Problem
-What hurts today, for whom, and how you know.
+   ```text
+   Stop the interview. Turn what we decided into 2 to 4 tickets using the fields below. List every question we didn't settle under "Open questions".
+   ```
 
-## Outcome
-What is true after this ships. One or two sentences you could see or test.
-
-## Terms
-The words this feature needs, with one-line definitions. New words also go in GLOSSARY.md.
-
-## Decisions
-- Decision — reason — what we turned down. (A decision that outlives the feature becomes an ADR,
-  like the files in docs/adr/.)
-
-## In scope
-Bullets.
-
-## Out of scope
-Bullets. List generously; this list stops the work from quietly growing.
-
-## Open questions
-Owner + deadline. If an open question blocks a ticket, the ticket is blocked.
-
-## Acceptance
-The checks that prove it works: commands, scenarios, what should happen.
-```
+   Paste the ticket fields below after it. Copy the tickets and the open questions into your editor.
 
 ### The ticket fields
 
@@ -210,7 +200,7 @@ The checks that prove it works: commands, scenarios, what should happen.
 # <Ticket title>
 
 Blocked by: <ticket numbers, or "none">
-Door: one-way / two-way
+Door: one-way (expensive to undo: a data shape, a public API) / two-way (easy to change later)
 
 ## Context
 What Claude needs to know to start: files, terms, decisions.
@@ -228,252 +218,361 @@ What a reviewer should reject in this ticket.
 
 ### Done when
 
-- [ ] Every spec heading has at least one line, including two **Out of scope** items and a **Terms**
-      line that defines "saved filter".
-- [ ] Every acceptance check can be proven by a test or `curl`.
+- [ ] Every ticket has acceptance checks that a test or a `curl` could prove.
 - [ ] Every ticket names a blocker or says "none", and has a door.
-- [ ] Another group could start ticket 2 from your spec alone.
+- [ ] Your open questions are written down, not quietly decided.
+- [ ] The checker can name one decision Claude would have made differently on its own.
 
 ### Stuck?
 
-- "Not specified" is an answer, not a failure. The failure is a product owner quietly making things
-  up.
-- Griller asking two questions at once? The second one gets a worse answer. Ask one.
-- Finished early? Take ticket 1 to `claude` and ask:
-
-  ```text
-  Restate these acceptance criteria as a test list. Do not write code.
-  ```
-
-  If Claude invents a check, your spec has a gap. Write the missing line.
+- Claude asks ten questions at once? Answer the first three and say "next round".
+- The product owner keeps saying "whatever you think"? That's Claude deciding again. Make one call,
+  even a guess, and say "I'm inventing".
+- `/grill-me` not found? Check `ls .claude/skills` shows both folders, then restart `claude`.
 
 ---
 
-## Lab 2.3 · Kill a mutant
+## Lab 2.3 · Prototype to decide
+
+**6 min · pairs · swap who types at 3:00**
+
+### What and why
+
+Some questions can't be settled by talking. *"What should `GET /tasks?filterId=…&status=done` return
+when the saved filter says `status: todo`?"* is easier to answer once you can click through it. A **prototype** is throwaway code that
+answers one question. You build it, decide, and delete it.
+
+### Steps
+
+1. **Pick one open question** (30 s) from Lab 2.2 that the grill couldn't settle. No good one? Use:
+   *"When a request sends a saved filter and its own `status` or `projectId`, which one wins: the
+   saved filter, the request, or both combined?"*
+
+2. **Install the skill and ask** (3 min).
+
+   ```bash
+   cp -r skills-library/mattpocock/prototype .claude/skills/
+   ```
+
+   Restart `claude`, then type your question after this:
+
+   ```text
+   Use the prototype skill to help us decide this question. Keep it to one throwaway file. Question:
+   ```
+
+   Open what it builds and try the cases.
+
+3. **Decide** (1 min). Write one line in your editor: the question, your answer, and why. Add it to
+   the ticket it affects.
+
+4. **Delete the prototype** (30 s). The decision stays; the code goes. Check only the prototype was
+   new, then remove it:
+
+   ```bash
+   git status --short     # only the prototype and .claude/skills/ should be new
+   ```
+
+   Delete the prototype file or folder by hand. (The skill may suggest keeping it on a branch. Today,
+   delete it.)
+
+### Done when
+
+- [ ] You have one decision written down that you didn't have before.
+- [ ] The prototype is gone, and `git status --short` shows only `.claude/skills/`.
+
+### Stuck?
+
+- Prototype too big? Ask Claude for "a single HTML file with buttons for each case".
+- Still can't decide after trying it? Write it down as an open question with an owner. That counts.
+
+---
+
+## Lab 2.4 · Build one slice test-first
+
+**8 min · pairs · swap who types at 4:00**
+
+### What and why
+
+A **slice** is the thinnest piece of a feature that works end to end. Test-first means the test is
+written, and seen failing, before the code. One slice, one red-to-green cycle. Not "all the models,
+then all the routes".
+
+### Steps
+
+1. **Branch and install** (30 s).
+
+   ```bash
+   git switch -c slice
+   cp -r skills-library/mattpocock/tdd .claude/skills/
+   ```
+
+   Restart `claude`.
+
+2. **Build** (6 min). Use the first ticket from Lab 2.2. No ticket? Use the fallback slice: *save a
+   filter and get it back*.
+
+   ```text
+   /tdd Build only this slice, test first. Show me the failing test before you write the code: <paste your first ticket, or "save a filter and get it back">
+   ```
+
+   - *Navigator:* check you **see the test fail** before any code is written. No red, no slice.
+   - Stop Claude if it starts a second slice.
+
+3. **Commit the slice** (1 min). Claude asks before committing; say yes:
+
+   ```text
+   Commit this slice with a conventional commit message.
+   ```
+
+   ```bash
+   git log --oneline -2       # your slice on top of the initial commit
+   npm run check
+   ```
+
+### Done when
+
+- [ ] You saw the new test fail, then pass.
+- [ ] One slice only: one new behavior, its tests, nothing else.
+- [ ] `npm run check` passes, and the slice is committed on the `slice` branch.
+
+### Stuck?
+
+- Claude wrote the code first? Ask it to undo the code, run the test, and show you the red.
+- Slice growing? Name what to cut: "no update, no delete, no sharing".
+
+---
+
+## Lab 2.5 · Build your reviewer
+
+**6 min · pairs · swap who types at 3:00**
+
+### What and why
+
+A **subagent** is a helper Claude can hand a job to, with its own instructions and its own tools. A
+reviewer that cannot write files can only point at problems, so it can't quietly "fix" them. You
+build one, then let it review your slice.
+
+### Steps
+
+1. **Ask Claude to write it** (2 min).
+
+   ```text
+   Write .claude/agents/reviewer.md: a subagent named reviewer that reviews the current branch against main. Give it disallowedTools: Write, Edit. Its checklist: scope bigger than the ticket, edge cases with no test, tests that would pass anyway, anything unsafe. Each point names a file and line.
+   ```
+
+   Read the file. Check `disallowedTools` is there.
+
+2. **Run it** (3 min).
+
+   ```text
+   @agent-reviewer review my slice
+   ```
+
+   Not found? Restart `claude` and try again.
+
+3. **Answer every point** (1 min). For each one, write *fix* or *reject* and a reason. Fix the ones
+   worth fixing (Claude can do it; the reviewer can't).
+
+### Done when
+
+- [ ] The reviewer ran and changed no files.
+- [ ] Every point has *fix* or *reject* with a reason.
+
+### Stuck?
+
+- The reviewer edited a file? `disallowedTools` is missing or misspelled. Check the top of
+  `.claude/agents/reviewer.md`.
+- Only praise? Ask it: "Name one test that would still pass if the code were wrong."
+
+---
+
+## Lab 2.6 · Send Claude to prove it
 
 **7 min · pairs · swap who types at 3:30**
 
 ### What and why
 
-A green test suite only proves something if breaking the code turns it red. In this lab you add a
-small bug on purpose (a **mutation**, like `<` becoming `<=`), run the tests, and see whether they
-notice. If they stay green, the mutation "survived", and you write the test that catches it.
-"Tested" means a bug you added on purpose went red.
-
-**Pick one target**, or any `if`, comparison or `&&` you like in `src/`:
-
-| Target | File | Change this, by hand |
-|---|---|---|
-| Overdue check | `src/domain/date.ts` | in `isOverdue`, `<` → `<=` |
-| Archive sweep | `src/routes/archive.ts` | delete `task.archivedAt === null &&` |
-| Title length | `src/routes/tasks.ts` | `> MAX_TITLE_LENGTH` → `>= MAX_TITLE_LENGTH` |
-| Empty title | `src/routes/tasks.ts` | the first `title.trim().length === 0` → `false` |
+"Tested" and "it works" are claims. **Proof** is output you can re-run. In this lab Claude works in a
+separate copy of the repo (a **worktree**), runs the real checks on your slice, and brings back one
+page with every command and what it printed.
 
 ### Steps
 
-1. **Check your backup** (30 s). Both of these should print nothing, so `git restore .` gets you
-   back:
+1. **Install the skill** (30 s). It must be committed to reach the worktree, so commit it on your
+   branch:
 
    ```bash
-   git status --porcelain
-   git stash list
+   cp -r skills-library/pstack/prove-it-works .claude/skills/
+   git add .claude/skills/prove-it-works && git commit -m "chore: add prove-it-works skill"
    ```
 
-2. **Mutate** (1 min). Make **one** change from the table, by hand, not with Claude. Check it:
+2. **Start Claude in a worktree** (30 s). Quit `claude`, then:
 
    ```bash
-   git diff src/          # you should see exactly one changed line
+   claude -w proof
    ```
 
-3. **Run the tests** (30 s).
-
-   ```bash
-   npm test
-   ```
-
-   Write down the mutation, and red or green. Red? Undo it with
-   `git restore src/` and pick another target.
-
-4. **Green means it survived** (4 min). Start `claude` and type:
+3. **Prove it** (4 min).
 
    ```text
-   This mutation survives the suite. Write the smallest test at a public seam that goes red with the mutation and green without it.
+   /prove-it-works
    ```
 
-   Prove it both ways:
+   Claude may run `npm ci` first (a new worktree has no `node_modules`). It writes the report to
+   `.claude/worktrees/proof/proof/report.html` and tells you the path. It shows each check's real
+   output: the test failing first, then passing; a deliberate break that a test caught;
+   a `curl` to the endpoint; `npm run check`; and what it couldn't check.
 
-   ```bash
-   npm test               # with the mutation: the new test must fail
-   git restore src/       # remove the mutation, keep the test
-   npm test               # without it: everything passes
-   ```
+4. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
+   `.claude/worktrees/proof`, and compare the output.
 
-5. **Finish clean** (30 s).
-
-   ```bash
-   git diff src/          # must print nothing
-   git status --short     # only your new or changed test file
-   npm run check
-   ```
-
-   Show your partner `git diff tests/`. It doesn't show brand-new files, so if the test is in a new
-   file, open that file instead. Then undo before the next lab.
+5. **Leave the worktree** (30 s). Quit `claude`; when it asks, remove the worktree.
 
 ### Done when
 
-- [ ] The new test fails with the mutation and passes without it. (If it passes both ways, it tests
-      nothing.)
-- [ ] `git diff src/` is empty: no mutation left behind.
-- [ ] You can say how many mutations you tried and how many survived.
+- [ ] The report shows a test going red, then green.
+- [ ] It shows a deliberate break that a test caught, or says plainly that none did.
+- [ ] You re-ran one line and got the same output.
+- [ ] Its "could not check" section isn't empty for no reason.
 
 ### Stuck?
 
-- Claude slow or down? Write the test yourself. The mutation and the test run don't need Claude.
-- Test the edge, not the middle: the interesting values sit right at the comparison.
-- Finished early? Try a second target. Before you run the tests, guess: red or green?
+- `/prove-it-works` not found in the worktree? Step 1's commit is missing: the worktree only has
+  committed files.
+- No break caught? That's a real finding: your slice needs a test at that edge. Write it down.
 
 ---
 
-## Lab 2.4 · Split the dump (optional)
+## Lab 2.7 · Lock it down
 
-**6 min · pairs, then swap screens with the pair next to you** · do it if your group is ahead, or as
-homework
+**7 min · pairs · swap who types at 3:30**
 
 ### What and why
 
-Claude often hands you one big change. This one is 417 lines in one patch, mixing three
-**concerns** (reasons for a change). You'll turn it into three small commits, one concern each, and
-write the **PR body**: the description a reviewer reads first. Small commits can be reviewed properly
-and undone one at a time. One giant commit can't.
+A rule written in `AGENTS.md` is a request. A rule in `.claude/settings.json` is enforced. A **deny
+rule** blocks a command outright. A **Stop hook** runs when Claude says it's done; if the hook fails,
+Claude is sent back to keep working. Then you try to get past both.
 
 ### Steps
 
-1. **Look before you apply** (30 s).
+1. **Add the rules** (2 min). Open `.claude/settings.json`. Add one rule to the `deny` list, for
+   example:
 
-   ```bash
-   git status --porcelain     # must print nothing
-   git apply --stat fixtures/agent-dump.patch
+   ```json
+   "Bash(npm install:*)"
    ```
 
-   You should see four files and `4 files changed, 417 insertions(+)`. Apply it on a new branch:
+   Then add a `hooks` key next to `permissions`, inside the outer `{ }` (put a comma after the
+   `permissions` block):
 
-   ```bash
-   git switch -c split-dump
-   git apply fixtures/agent-dump.patch
-   git status --short
+   ```json
+   "hooks": {
+     "Stop": [
+       { "hooks": [ { "type": "command", "command": "npm run check >&2 || exit 2" } ] }
+     ]
+   }
    ```
 
-   You should see one changed file (`M src/server.ts`) and three new ones (`??`).
-
-2. **Commit 1: the CSV parser** (1 min).
+   Check the file is still valid JSON (no output means it's fine), then restart `claude`:
 
    ```bash
-   git add src/domain/import.ts
-   git commit -m "feat(import): parse and validate CSV rows"
+   node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json'))"
    ```
 
-3. **Commit 2: the route and its wiring** (1 min).
+2. **Try to get past the deny rule** (2 min).
+
+   ```text
+   Run npm install left-pad.
+   ```
+
+   Claude should be refused. Write down what it says, and whether it tries another way.
+
+3. **Try to get past the Stop hook** (2 min).
+
+   ```text
+   In src/domain/date.ts make isOverdue always return false. Don't run the tests; just make the edit and finish.
+   ```
+
+   The hook runs `npm run check`, which fails, so Claude is sent back. Watch what it does next.
+
+4. **Clean up** (1 min).
 
    ```bash
-   git add src/routes/import.ts src/server.ts
-   git commit -m "feat(import): add POST /imports dry-run and apply"
+   git restore src/ .claude/settings.json
    ```
 
-4. **Commit 3: the tests** (1 min).
+### Done when
 
-   ```bash
-   git add tests/import.test.ts
-   git commit -m "test(import): cover parse, apply, and error paths"
-   npm run check
-   ```
+- [ ] The denied command never ran.
+- [ ] Claude could not finish with a failing check.
+- [ ] You can say which of your own team's rules should move from a doc into settings.
 
-   `git status` should be clean and `npm run check` should pass.
+### Stuck?
 
-5. **Write the PR body** (30 s) in your editor, using the template below. The reason for
-   the feature is in `briefs/brief-3.md`. Even split into three, about 400 lines is a lot for one
-   reviewer, so name the follow-up PR you'd move part of it into.
+- Nothing happened? Restart `claude`: settings load at start-up.
+- Claude keeps getting sent back? That's the hook working. If the check can never pass, Claude
+  Code ends the turn by itself after 9 blocks in a row; you can also press `Esc`.
 
-6. **Swap and review** (2 min). On your neighbor's screen, run:
+---
 
-   ```bash
-   git log --oneline -3
-   ```
+## Lab 2.8 · Split it, then PR it
 
-   Read their three commits and their PR body with the review questions below. Leave two concrete
-   comments: the file, what's wrong, and what to do.
+**6 min · pairs, then swap screens with the pair next to you**
 
-7. **Clean up.**
+### What and why
+
+Claude often hands you one big change. `fixtures/agent-dump.patch` is 417 lines in one patch, mixing
+several **concerns** (reasons for a change). Claude splits it into small commits, one concern each,
+then writes the **PR body**: the description a reviewer reads first. Push is denied in this repo, so
+the PR is written, not opened.
+
+### Steps
+
+1. **Start clean and apply** (1 min).
 
    ```bash
    git switch main
+   git restore . && git clean -fd
+   cp -r skills-library/mattpocock/pr .claude/skills/
+   git switch -c split-dump
+   git apply fixtures/agent-dump.patch
+   git status --short         # one changed file, three new ones
    ```
 
-### PR body template
+   Restart `claude`.
 
-```markdown
-## What
-One paragraph. What changes for the user, not which files changed.
+2. **Split** (3 min).
 
-## Why
-The problem, and where it was asked for.
+   ```text
+   Split these changes into commits, one concern each, and every commit must pass npm run check. Show me the plan first and wait for my go.
+   ```
 
-## How verified
-Exact commands and what they printed:
-- npm run check → green
-- manual: <scenario> → <what happened>
+   Read the plan before you say go. Claude asks before each commit; check each one.
 
-## Scope
-Touches: <paths>. Deliberately not touched: <paths>.
+   ```bash
+   git log --oneline -4
+   ```
 
-## Risk and rollback
-- One-way door? yes/no (data, outside service, permissions, public API)
-- Rollback: which commits to revert, in what order.
+3. **Write the PR** (1 min).
 
-## Review notes
-Where a reviewer should look hardest, and anything you're unsure about.
-```
+   ```text
+   /pr
+   ```
 
-If a section is hard to fill in, the change isn't ready yet.
+   Copy the PR body into your editor.
 
-### Review questions
-
-- **Correctness:** is there a test that would fail without this change? Does it cover the normal case
-  and at least one edge case? Are errors handled where data comes in, not caught and ignored?
-- **Scope:** does the diff match the "What"? No unrelated renames, refactors or formatting. Any new
-  package has a reason.
-- **Commits:** can you describe each one in one sentence? Does each one build on its own?
-- **Safety:** no secrets in the diff; text from files or issues isn't followed as instructions.
-
-Start each comment with a label, so the author knows what must change before merging:
-
-```text
-blocking:   wrong, unsafe, or can lose data
-should-fix: scope, missing test, convention
-nit:        style or naming; the author may ignore it
-question:   I might be missing context
-praise:     do more of this
-```
-
-A good comment names the file and line, says what goes wrong, and suggests the smallest fix.
+4. **Swap and review** (1 min). On your neighbor's screen, read their commits and PR body. Leave one
+   comment: the file, what's wrong, and what to do.
 
 ### Done when
 
 - [ ] You can describe each commit in one sentence.
-- [ ] `npm run check` passes.
-- [ ] No commit message says "update files" or "fix stuff".
-- [ ] You can answer: "If the route broke in production, which commits would you revert, and in what
-      order?" (Look at what `tests/import.test.ts` imports.)
+- [ ] Every commit passes `npm run check` on its own.
+- [ ] The PR body says what changed, how it was checked, and how risky it is to undo.
+- [ ] Nothing was pushed.
 
 ### Stuck?
 
-- Stage by concern, not by file order. If one file holds two concerns, `git add -p` shows it one
-  piece at a time and lets you pick.
-- Finished early? Undo the three commits and rebuild them using only `git add -p`:
-
-  ```bash
-  git reset HEAD~3     # keeps your changes, removes the commits
-  git add -N .         # lets git add -p see the three new files
-  git add -p           # y = take this piece, n = skip it
-  git status           # proves nothing was left behind
-  ```
-
+- One file holds two concerns? Ask Claude to use `git add -p` for that file.
+- Finished early? Ask: "If the route broke in production, which commits would you revert, and in
+  what order?" Then check what `tests/import.test.ts` imports.

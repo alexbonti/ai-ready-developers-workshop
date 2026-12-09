@@ -9,7 +9,7 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session, 50-minutes-each workshop that teaches software developers to
+A facilitator kit for a three-session workshop (Modules 1 and 3: 50 minutes; Module 2: about 100) that teaches software developers to
 work with AI coding agents. Each module has one runbook (facilitator) and one workbook (attendees),
 and every lab runs in one runnable starter repo (`taskflow`). The slide decks are Claude Slides
 artifacts and are not stored here. There is no build step at the kit root: the artifacts are
@@ -74,18 +74,20 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 
 ## Hard contracts
 
-1. **Session shape:** exactly 3 concepts per session, 50:00 total, ≥18 minutes hands-on, a named cut
-   list. Timing tables must sum to 50 and never extend past 0:50.
+1. **Session shape:** Modules 1 and 3: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; timing
+   tables sum to 50. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 55 minutes
+   hands-on; its table sums to 100. Every session has a named cut list.
 2. **Session scopes are fixed (flow of 2026-12-08):** Session 1 = a prompt is a spec, skills over
-   prompts, context is a budget (incl. `AGENTS.md`/memory). Session 2 = measure never read, grill and
-   pin the language, prove it (incl. guardrails and commit splitting). Session 3 = work bigger than
+   prompts, context is a budget (incl. `AGENTS.md`/memory). Session 2 = the whole loop on one feature:
+   measure, grill to tickets, prototype, test-first slice, read-only reviewer, proof report,
+   guardrails (deny lists and a Stop hook), commit splitting and the PR. Session 3 = work bigger than
    one session, parallel and unattended, memory that compounds. No concept is taught in two sessions;
    later sessions may only point back.
 3. **`workshop/internal/` and `workshop/runbooks/` never ship.** Workbooks never reference either
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 34 tracked files.
+   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 58 tracked files.
 5. **Fixtures apply cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417);
    `review-me.patch` fails rules 2 and 3 while tests stay green. Never leave either applied.
 6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
@@ -97,11 +99,12 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 9. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
 10. **Attendee-visible files never spoil the labs:** no "seeded", "workshop", "exercise" or
     "facilitator" wording and no answers inside `starter-repo/` or `workbooks/` — both ship in the
-    public repo.
+    public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
+    use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
 11. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 28 slides, Module 2: 19, Module 3: 15), facilitator-only (answers and poll
+    artifacts (Module 1: 28 slides, Module 2: 28, Module 3: 15), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
-    minutes — never added to the 50:00.
+    minutes — never added to the session's total.
 
 ## Conventions
 
@@ -124,7 +127,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
-  `git -C workshop/starter-repo log --oneline` shows `c17dd9b chore: initial commit` and the tree is
+  `git -C workshop/starter-repo log --oneline` shows `cf36d12 chore: initial commit` and the tree is
   clean.
 - Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
   tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract.
@@ -152,13 +155,27 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   The measured numbers are in the Module 1 runbook, under Lab 1.1 answers.
 - **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite
   claim, the missing `npm run lint`, and sometimes the `isOverdue` date logic. Run sheets say to park
-  them; never confirm the date logic before Session 2's kill-a-mutant lab.
+  them; never confirm the date logic; Module 2's proof-page demo (`<` → `<=`) sits right next to it.
+- **Module 2's skills depend on each other.** `grill-me` only calls `grilling`, and `grill-with-docs`
+  calls `grilling` and `domain-modeling`; copying one without the others fails. Verified on 2.1.339.
+- **`claude -w <name>` starts from the committed `HEAD`,** in `.claude/worktrees/<name>`, with no
+  `node_modules`. Uncommitted skills and code are not in it (Lab 2.6 commits first).
+- **Headless test runs ignore the repo's `allow` list** in a folder that was never trusted
+  interactively ("Ignoring N permissions.allow entries"). `deny`, `ask` and hooks still apply. Pass
+  `--allowedTools` when re-measuring labs with `claude -p`; never edit `~/.claude.json` to fake trust.
+- **A Stop hook that can never pass** is overridden by Claude Code after 9 blocks in a row (2.1.339).
 - **Live output drifts with the model.** Every live demo has a committed fallback (patch, diff stat,
   fixture output); use it instead of re-running for a clean take.
 - **`node_modules/` is installed locally but gitignored.** Keep it for offline cohorts; never commit.
 - **Do not add dependencies** to `starter-repo`: offline setup and the 3-minute install budget depend
   on the current four devDependencies.
 ## Recent milestones
+
+- 2026-12-09 — Module 2 rebuilt to match its 28-slide deck: 8 labs, about 100 minutes (probe, grill
+  to tickets, prototype, test-first slice, reviewer subagent, proof report, lock it down, split and
+  PR). Kill-a-mutant removed. The starter repo gained `skills-library/` (Matt Pocock's skills and
+  pstack, MIT; `prove-it-works` is ours, adapted from pstack), deny/ask/allow lists in
+  `.claude/settings.json`, and `proof/` in `.gitignore`.
 
 - 2026-12-08 — kit restructured to one runbook + one workbook per module (`runbooks/`,
   `workbooks/`); `sessions/`, `exercises/`, `handouts/` and the HTML decks in `slides/` removed. The

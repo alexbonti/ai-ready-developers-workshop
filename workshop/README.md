@@ -21,11 +21,12 @@ hooks.
 ## Design rules
 
 1. **Three concepts, not thirty.** Anything else goes to the parking lot or the reading list.
-2. **50:00 hard stop.** Every concept is 5 minutes of teach/demo, 6–8 minutes of practice, 3 minutes
-   of debrief. Each session has a named cut list for when it slips.
+2. **A hard stop.** Modules 1 and 3 run 50:00: every concept is 5 minutes of teach/demo, 6–8
+   minutes of practice, 3 minutes of debrief. Module 2 runs about 100 minutes: eight short labs, each
+   with 2–3 minutes of teach and 2 of debrief. Each session has a named cut list for when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
-4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Session 1, measure,
-   spec and mutation-test it in Session 2, and map and parallelize a feature on it in Session 3.
+4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Session 1, take
+   one feature round the whole loop on it in Session 2, and map and parallelize a feature on it in Session 3.
 5. **Artifact per session.** People leave with something committed or written, not with notes.
 
 The three rules on the wall, repeated every session: **you own the review; small diffs; verify,
@@ -36,13 +37,13 @@ don't trust.**
 | Module | Theme | Concepts | Hands-on labs (in `workbooks/module-N.md`) |
 |---|---|---|---|
 | 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md |
-| 2 | The loop and measurement | 1. Measure, never read · 2. Grill the plan, pin the language · 3. Prove it | 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Kill a mutant · 2.4 Split the dump (optional) |
+| 2 | Measure, decide, build, prove | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split it, then PR it |
 | 3 | The Multipliers (optional, compounding) | 1. Work bigger than one session · 2. Parallel and unattended · 3. Memory that compounds | 3.1 Map a feature · 3.2 Parallel tickets · 3.3 Skill and hook |
 
 Each module has two files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script with
 every lab's answers, and the **workbook** (`workbooks/module-N.md`) is the attendee's page of
 hands-on labs, with the templates they fill in. The decks are Claude Slides artifacts (Module 1: 28
-slides, Module 2: 19, Module 3: 15); they are not stored in this repo.
+slides, Module 2: 28, Module 3: 15); they are not stored in this repo.
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
@@ -64,21 +65,26 @@ keep the model in its sharp zone while you work.
 **Labs:** 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md.
 **Artifact:** a rewritten prompt, one skill that loads on its own, and a ≤80-line `AGENTS.md`.
 
-## Module 2 — The loop and measurement (50 min)
+## Module 2 — Measure, decide, build, prove (about 100 min)
 
-**Outcome:** you can run every piece of work through the same seven steps — measure, grill, pin the
-language, prototype, build test-first, prove it, commit with approval — and you never take state from
-prose.
+**Outcome:** you can take one feature all the way round the loop with Claude, keep every decision
+yourself, and show proof instead of claims.
 
-- **C1 · Measure, never read** — a `SessionStart` probe that reports what is true now and what it
-  could not check; the `git log @{u}..HEAD` trap.
-- **C2 · Grill the plan, pin the language** — one question at a time, glossary and ADRs, a spec and
-  tickets that fit one session.
-- **C3 · Prove it** — seams before tests, a feedback loop before debugging, mutation testing,
-  guardrails in settings and hooks, commits that are safe to undo.
+- **Measure, never read** — a `SessionStart` probe that reports what is true now and what it could
+  not check; the `git log @{u}..HEAD` trap.
+- **Decide before building** — `/grill-me` turns a vague brief into tickets; a throwaway prototype
+  settles what talk can't.
+- **Build and prove** — one slice test-first (`/tdd`), a read-only reviewer subagent, and
+  `/prove-it-works` in a worktree: a page of real output anyone can re-run.
+- **Lock it down and ship** — deny/ask/allow lists and a Stop hook; a big change split into commits,
+  and the PR body written with `/pr`.
 
-**Labs:** 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Kill a mutant · 2.4 Split the dump (optional).
-**Artifact:** a probe, a spec with three tickets, and a test that kills a surviving mutant.
+**Labs:** 2.1 Write a probe · 2.2 Grill to tickets · 2.3 Prototype to decide · 2.4 Build one slice
+test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split it,
+then PR it.
+**Artifact:** a probe, tickets, a committed slice with a reviewer and a proof report, a Stop hook, and
+a split change with its PR body.
+**Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).
 
 ## Module 3 — The Multipliers (50 min)
 

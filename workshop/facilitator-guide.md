@@ -46,7 +46,7 @@ the tree clean. Do this before you rebuild the attendee repo.
   the terminal.
 - Decks: open the module's Claude Slides deck on the presenting laptop; keep a PDF export of it on
   the same machine as the fallback if the browser misbehaves.
-- Visible countdown timer (phone, projector, or a browser tab). Start it at 50:00 and never pause it.
+- Visible countdown timer (phone, projector, or a browser tab). Start it at the session's length (50:00, or 100:00 for Module 2) and never pause it.
 - Power strips: agent sessions drain laptops faster than people expect.
 - Wifi plus a phone hotspot as backup; a local-only fallback path is in §6.
 - Printed workbooks and sticky notes for parking-lot questions.
@@ -64,7 +64,7 @@ With 10–12 people the lead can do all three. With 25, add a second helper.
 
 ## 4. Timing discipline
 
-The sessions are designed at 50:00 with no slack. Protect them by moving work, not by rushing:
+Modules 1 and 3 are designed at 50:00 and Module 2 at about 100:00, with no slack. Protect them by moving work, not by rushing:
 
 - Concepts are 14–15 minutes: 5 teach/demo, 6–8 exercise, 3 debrief. The debrief is where the
   concept lands — cut exercise scope before you cut the debrief.
@@ -72,7 +72,8 @@ The sessions are designed at 50:00 with no slack. Protect them by moving work, n
 - If you are **5 minutes behind**, skip the live demo and show the committed fixture output instead
   (every demo has one).
 - If you are **8 minutes behind**, move the last concept's exercise to homework and say so explicitly.
-- Never start a new concept after 0:36 in Session 1, 0:33 in Session 2, 0:33 in Session 3.
+- Never start a new concept after 0:36 in Session 1 or 0:33 in Session 3. In Session 2, never start
+  Lab 2.8 after 1:30; set it as homework instead.
 
 Each runbook has its own **cut list**. Use it; do not improvise a shorter version of the same
 concept.
@@ -115,7 +116,7 @@ can do it with help, 5 = I can teach it.
 3. Keep a session inside its context budget (fresh sessions, handoffs, subagents)
 4. Check repo state with commands instead of notes
 5. Turn an ambiguous request into a spec and tickets
-6. Show that a test catches a deliberate bug (mutation)
+6. Prove a change works with output anyone can re-run (test red then green, a deliberate break)
 7. Keep rules that matter in settings and hooks, and commits safe to undo
 8. Plan work bigger than one session as a map of tickets
 9. Run more than one agent, or an overnight run, without losing control
@@ -130,7 +131,7 @@ can do it with help, 5 = I can teach it.
 **Two-week follow-up (5 questions).**
 1. Did you apply the session artifact to a real repo? (yes / partly / no)
 2. Which habit stuck? (prompt template / skills / context budget / probe / spec + tickets /
-   mutation testing / maps and handoffs / parallel worktrees / memory and vault)
+   proof reports / maps and handoffs / parallel worktrees / memory and vault)
 3. What broke?
 4. What would you cut or add?
 5. Would you recommend the workshop to a teammate? (1–5)
@@ -145,7 +146,7 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents
 - A one-page room agenda per session (the timing table from the runbook)
-- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 19, Module 3: 15), plus a PDF
+- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 28, Module 3: 15), plus a PDF
   export of each as the offline backup. Answers and poll reveals live in the speaker notes, so the
   decks are facilitator-only.
 

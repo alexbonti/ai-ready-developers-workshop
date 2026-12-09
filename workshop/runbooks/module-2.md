@@ -7,12 +7,12 @@ This is your script for the session. Attendees never see it.
 - **Deck:** the Module 2 Claude Slides deck (28 slides).
 - **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1 to 2.8.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
-- **Solutions branch:** the public repo's `solutions` branch has a finished Lab 2.4 slice, the Lab
-  2.5 `reviewer.md`, a sample Lab 2.6 `proof/report.html` and the Lab 2.7 rules, one commit each.
+- **Solutions branch:** the public repo's `solutions` branch has the Lab 2.2 glossary entries and ADR 0003,
+  a finished Lab 2.4 slice, the Lab 2.5 `reviewer.md`, a sample Lab 2.6 `proof/report.html` and the Lab 2.7 rules, one commit each.
   Use it as your demo fallback, and point stuck pairs at it only after a lab.
 
 **The story of the session:** one feature, saved filters, goes all the way round the loop. Measure
-the real state, grill the request into tickets, settle what talk can't with a prototype, build one
+the real state, grill the request into decisions and pin the words, settle what talk can't with a prototype, build one
 slice test-first, review it with a reviewer that can't write, prove it with output anyone can re-run,
 lock the rules into settings, and ship it as small commits with a PR. Claude does the typing; you
 keep the decisions.
@@ -21,7 +21,7 @@ keep the decisions.
 
 1. **Measure, never read:** run a probe at session start that reports the repo's real state and says
    what it could not check.
-2. **Decide before building:** let Claude grill them into tickets, and settle the questions talk
+2. **Decide before building:** let Claude grill them until every decision is made, pin the terms in a glossary and an ADR, and settle the questions talk
    can't with a throwaway prototype.
 3. **Build and prove:** build one slice test-first, review it with a read-only subagent, and prove
    it with a report of real output.
@@ -105,25 +105,47 @@ which is wrong. Takeaway: *silence must never look like green.*
 
 **Say:** "Most bad output is a decision nobody made, so the model made it for you. Today Claude
 grills you: it looks facts up itself and asks you only for decisions. The product owner decides; the
-checker stops the room if Claude decides alone. Then cut tickets small enough that each fits one
-session."
+checker stops the room if Claude decides alone. Then, in the same session, pin the words: what
+'saved filter' means goes in the glossary, the big decision goes in an ADR."
 
 **Show:** the grill slide. Open `GLOSSARY.md` and show the ambiguous "archive"; open one ADR.
 
 **Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Trios: product owner, driver, checker. Call
-"cut the tickets" at 6:00.
+"stop grilling, pin the words" at 4:30 and "commit" at 7:00.
 
 **Debrief (2 min):** "Which decision would Claude have made differently from you?" Takeaway: *decide
 before you build.*
 
 ### Lab 2.2 answers
 
-- **How `/grill-me` behaves (verified on 2.1.339).** `grill-me` is a one-line wrapper that calls
+- **Step 1, `/grill-me` (verified on 2.1.339).** `grill-me` is a one-line wrapper that calls
   `grilling`; without `grilling` copied too, it fails. Claude reads the brief and the code first,
-  states what the code already settles, proposes a design, then asks a numbered **round** of
-  questions, each with its recommended answer. The first round had 8 questions. That's the skill's
-  design (it asks every question it can ask now), not one at a time; tell trios to answer three and
-  say "next round".
+  states what the code already settles, proposes a design, then asks numbered **rounds** of
+  questions, each with its recommended answer. In two runs that accepted every recommendation, it
+  took **4 rounds and about 18 questions** (5-8 per round) before the frontier was empty. With real
+  reading that's more than 4 minutes, so call time and let the rest become open questions.
+- **Step 2, `/grill-with-docs` in the same session.** It calls `grilling` and `domain-modeling`
+  again, but with step 1 in the conversation it **did not re-ask any decision**: one round of about 6
+  questions, all about words (call it "saved filter", avoid *view*, *saved search*, *preset*, *smart
+  list*; define *Workspace*, *Open*, *Overdue*, *Week*), plus whether it may write docs and whether
+  the shared-filters decision deserves an ADR. It writes the files **at the end of the round**, after
+  the answers, and asks first: once in the conversation ("is it fine to edit `GLOSSARY.md` and
+  `docs/adr/`?"), then at each file edit's approval prompt.
+- **What it writes:** `GLOSSARY.md` gains **Saved filter** ("a named set of task criteria that
+  anyone in the workspace can run again; it stores the criteria, not the tasks") plus a few related
+  terms, in the file's existing `## Term` style. The new ADR is
+  **`docs/adr/0003-saved-filters-are-shared.md`** (the slug varies between runs; the number is always
+  0003): shared because the API has no users, options considered, consequences. It leaves out the
+  `Owners:` line the other ADRs have and asks who owns it; any answer is fine.
+- **The archive trap.** Claude handled it well: it defined **Open** as `todo` or `doing`, "an
+  archived task that is not done is still open", and told people to avoid *active*, because the
+  glossary already uses "active board" to mean not archived. Point this out in the debrief: the
+  existing glossary entry changed how a new term was defined.
+- **If step 2 re-asks step 1's questions,** the trio restarted `claude` and lost the conversation.
+  The workbook's fallback, "Use the domain-modeling skill to record what we decided in GLOSSARY.md
+  and an ADR", asks no questions at all and writes both files straight away (verified: ADR
+  `0003-saved-filters-are-shared-task-criteria.md`, two glossary terms). It's quicker but skips the
+  challenge on terms.
 - **What Claude settles from the code on its own:** filters need their own storage (a new map in
   `src/store/memory.ts`); there are no users, so "personal" filters can't be enforced; `GET /tasks`
   only filters by `projectId` and `status`; and **projects can't be deleted**, so the brief's
@@ -139,10 +161,12 @@ before you build.*
 | How is it applied? | A `filterId` query parameter on `GET /tasks` | Tests call the API |
 | Deleted project? | Out of scope until project deletion exists; reject unknown project ids on save | An open question, not a guess |
 
-- **A typical ticket split:** (1) save and get a filter; (2) apply it on `GET /tasks`, blocked by 1;
-  (3) list and delete, blocked by 1. The "blocked by" chain is the merge order.
+- **If a trio cuts tickets (finished early):** (1) save and get a filter; (2) apply it on
+  `GET /tasks`, blocked by 1; (3) list and delete, blocked by 1. Lab 2.4 builds ticket 1.
+- **The `solutions` branch** has the expected glossary entries and ADR 0003 as its first commit.
 - **Watch for:** a product owner saying "yes" to every recommendation without reading it (that's
-  Claude deciding); tickets that all say "done when it works"; no out-of-scope items.
+  Claude deciding); trios who restart `claude` between the two steps; docs left uncommitted (Lab 2.6's
+  worktree only sees commits).
 
 ## Prototype (0:29–0:39)
 

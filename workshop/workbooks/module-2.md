@@ -3,7 +3,7 @@
 Everything you need for Session 2 is on this page: eight labs, top to bottom.
 
 Today one feature goes all the way round the loop: check the real state of the repo, grill the
-request into tickets, settle what the grill couldn't, build one slice test-first, review it, prove
+request into decisions and pinned words, settle what the grill couldn't, build one slice test-first, review it, prove
 it, lock the rules in, and ship it as small commits with a PR.
 
 | Lab | Time |
@@ -40,8 +40,8 @@ git restore . && git clean -fd
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Run every command from the `taskflow` folder. Keep anything you write by hand (tickets, notes) in
   your editor or on paper, not in the repo.
-- **Labs 2.4 to 2.7 build on each other:** don't undo between them. Undo only after Lab 2.1, and
-  before Lab 2.8.
+- **Labs 2.2 to 2.7 build on each other,** on the `slice` branch: don't undo between them. Undo only
+  after Lab 2.1, and before Lab 2.8.
 - `skills-library/` holds skills you copy in. A skill only loads from `.claude/skills/<name>/`, and
   Claude needs a restart after you add one.
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
@@ -156,29 +156,34 @@ session. A check that stays silent must never look like a pass.
 ### What and why
 
 Every question you don't ask, Claude answers for you, quietly, in code. In this lab Claude **grills**
-you: it asks about a vague feature request until the decisions are made, and the product owner makes
-them. Then you cut the result into tickets. All of this happens before anyone writes code.
+you: it asks about a vague feature request until every decision is made, and the product owner makes
+them. Then, in the same session, it pins the words: what "saved filter" means, written in
+`GLOSSARY.md`, and the big decision written as an ADR in `docs/adr/`. All before anyone writes code.
 
-The request is `briefs/brief-2.md` (saved filters). Keep your tickets: Labs 2.3 and 2.4 use them.
+The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on what you decide here.
 
 ### Steps
 
-1. **Install the skill** (1 min). `grill-me` hands the work to `grilling`, so copy both:
+1. **Branch and install** (30 s). `grill-me` and `grill-with-docs` hand the work to `grilling` and
+   `domain-modeling`, so copy all four:
 
    ```bash
+   git switch -c slice
    mkdir -p .claude/skills
    cp -r skills-library/mattpocock/grill-me skills-library/mattpocock/grilling .claude/skills/
+   cp -r skills-library/mattpocock/grill-with-docs skills-library/mattpocock/domain-modeling .claude/skills/
    ```
 
    Start `claude` (restart it if it was running).
 
-2. **Grill** (5 min). The driver types:
+2. **Step 1: grill** (4 min). The driver types:
 
    ```text
    /grill-me briefs/brief-2.md
    ```
 
-   - *Claude* asks numbered questions, each with its recommended answer, and looks facts up itself.
+   - *Claude* asks numbered rounds of questions, each with its recommended answer, and looks facts
+     up itself.
    - *Product owner:* answer every question. "Yes" accepts Claude's recommendation. "Not specified"
      is a fine answer. If you make something up, say "I'm inventing", so it's written down as an
      assumption.
@@ -186,49 +191,42 @@ The request is `briefs/brief-2.md` (saved filters). Keep your tickets: Labs 2.3 
    - *Checker:* writes each settled decision in your editor, and stops the room if Claude decides
      something nobody answered.
 
-3. **Cut the tickets** (2 min). Stop the grill, even mid-round, and type:
+   It ends when nothing is left to decide and Claude asks if you share an understanding. Say yes.
+
+3. **Step 2: pin the words** (2 min). In the **same** `claude` session (don't restart), type:
 
    ```text
-   Stop the interview. Turn what we decided into 2 to 4 tickets using the fields below. List every question we didn't settle under "Open questions".
+   /grill-with-docs
    ```
 
-   Paste the ticket fields below after it. Copy the tickets and the open questions into your editor.
+   Claude asks one short round about terms (is a saved filter the same as a "view"?) and whether it
+   may write the docs. Answer, then approve the file edits. It adds terms to `GLOSSARY.md` and writes
+   a new ADR, `docs/adr/0003-….md`.
 
-### The ticket fields
+4. **Commit the docs** (1 min). Read both files first. Then:
 
-```markdown
-# <Ticket title>
-
-Blocked by: <ticket numbers, or "none">
-Door: one-way (expensive to undo: a data shape, a public API) / two-way (easy to change later)
-
-## Context
-What Claude needs to know to start: files, terms, decisions.
-
-## Change
-The smallest change that makes sense on its own. More than ~5 files? It's probably two tickets.
-
-## Acceptance
-- [ ] <scenario> → <expected result>
-- [ ] npm run check is green
-
-## Out of scope
-What a reviewer should reject in this ticket.
-```
+   ```bash
+   git add GLOSSARY.md docs/adr
+   git commit -m "docs: glossary and ADR for saved filters"
+   ```
 
 ### Done when
 
-- [ ] Every ticket has acceptance checks that a test or a `curl` could prove.
-- [ ] Every ticket names a blocker or says "none", and has a door.
-- [ ] Your open questions are written down, not quietly decided.
+- [ ] `GLOSSARY.md` has a **Saved filter** entry.
+- [ ] A new ADR in `docs/adr/` says saved filters are shared with the whole team, and that users are
+      out of scope.
+- [ ] Both are committed on the `slice` branch.
 - [ ] The checker can name one decision Claude would have made differently on its own.
 
 ### Stuck?
 
-- Claude asks ten questions at once? Answer the first three and say "next round".
-- The product owner keeps saying "whatever you think"? That's Claude deciding again. Make one call,
-  even a guess, and say "I'm inventing".
-- `/grill-me` not found? Check `ls .claude/skills` shows both folders, then restart `claude`.
+- Claude asks many questions at once? Answer the first three and say "next round".
+- Still grilling at 4:00? Say: "Stop. Anything not settled is an open question." Then go to step 3.
+- Step 2 asks the same questions again? You restarted `claude`. Instead, type: "Use the
+  domain-modeling skill to record what we decided in GLOSSARY.md and an ADR."
+- `/grill-me` not found? Check `ls .claude/skills` shows all four folders, then restart `claude`.
+- Finished early? Ask Claude to cut what you decided into 2 to 4 tickets, each with acceptance checks
+  a test or `curl` could prove. Keep them in your editor.
 
 ---
 
@@ -263,7 +261,7 @@ answers one question. You build it, decide, and delete it.
    Open what it builds and try the cases.
 
 3. **Decide** (1 min). Write one line in your editor: the question, your answer, and why. Add it to
-   the ticket it affects.
+   the decisions your checker wrote down in Lab 2.2.
 
 4. **Delete the prototype** (30 s). The decision stays; the code goes. Check only the prototype was
    new, then remove it:
@@ -299,20 +297,19 @@ then all the routes".
 
 ### Steps
 
-1. **Branch and install** (30 s).
+1. **Install** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows it).
 
    ```bash
-   git switch -c slice
    cp -r skills-library/mattpocock/tdd .claude/skills/
    ```
 
    Restart `claude`.
 
-2. **Build** (6 min). Use the first ticket from Lab 2.2. No ticket? Use the fallback slice: *save a
-   filter and get it back*.
+2. **Build** (6 min). Use the first slice you decided on in Lab 2.2. Not sure? Use the fallback:
+   *save a filter and get it back*.
 
    ```text
-   /tdd Build only this slice, test first. Show me the failing test before you write the code: <paste your first ticket, or "save a filter and get it back">
+   /tdd Build only this slice, test first. Show me the failing test before you write the code: <your first slice, or "save a filter and get it back">
    ```
 
    - *Navigator:* check you **see the test fail** before any code is written. No red, no slice.
@@ -325,7 +322,7 @@ then all the routes".
    ```
 
    ```bash
-   git log --oneline -2       # your slice on top of the initial commit
+   git log --oneline -3       # your slice, then the Lab 2.2 docs, then the initial commit
    npm run check
    ```
 

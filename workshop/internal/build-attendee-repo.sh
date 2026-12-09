@@ -7,7 +7,7 @@
 #                                     lab steps while attendees work (verified on Claude Code
 #                                     2.1.337: Read and Grep both skip the folder)
 #
-#   branch solutions                  Module 2 answers on top of main: the Lab 2.4 slice, the
+#   branch solutions                  Module 2 answers on top of main: the Lab 2.2 docs, the Lab 2.4 slice, the
 #                                     Lab 2.5 reviewer, a Lab 2.6 proof report, the Lab 2.7 rules
 #
 # Usage: internal/build-attendee-repo.sh <empty-output-dir>
@@ -45,6 +45,10 @@ GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAM
 export GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAME=taskflow GIT_COMMITTER_EMAIL=dev@taskflow.invalid
 sol="$kit/solutions"
 git -C "$out" switch --quiet -c solutions
+cp "$sol/GLOSSARY.md" "$out/GLOSSARY.md"
+cp "$sol/0003-saved-filters-are-shared.md" "$out/docs/adr/"
+git -C "$out" add GLOSSARY.md docs/adr
+git -C "$out" commit --quiet -m "docs: glossary and ADR for saved filters (Lab 2.2)"
 git -C "$out" apply "$sol/slice.patch"
 git -C "$out" add -A
 git -C "$out" commit --quiet -m "feat(filters): save a filter and get it back (Lab 2.4)"

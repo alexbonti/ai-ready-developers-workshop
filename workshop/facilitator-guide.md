@@ -209,6 +209,6 @@ portable fallback (git hook, npm script) in the exercise.
    force-push its `solutions` branch too.
 
    The public repo also has a **`solutions`** branch: Module 2's answers on top of `main`, one commit
-   per lab (the Lab 2.4 slice, the Lab 2.5 reviewer, a sample Lab 2.6 `proof/report.html`, the Lab
+   per lab (the Lab 2.2 glossary entries and ADR 0003, the Lab 2.4 slice, the Lab 2.5 reviewer, a sample Lab 2.6 `proof/report.html`, the Lab
    2.7 deny rule and Stop hook). The build script makes it from `workshop/solutions/`. It's public:
    point stuck pairs at it after a lab, never before (`git diff main solutions -- <path>`).

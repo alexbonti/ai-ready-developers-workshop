@@ -208,13 +208,13 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
    Claude asks one short round about terms (is a saved filter the same as a "view"?) and whether it
    may write the docs. Answer, then approve the file edits. It adds terms to `GLOSSARY.md` and writes
-   a new ADR, `docs/adr/0003-….md`.
+   or updates an ADR, `docs/adr/0003-….md`. It may also add a short spec under `docs/`; that's fine.
 
 4. **Commit the docs** (1 min). Read both files first, and check nothing else changed:
 
    ```bash
-   git status --short     # only GLOSSARY.md and docs/adr/
-   git add GLOSSARY.md docs/adr
+   git status --short     # only GLOSSARY.md and files under docs/
+   git add GLOSSARY.md docs
    git commit -m "docs: glossary and ADR for saved filters"
    ```
 

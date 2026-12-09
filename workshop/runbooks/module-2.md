@@ -37,6 +37,19 @@ keep the decisions.
 | Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
 | Print | `workbooks/module-2.md`, one exit card each. |
 
+**What only an interactive rehearsal can check.** Every lab was measured headless (`claude -p`, 2.1.340,
+2026-12-09); the outputs match, but these moments only happen in a real session. Walk them once,
+with a stopwatch, on a fresh clone:
+
+| Lab | Check in the real UI |
+|---|---|
+| 2.1 | The prompt to edit `.claude/settings.json` (the hook) appears and "yes" writes it; after a restart the probe's output shows at session start. |
+| 2.2 | The grill's rounds fit in 4:30 with a real product owner; the scripted closing reply stops it from building. |
+| 2.4, 2.8 | The `ask` rule on `git commit` prompts once per commit; Lab 2.8's split needs several approvals (`git stash`, `npm run check` per commit) and still fits in 3 minutes. |
+| 2.5 | The prompt to write `.claude/agents/reviewer.md` appears; `@agent-reviewer` autocompletes after a restart. |
+| 2.6 | `cd .claude/worktrees/proof` then `claude`: if it asks to trust the folder, attendees will see the same, so add it to the lab call. Note how long `/prove-it-works` takes on your machine (about 2 minutes headless in our run, including `npm ci`). |
+| 2.7 | After the restart the hook runs; if Claude tries to stop with the broken test, you see the Stop hook message in the UI. |
+
 ## Timing
 
 | Time | Min | Part | What happens |
@@ -187,6 +200,13 @@ before you build.*
   and ADR are fine."), and step 2 changed
   only `GLOSSARY.md` and ADR 0003. In the room the edit prompts slow this down, but a trio that
   approves everything ends up in the same place.
+- **The slide's reply, measured** (2.1.340, 2026-12-09, user plugins excluded): with "Don't write
+  any code; the glossary and ADR are fine", Claude wrote `GLOSSARY.md` and ADR 0003 at the end of
+  step 1 and touched no code; `/grill-with-docs` then refined both and added a temporary spec,
+  `docs/saved-filters.md`. That's why step 4 commits all of `docs/`. It also proposed an "Overdue"
+  glossary entry; accept or reject it, but don't confirm anything about the `isOverdue` date logic.
+- **Lab 2.1 with the eight skills installed:** no skill loaded during the probe lab (measured, same
+  run), so installing them at the Open is safe.
 - **Watch for:** a product owner saying "yes" to every recommendation without reading it (that's
   Claude deciding); trios who restart `claude` between the two steps; code in `git status` before the
   docs commit (`git restore src tests && git clean -fd src tests`); docs left uncommitted (Lab 2.6's

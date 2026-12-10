@@ -430,8 +430,15 @@ page with every command and what it printed.
    - The report shows each check's real output: the test failing first, then passing; a deliberate
      break that a test caught; a `curl` to the endpoint; `npm run check`; and what it couldn't check.
 
-2. **Re-run one line yourself** (1 min). Open `proof/report.html`, pick one command, and run it in a
-   terminal in the worktree folder. Compare the output, then come back:
+2. **Check the report came back** (30 s). Lab 2.8 links it; `proof/` is ignored by git:
+
+   ```bash
+   ls proof/report.html
+   git worktree list      # the proof worktree stays until the end of the module
+   ```
+
+3. **Read the report** (1:30). Open `proof/report.html` and read it: does it prove your slice works?
+   If you're not sure, run a line yourself, in the worktree folder, and compare the output:
 
    ```bash
    cd .claude/worktrees/proof
@@ -439,19 +446,13 @@ page with every command and what it printed.
    cd ../../..
    ```
 
-3. **Check the report came back** (30 s). Lab 2.8 links it; `proof/` is ignored by git:
-
-   ```bash
-   ls proof/report.html
-   git worktree list      # the proof worktree stays until the end of the module
-   ```
-
 ### Done when
 
 - [ ] The worktree was made from `module-2`: its `git log` showed your slice on top.
 - [ ] The report shows a test going red, then green.
 - [ ] It shows a deliberate break that a test caught, or says plainly that none did.
-- [ ] You re-ran one line and got the same output.
+- [ ] You can say whether the report proves your slice works; where you weren't sure, you ran the
+      line yourself and got the same output.
 - [ ] Its "could not check" section isn't empty for no reason.
 - [ ] `proof/report.html` is in the repo root.
 

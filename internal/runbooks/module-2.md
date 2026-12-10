@@ -317,6 +317,14 @@ If the room needs a break, take 5 minutes here, from the cut list.
   `src/store/memory.ts`, `tests/filters.test.ts`, `fixtures/sample-requests.http`), 33 tests,
   `npm run check` green. **If a pair's ADR says something else** (they didn't give the fixed
   answer), `/tdd` stops and asks which to follow; tell them to follow the slice and note it.
+- **The pause for "go" isn't reliable with today's prompt** (measured 2026-12-11, 2.1.341, three
+  runs): in 2 of 3, `/tdd` went plan → failing test → code in one turn (92 and 102 s) without
+  stopping, so the navigator never reads the red test first. Ending the prompt with **"Show me the
+  failing test and wait for go."** stopped all 3 of 3 runs before any `src/` change: twice right after
+  showing the test red, once at the plan and then again at the red test after "go". Files in
+  `internal/lab-runs/2026-12-11-lab-2.4-wait-for-go/`. The workbook keeps the deck's prompt until the
+  slide changes; meanwhile, if a pair's Claude doesn't stop, have them say "Show me the failing test
+  and wait for go" before the next step.
 - **Before the seam was fixed: re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs
   2.4 to 2.6, the workbook then let pairs pick): `/tdd` again proposed the HTTP seam; the pair picked "the store function". The first test
   called `store.createSavedFilter` and `store.runSavedFilter` and failed for the right reason (the
@@ -390,6 +398,25 @@ Takeaway: *a reviewer that can't write can't hide anything.*
   yes. Committed, it survives Lab 2.7's `git restore src/ tests/` and it is in
   Lab 2.6's worktree, which only sees commits. Claude may commit `.claude/agents/reviewer.md` with
   it; that's fine (the Module 2 close commits whatever is left).
+- **Measured 2026-12-11 (2.1.341), Labs 2.4 → 2.5 three times** (headless, fresh clones at the end
+  of Lab 2.2; `@agent-reviewer review my slice` in a new session, then "Fix the first point, then
+  commit."). The first point was a real bug every time, never a nitpick, and never out of scope:
+  | Run | First point | Fix and commit |
+  |---|---|---|
+  | 1 | A mistyped status (`"dun"`) is dropped on save, so the filter returns every task in the project; `GET /tasks?status=dun` already returns 400 | 36 s: 400 with the same message as `GET /tasks`, test first; 2 files, 26 tests |
+  | 2 | Duplicate filter names accepted, though ADR 0003 says unique | 33 s: 409 like `POST /projects`, test first; 3 files, 27 tests |
+  | 3 | Unknown keys (`priority`), non-string values and `"criteria": null` dropped, so the filter matches every task | 43 s: 400 per case, 5 tests first; 2 files, 31 tests |
+  The reviews (78–88 s) overlapped: match-everything filters from bad input, duplicate names,
+  `?filter=` silently overriding `status`/`projectId`, no failure-path test for `POST /filters`.
+  Times are Claude's only; with reading and the commit prompt, step 4 still fits in about 2 minutes.
+  In one run the reviewer subagent couldn't run the tests (headless, its Bash needed approval) and
+  reviewed by reading; in the room that is an approval prompt. Files in
+  `internal/lab-runs/2026-12-11-lab-2.5-first-point/`.
+- **Every reviewer mentions the probe hook.** Lab 2.1's commit is on `module-2`, so the reviewer's
+  `main...HEAD` diff includes `scripts/probe.sh` and the `SessionStart` hook. In all three runs it
+  listed it lower down ("the session-start hook doesn't belong in this PR", "runs a 106-line script
+  every time Claude Code starts"); it was never the first point. Tell pairs it's setup from Lab 2.1,
+  not part of the slice. If it ever comes first, it's out of scope: fix the next point.
 - **Watch for:** pairs who accept every point (ask which one they'd reject, and why).
 
 ## Verify (1:02–1:14)
@@ -397,7 +424,7 @@ Takeaway: *a reviewer that can't write can't hide anything.*
 **Say:** "'Tested' and 'it works' are claims. Proof is output you can re-run. Claude works in its
 own worktree, runs the real checks and brings back one page: the test red then green, a break on
 purpose that a test caught, a curl to the endpoint, the full check, and what it couldn't check. You
-re-run one line yourself."
+read it and decide: does it prove your slice works? If you're not sure, run a line yourself."
 
 **Show:** the proof-page slide, then your rehearsed `proof/report.html`.
 
@@ -458,8 +485,13 @@ means you've seen the evidence.*
   `<=` and run `npm test`; it stays 24/24 green. A deliberate break no test catches is a finding.
 - **Cleanup:** the run left its dev server running once; Claude found and stopped it. If port 4311
   is busy afterwards, a pair's server is still up.
-- **Watch for:** pairs who read the report but don't re-run a line; a missing copy-back (Lab 2.8
-  needs `proof/report.html` in the main folder; the workbook's step 3 checks it); pairs who say no
+- **Step 3 is reading, not re-running:** the pair opens `proof/report.html` and answers one
+  question, "does it prove our slice works?", and runs a line in the worktree only where they're not
+  sure. Good answers name a gap: run 1 of 2026-12-11 showed "remove the name check" leaving all 27
+  tests green, and every run's "could not check" listed the `?filter=` plus `status` question.
+- **Watch for:** pairs who skim the report and say "yes" without naming what it shows (ask: "which
+  line proves the filter applies?"); a missing copy-back (Lab 2.8 needs `proof/report.html` in the
+  main folder; the workbook's step 2 checks it); pairs who say no
   to the first prompt (Claude may then use its own worktree tool). The worktree stays until the end of the
   module (`git worktree list` shows it); the workbook's "End of Module 2" removes it.
 
@@ -614,7 +646,7 @@ the app checks while it runs, logs Claude can read, a new feature behind an on/o
 | 5 min | The break | Every lab's test step |
 | 8 min | Lab 2.8 becomes homework | Lab 2.7 |
 
-Never cut Lab 2.4's "see it fail" step, or the re-run line in Lab 2.6.
+Never cut Lab 2.4's "see it fail" step, or Lab 2.6's step 3 (read the report and decide).
 
 ## If the demo fails
 

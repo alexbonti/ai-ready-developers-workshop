@@ -35,7 +35,7 @@ keep the decisions.
 | Attendee setup | Same clone as Module 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min); everything later depends on that commit. |
 | Your laptop | Clean `taskflow`, Claude Code signed in and the folder trusted. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
-| Print | The take-home sheet, `internal/handouts/module-2.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
+| Print | The take-home sheet, `internal/handouts/pdf/module-2.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
 
 **What only an interactive rehearsal can check.** Every lab was measured headless (`claude -p`, 2.1.340,
 2026-12-09); the outputs match, but these moments only happen in a real session. Walk them once,

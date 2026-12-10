@@ -70,7 +70,10 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 | `public/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `briefs/brief-{1,2,3}.md`, ADRs, patch fixtures |
 | `public/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
-| `internal/handouts/` | One take-home sheet per module, one A4 page: the deck's takeaways and homework. `module-N.html` is the source; `.pdf` (Chrome, print to PDF, no headers) and `.docx` (pandoc, A4) are made from it, so re-make both after an edit |
+| `internal/handouts/` | One take-home sheet per module, one A4 page: the deck's takeaways and homework. `module-N.html` is the source; `pdf/` and `docx/` are made from it |
+| `internal/workbooks/` | The workbooks as `pdf/` and `docx/` (made from `public/workbooks/`), for the facilitator; never shipped |
+| `internal/make-print.sh` | Re-makes every `pdf/` and `docx/` (pandoc, Chrome, A4). Run it after editing a take-home sheet or a workbook |
+| `internal/lab-runs/` | Recorded runs: per module and lab, each step's prompt or command and its output, the full transcripts, and the repo at the end |
 | `internal/README.md` | Program, design rules, session summaries, running a cohort, sources |
 | `internal/starter-repo-contract.md` | Seeded faults, mutation answers, acceptance checks |
 | `internal/build-public-repo.sh` | Builds the public repo from `public/` at the kit's last commit (never pushes) |

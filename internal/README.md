@@ -269,7 +269,10 @@ internal/                  what attendees never see; never ship it
   README.md                the program, design rules, and how to run a cohort
   runbooks/                one per module: script, timings, demos, cut lists, every lab's answers
   starter-repo-contract.md the starter repo's planted faults, answer keys and acceptance checks
-  handouts/                one take-home sheet per module, one A4 page: .pdf to print, .docx to edit
+  handouts/                one take-home sheet per module, one A4 page: module-N.html, pdf/ to print, docx/ to edit
+  workbooks/               the workbooks as pdf/ and docx/, for the facilitator (attendees read them on screen)
+  lab-runs/                recorded runs of every lab: each step's prompt or command and its output
+  make-print.sh            re-makes every pdf/ and docx/ after an edit
   build-public-repo.sh     builds the public repo from public/ (never pushes)
 ```
 

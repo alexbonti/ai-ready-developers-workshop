@@ -1,4 +1,4 @@
-# Session 1 — Claude Foundations (runbook)
+# Module 1 — Claude Foundations (runbook)
 
 **50 min · 3 parts · pairs · Claude Code**
 
@@ -27,7 +27,7 @@ Then keep Claude sharp while it works: manage the context.
 | 0:04–0:19 | 15 | 1. A prompt is a spec | Live demo and teach 4 (slides 6–9) · **Lab 1.1** 8 (slide 10) · debrief and poll 3 (slide 11) |
 | 0:19–0:33 | 14 | 2. Skills over prompts | Teach 2 (slides 12–14) · **Lab 1.2** 8 (slide 15) · skill sets 2 (slides 16–18) · debrief 2 |
 | 0:33–0:46 | 13 | 3. Context is a budget | Teach 3 (slides 19–22) · **Lab 1.3** 6 (slide 23) · memory and poll 2 (slides 24–25) · debrief 2 |
-| 0:46–0:50 | 4 | Wrap | Takeaways, homework, exit ticket |
+| 0:46–0:50 | 4 | Wrap | Takeaways, homework |
 
 Hands-on: 22 minutes.
 
@@ -136,7 +136,7 @@ prompt in the same session (it copies its first answer), and pairs who let the s
 
 **If Claude mentions problems in the repo** (the README says SQLite, `AGENTS.md` lists `npm run lint`,
 or the `isOverdue` date logic): say "good catch, write it down" and move on. Never confirm the date
-logic; Session 2's proof-page demo sits right next to it.
+logic; Module 2's proof-page demo sits right next to it.
 
 ## Part 2 — Skills over prompts (0:19–0:33)
 
@@ -238,8 +238,6 @@ habits into skills and settings; context is a budget, so finish inside 150–200
 file and memory are short, true, decisions not state. Pick one for Monday, not all four, and tell your
 neighbour."
 
-**Exit ticket:** "Which takeaway will you fix first, and what's the smallest first step?"
-
 **Homework:**
 1. Spec one real ticket with the five-part spec and ask for a plan first, then ask the slide 6
    question, "What did you decide that I didn't specify?" Bring the prompt and Claude's answer
@@ -258,7 +256,7 @@ neighbour."
 | 3 min | The skill-sets slides (16–18); one sentence instead | Lab 1.2 |
 | 5 min | The memory slide and the "In or out?" poll (24–25) | The budget bar and Lab 1.3 |
 
-Never cut a lab's test step, or the exit ticket.
+Never cut a lab's test step.
 
 ## If the demo fails
 
@@ -268,4 +266,4 @@ Never cut a lab's test step, or the exit ticket.
 
 ## Moved
 
-Commit splitting ("Split the dump") is now in Session 2.
+Commit splitting ("Split the dump") is now in Module 2.

@@ -1,6 +1,6 @@
-# Module 2 · Measure, decide, build, prove
+# Module 2 · AI Agent and Agent Harness
 
-Everything you need for Session 2 is on this page: eight labs, top to bottom.
+Everything you need for Module 2 is on this page: eight labs, top to bottom.
 
 Today one feature goes all the way round the loop: check the real state of the repo, grill the
 request into decisions and pinned words, settle what the grill couldn't, build one slice test-first, review it, prove

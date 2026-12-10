@@ -1,4 +1,4 @@
-# Session 2 — Measure, decide, build, prove (runbook)
+# Module 2 — AI Agent and Agent Harness (runbook)
 
 **About 100 min · 8 labs · pairs or solo · Claude Code**
 
@@ -32,7 +32,7 @@ keep the decisions.
 
 | What | Detail |
 |---|---|
-| Attendee setup | Same clone as Session 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min); everything later depends on that commit. |
+| Attendee setup | Same clone as Module 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min); everything later depends on that commit. |
 | Your laptop | Clean `taskflow`, Claude Code signed in and the folder trusted. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
 | Print | The take-home sheet, `handouts/module-2.html`, one per attendee (one A4 page, single-sided; print from a browser at 100%, no headers or footers). Plus 3–4 spare printed workbooks; everyone else reads the workbook on screen. |
@@ -63,7 +63,7 @@ with a stopwatch, on a fresh clone:
 | 1:02–1:14 | 12 | Prove | Teach 3 · **Lab 2.6** 7 · debrief 2 |
 | 1:14–1:26 | 12 | Lock it down | Teach 3 · **Lab 2.7** 7 · debrief 2 |
 | 1:26–1:36 | 10 | Split and PR | Teach 2 · **Lab 2.8** 6 · debrief 2 |
-| 1:36–1:40 | 4 | Wrap | The loop recap, homework, exit ticket |
+| 1:36–1:40 | 4 | Wrap | The loop recap, homework |
 
 Hands-on: 55 minutes. Take a 5-minute break after Lab 2.4 if the room needs it, and take it from
 the cut list below.
@@ -509,9 +509,6 @@ tell your neighbour.
 
 **Show:** the loop recap slide.
 
-**Exit ticket:** "What's one automatic rule you'll add to your repo this week, and what mistake does
-it make impossible?"
-
 **Homework:**
 1. Run the whole loop on one small real change from your backlog: measure, decide, build, prove,
    ship. Keep the proof page.
@@ -529,7 +526,7 @@ the app checks while it runs, logs Claude can read, a new feature behind an on/o
 |---|---|---|
 | 3 min | Lab 2.3 becomes a 1-minute demo on your screen | Labs 2.4 to 2.6 |
 | 5 min | The break | Every lab's test step |
-| 8 min | Lab 2.8 becomes homework | Lab 2.7 and the exit ticket |
+| 8 min | Lab 2.8 becomes homework | Lab 2.7 |
 
 Never cut Lab 2.4's "see it fail" step, or the re-run line in Lab 2.6.
 

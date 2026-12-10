@@ -25,8 +25,8 @@ hooks.
    labs). Every block is a short teach, a lab, then a debrief. Each session has a named cut list for
    when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
-4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Session 1, take
-   one feature round the whole loop on it in Session 2, and map and parallelize a feature on it in Session 3.
+4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Module 1, take
+   one feature round the whole loop on it in Module 2, and map and parallelize a feature on it in Module 3.
 5. **Artifact per session.** People leave with something committed or written, not with notes.
 
 The three rules on the wall, repeated every session: **you own the review; small diffs; verify,
@@ -34,15 +34,15 @@ don't trust.**
 
 ## Program at a glance
 
-| Module | Theme | Concepts | Hands-on labs (in `workbooks/module-N.md`) |
+| Module | Theme | Concepts | Hands-on labs (in `public/workbooks/module-N.md`) |
 |---|---|---|---|
-| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md |
-| 2 | Measure, decide, build, prove | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
-| 3 | The Multipliers (optional, compounding) | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
+| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md |
+| 2 | AI Agent and Agent Harness | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
+| 3 | The Multipliers (optional) | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
 
-Each module has three files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script
+Each module has three files: the **runbook** (`internal/runbooks/module-N.md`) is the facilitator's script
 with every lab's answers; the **workbook** (`public/workbooks/module-N.md`) is the attendee's page of
-hands-on labs, read on screen; and the **take-home sheet** (`handouts/module-N.html`) is the one
+hands-on labs, read on screen; and the **take-home sheet** (`internal/handouts/module-N.html`) is the one
 printed page they keep: the takeaways, each with what to do in practice, and the homework. The decks are Claude Slides artifacts (Module 1: 27
 slides, Module 2: 29, Module 3: 23); they are not stored in this repo.
 
@@ -54,7 +54,7 @@ attendee's own repo before the next one.
 **Outcome:** you can get a useful change out of an agent, stop re-prompting the same discipline, and
 keep the model in its sharp zone while you work.
 
-- **C1 · A prompt is a spec, not a wish** — goal, context, constraints, examples, definition of done;
+- **C1 · A prompt is a spec, not a wish** — goal, where to look, constraints, examples, verification;
   the *why*; plan before code; one change per turn.
 - **C2 · Skills over prompts** — a retyped prompt becomes a `SKILL.md`; the description is the
   trigger; public collections (Matt Pocock's skills, Addy Osmani's agent-skills, Lauren Tan's pstack) compared, none is best;
@@ -63,10 +63,12 @@ keep the model in its sharp zone while you work.
   per piece of work; size the task to the session; subagents for wide reading; agent file and memory
   short and true (decisions, not state).
 
-**Labs:** 1.1 Prompt makeover · 1.2 Your first skill · 1.3 Prune AGENTS.md.
+**Labs:** 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md.
 **Artifact:** a rewritten prompt, one skill that loads on its own, and a ≤80-line `AGENTS.md`.
 
-## Module 2 — Measure, decide, build, prove (about 100 min)
+## Module 2 — AI Agent and Agent Harness (about 100 min)
+
+The loop on one feature: measure, decide, build, prove, ship.
 
 **Outcome:** you can take one feature all the way round the loop with Claude, keep every decision
 yourself, and show proof instead of claims.
@@ -137,6 +139,7 @@ list and "If the demo fails" section; this is what they assume.
 | Pairs decided (senior + junior, two laptops per pair) | 1 week before | facilitator |
 | Every demo run once and timed, on the current Claude Code version | 1 week before | facilitator |
 | Public repo rebuilt and checked (see "Publish the attendee repo") | 1 week before | facilitator |
+| Take-home sheets printed (one per attendee per module), plus 3–4 spare printed workbooks | 2 days before | organizer |
 | Pre-work done: Claude Code signed in, `taskflow` tests green, one failed prompt posted | 48 h before | attendee |
 | Timer, clicker, spare laptop, power strips, backup hotspot | day of | organizer |
 
@@ -168,14 +171,15 @@ from the cut list.
   fallback. The decks are facilitator-only: answers and poll reveals are in the speaker notes.
 - A visible countdown started at the session's length (50:00, 100:00, 70:00); never paused.
 - Power strips (agent sessions drain laptops), Wi-Fi plus a phone hotspot.
-- Never hand out a runbook.
+- Print: the module's take-home sheet for each attendee, 3–4 spare workbooks, sticky notes for the
+  parking lot. Never hand out a runbook.
 
 ### Roles
 
 | Role | Owns |
 |---|---|
 | Lead facilitator | Talks, demos, keeps the clock, calls the cut list |
-| Helper | Roams during labs and unblocks a laptop in under 60 seconds; signals T-10 / T-5 / T-1; collects exit tickets |
+| Helper | Roams during labs and unblocks a laptop in under 60 seconds; signals T-10 / T-5 / T-1 |
 
 With 10 to 12 people the lead can do both. With 25, add a second helper.
 
@@ -184,13 +188,12 @@ With 10 to 12 people the lead can do both. With 25, add a second helper.
 - Follow the runbook. Every block is teach, then a lab, then a debrief; the debrief is where the idea
   lands, so cut lab scope before you cut the debrief. When you fall behind, use the runbook's cut
   list. In Module 1, never start Lab 1.3 after 0:36; in Module 2, never start Lab 2.8 after 1:30.
-- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Modules 2 and 3.
+- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Module 2, and in Module 3's Labs 3.3 and 3.4.
 - Show two or three pairs' results side by side; the comparison teaches more than "the answer".
 - Parking lot: anything off-topic goes on a sticky note; answer the top three at the end or by
   email.
 - When a live demo surprises you, keep it and show the recovery (smaller prompt, plan, fresh
   session). Don't re-run it hoping for a clean take; every demo has a committed fallback.
-- Exit ticket before anyone leaves (below).
 
 **When things go wrong:**
 
@@ -219,9 +222,6 @@ do it, 3 = can with help, 5 = can teach it) on:
 9. Run more than one agent, or an unattended run, without losing control
 
 Target: mean **+1 point**, no item below 3.
-
-**Exit ticket (every session):** the runbook's question, plus "one thing still unclear" and "pace:
-too slow / right / too fast".
 
 **Two-week follow-up:**
 1. Did you apply a session's artifact to a real repo? (yes / partly / no)

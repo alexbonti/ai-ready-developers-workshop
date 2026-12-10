@@ -1,4 +1,4 @@
-# Module 1 · Prompts, skills and the agent file
+# Module 1 · Claude Foundations
 
 Everything you need for Module 1 is on this page: setup, then three labs. Work top to bottom.
 **Nothing in these labs gets committed.** You try things, look at what Claude did, then undo.

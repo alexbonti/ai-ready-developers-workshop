@@ -81,11 +81,11 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
    table sums to 50. Module 3 (since 2026-12-10) follows its deck: 4 labs, 70:00 total, 37 minutes
    hands-on; its table sums to 70. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 55 minutes
    hands-on; its table sums to 100. Every session has a named cut list.
-2. **Session scopes are fixed (flow of 2026-12-08):** Session 1 = a prompt is a spec, skills over
-   prompts, context is a budget (incl. `AGENTS.md`/memory). Session 2 = the whole loop on one feature:
-   measure, grill to tickets, prototype, test-first slice, read-only reviewer, proof report,
-   guardrails (deny lists and a Stop hook), commit splitting and the PR. Session 3 = work bigger than
-   one session, parallel and unattended, every loop compounds (retro). No concept is taught in two sessions;
+2. **Module scopes are fixed (flow of 2026-12-08):** Module 1 = a prompt is a spec, skills over
+   prompts, context is a budget (incl. `AGENTS.md`/memory). Module 2 = the whole loop on one feature:
+   measure, grill to decisions (glossary and ADR), prototype, test-first slice, read-only reviewer, proof report,
+   guardrails (deny lists and a Stop hook), commit splitting and the PR. Module 3 = work bigger than
+   one session, parallel and unattended, every loop compounds (retro). No concept is taught in two modules;
    later sessions may only point back.
 3. **Nothing in `internal/` ships.** Nothing in `public/` references it. It holds the seeded faults
    and answer keys.
@@ -113,8 +113,8 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 - The slide decks (text and speaker notes) are the source of truth; run sheets follow them.
 - Runbook skeleton: header (deck, workbook, answers) → before the room → timing table → per part
-  Say/Show/Lab/Debrief and "### Lab N.x answers" → cut list → if the demo fails → homework → exit
-  ticket → facilitator notes.
+  Say/Show/Lab/Debrief and "### Lab N.x answers" → cut list → if the demo fails → homework →
+  facilitator notes.
 - Workbook skeleton: title → lab table → setup or reminder → how every lab works → each lab as
   What and why / Steps / Done when / Stuck?, templates inline. Nothing but hands-on. Every
   command a lab needs is on the page.
@@ -153,7 +153,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   (sorting, search, pagination); the three in `briefs/` don't (see the repo contract, "Briefs").
   Vague prompts build working code; Lab 1.1 therefore measures the agent's *unstated decisions*.
   The measured numbers are in the Module 1 runbook, under Lab 1.1 answers.
-- **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite
+- **The agent volunteers planted faults.** In Module 1 runs it often mentions the README's SQLite
   claim, the missing `npm run lint`, and sometimes the `isOverdue` date logic. Run sheets say to park
   them; never confirm the date logic; Module 2's proof-page demo (`<` → `<=`) sits right next to it.
 - **Module 2's skills depend on each other.** `grill-me` only calls `grilling`, and `grill-with-docs`

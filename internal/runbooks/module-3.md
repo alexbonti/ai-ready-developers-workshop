@@ -1,4 +1,4 @@
-# Session 3 — The Multipliers (runbook)
+# Module 3 — The Multipliers (runbook)
 
 **70 min · 3 parts · pairs or solo · Claude Code**
 
@@ -351,8 +351,6 @@ is not optional.
 `/code-review` findings, and run `npm run check` yourself before you keep any of it." Stop there. No
 summary, no bonus demo. If anyone asks what to do first, the answer is their day one.
 
-**Exit ticket:** "Your day one: which feature, and what date?"
-
 **Homework (your next 30 days, slide 22):**
 
 | When | Do |
@@ -370,7 +368,7 @@ summary, no bonus demo. If anyone asks what to do first, the answer is their day
 | 2 min | Slide 10's diagram walk-through; one sentence instead | Slides 11–12 and Lab 3.3's plan step |
 | 3 min | Slides 14–15 shrink to one minute: "start it before you leave; review it with `/code-review` and the check" | Lab 3.3 itself |
 | 4 min | Lab 3.1 stops after one ticket; everyone continues from the prepared map | Lab 3.2's fresh-session step |
-| 5 min | Slide 20 (keep learning); send the links in the follow-up message | Slide 22 and the exit ticket |
+| 5 min | Slide 20 (keep learning); send the links in the follow-up message | Slide 22 |
 
 Never cut the close's "your Lab 3.3 branch is waiting" line: it's where they check the run with
 their own eyes.

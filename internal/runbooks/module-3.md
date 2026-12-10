@@ -1,321 +1,400 @@
 # Session 3 — The Multipliers (runbook)
 
-**50 min · 3 parts · trios, then pairs · Claude Code**
+**70 min · 3 parts · pairs or solo · Claude Code**
 
 This is your script for the session. Attendees never see it.
 
-- **Deck:** the Module 3 Claude Slides deck (15 slides).
-- **Attendee labs:** `workbooks/module-3.md`, one page: what to bring, labs 3.1–3.3 with their
-  templates.
+- **Deck:** the Module 3 Claude Slides deck (23 slides). Its speaker notes are the script; this page
+  follows them and adds the clock, the answers and the fallbacks.
+- **Attendee labs:** `workbooks/module-3.md`, labs 3.1 to 3.4, chained: Lab 3.1's map feeds Lab 3.2,
+  Lab 3.2's spec and tickets feed Lab 3.3, and Lab 3.4 runs a retro on Lab 3.3.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 
-**The story of the session:** Session 1 said a context window is a budget. This session is what you
-do when the work is bigger than that budget, when you want more than one agent working, and when you
-want what you learn to stick. Nothing here is required; everything here compounds.
+**The story of the session:** Module 2 took one change round the loop: measure, decide, build, prove,
+ship. Today multiplies that loop three ways. Bigger: one feature across many sessions, carried by a
+map. Wider: many agents at once, each in its own worktree, each held by the Module 2 harness.
+Compounding: a retro turns each correction into a fix every later session meets. Everyone works the
+same feature, `briefs/brief-3.md` (CSV bulk import), and every lab has a prepared fallback.
 
 ## By the end they can…
 
-1. **Work bigger than one session:** map a feature into decision tickets, work the frontier one
-   ticket per session, and hand off with links, not copies.
-2. **Run parallel and unattended work:** a worktree per task, side session vs. subagent, and an
-   overnight run that commits locally, never pushes, and gets reviewed in the morning.
-3. **Make memory compound:** write traps with *Why* and *How to apply*, keep longer reasoning in a
-   plain-Markdown vault, and turn a repeated correction into a skill plus a hook.
+1. **Work bigger than one session:** chart a feature with `/wayfinder` as a map of decision tickets,
+   answer one ticket per fresh session until nothing is left to decide, then go `/to-spec` →
+   `/to-tickets` → `/implement`.
+2. **Run agents in parallel and unattended:** read the tickets' blocking edges for collisions, start
+   `/implement-spec`, walk away, and review the branch it built with the check, not its word.
+3. **Make every loop compound:** run `/retro`, put the fix in the first place the five questions
+   point to, prove it in a fresh session, and commit it where the team gets it.
 
 ## Before the room
 
 | What | Detail |
 |---|---|
-| Repo state | `taskflow` on `main`, clean; `git worktree list` shows one path. Rehearse worktrees in `/tmp`. |
-| Attendee input | The feature they brought. Fallback feature: `briefs/brief-3.md` (CSV bulk import). Lab 3.2 of the workbook has tickets T1–T3 as the default; attendees may use their own from Module 2, Lab 2.2 if they kept them. |
-| Your laptop | One map for `brief-3`, one worktree pair, and one background run with a done-contract, all rehearsed. |
-| Print | `workbooks/module-3.md` (it has the map, handoff and skill templates, and a short review checklist), 30-day cards, one exit card each. |
+| Attendee setup | The same `taskflow` clone, on `main`, clean, with Module 2's skills and Lab 2.7's deny rule and Stop hook committed on `main`. `briefs/brief-3.md` is in the repo. |
+| Your laptop | One finished map for `brief-3` (Lab 3.1 rehearsed), and one `/implement-spec` run rehearsed end to end. Keep that run's branch: it's your fallback for Lab 3.3's check and Lab 3.4's retro. |
+| Fallbacks (committed in the repo) | `fixtures/csv-import/map/`: `brief-3` fully mapped, the Lab 3.2 fallback. `fixtures/csv-import/build/`: a spec and three build tickets (two independent, one blocked by both), the Lab 3.3 fallback. |
+| Print | `workbooks/module-3.md`, a 30-day card and an exit card for each attendee. |
+
+**Measured run times** (headless `claude -p`, Claude Code 2.1.341, 2026-12-10; a real room adds
+reading, typing and approvals):
+
+| Lab | Claude's time | What it means for the room |
+|---|---|---|
+| 3.1 | Chart 87 s; three ticket sessions about 4.5 min in all | Fits in 12 minutes with an owner who answers quickly |
+| 3.2 | About 9 min (spec 2.5, tickets 1.3, `/implement` about 5) | Tight: the build may still run when Lab 3.3 starts; the workbook allows it |
+| 3.3 | `/implement-spec`: 11 min after Lab 3.2, 14 min on the prepared set | It never finishes inside the 7-minute lab; that's the design. The check happens at the close |
+| 3.4 | `/retro` 60 s; making one fix 71 s; fresh-session proof 31 s | Fits in 6 minutes |
 
 ## Timing
 
 | Time | Min | Part | What happens |
 |---|---|---|---|
-| 0:00–0:03 | 3 | Poll | Which wall do you hit first? Tally on the board |
-| 0:03–0:18 | 15 | 1. Work bigger than one session | Teach 4 · **Lab 3.1** 8 (trios) · debrief 3 |
-| 0:18–0:32 | 14 | 2. Parallel and unattended | Teach 4 · **Lab 3.2** 7 · debrief 3 |
-| 0:32–0:44 | 12 | 3. Memory that compounds | Teach 4 · **Lab 3.3** 6 · debrief 2 |
-| 0:44–0:50 | 6 | Wrap | Who to follow, 30-day card, exit ticket |
+| 0:00–0:03 | 3 | Open | Title, poll (slide 2: hands for A/B/C, tally), the skills install runs (slide 3), multiply (slide 4) |
+| 0:03–0:22 | 19 | 1. Bigger | Teach 5 (map, one ticket per session: slides 5–6) · **Lab 3.1** 12 (slide 7) · debrief 2 |
+| 0:22–0:38 | 16 | Build chain | Teach 2 (to-spec → to-tickets → implement: slide 8) · **Lab 3.2** 12 (slide 9) · debrief 2 |
+| 0:38–0:54 | 16 | 2. Parallel | Teach 5 (slides 10–12) · **Lab 3.3** 7 (slide 13; started, runs in the background) · AFK night and morning review 3 (slides 14–15) · debrief 1 |
+| 0:54–1:04 | 10 | 3. Compound | Teach 3 (retro, where the fix lives: slides 16–17) · **Lab 3.4** 6 (slide 18) · share with the team 1 (slide 19) |
+| 1:04–1:10 | 6 | Close | Keep learning 1 (slide 20) · takeaways 1 (slide 21) · 30-day card 3 (slide 22) · thanks and "your Lab 3.3 branch is waiting" 1 (slide 23) |
 
-Hands-on: 21 minutes.
+Hands-on: 37 minutes (12 + 12 + 7 + 6). If you'd rather hold the Lab 3.3 debrief at the close, when
+the runs have finished, take its minute from the 30-day card and keep the total at 70.
 
-## Poll (0:00–0:03)
+## Open (0:00–0:03)
 
-**Say:** "Which wall do you hit first? A: the work outgrows one session. B: one agent at a time, and
-you sit and watch it. C: you re-explain the same traps every week. Each one is a part of today."
+**Say (slide 1, 30 s):** "Module 2 took one change all the way round the loop. Today we multiply it
+three ways: work bigger than one session, many agents at once, and every loop compounds, so the same
+mistake never costs you twice. You can ship without anything in this module, but every month you
+skip it, you re-explain the same things."
 
-**Do:** hands up, tally on the board. The tally sets the default on the 30-day card.
+**Poll (slide 2, 45 s):** "Where does working with AI slow you down most? A: the task is too big, and
+Claude loses track before it's done. B: you wait on one agent and watch it. C: you repeat yourself,
+fixing the same mistakes every week." Hands for each; write the three numbers where the room can see
+them. "Today covers all three: A is part one, B is part two, C is part three." The biggest number
+tells you where to slow down; come back to it on the takeaways slide.
 
-## Part 1 — Work bigger than one session (0:03–0:18)
+**Do (slide 3):** "Run the **whole** setup block at the top of the workbook, not just the lines on
+this slide." The block installs the nine skills and commits them on `main`, then moves
+`"Bash(git commit:*)"` from `ask` to `allow` in `.claude/settings.json` and commits that: today's
+runs commit many times, unattended. `git push` stays denied. It takes about a minute and runs while
+you talk. Check a few screens: `ls .claude/skills` shows wayfinder, research, to-spec, to-tickets,
+implement, code-review, implement-spec, retro and writing-for-agents.
 
-**Say:** "A context window is a hard budget, so plan large work as a map of decision tickets, each
-sized to one session. One index file: the destination; the decisions so far, one line each, linked
-to the ticket that holds the reasoning; the fog nobody has ticketed yet; and what's out of scope. A
-session picks one frontier ticket (open, with all its blockers closed), resolves it, updates the map,
-and stops. Plan, don't do: the map is done when nothing is left to decide. When a session gets heavy,
-`/handoff` writes a short doc for a fresh agent that points at specs, ADRs and commits instead of
-copying them. Then `to-spec`, `to-tickets`, `implement`."
+**Say (slide 4, 1 min):** "You have the loop. Now multiply it. Bigger: work that outgrows one context
+window, planned as a map. Wider: several agents, each in its own worktree, each held by the guardrails
+and hooks you built in Module 2. Compounding: a short retro turns each correction into a rule, a check
+or a skill, committed for the whole team. Each multiplier is only safe because of what Module 2 put in
+place."
 
-**Show:** the map slide, "Plan, don't do", and the handoff slide. If the room wants a "what happens
-without a map" example, show `fixtures/agent-dump.patch`: one big agent attempt at `brief-3`, 417
-lines in one go.
+## Part 1 — Bigger (0:03–0:22)
 
-**Lab 3.1 (8 min):** `workbooks/module-3.md`, Lab 3.1. Trios: owner, mapper, skeptic.
+**Say (slide 5, 3 min):** "A context window is a hard budget. When a job is too big for one session,
+you don't push harder: you break it into questions and settle one per session. In Lab 2.2 you grilled
+one feature in one session; `/wayfinder` is for when the grilling won't fit in one." Point at the
+example map: it's plain Markdown in `.scratch/`. "The map is an index: each decision is one line,
+linked to the ticket that holds the reasoning, and what can't be pinned down yet waits under 'Not yet
+specified'. Each ticket is a question, and you own the decisions by answering them. Charting settles
+nothing: wayfinder asks where you want to end up, writes the map and the tickets, and stops."
 
-**Debrief (3 min):** "How many lines moved from Decisions to Fog?" Takeaway: *a line without a
-ticket is not decided.*
+Facilitator detail: the map has five sections (Destination, Notes, Decisions so far, Not yet
+specified, Out of scope). The test for ticket or fog is "can you state the question precisely now?",
+not "can you answer it?". Each ticket fits one session and has a type. `taskflow` already sends
+tickets to local Markdown in `.scratch/` (`docs/agents/issue-tracker.md`), which git ignores, so no
+`/setup-matt-pocock-skills` is needed.
+
+**Say (slide 6, 2 min):** "One ticket per session. A fresh session runs `/wayfinder` with your map
+and does five things: loads the map, not every ticket; claims one ticket, the one you name or the
+first open one with no blockers; resolves it the way its type says; records the answer, closes the
+ticket and adds one line to the map; adds any new tickets and stops." Point at the table: grilling
+(the default, a conversation with you), prototype (a quick build to see it), research (a subagent
+reads docs and APIs alone), task (work a decision waits on). "Grilling and prototype need you. The
+agent never answers its own questions." Never more than one ticket per session, except research.
+
+**Lab 3.1 (12 min, slide 7):** `workbooks/module-3.md`, Lab 3.1. Pairs: the **owner** answers
+Claude's questions about the feature; the **driver** types and plays skeptic ("can we state it
+precisely now? Then it's a ticket; if not, it goes under Not yet specified"). Solo attendees play
+both. Step 1, about 5 minutes: chart the map from `briefs/brief-3.md`. Steps 2–3: one ticket per fresh
+session until nothing is left to decide. No building.
+
+Calls: at 5:00, "Chart should be done; start working tickets, one per fresh session." At 12:00,
+bring the room back.
+
+**Debrief (2 min):** "How many tickets did your map end up with? And which question turned out to be
+fog, not a ticket?" Take two answers. Close: "The map is finished, nothing left to decide. Now what?"
 
 ### Lab 3.1 answers
 
-**A fallback map for `brief-3`** (one reasonable cut; don't hand it out before they try):
+- **Expected map:** three grilling tickets. The brief's "Already settled" and "Still open" sections
+  are sized for that; `/wayfinder` charted exactly three in three of three measured runs (2.1.340 and
+  2.1.341, 2026-12-10). Tickets 01 and 02 have no blockers; 03 is blocked by both.
+  1. **What does an apply do with valid rows when some rows are invalid?** Expected decision: all or
+     nothing. Any row error means the apply creates nothing and returns the row report.
+  2. **What does the `idempotencyKey` protect against, and what does a replay return?** Expected:
+     optional, global, ignored on dry runs, recorded only by a successful apply; the same key with an
+     identical `projectId` and `csv` replays the stored response with `replayed: true`; a mismatch is
+     `409`.
+  3. **What are the response body and status code for each case?** Expected: one envelope
+     `{ dryRun, replayed, plan, errors, created }`; dry run `200`, apply `201`, apply rejected for row
+     errors `422`, replay the stored `201`, key mismatch `409`, request-level errors `400`.
+  Other answers are fine if they're decided and recorded; the prepared map
+  (`fixtures/csv-import/map/map.md`) is one complete set.
+- **Fog vs. ticket:** "How big can one import be?" is the classic fog: nobody can state it precisely
+  yet, and the brief rules other file sizes out of scope. A good debrief answer names a question that
+  moved from "ticket" to "Not yet specified" or "Out of scope" when the driver pushed.
+- **What bad looks like:** a to-do list ("build parser, build endpoint, write tests") with no
+  decisions; Claude answering its own tickets; two tickets in one session; code in `.scratch/`.
+- **Watch for:** Claude offering to skip the map or answer everything now ("Write the map and its
+  tickets, and stop"), or starting to write code ("Stop. We are only deciding"). No `/handoff`: the
+  map is the handoff. Skills won't load: write the map by hand from the template in the workbook.
+- **Out of time:** note what's open; Lab 3.2 starts from the prepared map, so nobody falls behind.
 
-- **Destination:** teams import their open tasks from CSV, see every bad row with its line number,
-  and can retry safely.
-- **Decisions:** the CSV columns are `title,priority,dueDate` (from the brief); validation lives in
-  `src/domain/`, HTTP in `src/routes/` (from the brief).
-- **Fog:** max file size? Is a row with an unknown priority an error or a default? How long is an
-  idempotency key remembered, given the store is in memory (ADR 0001)? Does a dry run use up the key?
-- **Out of scope:** Excel files, async imports, updating existing tasks.
-- **Tickets:** T1 row parser and validator (no blockers) · T2 dry-run plan and error report (blocked
-  by T1) · T3 apply in one go (blocked by T2) · T4 idempotency and replay (blocked by T3 and the
-  key-lifetime question).
-- **Frontier:** T1, plus the key-lifetime question as its own decision ticket.
+## Build chain (0:22–0:38)
 
-**More debrief questions, if there's time:**
+**Say (slide 8, 2 min):** "Wayfinder plans; it doesn't build. The map is done when the way is clear,
+and the pull to start building is the sign you've reached its edge. Then three skills, in order.
+`/to-spec` turns the finished map into one spec, with no new questions except where the tests go.
+`/to-tickets` splits the spec into small build tickets, each a thin slice that works end to end and
+fits one session; you approve the list. `/implement` builds one ticket test-first, commits it, then
+runs `/code-review`. Recognise it? It's the Module 2 loop, packaged."
 
-- Which ticket blocks the most others, and could it be split? (In the fallback map, T1 blocks
-  everything; splitting parse from validate is a fair answer.)
-- How many sessions does this feature need now? How many did you assume before? (Most trios
-  assumed one; the map shows four or five.)
+Facilitator detail: `/to-spec` writes a problem statement, user stories, implementation and testing
+decisions, and what's out of scope. `/to-tickets` makes tracer-bullet tickets (the term is from *The
+Pragmatic Programmer*) with blocking edges. If everything is already decided in one thread, skip the
+map and start at `/to-spec`.
 
-**What bad looks like:** a to-do list ("build parser, build endpoint, write tests") with no decisions
-and no fog. It reads as a plan and hides every question the model will then answer silently, in code.
+**Lab 3.2 (12 min, slide 9):** `workbooks/module-3.md`, Lab 3.2. Same pairs. Start from the Lab 3.1
+map; didn't finish it? Copy in the prepared map with the command in the workbook. Steps: a fresh
+session with only the map's path (2 min); `/to-spec` (3 min); `/to-tickets`, the owner approves (2
+min); a new session, `/implement` on the smallest ticket whose "Blocked by" says none (5 min); then ask
+Claude to tick the criteria and close the ticket. At 12:00, bring the room back.
 
-**Watch for:** code-shaped detail ("use a Map keyed by idempotencyKey"). That means they've left
-planning. A skeptic who never pushes anything to Fog isn't doing the job.
-
-**Finished early:** they write a handoff for the circled ticket. A good one is all links
-(ticket, spec, decisions, commits), one next step written test-first, the skills to load, and a
-command to check first. Nothing pasted in, and no state like "tests pass".
-
-## Part 2 — Parallel and unattended (0:18–0:32)
-
-**Say:** "Each parallel task gets its own git worktree, so two agents never edit the same files.
-Before rebasing a stack, list the worktree branches: `--update-refs` silently skips branches checked
-out elsewhere. Independent work goes to its own session; work whose result you need now goes to a
-subagent. A local process rig, one `mprocs` config, starts every service a feature needs, each on its
-own worktree and database. And overnight: a scheduled task works the code tickets test-first in
-isolated worktrees, commits locally, never pushes, and the morning review walks each one: diff,
-tests, keep, rework or discard."
-
-**Show:**
-
-```sh
-git worktree add ../taskflow-t1 -b feat/filters-t1                 # -> Preparing worktree (new branch 'feat/filters-t1')
-git worktree add ../taskflow-t2 -b feat/filters-t2 feat/filters-t1 # stacked: t2 starts on t1
-git worktree list                                                  # -> main + 2 worktrees (3 lines)
-git diff feat/filters-t1...feat/filters-t2                         # review: only T2's change
-# one agent per worktree, one ticket each; then stack + review
-```
-
-Expected: one run per worktree, two small commits, a diff with no files in common. Point at the
-three paths in `git worktree list`, then the three-dot diff: the stack can be reviewed one layer at
-a time.
-
-```sh
-# background run, verified on Claude Code 2.1.251
-claude --bg "<ticket>. DONE WHEN: npm run check exits 0 and only <files> changed. Last line: DONE: <files>"
-claude agents                  # list background sessions
-claude logs <id>               # tail one; `claude attach <id>` to take it over
-```
-
-Expected: `--bg` prints a session id and returns to the prompt right away; the run keeps going while
-you teach. If your build rejects the flag: `claude -p "<same prompt>" > run-t1.log 2>&1 &`, or put the
-same `DONE WHEN` paragraph as the last message in an interactive terminal and walk away.
-
-**Lab 3.2 (7 min):** `workbooks/module-3.md`, Lab 3.2. Pairs. Hard stop at 0:29.
-
-**Debrief (3 min):** "What would make your tickets *not* parallel?" Expected: a shared file, a one-way
-door, the order a migration must run in. Takeaway: *isolation on disk, a contract before any agent
-starts, a human review at the end.*
+**Debrief (2 min):** "What did the fresh session ask that your map should have answered?" Take two
+answers. Close: "You built one ticket while you watched. The rest don't need you watching."
 
 ### Lab 3.2 answers
 
-**What a healthy plan looks like:**
+- **Expected result:** `.scratch/<name>/spec.md`; three build tickets, each with a **Blocked by**
+  line (sometimes in a sibling folder such as `.scratch/<name>-build/issues/`); one commit for the
+  smallest ticket, reviewed by `/code-review`; that ticket's file says `Status: done` with its criteria
+  ticked. In the measured run the tickets were dry run, apply all-or-nothing, and idempotency replay
+  and conflict.
+- **The fresh-session gap is the lesson:** whatever it asks that the map should have answered
+  (usually where the tests go, or a term the map used without defining) goes back into the map.
+  Fix the map, not the session.
+- **Closing the ticket matters:** `/implement` stops at the commit and doesn't touch the ticket, and
+  Lab 3.3's `/implement-spec` reads ticket status from the tracker, not from memory. An open ticket
+  gets built twice.
+- **Watch for:** `/to-spec` asking design questions means the map wasn't finished: answer briefly or
+  use the prepared map. `/implement` asking where to test: take its recommendation. Both answers were
+  needed in the measured run (two rounds on seams).
+- **Out of time:** let the build finish while Lab 3.3 starts; Lab 3.3 has a fallback.
 
-- T1 owns `src/domain/filter.ts` and `src/store/memory.ts`. It also covers the `{id,name,query}`
-  shape, the per-user vs. team decision, and the create/read/update/delete helpers.
-- T2 owns `src/routes/filters.ts`, `src/routes/tasks.ts` and `src/server.ts`.
-- T3 owns `tests/filters.test.ts` and one `AGENTS.md` line. It's blocked by nothing because it tests
-  the contract, which is fixed before anyone starts, not T2's code.
-- Merge order `T1 → T2 → T3`. T3 may start from the contract.
-- The background run is T1 (the most isolated) or T3 (tests against the contract). Never T2 if
-  another ticket also touches `src/server.ts`.
+## Part 2 — Parallel (0:38–0:54)
 
-**One reasonable filled contract** (the blanks in step 1):
+**Say (slide 10, 2 min):** "So far one agent works while you watch. That's wall B. Part one made the
+work small and decided, so the build tickets can spread out. Several agents at once, each on one
+ticket, each with a fresh context. Each in its own worktree, a separate copy of the repo on its own
+branch, and because your Module 2 settings are committed, the harness comes with it. What runs in
+parallel is building, not deciding: decisions still go through you." Point at the diagram: split,
+build in isolation, merge in dependency order onto one branch, review, you decide.
 
-```text
-Filter:  { id: string, name: string, query: { projectId?, status?, priority? } }
-Routes:  POST /filters -> 201 | GET /filters -> 200 | DELETE /filters/:id -> 204
-Apply:   GET /tasks?savedFilterId=<id> -> 200 ; unknown id -> 404
-Errors:  { error: { code, message } }
-Owners:  src/store/memory.ts -> T1 · src/routes/tasks.ts -> T2 · src/server.ts -> T2
-```
+Facilitator detail: five agents on grilling tickets would just queue on the same owner. The cost of
+parallel: more tokens, and more work coming back to review at once.
 
-The exact query fields are their call; what matters is that the shape is written down before any
-agent starts and every shared file has exactly one owner.
+**Say (slide 11, 2 min):** "Two ways; the difference is who hands out the tickets. You dispatch: one
+session per ticket with `claude -w <name>` and `/implement`, and you track what's ready. Good when you
+want to review each ticket as it lands. Or an orchestrator dispatches: `/implement-spec` gives each
+ready ticket to a subagent in its own worktree, merges, then runs `/code-review` once over the whole
+thing. That's the next lab. Either way, collisions are decided in the plan, not fixed in a merge:
+agree the shared shapes, give every shared file one owner, merge in dependency order."
 
-**A good done-contract** names files and commands: *done when `npm run check` exits 0, only
-`src/domain/filter.ts` and `src/store/memory.ts` changed, and the last line is `DONE: <files>`*. A bad
-one says "when it looks good" or "when done". Ask: could a stranger tell from the log alone whether
-it was met?
+Facilitator detail: `claude -w` starts its worktree from the remote's default branch in a clone with
+a remote (measured on 2.1.340), which is why Lab 2.6 made its worktree by hand. Two tickets touching
+the same file need a blocking edge between them.
 
-**More debrief questions, if there's time:**
+**Say (slide 12, 1 min):** "Unwatched, not unguarded. The deny list holds in every worktree: no push,
+no `rm -rf`, no `.env`. The Stop hook holds: no agent says 'done' with the check red. And each run
+comes back with proof: you review evidence, not a chat log. That's why Module 2 came first."
 
-- Which file did more than one ticket want, and what did you do about it? (Usually
-  `src/store/memory.ts` or `src/server.ts`; the answer is one owner, or run those tickets one after
-  the other.)
-- Which ticket was the one-way door, and did it go first? (T1 and T2 are one-way; T1 goes first.)
+**Lab 3.3 (7 min, slide 13):** `workbooks/module-3.md`, Lab 3.3. Pairs (the driver runs it, the
+navigator checks the plan), or solo. Step 1, 3 minutes: open the build tickets, read every
+**Blocked by** line, list the files each will touch, and name any collision risk. Step 2, 1 minute:
+start `/implement-spec` with the spec, saying the smallest ticket is already built. Step 3: leave it
+running. After 4 minutes, move on even if runs are still going; that's the point.
 
-**What bad looks like:**
+**Say (slide 14, AFK night, 1.5 min, no demo):** "AFK, away from keyboard: you start the run and
+leave. Your Lab 3.3 run is doing exactly this. Before you leave, settle the decisions: an agent left
+alone picks a default and builds on it, coherently, in the wrong direction. Overnight, each agent is
+isolated in its own worktree or sandbox, and the tests, the Stop hook and the deny list watch for you.
+By morning: commits on a branch, not merged and not pushed." Sandcastle (Matt Pocock's library, one
+container per agent) is a mention only: it needs Docker or another sandbox set up first.
 
-- A worktree with no `node_modules/`, so the background run can never get `npm run check` to exit 0
-  (`tsc` not found). This is the most common failure; point at step 2's second line.
-- Two tickets that both list `src/store/memory.ts`.
-- Three worktrees but no contract.
-- "We'll coordinate in Slack."
-- A background run with no place for its log to go.
-- All three agents started in the same folder, then a 600-line diff full of conflicts.
+**Say (slide 15, the morning after, 1.5 min):** "An agent reviews first, then you decide. `/code-review`
+checks the diff against your standards and the spec before you read a line; `/implement-spec` already
+ran it, so your findings are waiting. Prove it yourself: `npm run check` on the branch, or
+`/prove-it-works` for a proof page. Keep, rework or discard. And fix the setup, not just the code: the
+same mistake twice means the harness is missing something. That's part three."
 
-**If they can't finish in 7 minutes:** a correct contract with no run started still counts. Ask them
-to say so in the debrief.
-
-**Clean up** (after the debrief; it's also in the workbook):
-
-```bash
-git worktree remove ../taskflow-t1
-git worktree remove ../taskflow-t2
-```
-
-This works with `node_modules/` installed. Add `--force` only if the agent left changes nobody needs.
-
-## Part 3 — Memory that compounds (0:32–0:44)
-
-**Say:** "Session 1 said memory records decisions, not state. Next to Claude's memory, keep a vault:
-a folder of plain Markdown, one folder per project, with runbooks, decisions with their full
-reasoning, and a README and HANDOFF per piece of work. Claude reads it with normal file tools; it
-lives outside the repos, so nothing leaks into a PR. Same rule: decisions and reasons, never state a
-command can measure. And when a correction repeats, make it a skill, then enforce the part that must
-never be skipped with a hook. A rule written only in prose is a suggestion."
-
-**Show:** the vault slide, then `scripts/check-rules.mjs` as the gate a hook can call: same code,
-same result, every time.
-
-**Lab 3.3 (6 min):** `workbooks/module-3.md`, Lab 3.3. Pairs. Some will rewrite the skill from
-Module 1, Lab 1.2 if they still have it. Hard stop at 0:42.
-
-**Debrief (2 min):** "Did the hook block something the skill alone would have let through?"
-Takeaway: *skills teach, hooks enforce.*
+**Debrief (1 min):** "Hands up if your run hit `git push` refused, or stalled on a command." Both are
+the harness working; the fixes are in the answers below. (Or hold this minute for the close, when the
+runs have finished; see the timing note.)
 
 ### Lab 3.3 answers
 
-**The skill:** `name: taskflow-verify`. The steps are the three npm gates in order
-(`typecheck`, `check:rules`, `test`), a rule to stop at the first failure, and a one-line output
-(`verify: PASS` or `verify: FAIL <gate>`). A healthy skill is about 20 lines. A hardened `plan-first`
-from Lab 1.2 is just as good if its description says *when* and it ends with a stated output.
+- **End state (checked at the close):** an integration branch made by `/implement-spec`;
+  `npm run check` green on it; `git log --oneline --graph` shows one merge per ticket; every ticket
+  file says `Status: done`. Measured: 76 tests on the branch after Lab 3.2's own tickets, 56 on the
+  prepared set, all three tickets done both times.
+- **It won't finish in 7 minutes,** and it isn't meant to: 11 and 14 minutes in the measured runs. It
+  runs through Parts 2 and 3; that's the AFK lesson in miniature.
+- **A healthy plan (step 1):** independent tickets touch different files; any two that share a file
+  have a blocking edge. The prepared set is the model: 01 dry run and 02 key store are independent and
+  touch different files; 03 apply and replay is blocked by both.
+- **Fallback** (didn't finish Lab 3.2, or the tickets share files, or have no blocking edges):
+  `git switch -c lab-3-3 main`, then `cp -r fixtures/csv-import/build .scratch/csv-import-build`, then
+  `/implement-spec .scratch/csv-import-build/spec.md`. Tested end to end.
+- **Watch for:**
+  - `git push` refused: correct, the deny list keeps the work local.
+  - A subagent stalled on a refused command: background subagents can't stop to ask. Add the
+    command to `allow` (never to get past a `deny`), commit it, and tell Claude to carry on.
+  - No Stop hook in settings: they skipped Lab 2.7's last step; the workbook says how to add it.
+  - Finished in minutes with no subagents: the tickets were one straight chain. Use the prepared set.
+  - `.scratch/` is gitignored, so it exists only in the main checkout: subagents in worktrees need
+    absolute paths to the spec and tickets. `/implement-spec` handled it in the measured runs, but
+    it's a common `/retro` finding in Lab 3.4.
 
-**The hook:** the portable one is the 3-line `.githooks/pre-commit` from the lab. The test commit
-should be refused with `FAIL rule-4 every TODO has an owner (1 compliant, 1 bare)` and exit 1. The
-Claude Code version is `PreToolUse` + a `Bash` matcher + a guard script that exits 2 on a blocked
-`git commit` or a `git push --force` (verified on 2.1.251). A handler can also return
-`hookSpecificOutput.permissionDecision: "deny"` instead of exiting 2. If the Claude Code hook doesn't
-fire, the git hook is the submission.
+## Part 3 — Compound (0:54–1:04)
 
-**The PR body** has three lines: `skill fired: …`, `hook blocked: exit 1,
-FAIL rule-4 …`, and `restore: git reset && git restore src/domain/task.ts`. A teammate should be able
-to repeat both proofs from it alone.
+**Say (slide 16, 2 min):** "This is the part people skip, and where the multiplying really happens.
+You don't get faster by typing faster; you get faster because the same mistake never costs you twice.
+If you corrected Claude on the same thing twice, the harness is missing something, so end each loop
+with a two-minute retro: where did you step in, will it happen again (yes, the next session won't
+remember), and where does the fix live? Quick: give me one correction you made in Module 2's labs."
+Take one or two (a filter question Claude guessed, a test with no fixed date, a reviewer that only
+praised, a commit that only passed because a later one existed). "The skill is `/retro`. You run it;
+it never runs on its own. It suggests, most severe first; you choose."
 
-**More debrief questions, if there's time:**
+**Say (slide 17, 1 min):** "Where should the fix live? Ask in order and stop at the first yes. Did
+Claude go somewhere it should never go? A limit in settings. Could a test or lint catch it? An
+automated check. Does it need judgement? A reviewer rule. Did Claude miss something it should have
+read? A one-line pointer in `CLAUDE.md`. Do you keep repeating a step? A skill. The most common
+mistake is jumping to four for something one or two could enforce. Mechanical gets a check, not a
+sentence."
 
-- What did you choose to *enforce* rather than write down, and why that one?
-- Who reviews skills on your team, and when do they get deleted?
-- Did writing the skill reveal a step you always do by hand but never wrote down?
+Facilitator detail: the order is the point. A limit blocks the action before it happens, a check
+fails the run, a reviewer rule is applied every review, a pointer is only read, and a skill only helps
+when someone calls it. In `taskflow`, the reviewer rule goes in the Lab 2.5 subagent.
 
-**What bad looks like:**
+**Lab 3.4 (6 min, slide 18):** `workbooks/module-3.md`, Lab 3.4. Pairs, then swap and review. Go back
+to the Lab 3.3 session (still running? let it finish, or use the Lab 3.2 session); `/retro` (2 min);
+pick one suggestion and check its place with the five questions (1 min); make it, show it working in
+a fresh session without mentioning it, and commit it on `main` (3 min). Then swap with the next pair
+and review each other's commit. At 6:00, bring the room back: "What did you fix, and where did it end
+up?" Take two answers.
 
-- A 200-line skill that repeats `AGENTS.md`.
-- A skill with no `description` trigger, so it never fires.
-- The same instruction in the skill and the hook. Judgment goes in the skill; what must never be
-  skipped goes in the hook. The skill can call the hook's command, but the enforcement lives in the
-  hook.
-- A hook that runs the full test suite on every keystroke.
-- "We documented it in Notion."
-- A new internal framework with its own config file and no owner.
-- Permissions left wide open, so the hook never gets a chance to matter.
+**Say (slide 19, share with the team, 1 min):** "Everything you set up today is files and tickets.
+Commit `.claude/`: settings, hooks, skills, the reviewer and `CLAUDE.md` reach everyone on the next
+pull; review harness changes like code. Move maps and tickets from `.scratch/` to your team's tracker.
+Package your skills as a plugin to carry them across repos; personal settings stay in
+`settings.local.json` and `~/.claude`. Retro together every week or two, agree one fix and who owns
+it. So: which rule would have saved your team's worst day last month?" Pause. "That's your first
+commit. Make it this week."
 
-**Finished early (say it out loud; it's not in the workbook):** add one read-only MCP server, a small
-program that gives the agent access to a tool or data source they already have. Standard shape
-(*example, verify against your installed version*; where the file lives differs between versions and
-between project and user scope):
+### Lab 3.4 answers
 
-```json
-{ "mcpServers": { "docs": { "type": "stdio", "command": "node", "args": ["<path/to/your-server.mjs>"] } } }
-```
+- **What `/retro` suggested in the measured run** (on the Lab 3.3 session, seven suggestions, most
+  severe first), with where each belongs:
+  1. Worktree and permission friction cost four failed subagent launches → question 1: an `allow`
+     entry for the command the subagents needed (never loosen a `deny`).
+  2. `check:rules` rule 2 flags the word "as" in comments → question 2: fix the check's regex so it
+     skips comments. A strong answer: the check is the fix, not a sentence about it.
+  3. `AGENTS.md` names commands that don't exist → delete the wrong lines (Module 1, Lab 1.3); if
+     anything replaces them, a pointer to `package.json`, not a list that can go stale.
+  4. ADR 0001's wording ("two `Map` instances") made the reviewer report noise → reword the ADR; the
+     reviewer reads it.
+  5. Specs and tickets are invisible inside worktrees (`.scratch/` is gitignored) → question 4: one
+     line in `docs/agents/issue-tracker.md`.
+  6. Subagents can finish with failing checks (the Stop hook doesn't cover subagents) → question 2:
+     a `SubagentStop` hook running the same check (the retro's suggestion; not measured here, so
+     try it on your Claude Code version before you recommend it).
+  7. The coordinator `cd`-ed into a worktree and stayed there → question 5: a step in the
+     `implement-spec` skill.
+  Expect different suggestions in the room; the point is the placement, not the list.
+- **A good commit:** one fix in one place; the message says what went wrong and how the fix was
+  checked; a fresh session shows it working without being told about it. Committed on `main`
+  (`git switch main` first), so every later session and worktree gets it.
+- **Watch for:** a fix in two places (a rule and a sentence: keep the stronger one), and `CLAUDE.md`
+  lines that state something a command could measure (send them back to question 2).
+- **Nothing fits?** Use a correction from Module 2.
 
-Portable fallback: offer the same data as an npm script or a command-line tool and let the agent run
-it with Bash. Same result, no risk of a wrong config format. Read access first; write access only
-after they've seen it fail safely once.
+## Close (1:04–1:10)
 
-**Clean up** (in the workbook too): `git config --unset core.hooksPath`, then `git switch main`.
+**Say (slide 20, keep learning, 1 min):** "Nobody knows where this is heading, including the people
+building the tools. The skills in this course changed several times while we wrote it, so the habit to
+leave with is learning. Anthropic Academy is free: Claude Code 101, Claude Code in Action for long
+hands-off sessions, AI Fluency for managers and teammates. Matt Pocock wrote most of today's skills;
+Lauren Tan wrote pstack, where prove-it-works came from; Addy Osmani writes about agentic engineering.
+And the books the skills take their words from: Ousterhout, Feathers, Evans, Beck, Hunt and Thomas."
+Courses at anthropic.skilljar.com; docs at code.claude.com change often, so check them rather than old
+posts.
 
-## Wrap (0:44–0:50)
+**Say (slide 21, takeaways, 1 min):** read the six; don't re-teach them. "Remember the poll? Start
+with the part that fixes your own wall. Which one will you use first on Monday? That becomes day one
+of your 30 days."
 
-**Say:** "Who to follow: Matt Pocock's skills and AI Hero material, and the books the skills stand
-on: Ousterhout, Feathers, Evans, Beck, Hunt and Thomas. The model already knows their words, so
-naming the idea is enough. Now the 30-day card: one multiplier, one date."
+**Do (slide 22, the 30-day card, 3 min):** "This is the whole module again, once, on your own code.
+Day one: one real feature from your backlog, and the date you start. 'Soon' is not a date." Give them
+a minute to write it, then say it to a neighbour. Model an honest card: one feature, small enough to
+finish in a month. Remind them week three only runs behind the Module 2 harness, and the morning review
+is not optional. Hand out the exit cards.
 
-**Do:** 3 minutes silent on the 30-day card, one line per table, then the exit ticket. Close on the
-30-day test slide and stop.
+**Say (slide 23, 1 min):** "Thank you. One last thing: your Lab 3.3 branch is waiting. Read the
+`/code-review` findings, and run `npm run check` yourself before you keep any of it." Stop there. No
+summary, no bonus demo. If anyone asks what to do first, the answer is their day one.
 
-**Exit ticket:** "Which one did you pick, when will you start it, and what date is your first
-look-back?"
+**Exit ticket:** "Your day one: which feature, and what date?"
 
-**Homework (the 30-day card):**
+**Homework (the 30-day card, slide 22):**
 
 | When | Do |
 |---|---|
-| Day 1 | Pick one from the poll; decide which feature and which day. |
-| Week 1 | Map one feature: destination, decisions, fog, frontier. |
-| Week 2 | Run two tickets in parallel worktrees, or one handoff between sessions. |
-| Week 3 | One overnight run, reviewed the next morning. |
-| Week 4 | Write the traps you hit into memory or the vault, with Why and How to apply. |
+| Day 1 | Pick one real feature from your backlog and write the date you start. |
+| Week 1 | Map it: `/wayfinder`, then answer its tickets, one fresh session each, until nothing is left to decide. |
+| Week 2 | Build one ticket by hand: `/to-spec`, `/to-tickets`, then `/implement` the smallest ticket, and close it. |
+| Week 3 | Let the rest run AFK: start `/implement-spec` before you leave; in the morning, read `/code-review` and run the check. |
+| Week 4 | Retro and share: `/retro` on that run, commit one fix to the team's harness, bring it to a team retro. |
 
 ## If you're running late
 
 | Behind by | Cut | Keep |
 |---|---|---|
-| 2 min | The handoff slide; one sentence instead (the template is in the workbook) | Lab 3.1 |
-| 3 min | The stacked-branch part of the part 2 demo | Worktrees and the done-contract |
-| 4 min | "Who to follow"; send it as a link in the follow-up message | The 30-day card and exit ticket |
+| 2 min | Slide 10's diagram walk-through; one sentence instead | Slides 11–12 and Lab 3.3's plan step |
+| 3 min | Slides 14–15 shrink to one minute: "start it before you leave; review it with `/code-review` and the check" | Lab 3.3 itself |
+| 4 min | Lab 3.1 stops after one ticket; everyone continues from the prepared map | Lab 3.2's fresh-session step |
+| 5 min | Slide 20 (keep learning); send the links in the follow-up message | The 30-day card and the exit ticket |
 
-Never cut a lab's proof step, or the exit ticket.
+Never cut the close's "your Lab 3.3 branch is waiting" line: it's where they check the run with
+their own eyes.
 
 ## If the demo fails
 
-- **Part 1:** maps are paper-first; no model needed.
-- **Part 2:** if `--bg` is rejected, use the `claude -p … &` fallback above, or skip the run and keep
-  the plan.
-- **Part 3:** the hook calls `node scripts/check-rules.mjs`, which is local and works offline.
+There is no live demo; the risks are the labs, and each has a prepared starting point.
+
+- **Lab 3.1 (skills won't load or the room is out of time):** write the map by hand from the
+  workbook's template, or go straight to Lab 3.2 with `fixtures/csv-import/map/`.
+- **Lab 3.2 (no finished map):** `cp -r fixtures/csv-import/map .scratch/csv-import-map`, as in the
+  workbook.
+- **Lab 3.3 (no usable tickets, or the run fails):** the prepared set in `fixtures/csv-import/build/`
+  on a `lab-3-3` branch. If runs can't start at all, show your rehearsed branch: `git log --graph`,
+  `npm run check`, the `/code-review` findings.
+- **Lab 3.4 (no Lab 3.3 session):** run `/retro` on the Lab 3.2 session instead; failing that, use a
+  correction from Module 2.
 
 ## Notes
 
-**On overnight runs.** Present them as the payoff of everything before: tickets small enough for one
-session, test-first slices, and guardrails that make pushing impossible without a human. Never demo
-an unattended run with push access.
-
-**Don't leak.** The repo contract is facilitator-only. The fallback map above stays with you until
-trios have tried.
+- **On AFK runs.** Present them as the payoff of everything before: decided maps, small tickets,
+  test-first builds, and a harness that makes pushing impossible without a human. Never demo an
+  unattended run with push access.
+- **Background subagents can't answer prompts.** The repo's allow list covers what
+  `/implement-spec`'s subagents run; anything else stalls them. Add to `allow`, never weaken `deny`.
+- **Don't leak.** The repo contract and the answers above are facilitator-only. The prepared map and
+  build set are in the attendee repo on purpose, as fallbacks.

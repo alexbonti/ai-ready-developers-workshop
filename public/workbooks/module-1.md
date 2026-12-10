@@ -101,8 +101,8 @@ The example is sorting, the one from the slides. Write your own for search.
 ### Done when
 
 - [ ] Your new prompt gets a plan with no ✗ in it.
-
-Optional: share both counts (the lazy prompt's and the new one's) with your pair.
+- [ ] You and your pair have seen both counts: the choices in the lazy run, and the choices left in
+      the plan.
 
 ### Stuck?
 

@@ -98,7 +98,8 @@ it ("Document the endpoint in `fixtures/sample-requests.http`"), so that's good 
 drift. README stayed untouched in all six runs, so don't claim "README too".
 
 **Lab 1.1 (8 min, slide 10):** `workbooks/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
-Done when is a plan with no ✗; sharing the two counts is optional.
+Done when is a plan with no ✗, and the pair has seen both counts (choices in the lazy run, choices left
+in the plan).
 
 **Debrief and poll (3 min, slide 11):** "How many choices did your lazy prompt make? How many did you disagree with?"
 Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
@@ -232,9 +233,10 @@ npm test`. Measured 2026-12-10 on Claude Code 2.1.341, two runs of the cleanup p
 
 ## Wrap (0:46–0:50)
 
-**Say:** "Five takeaways: a prompt is a spec; a prompt you retype is a skill; context is a budget;
-AGENTS.md and memory are short and accurate; big searches go to subagents. Pick one for Monday, not
-five, and tell your neighbour which one."
+**Say:** "Four takeaways: a prompt is a spec, not a wish; the gain comes from putting good prompt
+habits into skills and settings; context is a budget, so finish inside 150–200k or hand off; the agent
+file and memory are short, true, decisions not state. Pick one for Monday, not all four, and tell your
+neighbour."
 
 **Exit ticket:** "Which takeaway will you fix first, and what's the smallest first step?"
 

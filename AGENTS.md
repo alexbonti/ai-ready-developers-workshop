@@ -134,7 +134,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Reproducible build: building twice from the same kit commit gives the same hashes (initial
-  commit `82f50ed`, `main` `92690ca` when last built).
+  commit `82f50ed`, `main` `06758ca` when last built).
 - Last verified 2026-12-10 (Node 22.23.2, npm 10.9.8, vitest 3.2.x, Claude Code 2.1.341): 24/24
   tests, typecheck clean, `check:rules` 10.2%, `agent-dump.patch` applies, the attendee build is
   clean, and every lab was dry-run.

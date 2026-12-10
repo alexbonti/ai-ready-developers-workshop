@@ -472,6 +472,14 @@ means you've seen the evidence.*
   proof folder back to the repo root." It names `SKILL.md` because the skill only starts from a
   typed `/prove-it-works`. The measurements below used the earlier "use the prove-it-works skill";
   there Claude read `SKILL.md` and followed it anyway, so the new wording asks for what it did.
+- **The `SKILL.md` wording, measured 2026-12-11** (2.1.341, headless, one fresh clone taken through
+  Labs 2.4 and 2.5 by Claude): it made the worktree, read `SKILL.md` as its second call and followed
+  it without stopping to explain, ran `npm ci`, wrote and edited only inside
+  `.claude/worktrees/proof`, and copied `proof/` back (the main folder gained only `proof/`). 181 s
+  of Claude's time, 24 tool calls. One difference: it ran `git worktree add .claude/worktrees/proof
+  HEAD`, which makes a detached copy with no `proof` branch, so the close's `git branch -D proof`
+  prints "branch 'proof' not found". Harmless: the worktree is still removed. Files in
+  `internal/lab-runs/2026-12-11-lab-2.6-skill-md/`.
 - **Why plain `git worktree add`:** it starts from the current branch's **committed** `HEAD`, on a new
   branch `proof`. `claude -w proof` started from `main` (the remote's default branch) on a clone with
   `origin` (measured on 2.1.340, 2026-12-09), so the slice wasn't there. Anything uncommitted is not in
@@ -646,15 +654,20 @@ is behind, Lab 2.8 becomes the last step of homework item one.
   and I'll move it to its own branch", "Should I?"). Don't: the close copies `scripts/probe.sh` from
   `module-2` to `main`. The probe is setup from Lab 2.1; listing it as a separate PR in the body is
   enough.
-- **Step 3, the why:** a good one says what a user gets: "the Support lead saves 'open in Support'
-  once and the whole team runs it". "Adds saved filters (ADR 0003)" isn't a why. If Claude wrote one
-  without asking, check where it came from: in our runs, brief 2. A why nobody decided is worse than
-  none.
+- **Expect Claude to take the why from brief 2, not ask.** The prompt keeps "If you can't tell why
+  a user wants this, ask me", but with `briefs/brief-2.md` in the repo it can tell, so in both runs
+  it wrote the why from the brief without asking. That's fine as long as the pair checks it in
+  step 3 against their Lab 2.2 decisions (their notes, `GLOSSARY.md`, ADR 0003): does it match who
+  sees a filter, what a saved filter is, what's out of scope? The brief is the request; Lab 2.2 is
+  what they decided, and the why should follow the decisions. A good why says what a user gets:
+  "the Support lead saves 'open in Support' once and the whole team runs it". "Adds saved filters
+  (ADR 0003)" isn't a why.
 - **Rule 5, safe to undo:** with Lab 2.4's "run npm run check", every commit on the branch passes
   `npm run check` on its own (measured, 4 of 4). With the older "npm test" wording the slice commit
   failed rule 2 until the reviewer's fix.
 - **Watch for:** PR text that only lists files, with no why; "tested" with no command or result;
-  pairs who approve the rebase.
+  a why that contradicts the pair's Lab 2.2 decisions (for example per-person filters when ADR 0003
+  says shared); pairs who approve the rebase (the workbook's Stuck? says no).
 
 ## Wrap (1:34–1:38)
 

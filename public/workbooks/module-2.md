@@ -566,6 +566,8 @@ denied in this repo, so the PR is written, not opened.
 
 - The PR is mostly about the probe? Say: "Write it for the saved-filter slice. List the probe commit
   as setup, one line."
+- Claude offers to rebase the probe commit out of `module-2`? Say no: the end of the module copies
+  `scripts/probe.sh` from `module-2`.
 - Finished early? Show your neighbor your why and ask if it makes sense.
 
 ---

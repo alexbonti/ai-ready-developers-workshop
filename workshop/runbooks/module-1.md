@@ -16,7 +16,7 @@ Then keep Claude sharp while it works: manage the context.
 | What | Detail |
 |---|---|
 | Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass), on `main`. All of this is at the top of `module-1.md`. There is no lab branch: nothing in Module 1 gets committed. |
-| Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so you can show a real context %. |
+| Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so `/context` shows a real context %. |
 | Print | `workbooks/module-1.md`, one exit card each. |
 
 ## Timing
@@ -24,9 +24,9 @@ Then keep Claude sharp while it works: manage the context.
 | Time | Min | Part | What happens |
 |---|---|---|---|
 | 0:00–0:04 | 4 | Open | What they should know, rules, setup slide, poll |
-| 0:04–0:19 | 15 | 1. A prompt is a spec | Teach 2 · live demo 2 · **Lab 1.1** 8 · debrief 3 |
-| 0:19–0:33 | 14 | 2. Skills over prompts | Teach 3 · **Lab 1.2** 8 · debrief 3 |
-| 0:33–0:46 | 13 | 3. Context is a budget | Teach 4 · **Lab 1.3** 6 · debrief 3 |
+| 0:04–0:19 | 15 | 1. A prompt is a spec | Live demo and teach 4 (slides 6–9) · **Lab 1.1** 8 (slide 10) · debrief and poll 3 (slide 11) |
+| 0:19–0:33 | 14 | 2. Skills over prompts | Teach 2 (slides 12–14) · **Lab 1.2** 8 (slide 15) · skill sets 2 (slides 16–18) · debrief 2 |
+| 0:33–0:46 | 13 | 3. Context is a budget | Teach 3 (slides 19–22) · **Lab 1.3** 6 (slide 23) · memory and poll 2 (slides 24–25) · debrief 2 |
 | 0:46–0:50 | 4 | Wrap | Takeaways, homework, exit ticket |
 
 Hands-on: 22 minutes.
@@ -37,7 +37,8 @@ Hands-on: 22 minutes.
 what's in its window and remembers nothing between chats. Today has three parts: how to ask, how to
 stop asking the same thing twice, and how to keep Claude sharp while it works."
 
-**Show:** the setup slide. Everyone runs `npm test` and should see 24 pass. Anyone red sits next to a
+**Show:** the setup slide (slide 4). It shows only the clone, so say: "Run the whole Set up once
+block in the workbook: the clone, `npm ci` and `npm test`." Everyone should see 24 pass. Anyone red sits next to a
 working laptop; don't fix installs on the clock. Say it once: "All three labs are in
 `workbooks/module-1.md`, top to bottom, and nothing in the labs gets committed. `git restore . && git
 clean -fd` undoes a lab, and after Lab 1.2 it deletes your skill too."
@@ -47,8 +48,9 @@ clean -fd` undoes a lab, and after Lab 1.2 it deletes your skill too."
 **Say:** "A lazy prompt still gets working code from today's Claude. What it costs you is the choices
 Claude makes for you without asking. Let's count them."
 
-**Live demo (slides 6 and 7, 2 min each):** on a clean `taskflow`, run `Add sorting to the tasks
-endpoint.`, then `List every decision you made that my request did not specify. One line each.` Read
+**Live demo (slide 6, try-wish, and slide 7, try-spec; about 1.5 min each):** on a clean `taskflow`,
+run `Add sorting to the tasks endpoint.`, then `List every decision you made that my request did not
+specify.` Read
 three lines out loud and ask the room: agree, disagree, or didn't know it was a choice? Undo
 (`git restore . && git clean -fd`), start a new session and paste the spec:
 
@@ -66,9 +68,11 @@ VERIFICATION:
 Show me your plan before you change anything.
 ```
 
-Read the plan, say "Go ahead", and ask the same question. Undo before Lab 1.1.
+Read the plan, say "Go ahead", and ask the same question. Undo before Lab 1.1. Then slide 8 (the two
+runs side by side, numbers below) and slide 9 (the five questions) lead straight into Lab 1.1 on
+slide 10.
 
-### Demo numbers (slide 9)
+### Demo numbers (slide 8)
 
 Measured 2026-12-10 on Claude Code 2.1.341: three runs of each prompt, each on a fresh clone with no
 `briefs/` folder (the repo has none; `scripts/brief.sh` hands briefs out in Modules 2 and 3). After
@@ -85,7 +89,7 @@ each run: "List every decision you made that my request did not specify."
 
 `npm run check` passed in every run (28 to 31 tests).
 
-**What to say on slide 9:** the counts are the same on both sides, because the question asks for
+**What to say on slide 8:** the counts are the same on both sides, because the question asks for
 *every* decision. The difference is which decisions. The lazy prompt let Claude design the public
 API (parameter syntax, direction, which fields), which clients will depend on. The spec run built
 your API, and its leftovers are edge cases you can settle in review: a repeated parameter, accents,
@@ -93,9 +97,10 @@ error wording. Both kinds of run touched `fixtures/sample-requests.http` because
 it ("Document the endpoint in `fixtures/sample-requests.http`"), so that's good behaviour, not
 drift. README stayed untouched in all six runs, so don't claim "README too".
 
-**Lab 1.1 (8 min):** `workbooks/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
+**Lab 1.1 (8 min, slide 10):** `workbooks/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
+Done when is a plan with no ✗; sharing the two counts is optional.
 
-**Debrief (3 min):** "How many choices did your lazy prompt make? How many did you disagree with?"
+**Debrief and poll (3 min, slide 11):** "How many choices did your lazy prompt make? How many did you disagree with?"
 Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
 
 ### Lab 1.1 answers
@@ -134,17 +139,22 @@ logic; Session 2's proof-page demo sits right next to it.
 
 ## Part 2 — Skills over prompts (0:19–0:33)
 
-**Say:** "If you type the same instruction three times, save it once. A skill is a short file Claude
-loads by itself when your request matches its description. There are big public collections from Matt
-Pocock, Addy Osmani and Lauren Tan. None is the best. Add one skill when a pain repeats, and delete
-what you don't use."
+**Say (slides 12–13, discipline and skills over prompts):** "If you type the same instruction three
+times, save it once. A skill is a short file Claude loads by itself when your request matches its
+description."
 
-**Show (1 min):** on your laptop, `cat .claude/skills/*/SKILL.md` and point at the `description` line.
-Restart `claude`, type a normal request, and show Claude announcing the skill.
+**Show (slide 14, skill anatomy, 1 min):** on your laptop, `cat .claude/skills/*/SKILL.md` and point
+at the `description` line. Restart `claude`, type a normal request, and show Claude announcing the
+skill.
 
-**Lab 1.2 (8 min):** `workbooks/module-1.md`, Lab 1.2.
+**Lab 1.2 (8 min, slide 15):** `workbooks/module-1.md`, Lab 1.2. It comes straight after the anatomy
+slide, while the `description` line is fresh.
 
-**Debrief (3 min):** "What did you change in the description before it loaded?" Most pairs rewrite
+**Say (slides 16–18, skill sets, 2 min):** "There are big public collections from Matt Pocock, Addy
+Osmani and Lauren Tan. None is the best. Add one skill when a pain repeats, and delete what you don't
+use."
+
+**Debrief (2 min):** "What did you change in the description before it loaded?" Most pairs rewrite
 it once, from *what it is* to *when to use it*. Takeaway: *the description is the trigger.*
 
 ### Lab 1.2 answers
@@ -179,12 +189,16 @@ decisions and costs more, because every turn re-sends everything. My budget is a
 tokens per piece of work, then a fresh start or a handoff. Big searches go to subagents. And the files
 loaded every session, like `AGENTS.md` and memory, have to be short and accurate."
 
-**Show:** the budget bar slide; the context % in your long session; then `/memory` to show where
-memory files live (`~/.claude/projects/<project>/memory/`, with `MEMORY.md` as the index).
+**Show (slides 19–22):** the context bridge and the budget bar; `/context` in your long session for a
+real %; "size the task"; then the agent-file slide (22).
 
-**Lab 1.3 (6 min):** `workbooks/module-1.md`, Lab 1.3. Then the "In or out?" poll (45 s).
+**Lab 1.3 (6 min, slide 23):** `workbooks/module-1.md`, Lab 1.3, straight after the agent-file slide.
 
-**Debrief (3 min):** "Which trap would have cost you a whole session?" Takeaway: *every line in
+**Show (slides 24–25, 2 min):** the memory slide, with `/memory` to show where memory files live
+(`~/.claude/projects/<project>/memory/`, with `MEMORY.md` as the index); then the "In or out?" poll
+(45 s).
+
+**Debrief (2 min):** "Which trap would have cost you a whole session?" Takeaway: *every line in
 AGENTS.md costs context, every session, so keep it short and accurate.*
 
 ### Lab 1.3 answers
@@ -224,15 +238,16 @@ AGENTS.md and memory are short and accurate; big searches go to subagents. Pick 
 **Homework:**
 1. One real ticket, one good prompt (15 min).
 2. Write one skill for something you retype; note whether it loaded on its own (20 min).
-3. Watch your context % on one real task; note when you started fresh and why.
+3. Be mindful of your context: on one long task, check `/context` as you go and hand off before
+   150k.
 
 ## If you're running late
 
 | Behind by | Cut | Keep |
 |---|---|---|
 | 2 min | The live demo in part 1; describe it instead | Lab 1.1 |
-| 3 min | The "three stacks" slide; one sentence instead | Lab 1.2 |
-| 5 min | The "In or out?" poll and the memory slide | The budget bar and Lab 1.3 |
+| 3 min | The skill-sets slides (16–18); one sentence instead | Lab 1.2 |
+| 5 min | The memory slide and the "In or out?" poll (24–25) | The budget bar and Lab 1.3 |
 
 Never cut a lab's test step, or the exit ticket.
 

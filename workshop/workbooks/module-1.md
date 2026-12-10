@@ -13,7 +13,8 @@ Modules 2 and 3 are in [module-2.md](module-2.md) and [module-3.md](module-3.md)
 
 ## Set up once
 
-Open a terminal (on Windows, use Git Bash or WSL), then run:
+Open a terminal (on Windows, use Git Bash or WSL), then run all four lines. The slide shows only
+the clone, but the labs need `npm ci`: Lab 1.3 and every "npm run check passes" depend on it.
 
 ```bash
 git clone https://github.com/giatinhuynh/taskflow.git
@@ -100,7 +101,8 @@ The example is sorting, the one from the slides. Write your own for search.
 ### Done when
 
 - [ ] Your new prompt gets a plan with no ✗ in it.
-- [ ] Your pair has seen both counts: the lazy prompt's and the new one's.
+
+Optional: share both counts (the lazy prompt's and the new one's) with your pair.
 
 ### Stuck?
 

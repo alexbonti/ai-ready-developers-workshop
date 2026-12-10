@@ -1,7 +1,7 @@
 # AI-Ready Developers workshop kit — agent field guide
 
 Read this first, then only the files a task touches. Deep docs: `workshop/README.md` (program and
-philosophy, running a cohort), `workshop/internal/repo-spec.md`
+philosophy, running a cohort), `workshop/internal/starter-repo-contract.md`
 (authoritative starter-repo contract and seeded faults).
 
 If this guide disagrees with a runbook or a test, trust the executable source (`starter-repo` tests,
@@ -40,20 +40,21 @@ The patch fixture is applied on scratch copies, never left on `main`:
 git apply --check fixtures/agent-dump.patch   # 4 files, 417 insertions
 ```
 
-After cloning the kit repo, rebuild the nested starter repo's history once, and rebuild the public
-attendee repo after changing the starter repo or a workbook:
+Rebuild the public attendee repo after changing the starter repo, a workbook or a solution. Commit
+first: it builds from the kit's last commit, with fixed authors and dates, so the hashes only change
+when the content does.
 
 ```bash
-workshop/internal/restore-starter-repo.sh             # rebuild starter-repo/.git from the bundle
-workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks/, never pushes
+workshop/internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + solutions branch, never pushes
+node workshop/internal/pack-briefs.mjs               # from workshop/: after editing internal/briefs/
 ```
 
 ## Read order by task
 
 | Task | Read first |
 |---|---|
-| Change or review a module | `workshop/README.md` → `workshop/runbooks/module-N.md` → `workshop/workbooks/module-N.md` → `workshop/internal/repo-spec.md` |
-| Change the starter repo or a fixture | `workshop/internal/repo-spec.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
+| Change or review a module | `workshop/README.md` → `workshop/runbooks/module-N.md` → `workshop/workbooks/module-N.md` → `workshop/internal/starter-repo-contract.md` |
+| Change the starter repo or a fixture | `workshop/internal/starter-repo-contract.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
 | Change a lab | the lab in `workbooks/module-N.md` (attendee steps) and its "answers" in `runbooks/module-N.md`, together |
 | Run a cohort | `workshop/README.md` ("Run it") → the module runbook |
 | Add a concept | Module plan in `workshop/README.md` → runbook → workbook (lab) → deck, in that order |
@@ -66,7 +67,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `scripts/brief.sh`, ADRs, patch fixtures |
 | `workshop/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
-| `workshop/internal/` | Facilitator-only: repo contract (seeded faults, mutation answers), starter-repo bundle and restore script, attendee-repo build script |
+| `workshop/internal/` | Facilitator-only: `starter-repo-contract.md` (seeded faults, mutation answers), `build-public-repo.sh`, the brief sources in `briefs/` and `pack-briefs.mjs`, which packs them into the starter repo's `scripts/brief.sh`; build script |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
 
 ## Hard contracts
@@ -85,10 +86,10 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 70 tracked files.
+   10.2% comment ratio, 70 files; the build makes them one commit (`chore: initial commit`).
 5. **The fixture applies cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417).
    Never leave it applied.
-6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
+6. **Repo facts have one source:** `workshop/internal/starter-repo-contract.md`. Every command and path cited in
    a runbook or workbook must exist in `starter-repo/` or be clearly marked as a target file
    (e.g. `src/domain/filter.ts` *(new)*).
 7. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.251" or a portable
@@ -112,31 +113,29 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 - Workbook skeleton: title → lab table → setup or reminder → how every lab works → each lab as
   What and why / Steps / Done when / Stuck?, templates inline. Nothing but hands-on. Every
   command a lab needs is on the page.
-- Demos that write files run in a `/tmp` copy; `starter-repo/` stays clean for the git exercises.
+- Demos and rehearsals run in a built copy of the public repo; `starter-repo/` in the kit stays clean.
 - Keep the workshop at 9 concepts / 3 runbooks / 3 workbooks. Anything extra goes to the parking lot or
   `workshop/README.md` "Customize it".
 
 ## Verification
 
 - Fast loop for the repo: `cd workshop/starter-repo && npm run check`.
-- Before handoff: the full acceptance list in `workshop/internal/repo-spec.md` §Acceptance, plus
+- Before handoff: the full acceptance list in `workshop/internal/starter-repo-contract.md` §Acceptance, plus
   `git apply --check` on `agent-dump.patch`, plus the timing table sums, plus a grep for `TODO(verify)`.
-- Attendee distribution check: `workshop/internal/build-attendee-repo.sh <empty-dir>` builds the
+- Attendee distribution check: `workshop/internal/build-public-repo.sh <empty-dir>` builds the
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
-- Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
-  `git -C workshop/starter-repo log --oneline` shows `e76305e chore: initial commit` and the tree is
-  clean.
+- Reproducible build: building twice from the same kit commit gives the same hashes (initial
+  commit `HASH0`)."
 - Last verified 2026-12-10 (Node 22.23.2, npm 10.9.8, vitest 3.2.x, Claude Code 2.1.341): 24/24
   tests, typecheck clean, `check:rules` 10.2%, `agent-dump.patch` applies, the attendee build is
   clean, and every lab was dry-run.
 
 ## Gotchas
 
-- **Nested git repo:** `workshop/starter-repo/.git` is intentional (the git exercises need one
-  commit). Git cannot track it, so the kit repo ships `internal/starter-repo.bundle` plus
-  `internal/restore-starter-repo.sh`; a fresh clone needs that script run once. Do not initialize git
-  at the workspace root — it would swallow the nested repo.
+- **No nested git repo any more:** `starter-repo/` is ordinary tracked files. The one commit the labs
+  need is made by `build-public-repo.sh`. Don't run `git init` inside `starter-repo/`; a nested
+  `.git` would hide its files from the kit repo.
 - **npm cache:** this sandbox blocks writes to `~/.npm`. If `npm ci` fails, use
   `npm ci --cache "$PWD/.cache/npm"`, then delete `.cache/` (it is gitignored).
 - **`starter-repo/AGENTS.md` is teaching material** — deliberately bloated and partly wrong. It is
@@ -190,10 +189,10 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 - 2026-12-09 — Module 2 rebuilt around 8 labs (probe, grill, prototype, test-first slice, reviewer,
   proof report, lock it down, split and PR); `skills-library/` and the deny/ask/allow lists added.
 - 2026-12-08 — Kit restructured to one runbook and one workbook per module; the public attendee repo
-  (github.com/giatinhuynh/taskflow) is built by `internal/build-attendee-repo.sh`.
+  (github.com/giatinhuynh/taskflow) is built by `internal/build-public-repo.sh`.
 - 2026-12-07 — Kit built end to end.
 
 ## Docs index
 
 - Program and design: `workshop/README.md`
-- Repo contract and answers: `workshop/internal/repo-spec.md`
+- Repo contract and answers: `workshop/internal/starter-repo-contract.md`

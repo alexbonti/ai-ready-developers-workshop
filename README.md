@@ -21,21 +21,16 @@ Attendees clone the public repo **github.com/giatinhuynh/taskflow**: the starter
 `workbooks/`. Rebuild it after changing the starter repo or a workbook:
 
 ```bash
-workshop/internal/build-attendee-repo.sh <empty-dir>
+workshop/internal/build-public-repo.sh <empty-dir>
 ```
 
 ## After cloning this kit
 
-`workshop/starter-repo/` is its own git repo with one commit, which the git labs need. Git cannot
-store a nested repository, so the history travels as a bundle. Run this once after cloning:
-
-```bash
-workshop/internal/restore-starter-repo.sh
-```
-
-Then `cd workshop/starter-repo && npm ci`.
+`workshop/starter-repo/` is an ordinary folder in this repo; the build script above turns it into the
+public repo's one commit. To run it locally: `cd workshop/starter-repo && npm ci && npm run check`.
+To rehearse a lab, build the public repo into an empty folder and work there.
 
 ## Facilitator-only material
 
-`workshop/internal/` holds the seeded faults, answer keys, the repo contract, the attendee-repo
-build script and the starter-repo bundle. `workshop/runbooks/` holds lab answers. Never ship either.
+`workshop/internal/` holds the starter repo contract (seeded faults, answer keys), the public-repo
+build script, and the brief sources with the script that packs them. `workshop/runbooks/` holds lab answers. Never ship either.

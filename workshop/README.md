@@ -138,9 +138,8 @@ list and "If the demo fails" section; this is what they assume.
 | Pre-work done: Claude Code signed in, `taskflow` tests green, one failed prompt posted | 48 h before | attendee |
 | Timer, clicker, spare laptop, power strips, backup hotspot | day of | organizer |
 
-**If you cloned the kit from git:** run `internal/restore-starter-repo.sh` once. Git can't store the
-nested starter repo, so its one-commit history travels as `internal/starter-repo.bundle`; the script
-rebuilds `starter-repo/.git` and leaves the tree clean.
+**To rehearse:** build the public repo into an empty folder with `internal/build-public-repo.sh` and
+run the demos there, so the kit's `starter-repo/` stays untouched.
 
 **Pre-work email (copy, edit, send):**
 
@@ -250,7 +249,7 @@ Never ship `internal/` or `runbooks/`.
 
 After changing the starter repo or a workbook:
 
-1. `internal/build-attendee-repo.sh <empty-dir>` (it never pushes), then check the gates are green.
+1. `internal/build-public-repo.sh <empty-dir>` (it never pushes), then check the gates are green.
 2. Force-push its `main` and `solutions` to the GitHub repo. Do it before a cohort clones, never
    during one; anyone who cloned earlier must re-clone.
 
@@ -273,7 +272,7 @@ internal/                  FACILITATOR ONLY: seeded faults, answers, build scrip
 ```
 
 **Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow: the starter repo
-plus `workbooks/`, built by `internal/build-attendee-repo.sh`. Facilitators get the whole folder.
+plus `workbooks/`, built by `internal/build-public-repo.sh`. Facilitators get the whole folder.
 `runbooks/` and `internal/` contain the seeded faults, answer keys and solutions — do not ship them
 to the room.
 
@@ -299,7 +298,7 @@ is MIT-licensed; the labs here are written from scratch for this workshop, not c
 - **Another tool?** Keep the concepts; swap the config surface (`CLAUDE.md` for Cursor, `AGENTS.md`
   for Codex) and the skill/hook syntax.
 - **Another language?** Replace `starter-repo/` with an equivalent small service; the seeded faults
-  are listed in `internal/repo-spec.md` and transfer directly.
+  are listed in `internal/starter-repo-contract.md` and transfer directly.
 - **Shorter?** Run Modules 1 and 2 only; Module 3 is explicitly optional.
 - **Longer?** Add a fourth module that is a full capstone: one ambiguous brief, end to end, with
   each attendee driving their own repo.

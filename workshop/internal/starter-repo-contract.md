@@ -15,8 +15,9 @@ run sheets drift.
 - **Port:** `4310` (`PORT` env override).
 - **Package manager:** npm. `package-lock.json` committed.
 - **Deps:** runtime none. Dev: `typescript`, `tsx`, `vitest`, `@types/node`. Do not add anything else.
-- **Git:** the folder is a git repo with one commit on `main` (subject `chore: initial commit`) and a
-  clean working tree. Attendees run the git exercises here.
+- **Git:** the kit tracks the folder as ordinary files. `internal/build-public-repo.sh` turns it into
+  one commit on `main` (subject `chore: initial commit`, fixed author and date) in the public repo,
+  where attendees run the git labs.
 
 ## Exact npm scripts
 
@@ -138,8 +139,8 @@ kill them on `main`.
 | `src/routes/tasks.ts` | `title.trim().length === 0` → `false` | nothing posts a blank title |
 | `src/domain/task.ts` | `>` → `>=` in `validateTaskTitle` | the function is never called (fault 2) |
 
-The session-start probe exercise relies on `starter-repo` having **no git remote**: a correct probe
-reports "could not check push state". Do not add a remote to the bundle.
+The probe lab (Lab 2.1) relies on `scripts/mess.sh` making a branch that is on no remote: attendee
+clones have `origin`, and a correct probe reports `wip/probe-demo` as local only.
 
 ## `scripts/check-rules.mjs`
 
@@ -166,9 +167,10 @@ change, `git add -N .`, `git diff > fixtures/agent-dump.patch`, then restore `ma
 
 ## Briefs (what attendees see)
 
-The sources live in `internal/briefs/`. `node internal/build-brief-script.mjs` (from `workshop/`)
-regenerates `starter-repo/scripts/brief.sh`, which stores them gzipped and base64-encoded; amend the
-initial commit afterwards. Labs hand a brief out with `bash scripts/brief.sh N` (Lab 2.2: 2, Module 3
+The sources live in `internal/briefs/` (`brief-2-saved-filters.md`, `brief-3-csv-import.md`; the
+number is what `scripts/brief.sh N` takes). `node internal/pack-briefs.mjs` (from `workshop/`)
+regenerates `starter-repo/scripts/brief.sh`, which stores them gzipped and base64-encoded; commit,
+then rebuild the public repo. Labs hand a brief out with `bash scripts/brief.sh N` (Lab 2.2: 2, Module 3
 setup: 3). Why: in Module 1, the lazy "Add sorting…" demo found the old `brief-1.md` (a sorting
 brief) in every run and built it, and a lazy search run read `brief-2.md`. Module 1 must find no
 brief. There is no `brief-1` any more.

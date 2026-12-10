@@ -1,12 +1,12 @@
-// Regenerates starter-repo/scripts/brief.sh from internal/briefs/brief-N.md.
+// Regenerates starter-repo/scripts/brief.sh from internal/briefs/brief-N-<name>.md.
 // The briefs are stored gzipped and base64-encoded so an agent exploring the
 // repo doesn't read them before the lab that hands them out.
-// Run: node internal/build-brief-script.mjs   (from workshop/)
+// Run: node internal/pack-briefs.mjs   (from workshop/)
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const dir = 'internal/briefs';
-const briefs = readdirSync(dir).filter((f) => /^brief-\d+\.md$/.test(f)).sort();
+const briefs = readdirSync(dir).filter((f) => /^brief-\d+(-[\w-]+)?\.md$/.test(f)).sort();
 const cases = briefs.map((f) => {
   const n = f.match(/\d+/)[0];
   const blob = gzipSync(readFileSync(`${dir}/${f}`), { level: 9 }).toString('base64');

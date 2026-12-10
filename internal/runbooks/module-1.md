@@ -212,7 +212,7 @@ loaded every session, like `AGENTS.md` and memory, have to be short and accurate
 **Show (slides 19–22):** the context bridge and the budget bar; `/context` in your long session for a
 real %; "size the task"; then the agent-file slide (22).
 
-**Lab 1.3 (6 min, slide 23):** `workbooks/module-1.md`, Lab 1.3, straight after the agent-file slide.
+**Lab 1.3 (6 min, slide 23), "Make AGENTS.md short and accurate":** `workbooks/module-1.md`, Lab 1.3, straight after the agent-file slide.
 Straight after: "Where did you disagree with Claude?" Take two answers.
 
 **Show (slides 24–25, 2 min):** the memory slide, with `/memory` to show where memory files live
@@ -223,7 +223,7 @@ Straight after: "Where did you disagree with Claude?" Take two answers.
 file this week?" Takeaway: *every line in AGENTS.md costs context, every session, so keep it short and
 accurate.*
 
-### Lab 1.3 answers
+### Lab 1.3 answers (Make AGENTS.md short and accurate)
 
 `npm run check` exists: `package.json` defines it as `npm run typecheck && npm run check:rules &&
 npm test`. Measured 2026-12-10 on Claude Code 2.1.341, two runs of the cleanup prompt:

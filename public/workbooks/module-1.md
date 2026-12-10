@@ -7,7 +7,7 @@ Everything you need for Module 1 is on this page: setup, then three labs. Work t
 |---|---|
 | [1.1 Prompt makeover: search](#lab-11--prompt-makeover-search) | 8 min |
 | [1.2 Your first skill: spec first](#lab-12--your-first-skill-spec-first) | 8 min |
-| [1.3 Prune AGENTS.md](#lab-13--prune-agentsmd) | 6 min |
+| [1.3 Make AGENTS.md short and accurate](#lab-13--make-agentsmd-short-and-accurate) | 6 min |
 
 Modules 2 and 3 are in [module-2.md](module-2.md) and [module-3.md](module-3.md), in this folder.
 
@@ -163,7 +163,7 @@ it loads without you naming it.
 
 ---
 
-## Lab 1.3 · Prune AGENTS.md
+## Lab 1.3 · Make AGENTS.md short and accurate
 
 **6 min · pairs · swap who types at 3:00**
 

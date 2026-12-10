@@ -36,7 +36,7 @@ don't trust.**
 
 | Module | Theme | Concepts | Hands-on labs (in `public/workbooks/module-N.md`) |
 |---|---|---|---|
-| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md |
+| 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Make AGENTS.md short and accurate |
 | 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · verify · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to verify it · 2.7 Lock it down · 2.8 Write the PR for your slice |
 | 3 | SDLC Overlay (The Multipliers), optional | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Retro and encode |
 
@@ -63,7 +63,7 @@ keep the model in its sharp zone while you work.
   per piece of work; size the task to the session; subagents for wide reading; agent file and memory
   short and true (decisions, not state).
 
-**Labs:** 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md.
+**Labs:** 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Make AGENTS.md short and accurate.
 **Artifact:** a spec prompt that decides what the lazy one left open, one skill that loads on its
 own, and a pruned `AGENTS.md`.
 

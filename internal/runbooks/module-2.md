@@ -1,6 +1,6 @@
 # Module 2 — AI Agent and Agent Harness (Advanced Core) · runbook
 
-**About 100 min · 8 labs · pairs or solo · Claude Code**
+**About 98 min · 8 labs · pairs or solo · Claude Code**
 
 This is your script for the session. Attendees never see it.
 
@@ -13,7 +13,7 @@ This is your script for the session. Attendees never see it.
 
 **The story of the session:** one feature, saved filters, goes all the way round the loop. Measure
 the real state, grill the request into decisions and pin the words, settle what talk can't with a prototype, build one
-slice test-first, review it with a reviewer that can't write, prove it with output anyone can re-run,
+slice test-first, review it with a reviewer that can't write, verify it with output anyone can re-run,
 lock the rules into settings, and ship it as small commits with a PR. Claude does the typing; you
 keep the decisions.
 
@@ -23,7 +23,7 @@ keep the decisions.
    what it could not check.
 2. **Decide before building:** let Claude grill them until every decision is made, pin the terms in a glossary and an ADR, and settle the questions talk
    can't with a throwaway prototype.
-3. **Build and prove:** build one slice test-first, review it with a read-only subagent, and prove
+3. **Build and verify:** build one slice test-first, review it with a read-only subagent, and verify
    it with a report of real output.
 4. **Lock it down and ship:** enforce rules with deny lists and a Stop hook, and write a PR that
    says what changed, why and how it was checked.
@@ -61,10 +61,10 @@ with a stopwatch, on a fresh clone:
 | 0:29–0:39 | 10 | Prototype | Teach 2 · **Lab 2.3** 6 · debrief 2 |
 | 0:39–0:52 | 13 | Test-first | Teach 3 · **Lab 2.4** 8 · debrief 2 |
 | 0:52–1:02 | 10 | Review | Teach 2 · **Lab 2.5** 6 · debrief 2 |
-| 1:02–1:14 | 12 | Prove | Teach 3 · **Lab 2.6** 7 · debrief 2 |
+| 1:02–1:14 | 12 | Verify | Teach 3 · **Lab 2.6** 7 · debrief 2 |
 | 1:14–1:26 | 12 | Lock it down | Teach 3 · **Lab 2.7** 7 · debrief 2 |
-| 1:26–1:36 | 10 | PR | Teach 3 · **Lab 2.8** 5 · debrief 2 |
-| 1:36–1:40 | 4 | Wrap | The loop recap, homework |
+| 1:26–1:34 | 8 | PR | Teach 2 (slide 25) · **Lab 2.8** 5 · debrief 1 |
+| 1:34–1:38 | 4 | Wrap | The loop recap, homework |
 
 Hands-on: 54 minutes. Take a 5-minute break after Lab 2.4 if the room needs it, and take it from
 the cut list below.
@@ -74,7 +74,7 @@ the cut list below.
 **Say:** "Two rounds of hands. Where do you use AI today: understanding the context, planning, writing
 code, testing, reviewing, shipping? Now: where would you like more help?" Name the gap: most hands go
 up for writing code, almost none for understanding the repo, testing or reviewing. "Today one feature
-goes round the whole loop: measure, decide, build, prove, ship. Claude does the typing; you keep the
+goes round the whole loop: measure, decide, build, verify, ship. Claude does the typing; you keep the
 decisions."
 
 **Show:** the skills-install slide (attendees run it), then the loop slide. While you talk, attendees run the workbook's "Before Lab 2.1" skill
@@ -362,7 +362,7 @@ Takeaway: *a reviewer that can't write can't hide anything.*
   pair created it mid-session and it isn't found, restart.
 - **Watch for:** pairs who accept every point (ask which one they'd reject, and why).
 
-## Prove (1:02–1:14)
+## Verify (1:02–1:14)
 
 **Say:** "'Tested' and 'it works' are claims. Proof is output you can re-run. Claude works in its
 own worktree, runs the real checks and brings back one page: the test red then green, a break on
@@ -464,15 +464,20 @@ code 2 sends it back to work. Then try to get past your own rules."
 - **Watch for:** hooks pasted outside the top-level object; pairs who forget to restart `claude`;
   pairs who leave the broken assertion in (`git restore src/ tests/`).
 
-## PR (1:26–1:36)
+## PR (1:26–1:34)
 
-**Say:** "Your slice is small, tested and proved. Now a reviewer has to approve it, and they read the
+**Say (slide 25, safe-to-undo commits):** walk the five rows, then end on: "You'll use these when
+you split your own bigger changes. Today's slice is small, so let's write its PR." The rules are for
+homework-sized changes, not the lab slice.
+
+**Say (slide 26):** "Your slice is small, tested and verified. Now a reviewer has to approve it, and they read the
 PR body first: what changed, why, and how it was checked. Claude writes it; you check it says those
 three things. Push is denied here, so the PR is written, not opened."
 
-**Lab 2.8 (5 min):** `workbooks/module-2.md`, Lab 2.8.
+**Lab 2.8 (5 min):** `workbooks/module-2.md`, Lab 2.8. At 3:00: "Swap screens." If the room is
+behind, Lab 2.8 becomes the last step of homework item one.
 
-**Debrief (2 min):** "What did your neighbor's review comment catch that the PR body didn't say?"
+**Debrief (1 min):** "What did your neighbour's PR leave out?"
 Takeaway:
 *a PR says what changed, why, and how it was checked.*
 
@@ -503,24 +508,24 @@ Takeaway:
 - **Watch for:** bodies that list files but no reason; Evidence with no real output; pairs who
   push (denied anyway) or open the PR in a browser.
 
-## Wrap (1:36–1:40)
+## Wrap (1:34–1:38)
 
-**Say:** "The loop, once more: measure, decide, build, prove, ship. Claude measured, asked, built,
-reviewed, proved and wrote the PR; you answered, read the proof and approved. Which stage is your own
+**Say:** "The loop, once more: measure, decide, build, verify, ship. Claude measured, asked, built,
+reviewed, verified and wrote the PR; you answered, read the proof and approved. Which stage is your own
 project weakest at today? That's the one to fix first." Then the six takeaways: pick one for Monday,
 tell your neighbour.
 
 **Show:** the loop recap slide.
 
 **Homework:**
-1. Run the whole loop on one small real change from your backlog: measure, decide, build, prove,
+1. Run the whole loop on one small real change from your backlog: measure, decide, build, verify,
    ship. Keep the proof page.
 2. Make your repo Claude-ready: commit a deny list and a Stop hook in `.claude/settings.json`.
 3. Bring your reviewer home: copy `reviewer.md` into `.claude/agents/` and tune its checklist.
 4. Live with one skill for a week: pick one from `skills-library/`; note one time it helped and one
    time it got in the way.
 
-If Lab 2.8 was skipped, add it here. For keen people: checks that keep running after release (a rule
+If Lab 2.8 was skipped, it's the last step of item one: write the PR for the change with `/pr`. For keen people: checks that keep running after release (a rule
 the app checks while it runs, logs Claude can read, a new feature behind an on/off switch).
 
 ## If you're running late

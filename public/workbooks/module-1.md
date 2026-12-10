@@ -46,70 +46,57 @@ the repo first if you want to keep it.
 
 ## Lab 1.1 · Prompt makeover: search
 
-**8 min · pairs · swap who types at 4:00**
+**8 min · pairs**
 
 ### What and why
 
-When you give Claude a lazy prompt, it still writes code that works. But it quietly makes lots of
-choices for you. In this lab you find those choices, then write a prompt that makes them yourself.
-You only build once, with the lazy prompt. The good prompt stops at a plan.
+When you give Claude a lazy prompt, it still writes code that works. But it quietly makes the
+important decisions for you. In this lab Claude lists those decisions before it builds anything,
+then you write a spec prompt that makes them yourself. Nobody builds or commits in this lab.
 
 ### Steps
 
-1. **Run the lazy prompt.** Start `claude` and type:
+1. **Run the lazy prompt.** Start `claude` and paste:
 
    ```text
-   Add search to the tasks endpoint.
+   Don't write any code yet. Add search to the tasks endpoint.
+   First, list the 5 most important decisions you'd make that I haven't specified. One short line each.
    ```
 
-   Let it finish.
+2. **Write a spec prompt that decides all 5.** In your editor or on paper, write a new prompt using
+   the five parts below. Every decision on Claude's list must be answered by a line of your spec.
 
-2. **Ask what it decided for you.** In the same session, type:
+3. **Swap.** Your partner reads your spec as if they were Claude: what would Claude still decide for
+   you? Write each one down.
 
-   ```text
-   List every decision you made that my request did not specify. One line each.
-   ```
+4. **Fix those gaps.** Add a line for each, then swap back if there's time.
 
-   Mark each line: ✓ you agree, ✗ you'd have done it differently, ? you didn't know it was a choice.
-   Write the count, for example: `Lazy prompt: 17 choices, 4 ✗, 3 ?`
+**Keep your spec text.** Lab 1.2 turns it into a skill.
 
-3. **Undo, then rewrite the prompt.** Quit `claude` and undo its changes:
+### The five parts of a spec
 
-   ```bash
-   git restore . && git clean -fd
-   ```
-
-   Write a new prompt with the five questions below. Turn every ✗ and ? into a rule, until no ✗ is
-   left. End it with: *"Show me your plan before you change anything."*
-
-4. **Run your new prompt in a new session and read the plan.** Start `claude` again and paste your
-   prompt. Read the plan it shows you and mark it the same way. **Stop there: don't build.** Quit
-   `claude` when you're done.
-
-### The five questions a good prompt answers
-
-| Part | Question | Example for sorting |
+| Part | What it answers | Example from the sorting demo |
 |---|---|---|
-| **GOAL** | What do I want, and why? | Let users see their tasks in a useful order. |
-| **WHERE** | Which files should it look at? | `GET /tasks` in `src/routes/tasks.ts` |
-| **RULES** | What must or mustn't happen? | `sort=dueDate` or `sort=title`, ascending. Tasks with no due date go last. Any other sort value returns 400. No new packages. Don't touch `README.md`. |
-| **EXAMPLE** | What does good output look like? | `?sort=dueDate` lists the earliest due task first. |
-| **VERIFICATION** | How do I check it's finished? | `npm run check` passes, with a test per rule. |
+| **Goal** | What do you want to achieve, and why? | `GOAL:` Let users see their tasks in a useful order. |
+| **Context** | Where should Claude look? Which files? | `WHERE:` `GET /tasks` in `src/routes/tasks.ts` |
+| **Constraints** | What must or mustn't happen? What must it not touch? | `RULES:` `sort=dueDate` or `sort=title`, ascending. Tasks with no due date go last. Any other sort value returns 400. No new packages. Don't touch `README.md`. |
+| **Examples** | What does good output look like? | `EXAMPLE:` `?sort=dueDate` lists the earliest due task first. |
+| **Verification** | Which command or check proves it's finished? | `VERIFICATION:` `npm run check` passes, with a test per rule. |
 
-The example is sorting, the one from the slides. Write your own for search.
+The example is sorting, the one from the demo. Write your own for search.
 
 ### Done when
 
-- [ ] Your new prompt gets a plan with no ✗ in it.
-- [ ] You and your pair have seen both counts: the choices in the lazy run, and the choices left in
-      the plan.
+- [ ] Your partner can't find a decision Claude would still make for you.
 
 ### Stuck?
 
-- Too many ✗ to fix in time? Write rules for the three that matter most.
-- Short list from Claude? Ask: *"What did you decide about empty search, archived tasks, and files
-  you changed outside the route?"*
-- Claude started building anyway? Press `Esc`, say *"Stop. Plan only."*, and undo afterwards.
+- Claude started coding anyway? Press `Esc`, undo with `git restore . && git clean -fd`, and run the
+  prompt again in plan mode: `claude --permission-mode plan`.
+- A rule like "handle edge cases sensibly"? It decides nothing. Say which case, and what happens.
+- Finished early? Run your spec in a new session, ending it the same way (*"Don't write any code
+  yet … list the 5 most important decisions you'd make that I haven't specified"*), and compare the
+  two lists.
 
 ---
 

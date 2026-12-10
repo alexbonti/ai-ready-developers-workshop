@@ -188,7 +188,7 @@ cp -r fixtures/csv-import/map .scratch/csv-import-map
    ```
 
    It builds the ticket test-first, runs the checks, commits, then runs `/code-review` and commits
-   any fixes. Keep this session open: Lab 3.3 retros it.
+   any fixes. Keep this session open: Lab 3.3 runs the retro on it.
 
 5. **Close the ticket** (30 sec). `/implement` stops at the commit and doesn't touch the ticket. Ask:
 
@@ -243,7 +243,7 @@ fix where every future session will meet it.
 
    No suggestion fits? Use a correction from Module 2 instead.
 
-4. **Make it, commit it, prove it** (3 min). Make the change and commit it on `main`, so every later
+4. **Make it, commit it, show it working** (3 min). Make the change and commit it on `main`, so every later
    session gets it, with a message that says what went wrong and how the fix will be checked. Then
    start a fresh `claude` and show it working without mentioning it. Swap with another pair and
    review each other's commit.

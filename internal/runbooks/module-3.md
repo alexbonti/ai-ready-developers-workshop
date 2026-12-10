@@ -4,13 +4,13 @@
 
 This is your script for the session. Attendees never see it.
 
-- **Deck:** the Module 3 Claude Slides deck (23 slides). Its speaker notes are the script; this page
+- **Deck:** the Module 3 Claude Slides deck (22 slides). Its speaker notes are the script; this page
   follows them and adds the clock, the answers and the fallbacks.
 - **Attendee labs:** `workbooks/module-3.md`, labs 3.1 to 3.3, chained: Lab 3.1's map feeds Lab 3.2,
   and Lab 3.3 runs a retro on Lab 3.2's build session.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 
-**The story of the session:** Module 2 took one change round the loop: measure, decide, build, prove,
+**The story of the session:** Module 2 took one change round the loop: measure, decide, build, verify,
 ship. Today multiplies that loop three ways. Bigger: one feature across many sessions, carried by a
 map. Wider: many agents at once, each in its own worktree, each held by the Module 2 harness (taught, not
 run: the parallel run is week 3 of their 30 days).
@@ -26,7 +26,7 @@ same feature, `briefs/brief-3.md` (CSV bulk import), and every lab has a fallbac
    `/implement-spec` builds them in worktrees behind the Module 2 harness, and how to review what it
    built with the check, not its word (they run it at home, week 3).
 3. **Make every loop compound:** run `/retro`, put the fix in the first place the five questions
-   point to, prove it in a fresh session, and commit it where the team gets it.
+   point to, show it working in a fresh session, and commit it where the team gets it.
 
 ## Before the room
 
@@ -53,9 +53,9 @@ reading, typing and approvals):
 | 0:00–0:03 | 3 | Open | Title, poll (slide 2: hands for A/B/C, tally), the skills install runs (slide 3), multiply (slide 4) |
 | 0:03–0:22 | 19 | 1. Bigger | Teach 5 (map, one ticket per session: slides 5–6) · **Lab 3.1** 12 (slide 7) · debrief 2 |
 | 0:22–0:38 | 16 | Build chain | Teach 2 (to-spec → to-tickets → implement: slide 8) · **Lab 3.2** 12 (slide 9) · debrief 2 |
-| 0:38–0:47 | 9 | 2. Parallel | Teach 5 (slides 10–12) · AFK night and morning review 3 (slides 14–15) · debrief 1 |
-| 0:47–0:57 | 10 | 3. Compound | Teach 3 (retro, where the fix lives: slides 16–17) · **Lab 3.3** 6 (slide 18) · share with the team 1 (slide 19) |
-| 0:57–1:03 | 6 | Close | Keep learning 1 (slide 20) · takeaways 1 (slide 21) · your next 30 days 3 (slide 22) · thanks 1 (slide 23) |
+| 0:38–0:47 | 9 | 2. Parallel | Teach 5 (slides 10–12) · AFK night and morning review 3 (slides 13–14) · debrief 1 |
+| 0:47–0:57 | 10 | 3. Compound | Teach 3 (retro, where the fix lives: slides 15–16) · **Lab 3.3** 6 (slide 17) · share with the team 1 (slide 18) |
+| 0:57–1:03 | 6 | Close | Keep learning 1 (slide 19) · takeaways 1 (slide 20) · your next 30 days 3 (slide 21) · thanks 1 (slide 22) |
 
 Hands-on: 30 minutes (12 + 12 + 6). Slide 13 (the old parallel lab) is skipped; Part 2 is talk only.
 
@@ -216,19 +216,19 @@ the same file need a blocking edge between them.
 no `rm -rf`, no `.env`. The Stop hook holds: no agent says 'done' with the check red. And each run
 comes back with proof: you review evidence, not a chat log. That's why Module 2 came first."
 
-Skip slide 13 (the old parallel lab): there's no parallel run in the room. Known limit for home
-runs: see "Notes" below.
+Parallel and AFK are taught only: there's no parallel run in the room; attendees run it at home in
+week 3. Known limit for home runs: see "Notes" below.
 
-**Say (slide 14, AFK night, 1.5 min, no demo):** "AFK, away from keyboard: you start the run and
+**Say (slide 13, AFK night, 1.5 min, no demo):** "AFK, away from keyboard: you start the run and
 leave. Before you leave, settle the decisions: an agent left
 alone picks a default and builds on it, coherently, in the wrong direction. Overnight, each agent is
 isolated in its own worktree or sandbox, and the tests, the Stop hook and the deny list watch for you.
 By morning: commits on a branch, not merged and not pushed." Sandcastle (Matt Pocock's library, one
 container per agent) is a mention only: it needs Docker or another sandbox set up first.
 
-**Say (slide 15, the morning after, 1.5 min):** "An agent reviews first, then you decide. `/code-review`
+**Say (slide 14, the morning after, 1.5 min):** "An agent reviews first, then you decide. `/code-review`
 checks the diff against your standards and the spec before you read a line; `/implement-spec` already
-runs it, so your findings are waiting. Prove it yourself: `npm run check` on the branch, or
+runs it, so your findings are waiting. Verify it yourself: `npm run check` on the branch, or
 `/prove-it-works` for a proof page. Keep, rework or discard. And fix the setup, not just the code: the
 same mistake twice means the harness is missing something. That's part three."
 
@@ -238,7 +238,7 @@ that share a file have a blocking edge.
 
 ## Part 3 — Compound (0:47–0:57)
 
-**Say (slide 16, 2 min):** "This is the part people skip, and where the multiplying really happens.
+**Say (slide 15, 2 min):** "This is the part people skip, and where the multiplying really happens.
 You don't get faster by typing faster; you get faster because the same mistake never costs you twice.
 If you corrected Claude on the same thing twice, the harness is missing something, so end each loop
 with a two-minute retro: where did you step in, will it happen again (yes, the next session won't
@@ -247,7 +247,7 @@ Take one or two (a filter question Claude guessed, a test with no fixed date, a 
 praised, a commit that only passed because a later one existed). "The skill is `/retro`. You run it;
 it never runs on its own. It suggests, most severe first; you choose."
 
-**Say (slide 17, 1 min):** "Where should the fix live? Ask in order and stop at the first yes. Did
+**Say (slide 16, 1 min):** "Where should the fix live? Ask in order and stop at the first yes. Did
 Claude go somewhere it should never go? A limit in settings. Could a test or lint catch it? An
 automated check. Does it need judgement? A reviewer rule. Did Claude miss something it should have
 read? A one-line pointer in `CLAUDE.md`. Do you keep repeating a step? A skill. The most common
@@ -258,14 +258,14 @@ Facilitator detail: the order is the point. A limit blocks the action before it 
 fails the run, a reviewer rule is applied every review, a pointer is only read, and a skill only helps
 when someone calls it. In `taskflow`, the reviewer rule goes in the Lab 2.5 subagent.
 
-**Lab 3.3 (6 min, slide 18):** `workbooks/module-3.md`, Lab 3.3. Pairs, then swap and review. Go back
+**Lab 3.3 (6 min, slide 17):** `workbooks/module-3.md`, Lab 3.3. Pairs, then swap and review. Go back
 to the Lab 3.2 build session (closed it? `/resume`); `/retro` (2 min); pick one suggestion and check
 its place with the five questions (1 min); make it, commit it on `main`, then show it working in a
 fresh session without mentioning it (3 min). Then swap with the next pair
 and review each other's commit. At 6:00, bring the room back: "What did you fix, and where did it end
 up?" Take two answers.
 
-**Say (slide 19, share with the team, 1 min):** "Everything you set up today is files and tickets.
+**Say (slide 18, share with the team, 1 min):** "Everything you set up today is files and tickets.
 Commit `.claude/`: settings, hooks, skills, the reviewer and `CLAUDE.md` reach everyone on the next
 pull; review harness changes like code. Move maps and tickets from `.scratch/` to your team's tracker.
 Package your skills as a plugin to carry them across repos; personal settings stay in
@@ -309,7 +309,7 @@ commit. Make it this week."
 
 ## Close (0:57–1:03)
 
-**Say (slide 20, keep learning, 1 min):** "Nobody knows where this is heading, including the people
+**Say (slide 19, keep learning, 1 min):** "Nobody knows where this is heading, including the people
 building the tools. The skills in this course changed several times while we wrote it, so the habit to
 leave with is learning. Anthropic Academy is free: Claude Code 101, Claude Code in Action for long
 hands-off sessions, AI Fluency for managers and teammates. Matt Pocock wrote most of today's skills;
@@ -318,20 +318,20 @@ And the books the skills take their words from: Ousterhout, Feathers, Evans, Bec
 Courses at anthropic.skilljar.com; docs at code.claude.com change often, so check them rather than old
 posts.
 
-**Say (slide 21, takeaways, 1 min):** read the six; don't re-teach them. "Remember the poll? Start
+**Say (slide 20, takeaways, 1 min):** read the six; don't re-teach them. "Remember the poll? Start
 with the part that fixes your own wall. Which one will you use first on Monday? That becomes day one
 of your 30 days."
 
-**Do (slide 22, your next 30 days, 3 min):** "This is the whole module again, once, on your own code.
+**Do (slide 21, your next 30 days, 3 min):** "This is the whole module again, once, on your own code.
 Day one: one real feature from your backlog, and the date you start. 'Soon' is not a date." Give them
 a minute to write it, then say it to a neighbour. Model an honest one: one feature, small enough to
 finish in a month. Remind them week three only runs behind the Module 2 harness, and the morning review
 is not optional.
 
-**Say (slide 23, 1 min):** "Thank you. Your day one is written down; start on that date." Stop there. No
+**Say (slide 22, 1 min):** "Thank you. Your day one is written down; start on that date." Stop there. No
 summary, no bonus demo. If anyone asks what to do first, the answer is their day one.
 
-**Homework (your next 30 days, slide 22):**
+**Homework (your next 30 days, slide 21):**
 
 | When | Do |
 |---|---|

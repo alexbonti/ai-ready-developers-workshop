@@ -63,7 +63,6 @@ docs/adr/0001-in-memory-store.md
 docs/adr/0002-dates-are-calendar-days.md
 docs/agents/issue-tracker.md     tells Matt Pocock's skills: tickets are local Markdown under .scratch/
 docs/agents/domain.md            tells the skills where GLOSSARY.md and docs/adr/ are
-fixtures/agent-dump.patch        applies cleanly to main
 fixtures/sample-requests.http    curl/http examples for the API
 fixtures/csv-import/map/         Lab 3.2 fallback: brief-3 fully mapped (map.md + 3 resolved tickets)
 scripts/check-rules.mjs          deterministic guardrail
@@ -84,7 +83,6 @@ src/routes/tasks.ts
 src/routes/archive.ts
 src/domain/task.ts
 src/domain/date.ts
-src/domain/import.ts             present only after agent-dump.patch
 src/store/memory.ts
 src/shared/ids.ts  src/shared/result.ts   (the only place `as` casts are allowed)
 tests/health.test.ts
@@ -152,17 +150,6 @@ line. Rules:
 
 Print one line per rule (`PASS`/`FAIL` + counts). `npm run check:rules` on `main` is green.
 
-## `fixtures/agent-dump.patch`
-
-One coherent change, **three logical concerns**, ≥400 lines, applies cleanly on a clean `main`:
-
-1. `src/domain/import.ts` — CSV parse + row validation + `ImportPlan` type (~150 lines).
-2. `src/routes/import.ts` + `src/server.ts` wiring — `POST /imports` dry-run and apply (~120 lines).
-3. `tests/import.test.ts` — coverage for both (~100 lines).
-
-After applying: `npm test`, `npm run typecheck`, `npm run check:rules` all pass. Generate it by making the
-change, `git add -N .`, `git diff > fixtures/agent-dump.patch`, then restore `main`.
-
 ## Briefs (what attendees see)
 
 They ship as plain files in `briefs/`. Rule: **no brief may cover what a Module 1 prompt asks for**
@@ -179,8 +166,7 @@ changes or a Module 1 prompt does.
 - `brief-2.md` — "Saved filters" — deliberately ambiguous (per-user vs team, where stored, named,
   shareable, how applied). Used in Lab 2.2.
 - `brief-3.md` — "CSV bulk import" — bounded but multi-part: parse/validate, dry-run, apply,
-  idempotency key, error report, tests. The real feature behind `agent-dump.patch` (a spare
-  demo since 2026-12-10; no lab applies it), and mapped and built in Module 3. Its "Already settled" and "Still open" sections are
+  idempotency key, error report, tests. Mapped and built in Module 3. Its "Already settled" and "Still open" sections are
   sized so `/wayfinder` charts exactly three grilling tickets (measured three times, 2026-12-10, Claude
   Code 2.1.340 and 2.1.341); without them it charted 5 to 7, including research tickets that reach the web.
 
@@ -193,8 +179,6 @@ The briefs must read like a product request, **not** a ticket, and must not leak
 3. `npm run check:rules` → exit 0 on `main`.
 4. `PORT=4310 npm run dev` in background, `curl -s localhost:4310/health` → `{"ok":true}`, then kill.
 5. `git status --porcelain` → empty.
-6. `git apply --check fixtures/agent-dump.patch` → exit 0.
-7. On a scratch copy: apply `agent-dump.patch` → `npm test` + `check:rules` pass.
-8. `grep -RniE "api[_-]?key|secret|password"` over `src/ tests/` → no matches.
-9. No `as any` outside `src/shared/` on `main`; no `console.log` outside the listen line.
-10. `README.md` runs (or fails) exactly as documented: `npm run tests` must fail as a stale command.
+6. `grep -RniE "api[_-]?key|secret|password"` over `src/ tests/` → no matches.
+7. No `as any` outside `src/shared/` on `main`; no `console.log` outside the listen line.
+8. `README.md` runs (or fails) exactly as documented: `npm run tests` must fail as a stale command.

@@ -9,7 +9,7 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session workshop (50, 100 and 63 minutes) that teaches software
+A facilitator kit for a three-session workshop (50, about 98 and about 63 minutes) that teaches software
 developers to work with AI coding agents. Each module has a runbook (facilitator), a workbook
 (attendees, on screen) and a one-page take-home sheet (printed), and every lab runs in one runnable
 starter repo (`taskflow`). The slide decks are Claude Slides
@@ -34,12 +34,6 @@ npm run typecheck         # tsc --noEmit, clean
 npm run check:rules       # 4 deterministic rules, comment ratio 10.2%, exit 0
 npm run check             # typecheck + rules + tests = end-to-end truth for the repo
 PORT=4310 npm run dev     # curl -s localhost:4310/health -> {"ok":true}
-```
-
-The patch fixture is applied on scratch copies, never left on `main`:
-
-```bash
-git apply --check fixtures/agent-dump.patch   # 4 files, 417 insertions
 ```
 
 Rebuild the public attendee repo after changing the starter repo, a workbook or a solution. Commit
@@ -68,7 +62,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 | `internal/` | Everything attendees never see |
 | `internal/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
 | `public/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
-| `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `briefs/brief-{1,2,3}.md`, ADRs, patch fixtures |
+| `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `briefs/brief-{1,2,3}.md`, ADRs, fixtures |
 | `public/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
 | `internal/handouts/` | One take-home sheet per module, one A4 page: the deck's takeaways and homework. `module-N.html` is the source; `pdf/` and `docx/` are made from it |
 | `internal/workbooks/` | The workbooks as `pdf/` and `docx/` (made from `public/workbooks/`), for the facilitator; never shipped |
@@ -82,8 +76,8 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 1. **Session shape:** Module 1: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; its timing
    table sums to 50. Module 3 (since 2026-12-10) follows its deck: 3 labs, 63:00 total, 30 minutes
-   hands-on; its table sums to 63. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 54 minutes
-   hands-on; its table sums to 100. Every session has a named cut list.
+   hands-on; its table sums to 63. Module 2 (since 2026-12-09) follows its deck: 8 labs, about 98 minutes, 54 minutes
+   hands-on; its table sums to 98. Every session has a named cut list.
 2. **Module scopes are fixed (flow of 2026-12-08):** Module 1 = a prompt is a spec, skills over
    prompts, context is a budget (incl. `AGENTS.md`/memory). Module 2 = the whole loop on one feature:
    measure, grill to decisions (glossary and ADR), prototype, test-first slice, read-only reviewer, proof report,
@@ -93,22 +87,20 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 3. **Nothing in `internal/` ships.** Nothing in `public/` references it. It holds the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, 68 files; the build makes them one commit (`chore: initial commit`).
-5. **The fixture applies cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417).
-   Never leave it applied.
-6. **Repo facts have one source:** `internal/starter-repo-contract.md`. Every command and path cited in
+   10.2% comment ratio, 67 files; the build makes them one commit (`chore: initial commit`).
+5. **Repo facts have one source:** `internal/starter-repo-contract.md`. Every command and path cited in
    a runbook or workbook must exist in `starter-repo/` or be clearly marked as a target file
    (e.g. `src/domain/filter.ts` *(new)*).
-7. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.341" (the version) or a portable
+6. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.341" (the version) or a portable
    fallback. No invented flags or schemas.
-8. **Language and tone:** English (US), direct, no hype, no vendor pitch.
-9. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
-10. **Attendee-visible files never spoil the labs:** no "seeded", "workshop", "exercise" or
+7. **Language and tone:** English (US), direct, no hype, no vendor pitch.
+8. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
+9. **Attendee-visible files never spoil the labs:** no "seeded", "workshop", "exercise" or
     "facilitator" wording and no answers inside `starter-repo/` or `workbooks/` — both ship in the
     public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
     use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
-11. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 27 slides, Module 2: 29, Module 3: 23), facilitator-only (answers and poll
+10. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
+    artifacts (Module 1: 27 slides, Module 2: 29, Module 3: 22), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
     minutes — never added to the session's total.
 
@@ -129,14 +121,14 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 - Fast loop for the repo: `cd public/starter-repo && npm run check`.
 - Before handoff: the full acceptance list in `internal/starter-repo-contract.md` §Acceptance, plus
-  `git apply --check` on `agent-dump.patch`, plus the timing table sums, plus a grep for `TODO(verify)`.
+  the timing table sums, plus a grep for `TODO(verify)`.
 - Attendee distribution check: `internal/build-public-repo.sh <empty-dir>` builds the
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Reproducible build: building twice from the same kit commit gives the same hashes (initial
   commit `e413a1a`, `main` `d179ff7` when last built).
 - Last verified 2026-12-10 (Node 22.23.2, npm 10.9.8, vitest 3.2.x, Claude Code 2.1.341): 24/24
-  tests, typecheck clean, `check:rules` 10.2%, `agent-dump.patch` applies, the attendee build is
+  tests, typecheck clean, `check:rules` 10.2%, the attendee build is
   clean, and every lab was dry-run.
 
 ## Gotchas
@@ -187,6 +179,12 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
+- 2026-12-10 (last) — Kit follows the decks again. Module 1's demo is two pre-recorded videos
+  (lazy sorting, then the spec, each followed by "list the 5 most important decisions"); Lab 1.1
+  runs a lazy search prompt that lists 5 decisions without building, and pairs write a spec that
+  decides them. Module 2's stage "Prove" is now "Verify" (Lab 2.6 "Send Claude to verify it";
+  `/prove-it-works` and the proof page keep their names), about 98 minutes. Module 3's deck has 22
+  slides. `fixtures/agent-dump.patch` removed (no lab used it).
 - 2026-12-10 (later) — Module 3 drops the parallel lab: 3 labs, about 63 minutes; the retro is now
   Lab 3.3 and runs on the resumed Lab 3.2 build session. `fixtures/csv-import/build/` removed.
   `/implement-spec` stays in the 30-day plan, with its worktree and `git -C` limit noted in

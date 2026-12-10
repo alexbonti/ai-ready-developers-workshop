@@ -1,7 +1,7 @@
 # AI-Ready Developers
 
 A three-module, hands-on workshop for software developers: Module 1 is 50 minutes, Module 2 about
-100, Module 3 about 63, and at least half of each is hands on the keyboard. By the end, a developer
+98, Module 3 about 63, and at least half of each is hands on the keyboard. By the end, a developer
 can prompt an agent like a spec, turn repeated prompts into skills, keep the model inside its context
 budget, take one feature round the loop with proof instead of claims, and run work that is bigger
 than one session, in parallel, with a harness that learns.
@@ -21,8 +21,8 @@ hooks.
 ## Design rules
 
 1. **Three concepts, not thirty.** Anything else goes to the parking lot or the reading list.
-2. **A hard stop.** Module 1 runs 50:00, Module 2 100:00 (eight short labs), Module 3 63:00 (three
-   labs). Every block is a short teach, a lab, then a debrief. Each session has a named cut list for
+2. **A hard stop.** Module 1 runs 50:00, Module 2 about 98:00 (eight short labs), Module 3 about 63:00
+   (three labs). Every block is a short teach, a lab, then a debrief. Each session has a named cut list for
    when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
 4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Module 1, take
@@ -37,14 +37,14 @@ don't trust.**
 | Module | Theme | Concepts | Hands-on labs (in `public/workbooks/module-N.md`) |
 |---|---|---|---|
 | 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md |
-| 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Write the PR for your slice |
+| 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · verify · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to verify it · 2.7 Lock it down · 2.8 Write the PR for your slice |
 | 3 | SDLC Overlay (The Multipliers), optional | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Retro and encode |
 
 Each module has three files: the **runbook** (`internal/runbooks/module-N.md`) is the facilitator's script
 with every lab's answers; the **workbook** (`public/workbooks/module-N.md`) is the attendee's page of
 hands-on labs, read on screen; and the **take-home sheet** (`internal/handouts/module-N.html`) is the one
 printed page they keep: the takeaways, each with what to do in practice, and the homework. The decks are Claude Slides artifacts (Module 1: 27
-slides, Module 2: 29, Module 3: 23); they are not stored in this repo.
+slides, Module 2: 29, Module 3: 22); they are not stored in this repo.
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
@@ -64,11 +64,15 @@ keep the model in its sharp zone while you work.
   short and true (decisions, not state).
 
 **Labs:** 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md.
-**Artifact:** a rewritten prompt, one skill that loads on its own, and a ≤80-line `AGENTS.md`.
+**Artifact:** a spec prompt that decides what the lazy one left open, one skill that loads on its
+own, and a pruned `AGENTS.md`.
 
-## Module 2 — AI Agent and Agent Harness (Advanced Core) · about 100 min
+The part 1 demo (slides 6–8) is two pre-recorded videos, played by the facilitator; laptops stay
+closed until Lab 1.1.
 
-The loop on one feature: measure, decide, build, prove, ship.
+## Module 2 — AI Agent and Agent Harness (Advanced Core) · about 98 min
+
+The loop on one feature: measure, decide, build, verify, ship.
 
 **Outcome:** you can take one feature all the way round the loop with Claude, keep every decision
 yourself, and show proof instead of claims.
@@ -77,13 +81,13 @@ yourself, and show proof instead of claims.
   not check; the `git log @{u}..HEAD` trap.
 - **Decide before building** — `/grill-me` turns a vague brief into decisions, `/grill-with-docs`
   pins them in `GLOSSARY.md` and an ADR; a throwaway prototype settles what talk can't.
-- **Build and prove** — one slice test-first (`/tdd`), a read-only reviewer subagent, and
+- **Build and verify** — one slice test-first (`/tdd`), a read-only reviewer subagent, and
   `/prove-it-works` in a worktree: a page of real output anyone can re-run.
 - **Lock it down and ship** — deny/ask/allow lists and a Stop hook; the PR body written with `/pr`:
   what changed, why, and how it was checked.
 
 **Labs:** 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice
-test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Write the PR for
+test-first · 2.5 Build your reviewer · 2.6 Send Claude to verify it · 2.7 Lock it down · 2.8 Write the PR for
 your slice.
 **Artifact:** a probe, a glossary entry and an ADR, a committed slice with a reviewer and a proof
 report, a deny rule and a Stop hook, and the slice's PR body with one review comment.
@@ -121,7 +125,7 @@ wholesale: `git -C <path> push` would slip past the `git push` deny rule.
 `starter-repo/` is a small task/project HTTP API (`taskflow`, Node + TypeScript, in-memory, port
 4310). It is deliberately imperfect in ways that mirror real repos: a timezone bug in the archive
 path, duplicated validation, an untested endpoint, a bloated `AGENTS.md`, a stale `README`, and a
-comment-ratio landmine. It ships three feature briefs and two patch fixtures used by the labs.
+comment-ratio landmine. It ships three feature briefs and the Module 3 fallback map (`fixtures/csv-import/map/`).
 
 It runs offline, has no runtime dependencies, and installs in under a minute:
 
@@ -176,7 +180,7 @@ from the cut list.
 - One shared screen visible from every seat; terminal font 18 pt or larger.
 - The module's Claude Slides deck open on the presenting laptop, with a PDF export of it as the
   fallback. The decks are facilitator-only: answers and poll reveals are in the speaker notes.
-- A visible countdown started at the session's length (50:00, 100:00, 63:00); never paused.
+- A visible countdown started at the session's length (50:00, 98:00, 63:00); never paused.
 - Power strips (agent sessions drain laptops), Wi-Fi plus a phone hotspot.
 - Print: the module's take-home sheet for each attendee, sticky notes for the parking lot. Never hand out a runbook.
 
@@ -193,7 +197,8 @@ With 10 to 12 people the lead can do both. With 25, add a second helper.
 
 - Follow the runbook. Every block is teach, then a lab, then a debrief; the debrief is where the idea
   lands, so cut lab scope before you cut the debrief. When you fall behind, use the runbook's cut
-  list. In Module 1, never start Lab 1.3 after 0:36; in Module 2, never start Lab 2.8 after 1:30.
+  list. In Module 1, never start Lab 1.3 after 0:36; in Module 2, never start Lab 2.8 after 1:28;
+  if the room is behind, Lab 2.8 becomes the last step of homework item one.
 - Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Modules 2 and 3.
 - Show two or three pairs' results side by side; the comparison teaches more than "the answer".
 - Parking lot: anything off-topic goes on a sticky note; answer the top three at the end or by
@@ -222,7 +227,7 @@ do it, 3 = can with help, 5 = can teach it) on:
 3. Keep a session inside its context budget (fresh sessions, handoffs, subagents)
 4. Check repo state with commands instead of notes
 5. Turn an ambiguous request into a spec and tickets
-6. Prove a change works with output anyone can re-run (test red then green, a deliberate break)
+6. Verify a change works with output anyone can re-run (test red then green, a deliberate break)
 7. Keep rules that matter in settings and hooks, and commits safe to undo
 8. Plan work bigger than one session as a map of tickets
 9. Run more than one agent, or an unattended run, without losing control
@@ -303,7 +308,7 @@ is MIT-licensed; the labs here are written from scratch for this workshop, not c
 - Pre/post confidence on the nine concepts, target **+1 point** on a 5-point scale.
 - Every attendee leaves each session with the artifact committed or written.
 - Two-week follow-up: **≥50%** report adopting one habit or one team-level change.
-- Facilitator timing: each session lands within its length (50, 100 and 63 minutes) using the cut
+- Facilitator timing: each session lands within its length (50, 98 and 63 minutes) using the cut
   list, not by rushing the debriefs.
 
 ## Customize it

@@ -3,7 +3,7 @@
 Everything you need for Module 2 is on this page: eight labs, top to bottom.
 
 Today one feature goes all the way round the loop: check the real state of the repo, grill the
-request into decisions and pinned words, settle what the grill couldn't, build one slice test-first, review it, prove
+request into decisions and pinned words, settle what the grill couldn't, build one slice test-first, review it, verify
 it, lock the rules in, and ship it as small commits with a PR.
 
 | Lab | Time |
@@ -13,7 +13,7 @@ it, lock the rules in, and ship it as small commits with a PR.
 | [2.3 Make a prototype to decide](#lab-23--make-a-prototype-to-decide) | 6 min |
 | [2.4 Build one slice test-first](#lab-24--build-one-slice-test-first) | 8 min |
 | [2.5 Build your reviewer](#lab-25--build-your-reviewer) | 6 min |
-| [2.6 Send Claude to prove it](#lab-26--send-claude-to-prove-it) | 7 min |
+| [2.6 Send Claude to verify it](#lab-26--send-claude-to-verify-it) | 7 min |
 | [2.7 Lock it down](#lab-27--lock-it-down) | 7 min |
 | [2.8 Write the PR for your slice](#lab-28--write-the-pr-for-your-slice) | 5 min |
 
@@ -389,7 +389,7 @@ build one, then let it review your slice.
 
 ---
 
-## Lab 2.6 · Send Claude to prove it
+## Lab 2.6 · Send Claude to verify it
 
 **7 min · pairs · swap who types at 3:30**
 
@@ -414,7 +414,7 @@ page with every command and what it printed.
    (`claude -w proof` also makes a worktree, but it starts from `main`, the default branch on
    GitHub, not from your branch, so your slice wouldn't be in it.)
 
-2. **Prove it** (4 min).
+2. **Verify it** (4 min).
 
    ```text
    /prove-it-works
@@ -450,7 +450,7 @@ page with every command and what it printed.
 - `/prove-it-works` not found in the worktree? The setup commit is missing: the worktree only has
   committed files. Check `ls .claude/skills` in the main folder and `git log --oneline` for
   "chore: add skills for Module 2".
-- The report says there's no change to prove? The worktree isn't on your slice. Check
+- The report says there's no change to verify? The worktree isn't on your slice. Check
   `git log --oneline -3` inside it.
 - No break caught? That's a real finding: your slice needs a test at that edge. Write it down.
 
@@ -551,7 +551,7 @@ Claude is sent back to keep working. Then you try to get past both.
 ### What and why
 
 A reviewer reads the **PR body** before any code: what changed, why, and how it was checked. Your
-slice is already small, tested and proved, so Claude writes that body from your branch and the
+slice is already small, tested and verified, so Claude writes that body from your branch and the
 proof page. Push is denied in this repo, so the PR is written, not opened.
 
 ### Steps

@@ -16,7 +16,7 @@ Then keep Claude sharp while it works: manage the context.
 | What | Detail |
 |---|---|
 | Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass), on `main`. All of this is at the top of `module-1.md`. There is no lab branch: nothing in Module 1 gets committed. |
-| Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so `/context` shows a real context %. |
+| Your laptop | The two demo videos for slides 6 and 7, saved locally (`demo-1-lazy.mp4`, `demo-2-spec.mp4`; see "Recording the demo" below). Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for slide 14. Open one long session beforehand so `/context` shows a real context %. |
 | Print | The take-home sheet, `internal/handouts/pdf/module-1.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
 
 ## Timing
@@ -24,7 +24,7 @@ Then keep Claude sharp while it works: manage the context.
 | Time | Min | Part | What happens |
 |---|---|---|---|
 | 0:00–0:04 | 4 | Open | What they should know, rules, setup slide, poll |
-| 0:04–0:19 | 15 | 1. A prompt is a spec | Live demo and teach 4 (slides 6–9) · **Lab 1.1** 8 (slide 10) · debrief and poll 3 (slide 11) |
+| 0:04–0:19 | 15 | 1. A prompt is a spec | Demo videos and teach 4 (slides 6–9) · **Lab 1.1** 8 (slide 10) · debrief and poll 3 (slide 11) |
 | 0:19–0:33 | 14 | 2. Skills over prompts | Teach 2 (slides 12–14) · **Lab 1.2** 8 (slide 15) · skill sets 2 (slides 16–18) · debrief 2 |
 | 0:33–0:46 | 13 | 3. Context is a budget | Teach 3 (slides 19–22) · **Lab 1.3** 6 (slide 23) · memory and poll 2 (slides 24–25) · debrief 2 |
 | 0:46–0:50 | 4 | Wrap | Takeaways, homework |
@@ -48,11 +48,15 @@ clean -fd` undoes a lab, and after Lab 1.2 it deletes your skill too."
 **Say:** "A lazy prompt still gets working code from today's Claude. What it costs you is the choices
 Claude makes for you without asking. Let's count them."
 
-**Live demo (slide 6, try-wish, and slide 7, try-spec; about 1.5 min each):** on a clean `taskflow`,
-run `Add sorting to the tasks endpoint.`, then `List every decision you made that my request did not
-specify.` Read
-three lines out loud and ask the room: agree, disagree, or didn't know it was a choice? Undo
-(`git restore . && git clean -fd`), start a new session and paste the spec:
+**Demo (slides 6–8, about 4 min): two pre-recorded videos.** The room watches; laptops stay closed
+until Lab 1.1. Nobody types along.
+
+- **Video 1 (slide 6):** `Add sorting to the tasks endpoint.` Claude builds it (the wait is cut),
+  then is asked: `List the 5 most important decisions you made that I didn't ask for. One short
+  line each.` Pause on the list. For each line ask the room: agree, disagree, or didn't know it was a
+  choice?
+- **Video 2 (slide 7):** a new session, the same request as a spec, and the same question after the
+  build:
 
 ```text
 GOAL:    Let users see their tasks in a useful order.
@@ -64,75 +68,90 @@ RULES:   Add sort=dueDate or sort=title, ascending.
 EXAMPLE: ?sort=dueDate lists the earliest due task first
 VERIFICATION:
          npm run check passes, with a test per rule.
-
-Show me your plan before you change anything.
 ```
 
-Read the plan, say "Go ahead", and ask the same question. Undo before Lab 1.1. Then slide 8 (the two
-runs side by side, numbers below) and slide 9 (the five questions) lead straight into Lab 1.1 on
-slide 10.
+  Talk through the prompt while it builds: every line answers a decision from video 1's list.
+- **Slide 8:** the two top-5 lists side by side (below), under "Both work but only one is the API
+  that you designed and owned". Then slide 9 (the five parts) leads into Lab 1.1 on slide 10.
 
-### Demo numbers (slide 8)
+### Recording the demo
 
-Measured 2026-12-10 on Claude Code 2.1.341: three runs of each prompt, each on a fresh clone (before
-the briefs shipped as plain files; their re-measure is in the repo contract, "Briefs"). After
-each run: "List every decision you made that my request did not specify."
+Record each video on a fresh clone of the public repo, in a new Claude Code session each run. Cut the
+build waits. Undo after each run with `git restore . && git clean -fd`. Sorting is the demo on
+purpose: search is theirs in Lab 1.1. Don't demo "add filters": Claude finds `briefs/brief-2.md`
+and stops at a design.
 
-| Run | Choices listed | The biggest choice | Files touched | README |
-|---|---|---|---|---|
-| Lazy 1 | 25 | Invented the API: `sort=<field>&order=asc\|desc` over 5 fields (`createdAt`, `updatedAt`, `dueDate`, `priority`, `title`) | 4: route, `src/domain/task.ts`, tests, `fixtures/sample-requests.http` | Not changed |
-| Lazy 2 | 27 | Invented the API: `sort=-field` for descending, over 6 fields including `status` | the same 4 | Not changed |
-| Lazy 3 | 26 | Invented the API: `sort=-field`, 5 fields; listed the parameter syntax as the choice "clients will depend on" | the same 4 | Not changed |
-| Spec 1 | 28 | Title sort also ignores accents and uses the server's locale (not raised before) | 4: the same | Not changed |
-| Spec 2 | 25 | A repeated `sort` silently uses the first value (not raised) | 4: the same | Not changed |
-| Spec 3 | 25 | A repeated `sort=title&sort=bogus` returns 200, which "arguably breaks" the 400 rule | 3: route, tests, `fixtures/sample-requests.http` | Not changed |
+### The two lists (slide 8)
 
-`npm run check` passed in every run (28 to 31 tests).
+Recorded 2026-12-10 on Claude Code 2.1.341 (Opus 5.5), fresh clone, one session per video. Both runs
+built working code with tests, and `npm run check` passed.
 
-**What to say on slide 8:** the counts are the same on both sides, because the question asks for
-*every* decision. The difference is which decisions. The lazy prompt let Claude design the public
-API (parameter syntax, direction, which fields), which clients will depend on. The spec run built
-your API, and its leftovers are edge cases you can settle in review: a repeated parameter, accents,
-error wording. Both kinds of run touched `fixtures/sample-requests.http` because `AGENTS.md` asks for
-it ("Document the endpoint in `fixtures/sample-requests.http`"), so that's good behaviour, not
-drift. README stayed untouched in all six runs, so don't claim "README too".
+**Lazy prompt, top 5** (it built `sort=<field>` with a `-` prefix, 6 new tests, 93 s):
 
-**Lab 1.1 (8 min, slide 10):** `workbooks/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
-Done when is a plan with no ✗, and the pair has seen both counts (choices in the lazy run, choices left
-in the plan).
+1. One `sort` parameter with a `-` prefix for descending, instead of separate `sortBy` and `order`.
+2. Sortable fields: `createdAt`, `updatedAt`, `dueDate`, `priority` and `title`, but not `status`.
+3. Tasks without a due date always come last, whichever direction you sort.
+4. `priority` sorts by rank (low < normal < high), and `title` ignores upper and lower case.
+5. An unknown sort field returns a 400 error instead of being ignored.
 
-**Debrief and poll (3 min, slide 11):** "How many choices did your lazy prompt make? How many did you disagree with?"
+**Spec prompt, top 5:**
+
+1. Title sort ignores case (`localeCompare` with the `'en'` locale), so `alpha` comes before `Bravo`.
+2. `sort` values must match exactly: `DueDate`, an empty value or `-title` all return 400.
+3. Ties keep the store's order (a stable sort), with no secondary sort key.
+4. The sorting code went into `src/domain/task.ts` (`sortTasks`, `isTaskSort`), not the route handler.
+5. An example request in `fixtures/sample-requests.http`, because `AGENTS.md` asks for one.
+
+(It built the spec exactly, with a test per rule, in 75 s.)
+
+**What to say on slide 8:** both work. The lazy list is your public API: the parameter syntax, the
+fields, the direction, what a bad value does. Claude designed it, and on our dry runs it designed it
+differently each time (`sort=-field` twice, `sort=<field>&order=asc|desc` once). The spec list is
+edge cases you'd settle in a normal review. Both runs touched `fixtures/sample-requests.http`
+because `AGENTS.md` asks for it, so that's good behaviour, not drift. README stayed untouched, so
+don't claim "README too". Update slide 8 if you re-record: it should show the lines from your video.
+
+**Lab 1.1 (8 min, slide 10):** `workbooks/module-1.md`, Lab 1.1. Pairs run the lazy search prompt
+(it tells Claude not to write code, and to list the 5 most important decisions it would make), write
+a spec with the five parts that decides all 5, swap so the partner reads it as Claude, then fix the
+gaps. At 5:00: "If you haven't swapped yet, swap now." Done when the partner can't find a decision
+Claude would still make. If Claude starts coding anyway: `Esc`, `git restore . && git clean -fd`, or
+restart with `claude --permission-mode plan`. Nobody builds or commits. Fast pairs: run the spec in a
+new session with the same "don't build, list 5" ending and compare. Remind them to keep the spec
+text: Lab 1.2 turns it into a skill.
+
+**Debrief (at 8:00) and poll (3 min, slide 11):** "Which decision on Claude's list would you least
+want it to make for you?" Take two or three answers, then the poll.
 Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
 
 ### Lab 1.1 answers
 
-Measured 2026-12-10 on Claude Code 2.1.341 (two lazy search runs, two rewritten-prompt runs).
+Measured 2026-12-10 on Claude Code 2.1.341: the workbook's lazy prompt, twice, each on a fresh clone
+(headless, with read-only tools). Neither run changed a file. Both listed the same 5 decisions:
 
-- **The code works.** Both lazy runs added tests and `npm run check` passes (27 to 28 tests). That's
-  why the lab counts choices, not bugs.
-- **Each lazy run lists 27 or 28 choices.** The ones it makes every time:
-  - search goes on `GET /tasks` (no `/tasks/search`), with the parameter named `q`;
-  - title only, substring anywhere in the title, case-insensitive with plain lowercasing (no accent
-    folding: `cafe` doesn't find "café"), several words matched as one phrase;
-  - `q` is trimmed; no maximum length; no ranking, results keep the store order; no pagination;
-  - `q` combines with `projectId` and `status` (all must match);
-  - archived tasks still show up in results;
-  - the matching goes into the store: `TaskFilter` in `src/store/memory.ts` gains a field, and the
-    route is tidied to use it (an unasked refactor);
-  - an example is added to `fixtures/sample-requests.http`; no README, no ADR.
-- **It varies on the empty query:** one run ignored an empty `q` and returned everything, the other
-  returned 400. Two pairs comparing notes will see different answers to the same lazy prompt.
-- **Choices pairs usually mark ✗ or ?:** archived tasks in results, the empty-query behaviour, the
-  change to the store's public `TaskFilter`, and no pagination.
-- **The rewritten prompt stops at a plan,** with nothing changed. Asked what the plan still decides,
-  it lists about 20 small things (the 400 message wording, which error wins when `q` and `status` are
-  both bad, a repeated `q`). Those are ✓ for most pairs, which is the Done when.
-- **The sorting example in the five-questions table is the demo's,** on purpose: pairs write their
-  own rules for search.
+1. Search goes on the existing `GET /tasks` as `?q=` (no `/tasks/search`), combined with
+   `projectId` and `status`.
+2. Case-insensitive substring match on the title only (not other fields).
+3. `q` is trimmed; an empty or blank `q` means no filter; a `q` longer than 120 characters (the title
+   limit) returns 400.
+4. Archived tasks stay in the results, as `listTasks` already does.
+5. Results keep the store's order: no ranking, no pagination. One run also put the matching in the
+   store, with a new `TaskFilter` field (an unasked change to the store's interface).
 
-**Watch for:** pairs who skip marking the list (marking *is* the lab), pairs who run the second
-prompt in the same session (it copies its first answer), and pairs who let the second prompt build
-(the lab stops at the plan; `Esc` and undo).
+Both ended by asking which to change, or to say go. Expect wording to vary between pairs; the
+decisions are stable.
+
+- **Decisions pairs most often want back:** archived tasks in results, the 400 on a long `q`, and the
+  store change. Good specs decide each one in a rule (for example "archived tasks are excluded").
+- **Gaps partners usually find in a first spec:** accents (`cafe` vs "café"), several words (one
+  phrase or every word), a repeated `q`, and the 400 message. Each is a rule to add.
+- **Vague rules decide nothing:** "handle edge cases sensibly" or "search should be fast". Ask "what
+  would Claude do differently because of this line?"
+- **The sorting example in the five-parts table is the demo's,** on purpose: pairs write their own
+  rules for search.
+
+**Watch for:** pairs polishing wording instead of deciding things; pairs who let Claude build (`Esc`
+and undo); pairs who skip the swap (the partner's read *is* the check).
 
 **If Claude mentions problems in the repo** (the README says SQLite, `AGENTS.md` lists `npm run lint`,
 or the `isOverdue` date logic): say "good catch, write it down" and move on. Never confirm the date
@@ -252,7 +271,7 @@ neighbour."
 
 | Behind by | Cut | Keep |
 |---|---|---|
-| 2 min | The live demo in part 1; describe it instead | Lab 1.1 |
+| 2 min | Video 2 in part 1: show slide 8's two lists instead | Lab 1.1 |
 | 3 min | The skill-sets slides (16–18); one sentence instead | Lab 1.2 |
 | 5 min | The memory slide and the "In or out?" poll (24–25) | The budget bar and Lab 1.3 |
 
@@ -260,10 +279,11 @@ Never cut a lab's test step.
 
 ## If the demo fails
 
+- **A video won't play:** show slide 8's two lists and read video 1's top 5 aloud.
 - **Claude is slow or down:** pairs write their prompt and skill on paper and swap with another pair,
   who predicts what Claude would do.
 - **Everything in Lab 1.3 is local,** so it works offline after `npm ci`.
 
 ## Moved
 
-Commit splitting ("Split the dump") is no longer a lab (Module 2's Lab 2.8 writes the PR for the slice instead). `fixtures/agent-dump.patch` stays in the repo as a spare demo.
+Commit splitting ("Split the dump") is no longer a lab: Module 2's Lab 2.8 writes the PR for the slice instead, and `fixtures/agent-dump.patch` is gone.

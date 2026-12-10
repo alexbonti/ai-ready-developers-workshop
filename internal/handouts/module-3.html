@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 3 · The Multipliers · take-home sheet</title>
+<link rel="stylesheet" href="handout.css">
+</head>
+<body>
+<header>
+  <p class="kicker">AI-Ready Developers · Module 3</p>
+  <h1>The Multipliers</h1>
+</header>
+
+<section>
+  <h2>Takeaways</h2>
+  <ol class="takeaways">
+    <li><strong>Plan big work as a map: one question per fresh session, until nothing is left to decide.</strong>
+      <span class="practice"><b>In practice</b><code>/wayfinder</code> charts the map, then answers one ticket per fresh session.</span></li>
+    <li><strong>Then spec, build tickets, and build one ticket test-first.</strong>
+      <span class="practice"><b>In practice</b><code>/to-spec</code> → <code>/to-tickets</code> → <code>/implement</code> the smallest ticket, then close it.</span></li>
+    <li><strong>Parallelise building, not deciding: one orchestrator, a worktree per agent.</strong>
+      <span class="practice"><b>In practice</b><code>/implement-spec</code> gives each ready ticket to an agent in its own worktree, merges, reviews once.</span></li>
+    <li><strong>Let it run unwatched only behind the harness, and review it in the morning.</strong>
+      <span class="practice"><b>In practice</b>Module 2's deny list and Stop hook hold in every worktree. Morning: <code>/code-review</code> findings, then <code>npm run check</code> yourself.</span></li>
+    <li><strong>The same correction twice is a missing fix: put it where it can't be ignored.</strong>
+      <span class="practice"><b>In practice</b><code>/retro</code> after each loop.</span></li>
+    <li><strong>Commit the harness and retro together, so the whole team gets the loop.</strong>
+      <span class="practice"><b>In practice</b>Commit <code>.claude/</code>, move maps and tickets to the team tracker, retro together every week or two.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Your next 30 days</h2>
+  <p class="fill">Day 1: the feature <span class="blank"></span> starts on <span class="blank short"></span> / <span class="blank short"></span>. <span class="sub">"Soon" is not a date.</span></p>
+  <ul class="todo">
+    <li><b>Week 1, map it.</b> Run <code>/wayfinder</code> and answer its tickets, one fresh session each, until nothing is left to decide.</li>
+    <li><b>Week 2, build one ticket by hand.</b> <code>/to-spec</code>, <code>/to-tickets</code>, then <code>/implement</code> the smallest ticket. Close it.</li>
+    <li><b>Week 3, let the rest run AFK.</b> Start <code>/implement-spec</code> before you leave. In the morning, read <code>/code-review</code> and run the check.</li>
+    <li><b>Week 4, retro and share.</b> <code>/retro</code> on that run, commit one fix to the team's harness, and bring it to a team retro.</li>
+  </ul>
+</section>
+
+<footer>Week 3 runs only behind the Module 2 harness, and the morning review is not optional.</footer>
+</body>
+</html>

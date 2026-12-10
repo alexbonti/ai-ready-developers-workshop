@@ -1,7 +1,6 @@
 # Internal — Starter repo contract (`taskflow`)
 
-Facilitator-only. **Never ship this folder to attendees.** It contains the seeded faults and the
-answers to the exercises.
+Facilitator-only. It holds the seeded faults and the answers to the labs.
 
 This file is the authoritative contract between the repo builder and the session authors. If the
 repo and this file disagree, the repo is wrong — fix the repo or file an edit here, never let the
@@ -25,7 +24,7 @@ run sheets drift.
 |---|---|---|
 | `dev` | `tsx watch src/server.ts` | serve on 4310 |
 | `start` | `tsx src/server.ts` | serve once |
-| `test` | `vitest run --dir tests` (so tests inside `.claude/worktrees/` never run) | ≥14 tests, all pass |
+| `test` | `vitest run --dir tests` (so tests inside `.claude/worktrees/` never run) | 24 tests, all pass |
 | `test:watch` | `vitest` | watch |
 | `typecheck` | `tsc --noEmit` | clean |
 | `check:rules` | `node scripts/check-rules.mjs` | pass on `main`, exit 1 with a readable report when a rule fails |
@@ -191,7 +190,7 @@ The briefs must read like a product request, **not** a ticket, and must not leak
 
 ## Acceptance (run these before reporting done)
 
-1. `npm ci && npm test` → ≥14 passing tests, 0 failing.
+1. `npm ci && npm test` → 24 passing tests, 0 failing.
 2. `npm run typecheck` → clean.
 3. `npm run check:rules` → exit 0 on `main`.
 4. `PORT=4310 npm run dev` in background, `curl -s localhost:4310/health` → `{"ok":true}`, then kill.
@@ -201,9 +200,3 @@ The briefs must read like a product request, **not** a ticket, and must not leak
 8. `grep -RniE "api[_-]?key|secret|password"` over `src/ tests/` → no matches.
 9. No `as any` outside `src/shared/` on `main`; no `console.log` outside the listen line.
 10. `README.md` runs (or fails) exactly as documented: `npm run tests` must fail as a stale command.
-
-## Time budget
-
-This is the foundation for every exercise. Aim to finish in one pass, then run the acceptance list
-and report the observed output. If npm install is impossible in the sandbox, report immediately
-rather than inventing a vendored workaround.

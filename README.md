@@ -1,8 +1,9 @@
 # AI-Ready Developers workshop kit
 
-A facilitator kit for a three-module, in-person workshop (Module 1: 50 minutes; Module 2: about 100; Module 3: about 70) that teaches software
-developers to work with AI coding agents. Each module has one runbook for the facilitator and one
-workbook for attendees, and every lab runs in the same small starter repo (`taskflow`).
+A facilitator kit for a three-module, in-person workshop (50, 100 and 70 minutes) that teaches
+software developers to work with AI coding agents. Each module has a runbook for the facilitator, a
+workbook attendees read on screen, and a one-page take-home sheet. Every lab runs in the same small
+starter repo (`taskflow`).
 
 ## Start here
 
@@ -17,11 +18,15 @@ internal/                  what attendees never see; never ship it
   README.md                the program, design rules, and how to run a cohort
   runbooks/                one per module: script, timings, demos, cut lists, every lab's answers
   starter-repo-contract.md the starter repo's planted faults, answer keys and acceptance checks
+  handouts/                one take-home sheet per module (one A4 page; print from a browser)
   build-public-repo.sh     builds the public repo from public/ (never pushes)
 ```
 
 Facilitators start with `internal/README.md`, then the module's runbook. The slide decks are Claude
-Slides artifacts, one per module; they are not stored in this repo.
+Slides artifacts, one per module, and the source of truth; they are not stored in this repo.
+
+**Print:** each module's take-home sheet, `internal/handouts/module-N.html`, one per attendee, plus
+3–4 spare printed workbooks.
 
 ## What attendees get
 

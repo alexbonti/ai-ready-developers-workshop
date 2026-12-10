@@ -1,0 +1,32 @@
+/* One A4 page, single-sided, black on white. Print from a browser at 100%, no headers/footers. */
+@page { size: A4; margin: 14mm 16mm; }
+* { box-sizing: border-box; }
+html { font: 10.5pt/1.38 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; color: #1c1c1c; }
+body { margin: 0; max-width: 178mm; }
+@media screen { body { margin: 16mm auto; } }
+
+header { border-bottom: 2px solid #1c1c1c; padding-bottom: 3mm; margin-bottom: 5mm; }
+.kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: #555; margin: 0; }
+h1 { font-size: 20pt; line-height: 1.15; margin: 1mm 0 0; }
+
+h2 { font-size: 11pt; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 2.5mm; }
+section + section { margin-top: 6mm; }
+
+ol.takeaways { list-style: none; counter-reset: t; margin: 0; padding: 0; }
+ol.takeaways li { counter-increment: t; position: relative; padding-left: 9mm; margin-bottom: 3.2mm; break-inside: avoid; }
+ol.takeaways li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 0; font-weight: 700; color: #777; }
+ol.takeaways strong { display: block; font-size: 11pt; }
+.practice { color: #333; }
+.practice b { font-weight: 600; color: #555; font-size: 8.5pt; letter-spacing: .05em; text-transform: uppercase; margin-right: 1.5mm; }
+
+code { font: 9.5pt/1.3 Consolas, "Cascadia Mono", Menlo, monospace; background: #f1f1f1; padding: 0 1mm; border-radius: 1mm; white-space: nowrap; }
+
+ul.todo { list-style: none; margin: 0; padding: 0; }
+ul.todo li { position: relative; padding-left: 8mm; margin-bottom: 2.8mm; break-inside: avoid; }
+ul.todo li::before { content: ""; position: absolute; left: 0; top: .9mm; width: 3.6mm; height: 3.6mm; border: 1.3px solid #1c1c1c; border-radius: .6mm; }
+
+.blank { display: inline-block; border-bottom: 1px solid #1c1c1c; min-width: 52mm; }
+.blank.short { min-width: 9mm; }
+.fill { margin: 1mm 0 4mm; font-weight: 600; }
+.sub { font-weight: 400; color: #555; text-transform: none; letter-spacing: 0; font-size: 9.5pt; margin-left: 2mm; }
+footer { margin-top: 5mm; padding-top: 2.5mm; border-top: 1px solid #bbb; font-size: 9pt; color: #444; }

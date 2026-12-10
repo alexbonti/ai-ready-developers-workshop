@@ -1,10 +1,10 @@
 # AI-Ready Developers
 
-A three-module, hands-on workshop for software developers. Each module is a **50-minute** session that teaches
-**exactly three concepts**, and spends at least **18 minutes with hands on the keyboard**. By the end,
-a developer can prompt an agent like a spec, turn repeated prompts into skills, keep the model inside
-its context budget, measure state instead of trusting notes, prove the work with tests that catch
-real bugs, and plan work that is bigger than one session.
+A three-module, hands-on workshop for software developers: Module 1 is 50 minutes, Module 2 about
+100, Module 3 about 70, and at least half of each is hands on the keyboard. By the end, a developer
+can prompt an agent like a spec, turn repeated prompts into skills, keep the model inside its context
+budget, take one feature round the loop with proof instead of claims, and run work that is bigger
+than one session, in parallel, with a harness that learns.
 
 It is not a tool tour. The reference tool is Claude Code, but every concept is portable: the repo
 memory is `AGENTS.md`/`CLAUDE.md`, the harness is git and tests, the leverage layer is skills and
@@ -15,15 +15,15 @@ hooks.
 - Working software developers, mixed seniority, 10–25 people, in person with laptops.
 - Prerequisite: one year of professional development experience, comfort with git branches and a
   terminal. No prior agent experience required.
-- Everything runs against a synthetic TypeScript repo (`starter-repo/`) — no company code, no
+- Everything runs against a synthetic TypeScript repo (`public/starter-repo/`) — no company code, no
   secrets, no production access.
 
 ## Design rules
 
 1. **Three concepts, not thirty.** Anything else goes to the parking lot or the reading list.
-2. **A hard stop.** Module 1 runs 50:00: every concept is 5 minutes of teach/demo, 6–8
-   minutes of practice, 3 minutes of debrief. Module 2 runs about 100 minutes: eight short labs, each
-   with 2–3 minutes of teach and 2 of debrief. Each session has a named cut list for when it slips.
+2. **A hard stop.** Module 1 runs 50:00, Module 2 100:00 (eight short labs), Module 3 70:00 (four
+   labs). Every block is a short teach, a lab, then a debrief. Each session has a named cut list for
+   when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
 4. **One repo, three passes.** Attendees meet the same messy `taskflow` repo in Session 1, take
    one feature round the whole loop on it in Session 2, and map and parallelize a feature on it in Session 3.
@@ -40,9 +40,10 @@ don't trust.**
 | 2 | Measure, decide, build, prove | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
 | 3 | The Multipliers (optional, compounding) | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
 
-Each module has two files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script with
-every lab's answers, and the **workbook** (`workbooks/module-N.md`) is the attendee's page of
-hands-on labs, with the templates they fill in. The decks are Claude Slides artifacts (Module 1: 27
+Each module has three files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script
+with every lab's answers; the **workbook** (`public/workbooks/module-N.md`) is the attendee's page of
+hands-on labs, read on screen; and the **take-home sheet** (`handouts/module-N.html`) is the one
+printed page they keep: the takeaways, each with what to do in practice, and the homework. The decks are Claude Slides artifacts (Module 1: 27
 slides, Module 2: 29, Module 3: 23); they are not stored in this repo.
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
@@ -72,8 +73,8 @@ yourself, and show proof instead of claims.
 
 - **Measure, never read** — a `SessionStart` probe that reports what is true now and what it could
   not check; the `git log @{u}..HEAD` trap.
-- **Decide before building** — `/grill-me` turns a vague brief into tickets; a throwaway prototype
-  settles what talk can't.
+- **Decide before building** — `/grill-me` turns a vague brief into decisions, `/grill-with-docs`
+  pins them in `GLOSSARY.md` and an ADR; a throwaway prototype settles what talk can't.
 - **Build and prove** — one slice test-first (`/tdd`), a read-only reviewer subagent, and
   `/prove-it-works` in a worktree: a page of real output anyone can re-run.
 - **Lock it down and ship** — deny/ask/allow lists and a Stop hook; a big change split into commits,
@@ -82,8 +83,8 @@ yourself, and show proof instead of claims.
 **Labs:** 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice
 test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch
 then create PRs.
-**Artifact:** a probe, tickets, a committed slice with a reviewer and a proof report, a Stop hook, and
-a split change with its PR body.
+**Artifact:** a probe, a glossary entry and an ADR, a committed slice with a reviewer and a proof
+report, a deny rule and a Stop hook, and a split change with its PR body.
 **Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).
 
 ## Module 3 — The Multipliers (70 min)
@@ -114,7 +115,7 @@ comment-ratio landmine. It ships three feature briefs and two patch fixtures use
 It runs offline, has no runtime dependencies, and installs in under a minute:
 
 ```bash
-git clone https://github.com/giatinhuynh/taskflow.git   # attendees; facilitators: cd starter-repo
+git clone https://github.com/giatinhuynh/taskflow.git   # attendees; facilitators: cd public/starter-repo
 cd taskflow
 npm ci
 npm test          # green
@@ -183,7 +184,7 @@ With 10 to 12 people the lead can do both. With 25, add a second helper.
 - Follow the runbook. Every block is teach, then a lab, then a debrief; the debrief is where the idea
   lands, so cut lab scope before you cut the debrief. When you fall behind, use the runbook's cut
   list. In Module 1, never start Lab 1.3 after 0:36; in Module 2, never start Lab 2.8 after 1:30.
-- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Module 2.
+- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Modules 2 and 3.
 - Show two or three pairs' results side by side; the comparison teaches more than "the answer".
 - Parking lot: anything off-topic goes on a sticky note; answer the top three at the end or by
   email.
@@ -225,7 +226,7 @@ too slow / right / too fast".
 **Two-week follow-up:**
 1. Did you apply a session's artifact to a real repo? (yes / partly / no)
 2. Which habit stuck? (prompt spec / skills / context budget / probe / grill and tickets / proof
-   reports / guardrails / maps and handoffs / parallel worktrees / memory)
+   reports / guardrails / maps / parallel runs / retro)
 3. What broke?
 4. What would you cut or add?
 5. Would you recommend the workshop to a teammate? (1 to 5)
@@ -234,7 +235,7 @@ Keep the raw answers: they are the input to the next cohort's cut lists.
 
 ### Between sessions
 
-- Homework is 15 to 20 minutes, on the attendee's own repo (each runbook lists it).
+- Homework is on each take-home sheet, done on the attendee's own repo.
 - Answer parking-lot questions in an async channel during the week, not in the next session.
 - Offer one 30-minute office hour for anyone who got stuck.
 
@@ -271,6 +272,7 @@ internal/                  what attendees never see; never ship it
   README.md                the program, design rules, and how to run a cohort
   runbooks/                one per module: script, timings, demos, cut lists, every lab's answers
   starter-repo-contract.md the starter repo's planted faults, answer keys and acceptance checks
+  handouts/                one take-home sheet per module (one A4 page; print from a browser)
   build-public-repo.sh     builds the public repo from public/ (never pushes)
 ```
 

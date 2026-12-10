@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module 2 · AI Agent and Agent Harness · take-home sheet</title>
+<link rel="stylesheet" href="handout.css">
+</head>
+<body>
+<header>
+  <p class="kicker">AI-Ready Developers · Module 2</p>
+  <h1>AI Agent and Agent Harness</h1>
+</header>
+
+<section>
+  <h2>Takeaways</h2>
+  <ol class="takeaways">
+    <li><strong>Check the repo yourself; don't trust what's written about it.</strong>
+      <span class="practice"><b>In practice</b><code>scripts/probe.sh</code> run by a <code>SessionStart</code> hook.</span></li>
+    <li><strong>Decide before you build: grill the plan, prototype what talk can't settle.</strong>
+      <span class="practice"><b>In practice</b><code>/grill-me</code>, <code>/grill-with-docs</code> (<code>GLOSSARY.md</code>, ADRs), <code>/prototype</code> outside <code>src/</code>, then delete it.</span></li>
+    <li><strong>Build test-first, one vertical slice at a time.</strong>
+      <span class="practice"><b>In practice</b><code>/tdd</code>. See it fail, then pass, then commit.</span></li>
+    <li><strong>"Done" means a proof page with deterministic verification artifacts you've read, not Claude's word.</strong>
+      <span class="practice"><b>In practice</b><code>git worktree add</code>, then <code>/prove-it-works</code>. Open <code>proof/report.html</code> and re-run one line.</span></li>
+    <li><strong>Set Claude's limits in settings; enforce the steps in every run with hooks.</strong>
+      <span class="practice"><b>In practice</b><code>.claude/settings.json</code> deny list, and a Stop hook: <code>npm run check &gt;&amp;2 || exit 2</code></span></li>
+    <li><strong>End with a PR someone can approve, in commits you can undo.</strong>
+      <span class="practice"><b>In practice</b>One concern per commit, each passing <code>npm run check</code>, then <code>/pr</code>.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Homework <span class="sub">before next Monday</span></h2>
+  <p class="fill">My first step: <span class="blank"></span> by <span class="blank short"></span> / <span class="blank short"></span></p>
+  <ul class="todo">
+    <li>Run the whole loop on one real change. Pick something small from your own backlog: measure, decide, build, prove, ship. Keep the proof page.</li>
+    <li>Make your repo Claude-ready. Commit a deny list and a Stop hook in <code>.claude/settings.json</code>, so your whole team gets them.</li>
+    <li>Bring your reviewer home. Copy <code>reviewer.md</code> into <code>.claude/agents/</code> and tune its checklist to what your team cares about.</li>
+    <li>Live with one skill for a week. Pick one from <code>skills-library/</code>. Note one time it helped and one time it got in the way.</li>
+  </ul>
+</section>
+</body>
+</html>

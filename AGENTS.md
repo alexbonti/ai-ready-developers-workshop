@@ -9,9 +9,10 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session workshop (Module 1: 50 minutes; Module 2: about 100; Module 3: about 70) that teaches software developers to
-work with AI coding agents. Each module has one runbook (facilitator) and one workbook (attendees),
-and every lab runs in one runnable starter repo (`taskflow`). The slide decks are Claude Slides
+A facilitator kit for a three-session workshop (50, 100 and 70 minutes) that teaches software
+developers to work with AI coding agents. Each module has a runbook (facilitator), a workbook
+(attendees, on screen) and a one-page take-home sheet (printed), and every lab runs in one runnable
+starter repo (`taskflow`). The slide decks are Claude Slides
 artifacts and are not stored here. There is no build step at the kit root: the artifacts are
 content plus one small npm project.
 
@@ -55,7 +56,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 |---|---|
 | Change or review a module | `internal/README.md` → `internal/runbooks/module-N.md` → `public/workbooks/module-N.md` → `internal/starter-repo-contract.md` |
 | Change the starter repo or a fixture | `internal/starter-repo-contract.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
-| Change a lab | the lab in `workbooks/module-N.md` (attendee steps) and its "answers" in `runbooks/module-N.md`, together |
+| Change a lab | the lab in `public/workbooks/module-N.md` (attendee steps) and its "answers" in `internal/runbooks/module-N.md`, together |
 | Run a cohort | `internal/README.md` ("Run it") → the module runbook |
 | Add a concept | Module plan in `internal/README.md` → runbook → workbook (lab) → deck, in that order |
 
@@ -69,6 +70,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 | `public/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `briefs/brief-{1,2,3}.md`, ADRs, patch fixtures |
 | `public/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
+| `internal/handouts/` | One take-home sheet per module (A4 HTML): the deck's takeaways and homework, nothing else |
 | `internal/README.md` | Program, design rules, session summaries, running a cohort, sources |
 | `internal/starter-repo-contract.md` | Seeded faults, mutation answers, acceptance checks |
 | `internal/build-public-repo.sh` | Builds the public repo from `public/` at the kit's last commit (never pushes) |
@@ -83,10 +85,9 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
    prompts, context is a budget (incl. `AGENTS.md`/memory). Session 2 = the whole loop on one feature:
    measure, grill to tickets, prototype, test-first slice, read-only reviewer, proof report,
    guardrails (deny lists and a Stop hook), commit splitting and the PR. Session 3 = work bigger than
-   one session, parallel and unattended, memory that compounds. No concept is taught in two sessions;
+   one session, parallel and unattended, every loop compounds (retro). No concept is taught in two sessions;
    later sessions may only point back.
-3. **Nothing in `internal/` ships.** Workbooks never reference it
-   (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
+3. **Nothing in `internal/` ships.** Nothing in `public/` references it. It holds the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
    10.2% comment ratio, 72 files; the build makes them one commit (`chore: initial commit`).
@@ -95,7 +96,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 6. **Repo facts have one source:** `internal/starter-repo-contract.md`. Every command and path cited in
    a runbook or workbook must exist in `starter-repo/` or be clearly marked as a target file
    (e.g. `src/domain/filter.ts` *(new)*).
-7. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.251" or a portable
+7. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.341" (the version) or a portable
    fallback. No invented flags or schemas.
 8. **Language and tone:** English (US), direct, no hype, no vendor pitch.
 9. **No secrets, no company code, no network at runtime.** The repo is synthetic and offline.
@@ -146,8 +147,6 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   not guidance for you. This file is the guide.
 - **The date bug is timezone-dependent:** it reproduces after UTC midnight passes on the due date
   (after 01:00 in Rome). Fine for a midday session; set `TZ` if demoing right after midnight.
-- **Worktree demos create sibling directories** (`../taskflow-t1`); rehearse in `/tmp` so the kit
-  folder stays clean.
 - **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337, and again
   2026-12-10 on 2.1.341: a vague "Add sorting…" found the old sorting `brief-1.md` (and recovered it
   from git history if deleted) and built it. So no brief may cover what a Module 1 prompt asks for
@@ -182,6 +181,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 - **`node_modules/` is installed locally but gitignored.** Keep it for offline cohorts; never commit.
 - **Do not add dependencies** to `starter-repo`: offline setup and the 3-minute install budget depend
   on the current four devDependencies.
+
 ## Recent milestones
 
 - 2026-12-10 — All three modules match their current decks. Module 1 reordered (Labs 1.2 and 1.3

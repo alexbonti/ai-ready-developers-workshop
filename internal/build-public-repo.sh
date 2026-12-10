@@ -46,9 +46,8 @@ git -C "$out" init --quiet -b main
 git -C "$out" config core.autocrlf false
 cp -R "$src/starter-repo/." "$out/"
 git -C "$out" add -A
-# Keep the kit's executable bits (a Windows checkout loses them).
-git -C "$root" ls-tree -r HEAD -- "$pre/starter-repo" | awk '$1 == "100755" {print $4}' |
-  while read -r f; do git -C "$out" update-index --chmod=+x -- "${f#"$pre/starter-repo/"}"; done
+# Shell scripts are executable, whatever the kit's checkout or index says (Windows drops the bit).
+git -C "$out" ls-files -- '*.sh' | while read -r f; do git -C "$out" update-index --chmod=+x -- "$f"; done
 git -C "$out" commit --quiet -m "chore: initial commit"
 
 mkdir -p "$out/workbooks"

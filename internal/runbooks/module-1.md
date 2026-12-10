@@ -143,9 +143,8 @@ logic; Session 2's proof-page demo sits right next to it.
 times, save it once. A skill is a short file Claude loads by itself when your request matches its
 description."
 
-**Show (slide 14, skill anatomy, 1 min):** on your laptop, `cat .claude/skills/*/SKILL.md` and point
-at the `description` line. Restart `claude`, type a normal request, and show Claude announcing the
-skill.
+**Show (slide 14, skill anatomy, 1 min):** optionally `cat` your demo skill's SKILL.md and point at the
+`description` line. Don't run it live: they see a skill load on their own screens in Lab 1.2, next.
 
 **Lab 1.2 (8 min, slide 15):** `workbooks/module-1.md`, Lab 1.2. It comes straight after the anatomy
 slide, while the `description` line is fresh.
@@ -154,8 +153,9 @@ slide, while the `description` line is fresh.
 Osmani and Lauren Tan. None is the best. Add one skill when a pain repeats, and delete what you don't
 use."
 
-**Debrief (2 min):** "What did you change in the description before it loaded?" Most pairs rewrite
-it once, from *what it is* to *when to use it*. Takeaway: *the description is the trigger.*
+**Debrief (2 min):** straight after Lab 1.2: "Hands up if your skill loaded on its own, first time."
+After slide 18, pairs: "What's the first skill you'd add to your own setup on Monday?"
+Takeaway: *the description is the trigger.*
 
 ### Lab 1.2 answers
 
@@ -193,13 +193,15 @@ loaded every session, like `AGENTS.md` and memory, have to be short and accurate
 real %; "size the task"; then the agent-file slide (22).
 
 **Lab 1.3 (6 min, slide 23):** `workbooks/module-1.md`, Lab 1.3, straight after the agent-file slide.
+Straight after: "Where did you disagree with Claude?" Take two answers.
 
 **Show (slides 24–25, 2 min):** the memory slide, with `/memory` to show where memory files live
 (`~/.claude/projects/<project>/memory/`, with `MEMORY.md` as the index); then the "In or out?" poll
 (45 s).
 
-**Debrief (2 min):** "Which trap would have cost you a whole session?" Takeaway: *every line in
-AGENTS.md costs context, every session, so keep it short and accurate.*
+**Debrief (2 min, after the poll on slide 25):** pairs: "What's one thing you'll cut from your own agent
+file this week?" Takeaway: *every line in AGENTS.md costs context, every session, so keep it short and
+accurate.*
 
 ### Lab 1.3 answers
 
@@ -231,15 +233,20 @@ npm test`. Measured 2026-12-10 on Claude Code 2.1.341, two runs of the cleanup p
 ## Wrap (0:46–0:50)
 
 **Say:** "Five takeaways: a prompt is a spec; a prompt you retype is a skill; context is a budget;
-AGENTS.md and memory are short and accurate; big searches go to subagents. Pick one for Monday."
+AGENTS.md and memory are short and accurate; big searches go to subagents. Pick one for Monday, not
+five, and tell your neighbour which one."
 
 **Exit ticket:** "Which takeaway will you fix first, and what's the smallest first step?"
 
 **Homework:**
-1. One real ticket, one good prompt (15 min).
-2. Write one skill for something you retype; note whether it loaded on its own (20 min).
+1. Spec one real ticket with the five-part spec and ask for a plan first, then ask the slide 6
+   question, "What did you decide that I didn't specify?" Bring the prompt and Claude's answer
+   (15 min).
+2. Turn a prompt you've typed three or more times into a skill. Bring the SKILL.md and whether the
+   transcript shows it loading on its own: the skill-load line, not a spec-shaped answer (20 min).
 3. Be mindful of your context: on one long task, check `/context` as you go and hand off before
-   150k.
+   150k. Note where you stopped and why (answers getting worse, a compaction warning, or reaching
+   150k). Module 2 opens with a pair share on this.
 
 ## If you're running late
 

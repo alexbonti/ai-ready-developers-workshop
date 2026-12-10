@@ -4,7 +4,7 @@
 
 This is your script for the session. Attendees never see it.
 
-- **Deck:** the Module 2 Claude Slides deck (30 slides).
+- **Deck:** the Module 2 Claude Slides deck (29 slides).
 - **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1 to 2.8.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 - **Solutions branch:** the public repo's `solutions` branch has the Lab 2.2 glossary entries and ADR 0003,
@@ -70,12 +70,13 @@ the cut list below.
 
 ## Open (0:00–0:04)
 
-**Say:** "Hands up if your homework prompt made fewer choices for you than the lazy one. Keep it up
-if your skill loaded on its own. Today one feature goes round the whole loop: measure, grill,
-prototype, build test-first, review, prove, lock it down, ship. Claude looks things up, types and
-proposes; you decide, approve and push."
+**Say:** "Two rounds of hands. Where do you use AI today: understanding the context, planning, writing
+code, testing, reviewing, shipping? Now: where would you like more help?" Name the gap: most hands go
+up for writing code, almost none for understanding the repo, testing or reviewing. "Today one feature
+goes round the whole loop: measure, decide, build, prove, ship. Claude does the typing; you keep the
+decisions."
 
-**Show:** the loop slide. While you talk, attendees run the workbook's "Before Lab 2.1" skill
+**Show:** the skills-install slide (attendees run it), then the loop slide. While you talk, attendees run the workbook's "Before Lab 2.1" skill
 install and commit (1 min). Check a few screens show eight folders in `ls .claude/skills`.
 
 **Memory, one line:** Claude may say it remembers a decision from an earlier lab (in our runs it
@@ -139,7 +140,8 @@ which is wrong. Takeaway: *silence must never look like green.*
 
 ## Grill (0:16–0:29)
 
-**Say:** "Most bad output is a decision nobody made, so the model made it for you. Today Claude
+**Say:** "Module 1 showed Claude makes about 26 choices on a one-line request; brief-2 leaves six real
+ones open. Most bad output is a decision nobody made, so the model made it for you. Today Claude
 grills you: it looks facts up itself and asks you only for decisions. The product owner decides; the
 driver types and stops the room if Claude decides alone. Then, in the same session, pin the words: what
 'saved filter' means goes in the glossary, the big decision goes in an ADR."
@@ -149,8 +151,8 @@ driver types and stops the room if Claude decides alone. Then, in the same sessi
 **Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Pairs: product owner, and a driver who also checks decisions. Solo attendees play both. Call
 "stop grilling, pin the words" at 4:30 and "commit" at 6:30.
 
-**Debrief (2 min):** "Which decision would Claude have made differently from you?" Takeaway: *decide
-before you build.*
+**Debrief (2 min):** "Which decision would Claude have made differently from you? Which word did you
+have to pin?" Takeaway: *decide before you build.*
 
 ### Lab 2.2 answers
 
@@ -238,7 +240,7 @@ question. Build it, decide, delete it. The decision stays; the code goes."
 
 **Lab 2.3 (6 min):** `workbooks/module-2.md`, Lab 2.3.
 
-**Debrief (2 min):** "What did you decide that you couldn't decide in the grill?" Takeaway: *a
+**Debrief (2 min):** "What did the prototype tell you that the grill couldn't?" Takeaway: *a
 prototype answers a question, then it's deleted.*
 
 ### Lab 2.3 answers
@@ -273,7 +275,10 @@ checks a value against itself, or one that passes before the code exists, proves
 
 **Lab 2.4 (8 min):** `workbooks/module-2.md`, Lab 2.4. Call "swap" at 4:00.
 
-**Debrief (2 min):** "Did you see red before green?" Takeaway: *no red, no slice.*
+**Debrief (2 min):** "Did you see it red before green? What seam did you test through?" Takeaway: *no
+red, no slice.*
+
+If the room needs a break, take 5 minutes here, from the cut list.
 
 ### Lab 2.4 answers
 
@@ -317,8 +322,8 @@ Edit and it can only point at problems. Every point gets fix or reject, with a r
 
 **Lab 2.5 (6 min):** `workbooks/module-2.md`, Lab 2.5.
 
-**Debrief (2 min):** "Which point did you reject, and why?" Takeaway: *a reviewer that can't write
-can't hide anything.*
+**Debrief (2 min):** "What did the reviewer catch that you and the first Claude both missed?"
+Takeaway: *a reviewer that can't write can't hide anything.*
 
 ### Lab 2.5 answers
 
@@ -357,8 +362,8 @@ re-run one line yourself."
 
 **Lab 2.6 (7 min):** `workbooks/module-2.md`, Lab 2.6.
 
-**Debrief (2 min):** "Which line did you re-run, and did it match?" Takeaway: *proof is output, not
-a claim.*
+**Debrief (2 min):** "What did Claude claim that its proof didn't actually show?" Takeaway: *"tested"
+means you've seen the evidence.*
 
 ### Lab 2.6 answers
 
@@ -396,8 +401,8 @@ code 2 sends it back to work. Then try to get past your own rules."
 
 **Lab 2.7 (7 min):** `workbooks/module-2.md`, Lab 2.7.
 
-**Debrief (2 min):** "Which rule of your team's would you move from a doc into settings?" Takeaway:
-*enforce what matters; don't ask nicely.*
+**Debrief (2 min):** "Which rule in your real project lives only in CLAUDE.md today?" Takeaway:
+*rules that matter live in settings and hooks, not prose.*
 
 ### Lab 2.7 answers
 
@@ -456,7 +461,8 @@ written, not opened."
 
 **Lab 2.8 (6 min):** `workbooks/module-2.md`, Lab 2.8.
 
-**Debrief (2 min):** "If the route broke in production, which commits would you revert?" Takeaway:
+**Debrief (2 min):** "If the dry-run endpoint broke in production, which commit would you revert?"
+Takeaway:
 *each commit should be safe to undo.*
 
 ### Lab 2.8 answers
@@ -497,8 +503,10 @@ planned commit, and proposed two (the planner, then route plus wiring plus tests
 
 ## Wrap (1:36–1:40)
 
-**Say:** "The loop, once more: measure, grill, prototype, build test-first, review, prove, lock it
-down, ship. You keep the decisions; Claude does the typing."
+**Say:** "The loop, once more: measure, decide, build, prove, ship. Claude measured, asked, built,
+reviewed, proved and wrote the PR; you answered, read the proof and approved. Which stage is your own
+project weakest at today? That's the one to fix first." Then the six takeaways: pick one for Monday,
+tell your neighbour.
 
 **Show:** the loop recap slide.
 
@@ -506,11 +514,15 @@ down, ship. You keep the decisions; Claude does the typing."
 it make impossible?"
 
 **Homework:**
-1. Add a `SessionStart` probe to one real repo, including what it can't check (20 min).
-2. Add one deny rule and a Stop hook to a real repo (15 min).
-3. Next step: a check that runs in production, not just in tests. Pick one place it would have
-   caught a real bug.
-4. Bring a feature too big for one session. Session 3's first lab maps it.
+1. Run the whole loop on one small real change from your backlog: measure, decide, build, prove,
+   ship. Keep the proof page.
+2. Make your repo Claude-ready: commit a deny list and a Stop hook in `.claude/settings.json`.
+3. Bring your reviewer home: copy `reviewer.md` into `.claude/agents/` and tune its checklist.
+4. Live with one skill for a week: pick one from `skills-library/`; note one time it helped and one
+   time it got in the way.
+
+If Lab 2.8 was skipped, add it here. For keen people: checks that keep running after release (a rule
+the app checks while it runs, logs Claude can read, a new feature behind an on/off switch).
 
 ## If you're running late
 

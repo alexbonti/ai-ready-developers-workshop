@@ -106,12 +106,13 @@ node internal/pack-briefs.mjs                         # after editing internal/b
     public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
     use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
 11. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 28 slides, Module 2: 30, Module 3: 23), facilitator-only (answers and poll
+    artifacts (Module 1: 27 slides, Module 2: 29, Module 3: 23), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
     minutes — never added to the session's total.
 
 ## Conventions
 
+- The slide decks (text and speaker notes) are the source of truth; run sheets follow them.
 - Runbook skeleton: header (deck, workbook, answers) → before the room → timing table → per part
   Say/Show/Lab/Debrief and "### Lab N.x answers" → cut list → if the demo fails → homework → exit
   ticket → facilitator notes.

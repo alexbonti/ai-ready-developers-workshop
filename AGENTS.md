@@ -183,7 +183,12 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
-- 2026-12-11 (last) — Module 2 on its own branch (decks): `git switch -c module-2` at setup
+- 2026-12-11 (latest) — Lab 2.4's prompt asks for one line on the red test, waits for go, then
+  "run npm run check, and commit" (step 3 checks the commit). Lab 2.6 is three steps (step 3: read
+  the report and decide). Lab 2.8 reads the `/pr` body against the slide's five-point checklist
+  (what, why a user wants it, how checked, what could break, how to undo) and drops the proof-page
+  step. Runs in `internal/lab-runs/2026-12-11-lab-2.4-*`, `-lab-2.5-first-point/`, `-lab-2.8-pr/`.
+- 2026-12-11 — Module 2 on its own branch (decks): `git switch -c module-2` at setup
   replaces Lab 2.2's `slice` branch. Lab 2.1 gets step 5 (commit the probe, undo `mess.sh` by hand);
   Lab 2.7 commits on `module-2`; the close copies the probe and rules to `main`; Lab 2.8 treats the
   probe and rules commits as setup. Re-test in `internal/lab-runs/2026-12-11-module-2-branch/`.

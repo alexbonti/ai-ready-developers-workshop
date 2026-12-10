@@ -321,7 +321,7 @@ then all the routes".
 2. **Build** (6 min). Everyone builds the same slice:
 
    ```text
-   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks. Show me the failing test and wait for go.
+   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks. Write the failing test, run it, and tell me in one line what it checks and why it fails. Wait for go. After go, make it pass, run npm run check, and commit.
    ```
 
    If Claude stops at its plan, read it and say "go". When it shows the failing test, read it: does
@@ -331,11 +331,8 @@ then all the routes".
      nothing.
    - Stop Claude if it starts a second slice.
 
-3. **Commit the slice** (1 min). Claude asks before committing; say yes:
-
-   ```text
-   Commit this slice with a conventional commit message.
-   ```
+3. **Check the commit** (1 min). After "go", Claude makes the test pass, runs `npm run check` and
+   asks before committing; say yes. Then:
 
    ```bash
    git log --oneline -3       # your slice, the Lab 2.2 docs, then Lab 2.1's probe
@@ -347,7 +344,8 @@ then all the routes".
 - [ ] The test calls `GET /tasks?filter=<id>`, not a store function.
 - [ ] The test failed for the right reason, then passed.
 - [ ] One slice only: one new behavior, its tests, nothing else.
-- [ ] `npm run check` passes, and the slice is committed on the `module-2` branch.
+- [ ] `npm run check` passes.
+- [ ] The slice is committed on the `module-2` branch.
 
 ### Stuck?
 
@@ -430,7 +428,7 @@ page with every command and what it printed.
    - The report shows each check's real output: the test failing first, then passing; a deliberate
      break that a test caught; a `curl` to the endpoint; `npm run check`; and what it couldn't check.
 
-2. **Check the report came back** (30 s). Lab 2.8 links it; `proof/` is ignored by git:
+2. **Check the report came back** (30 s). `proof/` is ignored by git, so it stays in the folder:
 
    ```bash
    ls proof/report.html
@@ -567,9 +565,10 @@ Claude is sent back to keep working. Then you try to get past both.
 
 ### What and why
 
-A reviewer reads the **PR body** before any code: what changed, why, and how it was checked. Your
-slice is already small, tested and verified, so Claude writes that body from your branch and the
-proof page. Push is denied in this repo, so the PR is written, not opened.
+A reviewer reads the **PR body** before any code. A good one answers five questions: what changed,
+why, how it was checked, what could break, and how to undo it. Your slice is already small, tested
+and verified, so Claude writes that body from your branch. Push is denied in this repo, so the PR is
+written, not opened.
 
 ### Steps
 
@@ -586,31 +585,26 @@ proof page. Push is denied in this repo, so the PR is written, not opened.
 
    Copy the PR body into your editor.
 
-2. **Read it** (2 min). Check it says:
+2. **Read it against the checklist** (2 min):
    - **What changed:** the files and behavior in your slice. The probe and rules commits are setup:
      one line each is enough.
-   - **Why:** the decision from your glossary and ADR.
-   - **How it was checked:** the test, `npm run check`, and the proof page from Lab 2.6. If the
-     proof page is missing, say:
-
-     ```text
-     Add proof/report.html from Lab 2.6 to the Evidence section.
-     ```
+   - **Why:** does it say why a user wants this? If not, have Claude add it.
+   - **How it was checked:** the test and `npm run check`, with their results.
+   - **What could break:** for anyone who uses `GET /tasks` today.
+   - **How to undo it:** revert the commit, or what else it takes.
 
 3. **Swap and review** (1 min). On your neighbor's screen, read their PR body. Leave one review
    comment: the line, what's wrong or missing, and what to do.
 
 ### Done when
 
-- [ ] The PR says what changed, why, and how it was checked.
+- [ ] The PR answers all five: what changed, why a user wants it, how it was checked, what could
+      break, and how to undo it.
 - [ ] Your neighbor's PR has your review comment.
 - [ ] Nothing was pushed.
 
 ### Stuck?
 
-- No `proof/report.html`? Lab 2.6 was skipped or its copy step missed. Use `lab-2.6-proof-report.html`
-  from the `solutions` branch: `git show origin/solutions:lab-2.6-proof-report.html > proof/report.html`
-  (make the folder first: `mkdir -p proof`).
 - The body is mostly about the probe or the rules? Say: "Write it for the saved-filter slice. List
   the probe and rules commits as setup, one line each."
 - Finished early? Ask: "What in this PR would a reviewer ask about first?" Then answer it in the body.

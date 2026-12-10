@@ -46,7 +46,7 @@ with a stopwatch, on a fresh clone:
 | 2.1 | The prompt to edit `.claude/settings.json` (the hook) appears and "yes" writes it; after a restart the probe's output shows at session start. |
 | 2.2 | The grill's rounds fit in 4:30 with a real product owner; the scripted closing reply stops it from building. |
 | 2.4 | The `ask` rule on `git commit` prompts once per commit. |
-| 2.8 | `/pr` on the `module-2` branch finds `proof/report.html` (Claude copies it back to the root at the end of Lab 2.6) and fits in 2 minutes. |
+| 2.8 | `/pr` on the `module-2` branch fits in 2 minutes; check its body against the slide's checklist (what changed, why, how it was checked, what could break, how to undo it) and that "add why a user wants this" fixes the gap. |
 | 2.5 | The prompt to write `.claude/agents/reviewer.md` appears; `@agent-reviewer` autocompletes after a restart. |
 | 2.6 | The prompt runs from the `module-2` session in the main folder, so there's no new trust dialog. Count the approval prompts (about a dozen Bash prompts in our analysis, see Lab 2.6 answers) and time the lab with them: Claude's own time was about 2 minutes headless, including `npm ci`. |
 | 2.7 | After the restart the hook runs; if Claude tries to stop with the broken test, you see the Stop hook message in the UI. |
@@ -296,11 +296,18 @@ If the room needs a break, take 5 minutes here, from the cut list.
 
 ### Lab 2.4 answers
 
-- **The slice, the seam and the pause are fixed:** `/tdd Save a filter, then GET /tasks?filter=<id>
-  returns only the tasks it matches. Test through GET /tasks. Show me the failing test and wait for
-  go.` "Test through GET /tasks" settles the seam, so there is no "pick a seam" step. "Wait for go"
-  makes Claude stop before any code: sometimes at its plan first (the pair reads it and says "go"),
-  always at the failing test (the pair reads it, runs `npm test`, sees red, says "go"). Slice 2, not built today, would combine `?filter=`
+- **The slice, the seam, the pause and the check are fixed:** `/tdd Save a filter, then
+  GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks. Write the failing
+  test, run it, and tell me in one line what it checks and why it fails. Wait for go. After go, make
+  it pass, run npm run check, and commit.` "Test through GET /tasks" settles the seam, so there is no
+  "pick a seam" step. "Wait for go" makes Claude stop before any code, at the failing test (the pair
+  reads it, runs `npm test`, sees red, says "go"); it may stop at its plan first. "npm run check", not
+  "npm test", keeps the code rules in the loop: with "npm test" one run committed a slice that
+  failed rule 2 (an `as` assertion), and Lab 2.5's reviewer spent its first point on that instead of
+  a real bug. Re-run with "npm run check" (2026-12-11, 2.1.341): red test 32 s, green and
+  committed 39 s; every commit passed `npm run check` alone, and the reviewer's first point was a
+  real bug again (unknown criteria keys dropped, so the filter matches everything), fixed and
+  committed in 38 s. Files in `internal/lab-runs/2026-12-11-lab-2.4-npm-run-check/`. Slice 2, not built today, would combine `?filter=`
   with `?status=` using the Lab 2.3 decision.
 - **Re-measured 2026-12-11 (2.1.341) with "Test through GET /tasks"** (headless, fresh clone, Lab 2.2
   docs from the `solutions` commit): `/tdd` read ADR 0003 and the routes, named `GET /tasks?filter=<id>`
@@ -318,13 +325,15 @@ If the room needs a break, take 5 minutes here, from the cut list.
   `src/store/memory.ts`, `tests/filters.test.ts`, `fixtures/sample-requests.http`), 33 tests,
   `npm run check` green. **If a pair's ADR says something else** (they didn't give the fixed
   answer), `/tdd` stops and asks which to follow; tell them to follow the slice and note it.
-- **The pause for "go" isn't reliable with today's prompt** (measured 2026-12-11, 2.1.341, three
+- **The pause for "go" wasn't reliable with the earlier prompt** (measured 2026-12-11, 2.1.341, three
   runs): in 2 of 3, `/tdd` went plan → failing test → code in one turn (92 and 102 s) without
   stopping, so the navigator never reads the red test first. Ending the prompt with **"Show me the
   failing test and wait for go."** stopped all 3 of 3 runs before any `src/` change: twice right after
   showing the test red, once at the plan and then again at the red test after "go". Files in
-  `internal/lab-runs/2026-12-11-lab-2.4-wait-for-go/`. The prompt now ends with that sentence. If a pair's
-  Claude still doesn't stop, have them say "Show me the failing test and wait for go" before the next
+  `internal/lab-runs/2026-12-11-lab-2.4-wait-for-go/`. The longer prompt in use now (measured 3 of 3: stopped
+  after the red test, 28–33 s; after "go", green and committed on `module-2` in 38–41 s, no more
+  prompting; the one-line summary was accurate each time, though only one run kept it to one line)
+  keeps "Wait for go". If a pair's Claude still doesn't stop, have them say "Show me the failing test and wait for go" before the next
   step.
 - **Before the seam was fixed: re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs
   2.4 to 2.6, the workbook then let pairs pick): `/tdd` again proposed the HTTP seam; the pair picked "the store function". The first test
@@ -491,8 +500,8 @@ means you've seen the evidence.*
   sure. Good answers name a gap: run 1 of 2026-12-11 showed "remove the name check" leaving all 27
   tests green, and every run's "could not check" listed the `?filter=` plus `status` question.
 - **Watch for:** pairs who skim the report and say "yes" without naming what it shows (ask: "which
-  line proves the filter applies?"); a missing copy-back (Lab 2.8 needs `proof/report.html` in the
-  main folder; the workbook's step 2 checks it); pairs who say no
+  line proves the filter applies?"); a missing copy-back (the workbook's step 2 checks
+  `proof/report.html` is in the main folder); pairs who say no
   to the first prompt (Claude may then use its own worktree tool). The worktree stays until the end of the
   module (`git worktree list` shows it); the workbook's "End of Module 2" removes it.
 
@@ -569,16 +578,18 @@ code 2 sends it back to work. Then try to get past your own rules."
 you split your own bigger changes. Today's slice is small, so let's write its PR." The rules are for
 homework-sized changes, not the lab slice.
 
-**Say (slide 26):** "Your slice is small, tested and verified. Now a reviewer has to approve it, and they read the
-PR body first: what changed, why, and how it was checked. Claude writes it; you check it says those
-three things. Push is denied here, so the PR is written, not opened."
+**Say (slide 26, the `/pr` checklist):** "Your slice is small, tested and verified. Now a reviewer
+has to approve it, and they read the PR body first. It answers five questions: what changed, why,
+how it was checked, what could break, how to undo it. Claude writes it; you read it against the
+checklist. The one Claude most often gets thin is why: why a user wants this. Push is denied here,
+so the PR is written, not opened."
 
 **Lab 2.8 (5 min):** `workbooks/module-2.md`, Lab 2.8. At 3:00: "Swap screens." If the room is
 behind, Lab 2.8 becomes the last step of homework item one.
 
 **Debrief (1 min):** "What did your neighbour's PR leave out?"
 Takeaway:
-*a PR says what changed, why, and how it was checked.*
+*a PR says what changed, why, how it was checked, what could break, and how to undo it.*
 
 ### Lab 2.8 answers
 
@@ -587,18 +598,26 @@ Takeaway:
   rules are setup: the body should be about the slice, with a line each for those two. If `/pr`
   makes them the story, the workbook's Stuck? line refocuses it.
   No per-commit `npm run check` step: the slice was checked in Labs 2.4 and 2.6.
-- **The proof page:** Lab 2.6 step 4 copies `proof/report.html` into the main checkout (`proof/` is
-  gitignored, so it stays in the folder whatever branch is checked out). The worktree is removed only at
-  the end of the module, after Lab 2.8.
-- **Re-tested 2026-12-11 with the worktree kept** (2.1.341, headless, state built from the
+- **Step 2 is the checklist, and the gap is usually why.** Measured 2026-12-11 (2.1.341, two `/pr`
+  runs on one fresh clone after Labs 2.4–2.6, each 38–39 s): both bodies said what changed (a diff
+  sketch), how it was checked (the new test red on `main`'s code with 404, then 25/25 green; one also
+  gave typecheck and the 4 rules), what could break (an unknown `?filter=<id>` silently returns
+  every task; ADR 0003's list, delete and unique names aren't built; the probe hook is out of scope)
+  and the undo ("two-way door… a revert loses nothing"). Neither said why a user wants saved
+  filters, neither mentioned brief 2, and ADR 0003 was named but not linked. So step 2's "If not,
+  have Claude add it" is expected in most pairs. Neither mentioned `proof/report.html`; the lab no
+  longer asks for it. To get its "before", `/pr` checked out `main`'s `src/` for a moment and put it
+  back; the tree was clean after. The branch was 4 commits, 9 files, +279/−1, and every commit
+  passed `npm test` on its own; with the old "run npm test" prompt the slice commit failed
+  `npm run check` (rule 2), fixed by the next commit. Files in
+  `internal/lab-runs/2026-12-11-lab-2.8-pr/`.
+- **Earlier, with the proof-page step: re-tested 2026-12-11 with the worktree kept** (2.1.341, headless, state built from the
   `solutions` commits; no Lab 2.1 probe; the branch was still called `slice`): `/pr` on `slice` wrote the body in 38 s; the follow-up
   "Add proof/report.html…" read the main folder's copy, not the worktree's, and rewrote Evidence from
   it (15 s). It also said `proof/` is gitignored, so attach the HTML to the PR by hand. One side effect:
   a bare `npx vitest run` in the main folder also runs the worktree's copy of the tests (54, not 27).
   `npm test` and `npm run check` use `--dir tests` and stay at 27. The end-of-module cleanup then
   removed the worktree and `proof` branch and left `proof/report.html` in place.
-  Missed it? The `solutions` branch has `lab-2.6-proof-report.html`; the workbook's Stuck? shows the
-  `git show` line.
 - **What `/pr` writes** (verified on 2.1.339): Matt Pocock's template, with Summary (a diff sketch
   or call tree), Evidence (before and after), and Merge Danger (door and blast radius). It writes the
   body only; it doesn't push or open a PR. When it couldn't run `npm run check`, it said "not run"
@@ -609,11 +628,11 @@ Takeaway:
   that ADR 0003 promises list, delete and unique names while the slice only adds create and run.
   It pushed nothing and asked before `gh pr create`. That ADR-versus-code gap is a good review
   comment if the body doesn't say it.
-- **"Why" can go missing:** the template has no Why heading. A good body names the decision from
-  `GLOSSARY.md` or the ADR (what a saved filter is, who sees it). If it's missing, that's the review
-  comment.
+- **"Why" goes missing:** the template has no Why heading. A good why says what a user gets: "the
+  Support lead saves 'open in Support' once and the whole team runs it", from brief 2 and ADR 0003.
+  "Adds saved filters (ADR 0003)" isn't a why.
 - **Good review comments** name a line, what's wrong or missing, and what to do: "Evidence says
-  tests pass but shows no output; paste the `npm test` line from the proof page."
+  tests pass but shows no output; paste the `npm run check` result."
 - **Watch for:** bodies that list files but no reason; Evidence with no real output; pairs who
   push (denied anyway) or open the PR in a browser.
 

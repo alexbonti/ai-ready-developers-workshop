@@ -289,17 +289,27 @@ checks a value against itself, or one that passes before the code exists, proves
 
 **Lab 2.4 (8 min):** `workbooks/module-2.md`, Lab 2.4. Call "swap" at 4:00.
 
-**Debrief (2 min):** "Which seam did you pick, and why? And what did the failing test actually
-check?" Takeaway: *no red, no slice.*
+**Debrief (2 min):** "What did the failing test actually check, and why did it fail?" Takeaway:
+*no red, no slice.*
 
 If the room needs a break, take 5 minutes here, from the cut list.
 
 ### Lab 2.4 answers
 
-- **The slice is fixed:** `/tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it
-  matches.` There is no scripted seam reply any more: pairs choose the seam and say why. The measured
-  runs below are the reference; in both, `/tdd` proposed testing at the HTTP API. Slice 2, not built
-  today, would combine `?filter=` with `?status=` using the Lab 2.3 decision.
+- **The slice and the seam are fixed:** `/tdd Save a filter, then GET /tasks?filter=<id> returns only
+  the tasks it matches. Test through GET /tasks.` The last sentence settles the seam, so there is no
+  "pick a seam" step: `/tdd` still lists its seams and cycles and waits once (the skill agrees seams
+  before the first test), and the pair says "go". Slice 2, not built today, would combine `?filter=`
+  with `?status=` using the Lab 2.3 decision.
+- **Re-measured 2026-12-11 (2.1.341) with "Test through GET /tasks"** (headless, fresh clone, Lab 2.2
+  docs from the `solutions` commit): `/tdd` read ADR 0003 and the routes, named `GET /tasks?filter=<id>`
+  as the seam under test and `POST /filters` as setup only, planned three cycles (status filter,
+  project and status, unknown id → 404) and waited (25 s). After "go" it wrote
+  `tests/saved-filters.test.ts`, which saves a filter over HTTP and calls `GET /tasks?filter=<id>`
+  with `fetch`; red for the right reason (both tasks came back), then green: `POST /filters`, a
+  saved-filter map in the store, the `?filter=` lookup in `GET /tasks`; 25 tests, `npm run check`
+  green (15 + 38 s). It said which gaps the next two cycles would close. Each red-to-green waits for
+  "go". Files in `internal/lab-runs/2026-12-11-lab-2.4-seam/`.
 - **Measured 2026-12-10 (2.1.341)** after the fixed Lab 2.2 answers: `/tdd` read ADR 0003,
   proposed the seams and waited; after "Take your recommendation." it built `POST /filters` and
   `?filter=` on `GET /tasks`, following the ADR's 400s (unknown id, `filter` plus another
@@ -307,8 +317,8 @@ If the room needs a break, take 5 minutes here, from the cut list.
   `src/store/memory.ts`, `tests/filters.test.ts`, `fixtures/sample-requests.http`), 33 tests,
   `npm run check` green. **If a pair's ADR says something else** (they didn't give the fixed
   answer), `/tdd` stops and asks which to follow; tell them to follow the slice and note it.
-- **Re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs 2.4 to 2.6, new workbook
-  text): `/tdd` again proposed the HTTP seam; the pair picked "the store function". The first test
+- **Before the seam was fixed: re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs
+  2.4 to 2.6, the workbook then let pairs pick): `/tdd` again proposed the HTTP seam; the pair picked "the store function". The first test
   called `store.createSavedFilter` and `store.runSavedFilter` and failed for the right reason (the
   function didn't exist), then passed. Claude flagged that `GET /tasks?filter=<id>` was still untested
   and, on "go", added one HTTP test for it in the same slice. One commit, 5 files, 26 tests, check
@@ -329,10 +339,10 @@ If the room needs a break, take 5 minutes here, from the cut list.
   red-to-green cycle.
 - **What Claude decided alone in our run** (worth asking about in the debrief): filters are shared,
   duplicate names are allowed, `projectId` isn't checked against existing projects.
-- **`/tdd` asks about the seam first** (measured on 2.1.340): before any test it proposed testing at
-  the HTTP API, listed 3 or 4 small decisions with its picks (unknown id → 404, mixing `?filter=`
-  with other parameters out of scope), and waited. Once the pair picks, it shows the failing test
-  and waits for "go".
+- **`/tdd` still stops once before the first test** (measured on 2.1.340 and 2.1.341): it lists the
+  seam, 3 or 4 small decisions with its picks (unknown id → 404, mixing `?filter=` with other
+  parameters out of scope), and waits. With the fixed wording the seam is already `GET /tasks`; the
+  pair reads the picks and says "go". It then shows the failing test and waits for "go" again.
 - **The `tdd` skill runs single tests with `npx vitest run <file>`;** the repo allows that, so it
   doesn't prompt.
 - **Spot the bad test:** a test that passes before the code exists, or that asserts the response

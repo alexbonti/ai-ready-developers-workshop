@@ -1,0 +1,87 @@
+import type { Server } from 'node:http';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { createApp } from '../src/server.js';
+import { store } from '../src/store/memory.js';
+
+function listen(server: Server): Promise<string> {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      if (address === null || typeof address === 'string') {
+        reject(new Error('expected the app to bind to a TCP port'));
+        return;
+      }
+      resolve(`http://127.0.0.1:${address.port}`);
+    });
+  });
+}
+
+function readJson<T>(response: Response): Promise<T> {
+  return response.json() as Promise<T>;
+}
+
+type Task = { id: string; title: string };
+
+const jsonHeaders = { 'content-type': 'application/json' };
+
+describe('saved filters applied through GET /tasks', () => {
+  let server: Server;
+  let baseUrl = '';
+
+  beforeAll(async () => {
+    server = createApp();
+    baseUrl = await listen(server);
+  });
+
+  afterAll(async () => {
+    await new Promise<void>((resolve, reject) => {
+      server.close((error) => (error === undefined ? resolve() : reject(error)));
+    });
+  });
+
+  beforeEach(() => {
+    store.reset();
+  });
+
+  async function post<T>(path: string, payload: Record<string, unknown>): Promise<T> {
+    const response = await fetch(`${baseUrl}${path}`, {
+      method: 'POST',
+      headers: jsonHeaders,
+      body: JSON.stringify(payload),
+    });
+    return readJson<T>(response);
+  }
+
+  async function createProject(name: string): Promise<string> {
+    return (await post<{ id: string }>('/projects', { name })).id;
+  }
+
+  async function createTask(projectId: string, title: string, status?: string): Promise<Task> {
+    const task = await post<Task>('/tasks', { projectId, title });
+    if (status === undefined) return task;
+    const response = await fetch(`${baseUrl}/tasks/${task.id}`, {
+      method: 'PATCH',
+      headers: jsonHeaders,
+      body: JSON.stringify({ status }),
+    });
+    return readJson<Task>(response);
+  }
+
+  async function saveFilter(name: string, criteria: Record<string, unknown>): Promise<string> {
+    return (await post<{ id: string }>('/filters', { name, criteria })).id;
+  }
+
+  it('returns only the tasks matching a saved status filter', async () => {
+    const projectId = await createProject('Roadmap');
+    await createTask(projectId, 'Still queued');
+    await createTask(projectId, 'In progress item', 'doing');
+    const filterId = await saveFilter('In flight', { status: 'doing' });
+
+    const response = await fetch(`${baseUrl}/tasks?filter=${filterId}`);
+    const tasks = await readJson<Task[]>(response);
+
+    expect(response.status).toBe(200);
+    expect(tasks.map((task) => task.title)).toEqual(['In progress item']);
+  });
+});

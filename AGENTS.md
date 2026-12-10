@@ -187,6 +187,8 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   replaces Lab 2.2's `slice` branch. Lab 2.1 gets step 5 (commit the probe, undo `mess.sh` by hand);
   Lab 2.7 commits on `module-2`; the close copies the probe and rules to `main`; Lab 2.8 treats the
   probe and rules commits as setup. Re-test in `internal/lab-runs/2026-12-11-module-2-branch/`.
+  Lab 2.4's `/tdd` prompt now ends "Test through GET /tasks" (no seam pick); re-test in
+  `internal/lab-runs/2026-12-11-lab-2.4-seam/`.
 - 2026-12-11 — Branch policy: Module 1 works on `module-1` (commits `specs/search.md`, the
   skill and `AGENTS.md`; `main` keeps the original, which Module 2's Lab 2.7 and Module 3's retro
   rely on), then `git switch main`. Lab 2.6's worktree stays until the end of Module 2, then

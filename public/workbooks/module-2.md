@@ -321,12 +321,11 @@ then all the routes".
 2. **Build** (6 min). Everyone builds the same slice:
 
    ```text
-   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches.
+   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks.
    ```
 
-   - Claude first proposes where to test (the **seam**), often with two options. Pick one and say
-     why to your pair. Testing through `GET /tasks` checks what a user sees; a store function is
-     quicker but never touches the route. Can't decide in a minute? Test through `GET /tasks`.
+   - Claude reads your ADR, lists where it will test (`GET /tasks`, the way a user would call it)
+     and the small cycles it plans, then waits. Read the plan and say "go".
    - *Navigator:* read the failing test before any code exists. Does it check which tasks come
      back? A test that fails because of a typo, or only checks that a function was called, proves
      nothing. Run `npm test` and see it red, then say "go".
@@ -345,7 +344,7 @@ then all the routes".
 
 ### Done when
 
-- [ ] You chose the seam and can say why.
+- [ ] The test calls `GET /tasks?filter=<id>`, not a store function.
 - [ ] The test failed for the right reason, then passed.
 - [ ] One slice only: one new behavior, its tests, nothing else.
 - [ ] `npm run check` passes, and the slice is committed on the `module-2` branch.

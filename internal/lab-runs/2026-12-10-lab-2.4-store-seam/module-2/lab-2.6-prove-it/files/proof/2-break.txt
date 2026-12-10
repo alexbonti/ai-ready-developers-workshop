@@ -1,0 +1,66 @@
+$ sed -i 's/if (status !== null) criteria.status = status;/\/\/ BREAK: status dropped/' src/routes/saved-filters.ts && git diff
+diff --git a/src/routes/saved-filters.ts b/src/routes/saved-filters.ts
+index a671f80..5381716 100644
+--- a/src/routes/saved-filters.ts
++++ b/src/routes/saved-filters.ts
+@@ -28,7 +28,7 @@ export const savedFilterRoutes: Route[] = [
+       if (status !== null && !isTaskStatus(status)) {
+         return badRequest('status must be one of todo, doing, done');
+       }
+-      if (status !== null) criteria.status = status;
++      // BREAK: status dropped
+ 
+       return created(store.createSavedFilter({ name: name.trim(), criteria }));
+     },
+
+$ npx vitest run
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 5ms
+ ✓ tests/health.test.ts (3 tests) 74ms
+ ✓ tests/projects.test.ts (4 tests) 103ms
+ ❯ tests/saved-filters.test.ts (2 tests | 1 failed) 157ms
+   ✓ saved filters > running a saved filter returns only the tasks its criteria match 4ms
+   × saved filters over HTTP > GET /tasks?filter=<id> returns only the tasks the saved filter matches 132ms
+     → expected [ 'tsk_dbf75452', 'tsk_b1bf3022' ] to deeply equal [ 'tsk_dbf75452' ]
+ ✓ tests/tasks.test.ts (13 tests) 564ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/saved-filters.test.ts > saved filters over HTTP > GET /tasks?filter=<id> returns only the tasks the saved filter matches
+AssertionError: expected [ 'tsk_dbf75452', 'tsk_b1bf3022' ] to deeply equal [ 'tsk_dbf75452' ]
+
+- Expected
++ Received
+
+  [
+    "tsk_dbf75452",
++   "tsk_b1bf3022",
+  ]
+
+ ❯ tests/saved-filters.test.ts:107:42
+    105| 
+    106|     expect(response.status).toBe(200);
+    107|     expect(tasks.map((task) => task.id)).toEqual([matchId]);
+       |                                          ^
+    108|   });
+    109| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 25 passed (26)
+   Start at  17:36:32
+   Duration  1.47s (transform 422ms, setup 0ms, collect 925ms, tests 904ms, environment 2ms, prepare 1.27s)
+
+exit code: 1
+
+$ git checkout -- src/routes/saved-filters.ts && git diff --stat main...HEAD -- src && git status --short
+ src/routes/saved-filters.ts | 36 ++++++++++++++++++++++++++++++++++++
+ src/routes/tasks.ts         |  8 ++++++++
+ src/server.ts               |  2 ++
+ src/store/memory.ts         | 26 ++++++++++++++++++++++++++
+ 4 files changed, 72 insertions(+)
+(status empty = break undone)

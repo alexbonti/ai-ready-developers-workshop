@@ -1,0 +1,38 @@
+$ npm run check
+
+> taskflow@0.1.0 check
+> npm run typecheck && npm run check:rules && npm test
+
+
+> taskflow@0.1.0 typecheck
+> tsc --noEmit
+
+
+> taskflow@0.1.0 check:rules
+> node scripts/check-rules.mjs
+
+check-rules: 12 TypeScript files under src/
+PASS rule-1 no console.log outside the listen line (0 found)
+PASS rule-2 no "as" type assertions outside src/shared (0 found)
+PASS rule-3 comment ratio 10.2% (62/610 lines, limit 15.0%)
+PASS rule-4 every TODO has an owner (1 compliant, 0 bare)
+All rules passed.
+
+> taskflow@0.1.0 test
+> vitest run --dir tests
+
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 5ms
+ ✓ tests/health.test.ts (3 tests) 85ms
+ ✓ tests/projects.test.ts (4 tests) 102ms
+ ✓ tests/saved-filters.test.ts (2 tests) 144ms
+ ✓ tests/tasks.test.ts (13 tests) 545ms
+
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  17:37:15
+   Duration  1.41s (transform 393ms, setup 0ms, collect 938ms, tests 882ms, environment 1ms, prepare 1.18s)
+
+exit code: 0

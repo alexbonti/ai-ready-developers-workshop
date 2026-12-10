@@ -312,14 +312,12 @@ then all the routes".
    /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches.
    ```
 
-   - Claude first asks where to test (the **seam**), often with two options. Reply:
-
-     ```text
-     Take your recommendation.
-     ```
-
-     It then writes one test, shows it failing, and waits for your go.
-   - *Navigator:* check you **see the test fail** before any code is written. No red, no slice.
+   - Claude first proposes where to test (the **seam**), often with two options. Pick one and say
+     why to your pair. Testing through `GET /tasks` checks what a user sees; a store function is
+     quicker but never touches the route. Can't decide in a minute? Test through `GET /tasks`.
+   - *Navigator:* read the failing test before any code exists. Does it check which tasks come
+     back? A test that fails because of a typo, or only checks that a function was called, proves
+     nothing. Run `npm test` and see it red, then say "go".
    - Stop Claude if it starts a second slice.
 
 3. **Commit the slice** (1 min). Claude asks before committing; say yes:
@@ -335,7 +333,8 @@ then all the routes".
 
 ### Done when
 
-- [ ] You saw the new test fail, then pass.
+- [ ] You chose the seam and can say why.
+- [ ] The test failed for the right reason, then passed.
 - [ ] One slice only: one new behavior, its tests, nothing else.
 - [ ] `npm run check` passes, and the slice is committed on the `slice` branch.
 

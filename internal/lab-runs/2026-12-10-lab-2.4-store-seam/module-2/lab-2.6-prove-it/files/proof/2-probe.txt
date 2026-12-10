@@ -1,0 +1,34 @@
+$ sed -i 's/if (status !== null \&\& !isTaskStatus(status)) {/if (false) {/' src/routes/saved-filters.ts && git diff
+diff --git a/src/routes/saved-filters.ts b/src/routes/saved-filters.ts
+index a671f80..1bd6522 100644
+--- a/src/routes/saved-filters.ts
++++ b/src/routes/saved-filters.ts
+@@ -25,7 +25,7 @@ export const savedFilterRoutes: Route[] = [
+       const projectId = readString(rawCriteria, 'projectId');
+       if (projectId !== null) criteria.projectId = projectId;
+       const status = readString(rawCriteria, 'status');
+-      if (status !== null && !isTaskStatus(status)) {
++      if (false) {
+         return badRequest('status must be one of todo, doing, done');
+       }
+       if (status !== null) criteria.status = status;
+
+$ npx vitest run
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 5ms
+ ✓ tests/health.test.ts (3 tests) 97ms
+ ✓ tests/projects.test.ts (4 tests) 110ms
+ ✓ tests/saved-filters.test.ts (2 tests) 156ms
+ ✓ tests/tasks.test.ts (13 tests) 560ms
+
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  17:36:36
+   Duration  1.38s (transform 343ms, setup 0ms, collect 824ms, tests 928ms, environment 1ms, prepare 1.07s)
+
+exit code: 0
+
+$ git checkout -- src/routes/saved-filters.ts && git status --short
+(status empty = break undone)

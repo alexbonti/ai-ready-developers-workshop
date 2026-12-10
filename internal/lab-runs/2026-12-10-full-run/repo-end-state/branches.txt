@@ -1,0 +1,12 @@
++ csv-import               5c0bc62 (<taskflow>-integration) add POST /imports dry run on a clean file
+* main                     5c0bc62 [origin/main: ahead 7, behind 1] add POST /imports dry run on a clean file
+  slice                    8de516e docs(agents): point checks at scripts that exist
+  split-dump               8505819 replay imports by idempotency key
+  remotes/origin/HEAD      -> origin/main
+  remotes/origin/main      fdf8d76 docs: add workbooks
+  remotes/origin/solutions 069e4e6 chore: deny rule and Stop hook (Lab 2.7)
+
+<taskflow>              5c0bc62 [main]
+<taskflow>-integration  5c0bc62 [csv-import]
+
+ M .claude/settings.json

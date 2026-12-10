@@ -1,0 +1,31 @@
+[17:31:39] 001 About this run
+[17:31:39] 002 About this run
+[17:31:39] 003 Setup
+[17:31:46] 004 Clone, install, skills, Lab 2.2 docs on the slice branch
+[17:31:46] 005 Lab 2.4 · Test-first slice (store seam) · time box 8 min
+[17:31:46] 006 Test only: drop the ask rule on git commit (headless can't answer the ask)
+[17:32:13] 007 Step 2: build
+[17:32:37] 008 Step 2: the pair picks the store seam (scripted) (same session)
+[17:32:40] 009 Step 2: navigator runs npm test before any code (red?)
+[17:33:08] 010 Step 2: go (same session)
+[17:33:39] 011 Step 2: go (same session)
+[17:34:16] 012 Step 2: go (same session)
+[17:34:29] 013 Step 3: commit the slice (same session)
+[17:34:35] 014 Step 3: check (one commit? which seam? route touched? check green?)
+[17:34:35] 015 Lab 2.4 · Test-first slice (store seam) took 2 min 49 s of Claude and command time (box: 8 min)
+[17:34:35] 016 Lab 2.5 · Reviewer · time box 6 min
+[17:35:05] 017 Step 1: ask Claude to write it
+[17:35:05] 018 Human approves Claude's edit to .claude/agents/reviewer.md (its own edit, replayed)
+[17:35:05] 019 Step 1: disallowedTools present?
+[17:35:50] 020 Step 2: run it (new session)
+[17:35:50] 021 Step 2: the reviewer changed no files
+[17:35:50] 022 Lab 2.5 · Reviewer took 1 min 15 s of Claude and command time (box: 6 min)
+[17:35:50] 023 Lab 2.6 · Prove it · time box 7 min
+[17:35:51] 024 Step 1: worktree from the slice branch
+[17:38:06] 025 Step 2: prove it (in the worktree)
+[17:38:06] 026 Step 2: the report
+[17:38:12] 027 Step 3: re-run one line yourself
+[17:38:12] 028 Keep the proof folder for the record
+[17:38:12] 029 Step 4: leave the worktree
+[17:38:12] 030 Lab 2.6 · Prove it took 2 min 22 s of Claude and command time (box: 7 min)
+[17:38:12] 031 Done

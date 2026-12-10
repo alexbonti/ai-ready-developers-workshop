@@ -1,0 +1,91 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const read = (f) => readFileSync(`proof/${f}`, 'utf8').replace(/\x1b\[[0-9;]*m/g, '');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const mark = { pass: '✔ PASS', fail: '✘ FAIL', finding: '⚠ FINDING', skipped: '○ SKIPPED' };
+
+const section = ({ title, status, intro, cmd, file }) => `
+<section class="${status}">
+  <h2><span class="badge">${mark[status]}</span> ${esc(title)}</h2>
+  ${intro ? `<p>${intro}</p>` : ''}
+  ${cmd ? `<h3>Command</h3><pre class="cmd">${esc(cmd)}</pre>` : ''}
+  ${file ? `<h3>Output <small>(proof/${file})</small></h3><pre>${esc(read(file))}</pre>` : ''}
+</section>`;
+
+const checks = [
+  {
+    title: '1a. Red: new tests without the source change', status: 'pass',
+    intro: 'Source under <code>src/</code> reverted to <code>main</code>; <code>tests/saved-filters.test.ts</code> kept. Both new tests fail, as they should. Note: <code>git checkout main -- src</code> does not delete <code>src/routes/saved-filters.ts</code> (new on this branch), but with <code>server.ts</code> reverted it is not registered, so <code>?filter=</code> is ignored and all 3 tasks come back.',
+    cmd: 'git checkout main -- src\nnpx vitest run tests/saved-filters.test.ts', file: '1-red.txt',
+  },
+  {
+    title: '1b. Green: same tests with the change restored', status: 'pass',
+    cmd: 'git checkout HEAD -- src\nnpx vitest run tests/saved-filters.test.ts', file: '1-green.txt',
+  },
+  {
+    title: '2a. Deliberate break: drop the status criterion when saving a filter', status: 'pass',
+    intro: 'The HTTP test turns red (a done task leaks into the result). The store-level unit test stays green, as expected, since it calls the store directly and bypasses the route. Break undone; <code>git status</code> empty afterwards.',
+    cmd: "sed -i 's/if (status !== null) criteria.status = status;/\\/\\/ BREAK: status dropped/' src/routes/saved-filters.ts\nNO_COLOR=1 npx vitest run\ngit checkout -- src/routes/saved-filters.ts && git status --short",
+    file: '2-break.txt',
+  },
+  {
+    title: '2b. Extra probe: disable status validation in POST /saved-filters', status: 'finding',
+    intro: '<strong>Nothing turns red.</strong> All 26 tests pass with validation switched off. No test covers any failure path of <code>POST /saved-filters</code> (bad body, missing name, bad criteria, bad status) or the 404 for an unknown <code>?filter=</code> id. AGENTS.md asks for "at least one failure path in tests/". Break undone; <code>git status</code> empty afterwards.',
+    cmd: "sed -i 's/if (status !== null && !isTaskStatus(status)) {/if (false) {/' src/routes/saved-filters.ts\nNO_COLOR=1 npx vitest run\ngit checkout -- src/routes/saved-filters.ts && git status --short",
+    file: '2-probe.txt',
+  },
+  {
+    title: '3. The real path: dev server on port 4311', status: 'pass',
+    intro: 'Started with <code>PORT=4311 npm run dev</code>, waited for <code>/health</code>, then exercised the flow by hand: create a project and 2 tasks, mark one done, save a filter (201), run it (200, only the todo task), unknown id (404 <code>not_found</code>), bad status (400 <code>bad_request</code>). Afterwards I stopped only that server: <code>taskkill /PID &lt;npm run dev pid&gt; /T /F</code>, and confirmed nothing listens on 4311. IDs below come from that run and will differ on re-run.',
+    cmd: `PORT=4311 npm run dev &
+curl -s localhost:4311/health
+P=$(curl -s -X POST localhost:4311/projects -H 'content-type: application/json' -d '{"name":"Roadmap"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).id')
+curl -s -i -X POST localhost:4311/tasks -H 'content-type: application/json' -d "{\\"projectId\\":\\"$P\\",\\"title\\":\\"Draft Q1 plan\\"}"
+T=$(curl -s -X POST localhost:4311/tasks -H 'content-type: application/json' -d "{\\"projectId\\":\\"$P\\",\\"title\\":\\"Ship onboarding\\"}" | node -pe 'JSON.parse(require("fs").readFileSync(0)).id')
+curl -s -i -X PATCH localhost:4311/tasks/$T -H 'content-type: application/json' -d '{"status":"done"}'
+F=$(curl -s -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d "{\\"name\\":\\"Roadmap todo\\",\\"criteria\\":{\\"projectId\\":\\"$P\\",\\"status\\":\\"todo\\"}}" | node -pe 'JSON.parse(require("fs").readFileSync(0)).id')
+curl -s -i "localhost:4311/tasks?filter=$F"
+curl -s -i "localhost:4311/tasks?filter=flt_doesnotexist"
+curl -s -i -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d '{"name":"Bad","criteria":{"status":"blocked"}}'`,
+    file: '3-real.txt',
+  },
+  { title: '4. The full gate', status: 'pass', cmd: 'NO_COLOR=1 npm run check', file: '4-check.txt' },
+];
+
+const notChecked = [
+  '<code>npm run lint</code>: AGENTS.md lists it (and <code>npm run tests</code>), but package.json has neither script and ESLint is not installed. Lint was not run. <code>npm test</code> ran as part of <code>npm run check</code>.',
+  'Failure paths of <code>POST /saved-filters</code> other than a bad status (non-object body, missing or blank name, non-object criteria): not exercised, neither by a test nor by hand.',
+  'Docs: <code>fixtures/sample-requests.http</code> has no saved-filter requests, though AGENTS.md asks for new endpoints to be documented there. I noted this but did not check it further.',
+  'Persistence across a restart: not checked. The store is in-memory by design, so saved filters are lost on restart.',
+  'Concurrent or long-running use, other platforms, and Node versions other than the one installed here: not checked.',
+];
+
+const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Proof: saved filters (branch proof)</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+h1{margin-bottom:.2rem} h2{margin-top:2.2rem;border-top:1px solid #ddd;padding-top:1rem}
+h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:#666;margin:.8rem 0 .3rem}
+pre{background:#f6f6f6;border:1px solid #e2e2e2;padding:.8rem;overflow-x:auto;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+pre.cmd{background:#1e1e2e;color:#e6e6e6;border-color:#1e1e2e}
+.badge{font-size:.8rem;padding:.15rem .5rem;border-radius:4px;color:#fff;vertical-align:middle}
+.pass .badge{background:#1a7f37}.fail .badge{background:#cf222e}.finding .badge{background:#bf8700}.skipped .badge{background:#6e7781}
+.summary{background:#f0f6ff;border:1px solid #c8dcf5;padding:1rem 1.2rem;border-radius:6px}
+code{background:#eee;padding:0 .25rem;border-radius:3px}
+</style></head><body>
+<h1>Proof: saved filters</h1>
+<p>Branch <code>proof</code> @ <code>0dba192</code> vs <code>main</code>. Generated 2026-12-10.</p>
+<div class="summary">
+<p><strong>What changed:</strong> new <code>POST /saved-filters</code> stores a named filter (<code>projectId</code> and/or <code>status</code>) in the in-memory store. <code>GET /tasks?filter=&lt;id&gt;</code> runs it, returning 404 for an unknown id. Also: a store <code>SavedFilter</code> type with <code>createSavedFilter</code>/<code>runSavedFilter</code>, 2 new tests, a glossary entry and ADR 0003.</p>
+<p><strong>Result:</strong> 6 of 6 required checks passed (red, green, deliberate break, real path, full gate: 26/26 tests, typecheck and rules). An extra probe found <strong>1 finding</strong>: no test covers any error path of the new endpoints. Switching off status validation leaves the suite green.</p>
+<p><strong>Re-run by hand:</strong> check 3. Start <code>PORT=4311 npm run dev</code>, save a filter with <code>status: "todo"</code>, then <code>curl -i "localhost:4311/tasks?filter=&lt;id&gt;"</code>. Confirm a <code>done</code> task in the same project is <em>not</em> returned.</p>
+<p><small>Outputs are unedited except that terminal colour codes were stripped from the vitest output in 1a/1b, which was captured before I set <code>NO_COLOR</code>. Nothing was trimmed.</small></p>
+</div>
+${checks.map(section).join('\n')}
+<section class="skipped"><h2><span class="badge">${mark.skipped}</span> 5. What I could not check</h2>
+<ul>${notChecked.map((x) => `<li>${x}</li>`).join('')}</ul></section>
+<section><h2>Working tree</h2><p>After every step, <code>git status --short</code> was empty. No break was left in and no server was left running (port 4311 closed). <code>npm ci</code> created <code>node_modules/</code>, which is gitignored. <code>proof/</code> and <code>.scratch/</code> are gitignored and not committed.</p></section>
+</body></html>`;
+
+writeFileSync('proof/report.html', html);
+console.log('wrote proof/report.html', html.length, 'bytes');

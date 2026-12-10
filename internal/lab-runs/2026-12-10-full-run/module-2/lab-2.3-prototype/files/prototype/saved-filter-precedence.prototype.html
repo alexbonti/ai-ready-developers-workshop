@@ -1,0 +1,307 @@
+<!doctype html>
+<!--
+  PROTOTYPE: throwaway. Not part of the taskflow API. Open by double-clicking.
+  Question: GET /tasks?filter=<id>&status=done where the saved filter says
+  status=todo. Which side wins? (ADR 0003 leaves this open; today it is a 400.)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prototype: saved filter vs. extra criteria</title>
+<style>
+  :root { --accent: #2457d6; --ink: #1d2330; --muted: #6b7385; --line: #e3e6ee; --soft: #f5f7fb; --bad: #b42318; --good: #0f7a3d; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 10px; }
+  h3 { font-size: 14px; margin: 0 0 6px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--bad); border: 1px solid var(--bad); border-radius: 4px; padding: 0 6px; margin-bottom: 10px; }
+  .intro { color: var(--muted); max-width: 760px; }
+  .panel { border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: var(--soft); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; gap: 8px; margin: 2px 0; }
+  .field b { min-width: 110px; font-weight: 500; color: var(--muted); }
+  code, .url { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .url { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-top: 10px; word-break: break-all; }
+  .changed { background: #fff4c2; border-radius: 3px; padding: 0 3px; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+  .btnrow span.lbl { min-width: 190px; color: var(--muted); font-size: 14px; }
+  button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  button:hover { border-color: var(--accent); }
+  button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .rules td:first-child { width: 230px; }
+  .err { color: var(--bad); font-weight: 600; }
+  .ok { color: var(--good); font-weight: 600; }
+  .note { color: var(--muted); font-size: 13px; }
+  .chips span { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin: 2px 4px 2px 0; font-size: 13px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 12px; }
+  .tabs button.on { color: var(--accent); border-bottom-color: var(--accent); background: none; }
+  .tabbody { padding: 16px 0; }
+  .steps { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .steps button { text-align: left; }
+  .steps button.done { color: var(--muted); text-decoration: line-through; }
+  .steps button:disabled { opacity: .45; cursor: default; }
+  .lastaction { font-size: 14px; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="tag">PROTOTYPE, throwaway</div>
+  <h1>Saved filter + extra criteria: which one wins?</h1>
+  <p class="intro">
+    A teammate saves a filter called <b>"Website to do"</b> (status <code>todo</code>, project Website).
+    Someone then opens <code>GET /tasks?filter=…&amp;status=done</code>. The saved filter says <em>to do</em>,
+    the link says <em>done</em>. Today the API refuses the request (ADR&nbsp;0003). This page lets you set up the
+    saved filter and the link, then shows what each candidate rule would return, side by side, against a small
+    set of sample tasks (including archived ones, which listing tasks never hides).
+  </p>
+
+  <h2>Current situation</h2>
+  <p class="lastaction" id="lastAction"></p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Saved filter "Website to do"</h3>
+      <div id="savedPanel"></div>
+    </div>
+    <div class="panel">
+      <h3>Extra criteria on the link</h3>
+      <div id="explicitPanel"></div>
+      <div class="url" id="url"></div>
+    </div>
+  </div>
+
+  <h2>What each rule returns</h2>
+  <div class="panel" style="background:#fff">
+    <table class="rules"><thead><tr><th>Rule</th><th>Criteria actually used</th><th>Result</th></tr></thead><tbody id="rules"></tbody></table>
+  </div>
+
+  <h2>Try it yourself</h2>
+  <div class="panel" id="freeplay"></div>
+
+  <h2>Guided walkthroughs</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="tabbody" id="tabbody"></div>
+
+  <h2>Sample tasks</h2>
+  <div class="panel" style="background:#fff"><table><thead><tr><th>Task</th><th>Project</th><th>Status</th><th>Archived</th></tr></thead><tbody id="tasks"></tbody></table></div>
+</main>
+
+<script>
+// ---------------------------------------------------------------------------
+// Portable logic module: pure functions, no DOM. Liftable into src/.
+// Criteria = { projectId?: string, status?: 'todo'|'doing'|'done' }
+// Every rule returns { ok: true, criteria } or { ok: false, status: 400, message }.
+// ---------------------------------------------------------------------------
+const Precedence = (() => {
+  const KEYS = ['projectId', 'status'];
+  const present = (c) => KEYS.filter((k) => c[k] !== undefined);
+
+  const rules = {
+    reject: {
+      label: 'Refuse the mix (today)',
+      blurb: 'Any extra criteria next to a filter is a 400.',
+      resolve(saved, extra) {
+        if (present(extra).length > 0)
+          return { ok: false, status: 400, message: 'filter cannot be combined with ' + present(extra).join(', ') };
+        return { ok: true, criteria: { ...saved } };
+      },
+    },
+    linkWins: {
+      label: 'Link wins',
+      blurb: 'Extra criteria replace the same key in the filter; other filter keys stay.',
+      resolve(saved, extra) { return { ok: true, criteria: { ...saved, ...extra } }; },
+    },
+    filterWins: {
+      label: 'Saved filter wins',
+      blurb: 'Filter keys cannot be overridden; extra criteria only fill keys the filter leaves open.',
+      resolve(saved, extra) { return { ok: true, criteria: { ...extra, ...saved } }; },
+    },
+    both: {
+      label: 'Both must hold (AND)',
+      blurb: 'A task must match the filter and the link. A clash simply matches nothing.',
+      resolve(saved, extra) {
+        // Represented as a list of conditions per key, so a clash is visible.
+        const criteria = {};
+        for (const k of KEYS) {
+          const vals = [saved[k], extra[k]].filter((v) => v !== undefined);
+          if (vals.length === 0) continue;
+          criteria[k] = [...new Set(vals)];
+        }
+        return { ok: true, criteria };
+      },
+    },
+    narrowOnly: {
+      label: 'Narrow only, refuse clashes',
+      blurb: 'Extra criteria may add keys the filter leaves open, or repeat the same value. A different value for a key the filter sets is a 400.',
+      resolve(saved, extra) {
+        const clashes = present(extra).filter((k) => saved[k] !== undefined && saved[k] !== extra[k]);
+        if (clashes.length > 0)
+          return { ok: false, status: 400, message: clashes.map((k) => `${k}=${extra[k]} clashes with the filter's ${k}=${saved[k]}`).join('; ') };
+        return { ok: true, criteria: { ...saved, ...extra } };
+      },
+    },
+  };
+
+  // Mirrors store.listTasks: exact match per key, archived tasks included.
+  // A key may hold several values (AND rule); a task must equal every one.
+  function listTasks(tasks, criteria) {
+    return tasks.filter((t) => KEYS.every((k) => {
+      const want = criteria[k];
+      if (want === undefined) return true;
+      const all = Array.isArray(want) ? want : [want];
+      return all.every((v) => t[k] === v);
+    }));
+  }
+
+  function apply(ruleId, saved, extra, tasks) {
+    const r = rules[ruleId].resolve(saved, extra);
+    return r.ok ? { ...r, tasks: listTasks(tasks, r.criteria) } : r;
+  }
+
+  return { rules, listTasks, apply, KEYS };
+})();
+
+// ---------------------------------------------------------------------------
+// Throwaway page shell below.
+// ---------------------------------------------------------------------------
+const PROJECTS = { prj_web: 'Website', prj_mob: 'Mobile app', prj_gone: 'Deleted project' };
+const TASKS = [
+  { id: 'tsk_1', title: 'Write landing copy', projectId: 'prj_web', status: 'todo', archived: false },
+  { id: 'tsk_2', title: 'Fix footer links', projectId: 'prj_web', status: 'todo', archived: true },
+  { id: 'tsk_3', title: 'New pricing table', projectId: 'prj_web', status: 'doing', archived: false },
+  { id: 'tsk_4', title: 'Launch blog', projectId: 'prj_web', status: 'done', archived: false },
+  { id: 'tsk_5', title: 'Old hero image', projectId: 'prj_web', status: 'done', archived: true },
+  { id: 'tsk_6', title: 'Push notifications', projectId: 'prj_mob', status: 'todo', archived: false },
+  { id: 'tsk_7', title: 'Dark mode', projectId: 'prj_mob', status: 'done', archived: false },
+];
+const INITIAL = () => ({ saved: { projectId: 'prj_web', status: 'todo' }, extra: {}, last: 'Starting point: the filter is saved, the link has no extra criteria.', changed: null });
+let state = INITIAL();
+
+const ACTIONS = {
+  savedStatus: (v) => (s) => setKey(s, 'saved', 'status', v, `Saved filter status set to ${v ?? 'any'}`),
+  savedProject: (v) => (s) => setKey(s, 'saved', 'projectId', v, `Saved filter project set to ${v ? PROJECTS[v] : 'any'}`),
+  extraStatus: (v) => (s) => setKey(s, 'extra', 'status', v, v ? `Link adds status=${v}` : 'Link drops status'),
+  extraProject: (v) => (s) => setKey(s, 'extra', 'projectId', v, v ? `Link adds projectId=${PROJECTS[v]}` : 'Link drops projectId'),
+  reset: () => () => INITIAL(),
+};
+function setKey(s, side, key, v, last) {
+  const next = { ...s[side] };
+  if (v === null) delete next[key]; else next[key] = v;
+  return { ...s, [side]: next, last, changed: side + '.' + key };
+}
+function dispatch(action) { state = action(state); render(); }
+
+const fmt = (k, v) => k === 'projectId' ? (PROJECTS[v] ?? v) : v;
+function critText(c) {
+  const keys = Precedence.KEYS.filter((k) => c[k] !== undefined);
+  if (!keys.length) return '<span class="note">nothing: every task</span>';
+  return keys.map((k) => {
+    const vals = Array.isArray(c[k]) ? c[k] : [c[k]];
+    return `${k === 'projectId' ? 'project' : 'status'} = ${vals.map((v) => fmt(k, v)).join(' <b>and</b> ')}`;
+  }).join('<br>');
+}
+function fields(obj, side) {
+  return Precedence.KEYS.map((k) => {
+    const v = obj[k];
+    const cls = state.changed === side + '.' + k ? 'changed' : '';
+    return `<div class="field"><b>${k === 'projectId' ? 'Project' : 'Status'}</b><span class="${cls}">${v === undefined ? '<span class="note">not set</span>' : fmt(k, v)}</span></div>`;
+  }).join('');
+}
+
+function render() {
+  document.getElementById('lastAction').innerHTML = '<b>Just happened:</b> ' + state.last;
+  document.getElementById('savedPanel').innerHTML = fields(state.saved, 'saved');
+  document.getElementById('explicitPanel').innerHTML = fields(state.extra, 'extra');
+  const qs = ['filter=flt_websitetodo', ...Precedence.KEYS.filter((k) => state.extra[k] !== undefined).map((k) => `${k}=${state.extra[k]}`)];
+  document.getElementById('url').textContent = 'GET /tasks?' + qs.join('&');
+
+  document.getElementById('rules').innerHTML = Object.entries(Precedence.rules).map(([id, r]) => {
+    const out = Precedence.apply(id, state.saved, state.extra, TASKS);
+    const result = out.ok
+      ? `<span class="ok">200</span>, ${out.tasks.length} task${out.tasks.length === 1 ? '' : 's'}<div class="chips">${out.tasks.map((t) => `<span>${t.title}${t.archived ? ' (archived)' : ''}</span>`).join('') || '<span class="note" style="border:none">empty list</span>'}</div>`
+      : `<span class="err">400</span> <span class="note">${out.message}</span>`;
+    return `<tr><td><b>${r.label}</b><div class="note">${r.blurb}</div></td><td>${out.ok ? critText(out.criteria) : '<span class="note">none, request refused</span>'}</td><td>${result}</td></tr>`;
+  }).join('');
+
+  document.getElementById('tasks').innerHTML = TASKS.map((t) => `<tr><td>${t.title}</td><td>${PROJECTS[t.projectId]}</td><td>${t.status}</td><td>${t.archived ? 'yes' : ''}</td></tr>`).join('');
+  renderFreeplay();
+}
+
+function group(label, current, options, make) {
+  return `<div class="btnrow"><span class="lbl">${label}</span>${options.map(([v, text]) =>
+    `<button class="${current === (v ?? undefined) ? 'on' : ''}" data-act='${JSON.stringify([make, v])}'>${text}</button>`).join('')}</div>`;
+}
+function renderFreeplay() {
+  const st = [[null, 'any'], ['todo', 'to do'], ['doing', 'doing'], ['done', 'done']];
+  const pj = [[null, 'any'], ['prj_web', 'Website'], ['prj_mob', 'Mobile app'], ['prj_gone', 'Deleted project']];
+  const stX = [[null, 'none'], ['todo', 'to do'], ['doing', 'doing'], ['done', 'done']];
+  const pjX = [[null, 'none'], ['prj_web', 'Website'], ['prj_mob', 'Mobile app']];
+  const el = document.getElementById('freeplay');
+  el.innerHTML =
+    group('Saved filter: status', state.saved.status, st, 'savedStatus') +
+    group('Saved filter: project', state.saved.projectId, pj, 'savedProject') +
+    group('Link adds: status', state.extra.status, stX, 'extraStatus') +
+    group('Link adds: project', state.extra.projectId, pjX, 'extraProject') +
+    `<div class="btnrow"><span class="lbl"></span><button data-act='["reset",null]'>Reset to starting point</button></div>`;
+  el.querySelectorAll('button[data-act]').forEach((b) => b.onclick = () => {
+    const [name, v] = JSON.parse(b.dataset.act);
+    dispatch(ACTIONS[name](v));
+  });
+}
+
+// Guided walkthroughs: each starts from a fixed state and lists steps.
+const SCENARIOS = [
+  {
+    title: 'The question itself',
+    text: 'The filter says "to do", the link says "done". Watch the five rules disagree: Link wins shows finished Website work, Filter wins silently ignores "done" and shows to-do work, AND returns an empty list with a 200, Narrow-only refuses with a message naming the clash.',
+    steps: [['Link adds status = done', ACTIONS.extraStatus('done')]],
+  },
+  {
+    title: 'Narrowing a filter (the friendly case)',
+    text: 'Make the filter "all Website work" (no status), then add status = done on the link. Here everyone except today\'s rule agrees: the link narrows the filter. This is the case people most likely want to support.',
+    steps: [['Saved filter status: any', ACTIONS.savedStatus(null)], ['Link adds status = done', ACTIONS.extraStatus('done')]],
+  },
+  {
+    title: 'Repeating the same value',
+    text: 'The link says status = to do, the same as the filter. No real conflict. All rules but today\'s return the same list; worth checking that whatever we pick does not 400 here.',
+    steps: [['Link adds status = to do', ACTIONS.extraStatus('todo')]],
+  },
+  {
+    title: 'Pointing a filter at another project',
+    text: 'Someone reuses "Website to do" for the Mobile app by adding projectId on the link. Link wins quietly turns it into "Mobile to do", which the filter\'s name now lies about. Filter wins quietly keeps Website. AND gives nothing.',
+    steps: [['Link adds project = Mobile app', ACTIONS.extraProject('prj_mob')]],
+  },
+  {
+    title: 'Filter later gains a condition',
+    text: 'A shared link was built when the filter only set the project: ?filter=…&status=done worked fine. Then the filter is edited to add status = to do (editing is a later slice). Under Link wins the old link still "works" but now silently overrides the new rule; under Filter wins the link\'s "done" vanishes; under Narrow-only the old link starts returning 400. Which failure would you rather explain?',
+    steps: [['Saved filter status: any (as it was)', ACTIONS.savedStatus(null)], ['Link adds status = done', ACTIONS.extraStatus('done')], ['Filter edited: status = to do', ACTIONS.savedStatus('todo')]],
+  },
+  {
+    title: 'Filter on a deleted project',
+    text: 'The filter\'s project has gone (ADR 0003: an empty list, not an error). The link adds project = Website. Link wins resurrects the filter by pointing it elsewhere; every other rule keeps it empty or refuses.',
+    steps: [['Saved filter project: Deleted project', ACTIONS.savedProject('prj_gone')], ['Link adds project = Website', ACTIONS.extraProject('prj_web')]],
+  },
+];
+let activeTab = 0, stepIdx = 0;
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = SCENARIOS.map((s, i) => `<button class="${i === activeTab ? 'on' : ''}" data-i="${i}">${s.title}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => startScenario(+b.dataset.i));
+  const s = SCENARIOS[activeTab];
+  document.getElementById('tabbody').innerHTML = `<p>${s.text}</p><div class="note">Starting this walkthrough resets to the starting point. Then press the steps in order and watch "What each rule returns".</div>
+    <div class="steps">${s.steps.map(([label], i) => `<button data-s="${i}" class="${i < stepIdx ? 'done' : ''}" ${i !== stepIdx ? 'disabled' : ''}>${i + 1}. ${label}</button>`).join('')}
+    <button data-restart>Restart this walkthrough</button></div>`;
+  document.querySelectorAll('#tabbody button[data-s]').forEach((b) => b.onclick = () => { dispatch(s.steps[stepIdx][1]); stepIdx++; renderTabs(); });
+  document.querySelector('#tabbody button[data-restart]').onclick = () => startScenario(activeTab);
+}
+function startScenario(i) { activeTab = i; stepIdx = 0; state = INITIAL(); state.last = `Walkthrough "${SCENARIOS[i].title}" started from the starting point.`; render(); renderTabs(); }
+
+render();
+renderTabs();
+</script>
+</body>
+</html>

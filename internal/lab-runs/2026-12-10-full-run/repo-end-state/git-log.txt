@@ -1,0 +1,162 @@
+* 5c0bc62 (HEAD -> main, csv-import) add POST /imports dry run on a clean file
+|  src/domain/import.ts  |  59 ++++++++++++++++
+|  src/routes/imports.ts |  41 +++++++++++
+|  src/server.ts         |   2 +
+|  tests/imports.test.ts | 183 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  4 files changed, 285 insertions(+)
+* bcc86c6 chore: let agents commit on their own
+|  .claude/settings.json | 4 ++--
+|  1 file changed, 2 insertions(+), 2 deletions(-)
+* 2ec5c2e chore: add skills for Module 3
+|  .claude/skills/code-review/SKILL.md               |  89 ++++++++++++++
+|  .claude/skills/implement-spec/SKILL.md            |  42 +++++++
+|  .claude/skills/implement/SKILL.md                 |  17 +++
+|  .claude/skills/research/SKILL.md                  |  12 ++
+|  .claude/skills/retro/SKILL.md                     |  44 +++++++
+|  .claude/skills/to-spec/SKILL.md                   |  75 ++++++++++++
+|  .claude/skills/to-tickets/SKILL.md                | 105 ++++++++++++++++
+|  .claude/skills/wayfinder/SKILL.md                 | 128 ++++++++++++++++++++
+|  .../skills/writing-for-agents/SKILL-MECHANICS.md  |  22 ++++
+|  .claude/skills/writing-for-agents/SKILL.md        |  81 +++++++++++++
+|  10 files changed, 615 insertions(+)
+| * 8505819 (split-dump) replay imports by idempotency key
+| |  src/routes/import.ts | 24 ++++++++++++++++++++++++
+| |  tests/import.test.ts | 27 +++++++++++++++++++++++++++
+| |  2 files changed, 51 insertions(+)
+| * 3b7eb6c add POST /imports with dry run
+| |  src/routes/import.ts |  50 ++++++++++++++++
+| |  src/server.ts        |   2 +
+| |  tests/import.test.ts | 147 +++++++++++++++++++++++++++++++++++++++++++++++
+| |  3 files changed, 199 insertions(+)
+| * 9689f0e add CSV parsing and import planning
+|/  
+|    src/domain/import.ts | 167 +++++++++++++++++++++++++++++++++++++++++++++++
+|    1 file changed, 167 insertions(+)
+* 34972ea chore: deny git reset --hard, block finishing with a failing check
+|  .claude/settings.json | 13 ++++++++++++-
+|  1 file changed, 12 insertions(+), 1 deletion(-)
+| * 8de516e (slice) docs(agents): point checks at scripts that exist
+| |  AGENTS.md | 9 ++++-----
+| |  1 file changed, 4 insertions(+), 5 deletions(-)
+| * bc86acc feat(saved-filters): save criteria and apply them with GET /tasks?filter=<id>
+| |  fixtures/sample-requests.http |  13 +++
+| |  src/domain/criteria.ts        |  30 +++++++
+| |  src/routes/saved-filters.ts   |  50 +++++++++++
+| |  src/routes/tasks.ts           |  24 ++++--
+| |  src/server.ts                 |   2 +
+| |  src/store/memory.ts           |  32 +++++++
+| |  tests/saved-filters.test.ts   | 171 ++++++++++++++++++++++++++++++++++++++
+| |  7 files changed, 313 insertions(+), 9 deletions(-)
+| * 9c30c92 docs: glossary and ADR for saved filters
+|/  
+|    GLOSSARY.md                                      | 27 +++++++-
+|    ...0003-saved-filters-are-stored-task-queries.md | 71 ++++++++++++++++++++
+|    2 files changed, 95 insertions(+), 3 deletions(-)
+* 2985e41 chore: probe the repo at session start
+|  .claude/settings.json |  13 +++++
+|  scripts/probe.sh      | 130 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  2 files changed, 143 insertions(+)
+* 5a18f5d chore: add skills for Module 2
+|  .claude/skills/domain-modeling/ADR-FORMAT.md      |  47 ++++++
+|  .claude/skills/domain-modeling/GLOSSARY-FORMAT.md |  60 +++++++
+|  .claude/skills/domain-modeling/SKILL.md           |  74 +++++++++
+|  .claude/skills/grill-me/SKILL.md                  |   7 +
+|  .claude/skills/grill-with-docs/SKILL.md           |   7 +
+|  .claude/skills/grilling/SKILL.md                  |  30 ++++
+|  .claude/skills/pr/CREDITS.md                      |   3 +
+|  .claude/skills/pr/SKILL.md                        | 170 ++++++++++++++++++++
+|  .claude/skills/prototype/LOGIC.md                 |  67 ++++++++
+|  .claude/skills/prototype/SKILL.md                 |  26 +++
+|  .claude/skills/prototype/UI.md                    | 112 +++++++++++++
+|  .claude/skills/prove-it-works/SKILL.md            |  52 ++++++
+|  .claude/skills/tdd/SKILL.md                       |  38 +++++
+|  .claude/skills/tdd/mocking.md                     |  59 +++++++
+|  .claude/skills/tdd/tests.md                       |  77 +++++++++
+|  15 files changed, 829 insertions(+)
+* ce8dc22 docs: add workbooks
+|  .claude/settings.json |   3 +-
+|  workbooks/module-1.md | 225 ++++++++++++++++++
+|  workbooks/module-2.md | 603 ++++++++++++++++++++++++++++++++++++++++++++++++
+|  workbooks/module-3.md | 330 ++++++++++++++++++++++++++
+|  4 files changed, 1160 insertions(+), 1 deletion(-)
+| * fdf8d76 (origin/main, origin/HEAD) docs: add workbooks
+|/  
+|    .claude/settings.json |   3 +-
+|    workbooks/module-1.md | 225 +++++++++++++++++
+|    workbooks/module-2.md | 603 ++++++++++++++++++++++++++++++++++++++++++++++
+|    workbooks/module-3.md | 330 +++++++++++++++++++++++++
+|    4 files changed, 1160 insertions(+), 1 deletion(-)
+* 82f50ed chore: initial commit
+   .claude/settings.json                             |   34 +
+   .gitattributes                                    |    2 +
+   .gitignore                                        |    7 +
+   AGENTS.md                                         |  114 ++
+   GLOSSARY.md                                       |   25 +
+   README.md                                         |   41 +
+   briefs/brief-1.md                                 |   25 +
+   briefs/brief-2.md                                 |   23 +
+   briefs/brief-3.md                                 |   64 +
+   docs/adr/0001-in-memory-store.md                  |   32 +
+   docs/adr/0002-dates-are-calendar-days.md          |   35 +
+   docs/agents/domain.md                             |   51 +
+   docs/agents/issue-tracker.md                      |   36 +
+   fixtures/agent-dump.patch                         |  453 +++++
+   fixtures/csv-import/build/issues/01-dry-run.md    |   16 +
+   .../build/issues/02-idempotency-key-store.md      |   13 +
+   .../build/issues/03-apply-and-replay.md           |   17 +
+   fixtures/csv-import/build/spec.md                 |  152 ++
+   .../map/issues/01-partial-apply-policy.md         |   37 +
+   .../map/issues/02-idempotency-key-semantics.md    |   35 +
+   .../issues/03-response-shapes-and-status-codes.md |  102 ++
+   fixtures/csv-import/map/map.md                    |   33 +
+   fixtures/sample-requests.http                     |   57 +
+   package-lock.json                                 | 1695 +++++++++++++++++++
+   package.json                                      |   25 +
+   scripts/check-rules.mjs                           |  125 ++
+   scripts/mess.sh                                   |   50 +
+   scripts/tidy.sh                                   |   31 +
+   skills-library/README.md                          |   27 +
+   skills-library/mattpocock/LICENSE                 |   21 +
+   skills-library/mattpocock/code-review/SKILL.md    |   89 +
+   .../mattpocock/domain-modeling/ADR-FORMAT.md      |   47 +
+   .../mattpocock/domain-modeling/GLOSSARY-FORMAT.md |   60 +
+   .../mattpocock/domain-modeling/SKILL.md           |   74 +
+   skills-library/mattpocock/grill-me/SKILL.md       |    7 +
+   .../mattpocock/grill-with-docs/SKILL.md           |    7 +
+   skills-library/mattpocock/grilling/SKILL.md       |   30 +
+   skills-library/mattpocock/implement-spec/SKILL.md |   42 +
+   skills-library/mattpocock/implement/SKILL.md      |   17 +
+   skills-library/mattpocock/pr/CREDITS.md           |    3 +
+   skills-library/mattpocock/pr/SKILL.md             |  170 ++
+   skills-library/mattpocock/prototype/LOGIC.md      |   67 +
+   skills-library/mattpocock/prototype/SKILL.md      |   26 +
+   skills-library/mattpocock/prototype/UI.md         |  112 ++
+   skills-library/mattpocock/research/SKILL.md       |   12 +
+   skills-library/mattpocock/retro/SKILL.md          |   44 +
+   skills-library/mattpocock/tdd/SKILL.md            |   38 +
+   skills-library/mattpocock/tdd/mocking.md          |   59 +
+   skills-library/mattpocock/tdd/tests.md            |   77 +
+   skills-library/mattpocock/to-spec/SKILL.md        |   75 +
+   skills-library/mattpocock/to-tickets/SKILL.md     |  105 ++
+   skills-library/mattpocock/wayfinder/SKILL.md      |  128 ++
+   .../writing-for-agents/SKILL-MECHANICS.md         |   22 +
+   .../mattpocock/writing-for-agents/SKILL.md        |   81 +
+   skills-library/pstack/LICENSE                     |   21 +
+   skills-library/pstack/prove-it-works/SKILL.md     |   52 +
+   src/domain/date.ts                                |   16 +
+   src/domain/task.ts                                |   85 +
+   src/http/respond.ts                               |   50 +
+   src/http/router.ts                                |  120 ++
+   src/routes/archive.ts                             |   33 +
+   src/routes/projects.ts                            |   35 +
+   src/routes/tasks.ts                               |  164 ++
+   src/server.ts                                     |   33 +
+   src/shared/ids.ts                                 |    7 +
+   src/shared/result.ts                              |   22 +
+   src/store/memory.ts                               |   74 +
+   tests/dates.test.ts                               |   24 +
+   tests/health.test.ts                              |   66 +
+   tests/projects.test.ts                            |   94 +
+   tests/tasks.test.ts                               |  217 +++
+   tsconfig.json                                     |   19 +
+   72 files changed, 5902 insertions(+)

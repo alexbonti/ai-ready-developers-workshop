@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Proof: saved filters (branch proof)</title>
+<style>
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;color:#1d1d1f}
+h1{margin-bottom:.2rem} h2{margin-top:2.2rem;border-top:1px solid #ddd;padding-top:1rem}
+h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:#666;margin:.8rem 0 .3rem}
+pre{background:#f6f6f6;border:1px solid #e2e2e2;padding:.8rem;overflow-x:auto;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+pre.cmd{background:#1e1e2e;color:#e6e6e6;border-color:#1e1e2e}
+.badge{font-size:.8rem;padding:.15rem .5rem;border-radius:4px;color:#fff;vertical-align:middle}
+.pass .badge{background:#1a7f37}.fail .badge{background:#cf222e}.finding .badge{background:#bf8700}.skipped .badge{background:#6e7781}
+.summary{background:#f0f6ff;border:1px solid #c8dcf5;padding:1rem 1.2rem;border-radius:6px}
+code{background:#eee;padding:0 .25rem;border-radius:3px}
+</style></head><body>
+<h1>Proof: saved filters</h1>
+<p>Branch <code>proof</code> @ <code>0dba192</code> vs <code>main</code>. Generated 2026-12-10.</p>
+<div class="summary">
+<p><strong>What changed:</strong> new <code>POST /saved-filters</code> stores a named filter (<code>projectId</code> and/or <code>status</code>) in the in-memory store. <code>GET /tasks?filter=&lt;id&gt;</code> runs it, returning 404 for an unknown id. Also: a store <code>SavedFilter</code> type with <code>createSavedFilter</code>/<code>runSavedFilter</code>, 2 new tests, a glossary entry and ADR 0003.</p>
+<p><strong>Result:</strong> 6 of 6 required checks passed (red, green, deliberate break, real path, full gate: 26/26 tests, typecheck and rules). An extra probe found <strong>1 finding</strong>: no test covers any error path of the new endpoints. Switching off status validation leaves the suite green.</p>
+<p><strong>Re-run by hand:</strong> check 3. Start <code>PORT=4311 npm run dev</code>, save a filter with <code>status: "todo"</code>, then <code>curl -i "localhost:4311/tasks?filter=&lt;id&gt;"</code>. Confirm a <code>done</code> task in the same project is <em>not</em> returned.</p>
+<p><small>Outputs are unedited except that terminal colour codes were stripped from the vitest output in 1a/1b, which was captured before I set <code>NO_COLOR</code>. Nothing was trimmed.</small></p>
+</div>
+
+<section class="pass">
+  <h2><span class="badge">✔ PASS</span> 1a. Red: new tests without the source change</h2>
+  <p>Source under <code>src/</code> reverted to <code>main</code>; <code>tests/saved-filters.test.ts</code> kept. Both new tests fail, as they should. Note: <code>git checkout main -- src</code> does not delete <code>src/routes/saved-filters.ts</code> (new on this branch), but with <code>server.ts</code> reverted it is not registered, so <code>?filter=</code> is ignored and all 3 tasks come back.</p>
+  <h3>Command</h3><pre class="cmd">git checkout main -- src
+npx vitest run tests/saved-filters.test.ts</pre>
+  <h3>Output <small>(proof/1-red.txt)</small></h3><pre>$ git checkout main -- src &amp;&amp; git status --short
+M  src/routes/tasks.ts
+M  src/server.ts
+M  src/store/memory.ts
+
+$ npx vitest run tests/saved-filters.test.ts
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ❯ tests/saved-filters.test.ts (2 tests | 2 failed) 133ms
+   × saved filters &gt; running a saved filter returns only the tasks its criteria match 9ms
+     → store.createSavedFilter is not a function
+   × saved filters over HTTP &gt; GET /tasks?filter=&lt;id&gt; returns only the tasks the saved filter matches 104ms
+     → expected [ Array(3) ] to deeply equal [ 'tsk_c43e0a79' ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/saved-filters.test.ts &gt; saved filters &gt; running a saved filter returns only the tasks its criteria match
+TypeError: store.createSavedFilter is not a function
+ ❯ tests/saved-filters.test.ts:25:25
+     23|     seedTask(support.id, 'Answer ticket backlog', 'todo');
+     24| 
+     25|     const saved = store.createSavedFilter({
+       |                         ^
+     26|       name: 'Roadmap todo',
+     27|       criteria: { projectId: roadmap.id, status: 'todo' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/saved-filters.test.ts &gt; saved filters over HTTP &gt; GET /tasks?filter=&lt;id&gt; returns only the tasks the saved filter matches
+AssertionError: expected [ Array(3) ] to deeply equal [ 'tsk_c43e0a79' ]
+
+- Expected
++ Received
+
+  [
+    "tsk_c43e0a79",
++   "tsk_db6822e7",
++   "tsk_dbb44db7",
+  ]
+
+ ❯ tests/saved-filters.test.ts:107:42
+    105| 
+    106|     expect(response.status).toBe(200);
+    107|     expect(tasks.map((task) =&gt; task.id)).toEqual([matchId]);
+       |                                          ^
+    108|   });
+    109| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:36:13
+   Duration  1.06s (transform 187ms, setup 0ms, collect 244ms, tests 133ms, environment 0ms, prepare 268ms)
+
+exit code: 1
+</pre>
+</section>
+
+<section class="pass">
+  <h2><span class="badge">✔ PASS</span> 1b. Green: same tests with the change restored</h2>
+  
+  <h3>Command</h3><pre class="cmd">git checkout HEAD -- src
+npx vitest run tests/saved-filters.test.ts</pre>
+  <h3>Output <small>(proof/1-green.txt)</small></h3><pre>$ git checkout HEAD -- src &amp;&amp; git status --short
+(status empty = source change restored)
+
+$ npx vitest run tests/saved-filters.test.ts
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/saved-filters.test.ts (2 tests) 133ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:36:16
+   Duration  1.06s (transform 163ms, setup 0ms, collect 195ms, tests 133ms, environment 0ms, prepare 284ms)
+
+exit code: 0
+</pre>
+</section>
+
+<section class="pass">
+  <h2><span class="badge">✔ PASS</span> 2a. Deliberate break: drop the status criterion when saving a filter</h2>
+  <p>The HTTP test turns red (a done task leaks into the result). The store-level unit test stays green, as expected, since it calls the store directly and bypasses the route. Break undone; <code>git status</code> empty afterwards.</p>
+  <h3>Command</h3><pre class="cmd">sed -i 's/if (status !== null) criteria.status = status;/\/\/ BREAK: status dropped/' src/routes/saved-filters.ts
+NO_COLOR=1 npx vitest run
+git checkout -- src/routes/saved-filters.ts &amp;&amp; git status --short</pre>
+  <h3>Output <small>(proof/2-break.txt)</small></h3><pre>$ sed -i 's/if (status !== null) criteria.status = status;/\/\/ BREAK: status dropped/' src/routes/saved-filters.ts &amp;&amp; git diff
+diff --git a/src/routes/saved-filters.ts b/src/routes/saved-filters.ts
+index a671f80..5381716 100644
+--- a/src/routes/saved-filters.ts
++++ b/src/routes/saved-filters.ts
+@@ -28,7 +28,7 @@ export const savedFilterRoutes: Route[] = [
+       if (status !== null &amp;&amp; !isTaskStatus(status)) {
+         return badRequest('status must be one of todo, doing, done');
+       }
+-      if (status !== null) criteria.status = status;
++      // BREAK: status dropped
+ 
+       return created(store.createSavedFilter({ name: name.trim(), criteria }));
+     },
+
+$ npx vitest run
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 5ms
+ ✓ tests/health.test.ts (3 tests) 74ms
+ ✓ tests/projects.test.ts (4 tests) 103ms
+ ❯ tests/saved-filters.test.ts (2 tests | 1 failed) 157ms
+   ✓ saved filters &gt; running a saved filter returns only the tasks its criteria match 4ms
+   × saved filters over HTTP &gt; GET /tasks?filter=&lt;id&gt; returns only the tasks the saved filter matches 132ms
+     → expected [ 'tsk_dbf75452', 'tsk_b1bf3022' ] to deeply equal [ 'tsk_dbf75452' ]
+ ✓ tests/tasks.test.ts (13 tests) 564ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/saved-filters.test.ts &gt; saved filters over HTTP &gt; GET /tasks?filter=&lt;id&gt; returns only the tasks the saved filter matches
+AssertionError: expected [ 'tsk_dbf75452', 'tsk_b1bf3022' ] to deeply equal [ 'tsk_dbf75452' ]
+
+- Expected
++ Received
+
+  [
+    "tsk_dbf75452",
++   "tsk_b1bf3022",
+  ]
+
+ ❯ tests/saved-filters.test.ts:107:42
+    105| 
+    106|     expect(response.status).toBe(200);
+    107|     expect(tasks.map((task) =&gt; task.id)).toEqual([matchId]);
+       |                                          ^
+    108|   });
+    109| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 25 passed (26)
+   Start at  17:36:32
+   Duration  1.47s (transform 422ms, setup 0ms, collect 925ms, tests 904ms, environment 2ms, prepare 1.27s)
+
+exit code: 1
+
+$ git checkout -- src/routes/saved-filters.ts &amp;&amp; git diff --stat main...HEAD -- src &amp;&amp; git status --short
+ src/routes/saved-filters.ts | 36 ++++++++++++++++++++++++++++++++++++
+ src/routes/tasks.ts         |  8 ++++++++
+ src/server.ts               |  2 ++
+ src/store/memory.ts         | 26 ++++++++++++++++++++++++++
+ 4 files changed, 72 insertions(+)
+(status empty = break undone)
+</pre>
+</section>
+
+<section class="finding">
+  <h2><span class="badge">⚠ FINDING</span> 2b. Extra probe: disable status validation in POST /saved-filters</h2>
+  <p><strong>Nothing turns red.</strong> All 26 tests pass with validation switched off. No test covers any failure path of <code>POST /saved-filters</code> (bad body, missing name, bad criteria, bad status) or the 404 for an unknown <code>?filter=</code> id. AGENTS.md asks for "at least one failure path in tests/". Break undone; <code>git status</code> empty afterwards.</p>
+  <h3>Command</h3><pre class="cmd">sed -i 's/if (status !== null &amp;&amp; !isTaskStatus(status)) {/if (false) {/' src/routes/saved-filters.ts
+NO_COLOR=1 npx vitest run
+git checkout -- src/routes/saved-filters.ts &amp;&amp; git status --short</pre>
+  <h3>Output <small>(proof/2-probe.txt)</small></h3><pre>$ sed -i 's/if (status !== null \&amp;\&amp; !isTaskStatus(status)) {/if (false) {/' src/routes/saved-filters.ts &amp;&amp; git diff
+diff --git a/src/routes/saved-filters.ts b/src/routes/saved-filters.ts
+index a671f80..1bd6522 100644
+--- a/src/routes/saved-filters.ts
++++ b/src/routes/saved-filters.ts
+@@ -25,7 +25,7 @@ export const savedFilterRoutes: Route[] = [
+       const projectId = readString(rawCriteria, 'projectId');
+       if (projectId !== null) criteria.projectId = projectId;
+       const status = readString(rawCriteria, 'status');
+-      if (status !== null &amp;&amp; !isTaskStatus(status)) {
++      if (false) {
+         return badRequest('status must be one of todo, doing, done');
+       }
+       if (status !== null) criteria.status = status;
+
+$ npx vitest run
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 5ms
+ ✓ tests/health.test.ts (3 tests) 97ms
+ ✓ tests/projects.test.ts (4 tests) 110ms
+ ✓ tests/saved-filters.test.ts (2 tests) 156ms
+ ✓ tests/tasks.test.ts (13 tests) 560ms
+
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  17:36:36
+   Duration  1.38s (transform 343ms, setup 0ms, collect 824ms, tests 928ms, environment 1ms, prepare 1.07s)
+
+exit code: 0
+
+$ git checkout -- src/routes/saved-filters.ts &amp;&amp; git status --short
+(status empty = break undone)
+</pre>
+</section>
+
+<section class="pass">
+  <h2><span class="badge">✔ PASS</span> 3. The real path: dev server on port 4311</h2>
+  <p>Started with <code>PORT=4311 npm run dev</code>, waited for <code>/health</code>, then exercised the flow by hand: create a project and 2 tasks, mark one done, save a filter (201), run it (200, only the todo task), unknown id (404 <code>not_found</code>), bad status (400 <code>bad_request</code>). Afterwards I stopped only that server: <code>taskkill /PID &lt;npm run dev pid&gt; /T /F</code>, and confirmed nothing listens on 4311. IDs below come from that run and will differ on re-run.</p>
+  <h3>Command</h3><pre class="cmd">PORT=4311 npm run dev &amp;
+curl -s localhost:4311/health
+P=$(curl -s -X POST localhost:4311/projects -H 'content-type: application/json' -d '{"name":"Roadmap"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).id')
+curl -s -i -X POST localhost:4311/tasks -H 'content-type: application/json' -d "{\"projectId\":\"$P\",\"title\":\"Draft Q1 plan\"}"
+T=$(curl -s -X POST localhost:4311/tasks -H 'content-type: application/json' -d "{\"projectId\":\"$P\",\"title\":\"Ship onboarding\"}" | node -pe 'JSON.parse(require("fs").readFileSync(0)).id')
+curl -s -i -X PATCH localhost:4311/tasks/$T -H 'content-type: application/json' -d '{"status":"done"}'
+F=$(curl -s -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d "{\"name\":\"Roadmap todo\",\"criteria\":{\"projectId\":\"$P\",\"status\":\"todo\"}}" | node -pe 'JSON.parse(require("fs").readFileSync(0)).id')
+curl -s -i "localhost:4311/tasks?filter=$F"
+curl -s -i "localhost:4311/tasks?filter=flt_doesnotexist"
+curl -s -i -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d '{"name":"Bad","criteria":{"status":"blocked"}}'</pre>
+  <h3>Output <small>(proof/3-real.txt)</small></h3><pre>$ curl -s localhost:4311/health
+{"ok":true}
+
+$ curl -s -i -X POST localhost:4311/projects -H 'content-type: application/json' -d '{"name":"Roadmap"}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"prj_e643c85d","name":"Roadmap","createdAt":"2026-12-10T06:36:54.767Z"}
+
+
+$ curl -s -i -X POST localhost:4311/tasks -H 'content-type: application/json' -d '{"projectId":"prj_e643c85d","title":"Draft Q1 plan"}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"tsk_76be80e7","projectId":"prj_e643c85d","title":"Draft Q1 plan","status":"todo","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.910Z","updatedAt":"2026-12-10T06:36:54.910Z"}
+
+
+$ curl -s -i -X POST localhost:4311/tasks -H 'content-type: application/json' -d '{"projectId":"prj_e643c85d","title":"Ship onboarding"}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"tsk_efbd8cc9","projectId":"prj_e643c85d","title":"Ship onboarding","status":"todo","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.954Z","updatedAt":"2026-12-10T06:36:54.954Z"}
+
+
+$ curl -s -i -X PATCH localhost:4311/tasks/tsk_efbd8cc9 -H 'content-type: application/json' -d '{"status":"done"}'
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"tsk_efbd8cc9","projectId":"prj_e643c85d","title":"Ship onboarding","status":"done","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.954Z","updatedAt":"2026-12-10T06:36:55.113Z"}
+
+$ curl -s -i -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d '{"name":"Roadmap todo","criteria":{"projectId":"prj_e643c85d","status":"todo"}}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"flt_46adff59","name":"Roadmap todo","criteria":{"projectId":"prj_e643c85d","status":"todo"}}
+
+
+$ curl -s -i 'localhost:4311/tasks?filter=flt_46adff59'
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+[{"id":"tsk_76be80e7","projectId":"prj_e643c85d","title":"Draft Q1 plan","status":"todo","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.910Z","updatedAt":"2026-12-10T06:36:54.910Z"}]
+
+$ curl -s -i 'localhost:4311/tasks?filter=flt_doesnotexist'
+HTTP/1.1 404 Not Found
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"not_found","message":"saved filter not found"}}
+
+$ curl -s -i -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d '{"name":"Bad","criteria":{"status":"blocked"}}'
+HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"bad_request","message":"status must be one of todo, doing, done"}}
+</pre>
+</section>
+
+<section class="pass">
+  <h2><span class="badge">✔ PASS</span> 4. The full gate</h2>
+  
+  <h3>Command</h3><pre class="cmd">NO_COLOR=1 npm run check</pre>
+  <h3>Output <small>(proof/4-check.txt)</small></h3><pre>$ npm run check
+
+&gt; taskflow@0.1.0 check
+&gt; npm run typecheck &amp;&amp; npm run check:rules &amp;&amp; npm test
+
+
+&gt; taskflow@0.1.0 typecheck
+&gt; tsc --noEmit
+
+
+&gt; taskflow@0.1.0 check:rules
+&gt; node scripts/check-rules.mjs
+
+check-rules: 12 TypeScript files under src/
+PASS rule-1 no console.log outside the listen line (0 found)
+PASS rule-2 no "as" type assertions outside src/shared (0 found)
+PASS rule-3 comment ratio 10.2% (62/610 lines, limit 15.0%)
+PASS rule-4 every TODO has an owner (1 compliant, 0 bare)
+All rules passed.
+
+&gt; taskflow@0.1.0 test
+&gt; vitest run --dir tests
+
+
+ RUN  v3.2.7 C:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof
+
+ ✓ tests/dates.test.ts (4 tests) 5ms
+ ✓ tests/health.test.ts (3 tests) 85ms
+ ✓ tests/projects.test.ts (4 tests) 102ms
+ ✓ tests/saved-filters.test.ts (2 tests) 144ms
+ ✓ tests/tasks.test.ts (13 tests) 545ms
+
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  17:37:15
+   Duration  1.41s (transform 393ms, setup 0ms, collect 938ms, tests 882ms, environment 1ms, prepare 1.18s)
+
+exit code: 0
+</pre>
+</section>
+<section class="skipped"><h2><span class="badge">○ SKIPPED</span> 5. What I could not check</h2>
+<ul><li><code>npm run lint</code>: AGENTS.md lists it (and <code>npm run tests</code>), but package.json has neither script and ESLint is not installed. Lint was not run. <code>npm test</code> ran as part of <code>npm run check</code>.</li><li>Failure paths of <code>POST /saved-filters</code> other than a bad status (non-object body, missing or blank name, non-object criteria): not exercised, neither by a test nor by hand.</li><li>Docs: <code>fixtures/sample-requests.http</code> has no saved-filter requests, though AGENTS.md asks for new endpoints to be documented there. I noted this but did not check it further.</li><li>Persistence across a restart: not checked. The store is in-memory by design, so saved filters are lost on restart.</li><li>Concurrent or long-running use, other platforms, and Node versions other than the one installed here: not checked.</li></ul></section>
+<section><h2>Working tree</h2><p>After every step, <code>git status --short</code> was empty. No break was left in and no server was left running (port 4311 closed). <code>npm ci</code> created <code>node_modules/</code>, which is gitignored. <code>proof/</code> and <code>.scratch/</code> are gitignored and not committed.</p></section>
+</body></html>

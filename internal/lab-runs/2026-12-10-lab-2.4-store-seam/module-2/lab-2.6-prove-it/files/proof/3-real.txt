@@ -1,0 +1,86 @@
+$ curl -s localhost:4311/health
+{"ok":true}
+
+$ curl -s -i -X POST localhost:4311/projects -H 'content-type: application/json' -d '{"name":"Roadmap"}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"prj_e643c85d","name":"Roadmap","createdAt":"2026-12-10T06:36:54.767Z"}
+
+
+$ curl -s -i -X POST localhost:4311/tasks -H 'content-type: application/json' -d '{"projectId":"prj_e643c85d","title":"Draft Q1 plan"}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"tsk_76be80e7","projectId":"prj_e643c85d","title":"Draft Q1 plan","status":"todo","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.910Z","updatedAt":"2026-12-10T06:36:54.910Z"}
+
+
+$ curl -s -i -X POST localhost:4311/tasks -H 'content-type: application/json' -d '{"projectId":"prj_e643c85d","title":"Ship onboarding"}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"tsk_efbd8cc9","projectId":"prj_e643c85d","title":"Ship onboarding","status":"todo","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.954Z","updatedAt":"2026-12-10T06:36:54.954Z"}
+
+
+$ curl -s -i -X PATCH localhost:4311/tasks/tsk_efbd8cc9 -H 'content-type: application/json' -d '{"status":"done"}'
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"tsk_efbd8cc9","projectId":"prj_e643c85d","title":"Ship onboarding","status":"done","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.954Z","updatedAt":"2026-12-10T06:36:55.113Z"}
+
+$ curl -s -i -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d '{"name":"Roadmap todo","criteria":{"projectId":"prj_e643c85d","status":"todo"}}'
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"flt_46adff59","name":"Roadmap todo","criteria":{"projectId":"prj_e643c85d","status":"todo"}}
+
+
+$ curl -s -i 'localhost:4311/tasks?filter=flt_46adff59'
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+[{"id":"tsk_76be80e7","projectId":"prj_e643c85d","title":"Draft Q1 plan","status":"todo","priority":"normal","dueDate":null,"archivedAt":null,"createdAt":"2026-12-10T06:36:54.910Z","updatedAt":"2026-12-10T06:36:54.910Z"}]
+
+$ curl -s -i 'localhost:4311/tasks?filter=flt_doesnotexist'
+HTTP/1.1 404 Not Found
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"not_found","message":"saved filter not found"}}
+
+$ curl -s -i -X POST localhost:4311/saved-filters -H 'content-type: application/json' -d '{"name":"Bad","criteria":{"status":"blocked"}}'
+HTTP/1.1 400 Bad Request
+content-type: application/json; charset=utf-8
+Date: Thu, 10 Dec 2026 06:36:55 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":{"code":"bad_request","message":"status must be one of todo, doing, done"}}

@@ -1,0 +1,58 @@
+$ git checkout main -- src && git status --short
+M  src/routes/tasks.ts
+M  src/server.ts
+M  src/store/memory.ts
+
+$ npx vitest run tests/saved-filters.test.ts
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/Welcome/AppData/Local/Temp/claude/s/470042222178/scratchpad/seam/work/taskflow/.claude/worktrees/proof[39m
+
+ [31m❯[39m tests/saved-filters.test.ts [2m([22m[2m2 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 133[2mms[22m[39m
+[31m   [31m×[31m saved filters[2m > [22mrunning a saved filter returns only the tasks its criteria match[39m[32m 9[2mms[22m[39m
+[31m     → store.createSavedFilter is not a function[39m
+[31m   [31m×[31m saved filters over HTTP[2m > [22mGET /tasks?filter=<id> returns only the tasks the saved filter matches[39m[32m 104[2mms[22m[39m
+[31m     → expected [ Array(3) ] to deeply equal [ 'tsk_c43e0a79' ][39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/saved-filters.test.ts[2m > [22msaved filters[2m > [22mrunning a saved filter returns only the tasks its criteria match
+[31m[1mTypeError[22m: store.createSavedFilter is not a function[39m
+[36m [2m❯[22m tests/saved-filters.test.ts:[2m25:25[22m[39m
+    [90m 23| [39m    [34mseedTask[39m(support[33m.[39mid[33m,[39m [32m'Answer ticket backlog'[39m[33m,[39m [32m'todo'[39m)[33m;[39m
+    [90m 24| [39m
+    [90m 25| [39m    [35mconst[39m saved [33m=[39m store[33m.[39m[34mcreateSavedFilter[39m({
+    [90m   | [39m                        [31m^[39m
+    [90m 26| [39m      name[33m:[39m [32m'Roadmap todo'[39m[33m,[39m
+    [90m 27| [39m      criteria[33m:[39m { projectId[33m:[39m roadmap[33m.[39mid[33m,[39m status[33m:[39m [32m'todo'[39m }[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/saved-filters.test.ts[2m > [22msaved filters over HTTP[2m > [22mGET /tasks?filter=<id> returns only the tasks the saved filter matches
+[31m[1mAssertionError[22m: expected [ Array(3) ] to deeply equal [ 'tsk_c43e0a79' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "tsk_c43e0a79",[22m
+[31m+   "tsk_db6822e7",[39m
+[31m+   "tsk_dbb44db7",[39m
+[2m  ][22m
+
+[36m [2m❯[22m tests/saved-filters.test.ts:[2m107:42[22m[39m
+    [90m105| [39m
+    [90m106| [39m    [34mexpect[39m(response[33m.[39mstatus)[33m.[39m[34mtoBe[39m([34m200[39m)[33m;[39m
+    [90m107| [39m    [34mexpect[39m(tasks[33m.[39m[34mmap[39m((task) [33m=>[39m task[33m.[39mid))[33m.[39m[34mtoEqual[39m([matchId])[33m;[39m
+    [90m   | [39m                                         [31m^[39m
+    [90m108| [39m  })[33m;[39m
+    [90m109| [39m})[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m   Start at [22m 17:36:13
+[2m   Duration [22m 1.06s[2m (transform 187ms, setup 0ms, collect 244ms, tests 133ms, environment 0ms, prepare 268ms)[22m
+
+exit code: 1

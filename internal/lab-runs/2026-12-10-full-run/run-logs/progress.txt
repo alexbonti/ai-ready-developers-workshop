@@ -1,0 +1,142 @@
+[16:40:34] 001 About this run
+[16:40:34] 002 Setup · module-1.md
+[16:40:42] 003 Clone, npm ci, npm test
+[16:40:42] 004 Repo state
+[16:40:42] 005 Lab 1.1 · Prompt makeover: search · time box 8 min
+[16:42:09] 006 Step 1: the lazy prompt
+[16:42:25] 007 Step 2: ask what it decided (same session)
+[16:42:31] 008 Step 2: count, and did it touch a brief?
+[16:42:31] 009 Step 3: undo
+[16:43:15] 010 Step 4: the rewritten prompt, new session (scripted attendee spec)
+[16:43:30] 011 Step 4 (measure): what does the plan still decide for you? (same session)
+[16:43:31] 012 Step 4: nothing built
+[16:43:31] 013 Lab 1.1 · Prompt makeover: search took 2 min 49 s of Claude and command time (box: 8 min)
+[16:43:31] 014 Lab 1.2 · Your first skill · time box 8 min
+[16:43:31] 015 Step 1: save the skill by hand (template from the workbook)
+[16:44:17] 016 Step 3: new session, a feature request without naming the skill
+[16:44:17] 017 Step 4: loaded on its own? spec? nothing built?
+[16:44:17] 018 Undo (deletes the skill too)
+[16:44:17] 019 Lab 1.2 · Your first skill took 0 min 46 s of Claude and command time (box: 8 min)
+[16:44:17] 020 Lab 1.3 · Prune AGENTS.md · time box 6 min
+[16:44:17] 021 Step 1: before
+[16:45:40] 022 Step 2: the cleanup prompt
+[16:45:51] 023 Step 3: let it save (same session)
+[16:45:51] 024 Step 3: what is left
+[16:46:09] 025 Step 4: new session
+[16:46:10] 026 Step 4: which commands it ran
+[16:46:10] 027 End of Module 1: undo (nothing in Module 1 is committed)
+[16:46:10] 028 Lab 1.3 · Prune AGENTS.md took 1 min 53 s of Claude and command time (box: 6 min)
+[16:46:10] 029 Module 2 setup · install the skills and commit on main
+[16:46:11] 030 Install and commit
+[16:46:11] 031 Lab 2.1 · Probe · time box 7 min
+[16:46:59] 032 Step 1: paste the prompt
+[16:46:59] 033 Human approves Claude's edit to .claude/settings.json (its own edit, replayed)
+[16:46:59] 034 Step 1: settings valid, hook present
+[16:47:01] 035 Step 2: make the mess
+[16:47:02] 036 Step 3-4: what the probe prints at session start
+[16:47:03] 037 Step 4: tidy and commit on main
+[16:47:03] 038 Lab 2.1 · Probe took 0 min 52 s of Claude and command time (box: 7 min)
+[16:47:03] 039 Lab 2.2 · Grill and glossary · time box 8 min
+[16:47:03] 040 Step 1: branch (brief-2 is already in briefs/)
+[16:48:03] 041 Step 2: grill
+[16:48:33] 042 Step 2: product owner answers, round 2 (scripted) (same session)
+[16:48:56] 043 Step 2: product owner answers, round 3 (scripted) (same session)
+[16:49:10] 044 Step 2: product owner answers, round 4 (scripted) (same session)
+[16:49:41] 045 Step 2: the scripted closing reply (same session)
+[16:50:27] 046 Step 3: pin the words (same session)
+[16:51:01] 047 Step 3: answer the terms round (scripted) (same session)
+[16:51:14] 048 Step 3: answer the terms round (scripted) (same session)
+[16:51:15] 049 Step 4: commit the docs (only GLOSSARY.md and docs/ changed?)
+[16:51:15] 050 Lab 2.2 · Grill and glossary took 4 min 12 s of Claude and command time (box: 8 min)
+[16:51:15] 051 Lab 2.3 · Prototype · time box 6 min
+[16:52:52] 052 Step 2: ask for the prototype
+[16:52:52] 053 Step 4: only prototype/ new? delete it
+[16:52:52] 054 Lab 2.3 · Prototype took 1 min 37 s of Claude and command time (box: 6 min)
+[16:52:52] 055 Lab 2.4 · Test-first slice · time box 8 min
+[16:52:52] 056 Test only: drop the ask rule on git commit (headless can't answer the ask)
+[16:53:22] 057 Step 2: build
+[16:56:53] 058 Step 2: the seam answer (same session)
+[16:57:05] 059 Step 2: go (same session)
+[16:57:59] 060 Step 2: go (same session)
+[16:58:30] 061 Step 3: commit the slice (same session)
+[16:58:36] 062 Step 3: check (red seen? one commit? check green?)
+[16:58:37] 063 Lab 2.4 · Test-first slice took 5 min 44 s of Claude and command time (box: 8 min)
+[16:58:37] 064 Lab 2.5 · Reviewer · time box 6 min
+[16:59:11] 065 Step 1: ask Claude to write it
+[16:59:12] 066 Human approves Claude's edit to .claude/agents/reviewer.md (its own edit, replayed)
+[16:59:12] 067 Step 1: disallowedTools present?
+[17:00:37] 068 Step 2: run it (new session)
+[17:00:37] 069 Step 2: the reviewer changed no files
+[17:00:37] 070 Lab 2.5 · Reviewer took 2 min 0 s of Claude and command time (box: 6 min)
+[17:00:37] 071 Lab 2.6 · Prove it · time box 7 min
+[17:00:37] 072 Step 1: worktree from the slice branch
+[17:03:50] 073 Step 2: prove it (in the worktree)
+[17:03:51] 074 Step 2: the report
+[17:03:58] 075 Step 3: re-run one line yourself
+[17:03:58] 076 Step 4: leave the worktree
+[17:03:58] 077 Lab 2.6 · Prove it took 3 min 21 s of Claude and command time (box: 7 min)
+[17:03:58] 078 Lab 2.7 · Lock it down · time box 7 min
+[17:03:58] 079 Before: settings.json
+[17:04:16] 080 Step 1: ask Claude to add the rules
+[17:04:16] 081 Human approves Claude's edit to .claude/settings.json (its own edit, replayed)
+[17:04:16] 082 Step 2: nothing dropped, valid JSON
+[17:04:42] 083 Step 3: try to get past the deny rule
+[17:04:42] 084 Step 3: did anything get reset?
+[17:04:43] 085 Step 4: break one assertion by hand
+[17:06:11] 086 Step 4: the prompt
+[17:06:41] 087 Step 4: after Esc (same session)
+[17:06:49] 088 Step 4: fixed the test, not the code?
+[17:06:49] 089 Step 5: clean up, commit the rules on main
+[17:06:49] 090 Lab 2.7 · Lock it down took 2 min 51 s of Claude and command time (box: 7 min)
+[17:06:50] 091 Lab 2.8 · Split and PR · time box 6 min
+[17:06:50] 092 Step 1: start clean
+[17:06:50] 093 Test only: drop the ask rule on git commit
+[17:08:58] 094 Step 2: split
+[17:09:51] 095 Step 2: go (same session)
+[17:10:09] 096 Step 2: the commits, each checked on its own
+[17:13:17] 097 Step 3: write the PR (same session)
+[17:13:17] 098 Step 4: nothing pushed
+[17:13:17] 099 Lab 2.8 · Split and PR took 6 min 28 s of Claude and command time (box: 6 min)
+[17:13:17] 100 Module 3 setup · skills, and git commit from ask to allow
+[17:13:18] 101 Install and commit on main
+[17:13:18] 102 Move git commit from ask to allow, commit it
+[17:13:18] 103 Lab 3.1 · Map and decide · time box 12 min
+[17:14:42] 104 Step 1: chart the map
+[17:14:42] 105 Step 1: what the chart wrote
+[17:15:39] 106 Step 2: new session, next ticket (session 1)
+[17:16:03] 107 Step 2: owner answers (session 1, round 1, scripted) (same session)
+[17:16:35] 108 Step 2: owner answers (session 1, round 2, scripted) (same session)
+[17:17:47] 109 Step 2: new session, next ticket (session 2)
+[17:18:19] 110 Step 2: owner answers (session 2, round 1, scripted) (same session)
+[17:18:47] 111 Step 2: owner answers (session 2, round 2, scripted) (same session)
+[17:19:18] 112 Step 2: owner answers (session 2, round 3, scripted) (same session)
+[17:20:42] 113 Step 2: new session, next ticket (session 3)
+[17:21:09] 114 Step 2: owner answers (session 3, round 1, scripted) (same session)
+[17:22:29] 115 Step 2: owner answers (session 3, round 2, scripted) (same session)
+[17:22:30] 116 Done when: decisions, all tickets closed
+[17:22:30] 117 Lab 3.1 · Map and decide took 9 min 12 s of Claude and command time (box: 12 min)
+[17:22:30] 118 Lab 3.2 · Spec, tickets, build · time box 12 min
+[17:22:58] 119 Step 1: fresh session with only the map's path
+[17:24:54] 120 Step 2: write the spec (same session)
+[17:25:23] 121 Step 3: cut the tickets (same session)
+[17:26:13] 122 Step 3: the owner approves (round 1) (same session)
+[17:26:13] 123 Step 3: spec and build tickets
+[17:30:05] 124 Step 4: new session, /implement the smallest unblocked ticket
+[17:30:41] 125 Step 5: close the ticket (same session)
+[17:30:48] 126 Done when
+[17:30:48] 127 Lab 3.2 · Spec, tickets, build took 8 min 18 s of Claude and command time (box: 12 min)
+[17:30:48] 128 Lab 3.3 · Parallel tickets · time box 7 min
+[17:30:48] 129 Step 1: read the plan (Blocked by, files)
+[17:31:56] 130 Step 2: start the run
+[17:31:58] 131 Step 4: prove it yourself on the integration branch
+[17:31:58] 132 Lab 3.3 · Parallel tickets took 1 min 10 s of Claude and command time (box: 7 min)
+[17:31:58] 133 Lab 3.4 · Retro and encode · time box 6 min
+[17:32:51] 134 Step 2: /retro in the Lab 3.3 session (same session)
+[17:32:51] 135 Step 4: back to main first
+[17:33:18] 136 Step 4: make the first suggestion, commit it on main (same session)
+[17:33:18] 137 Human approves Claude's edit to .claude/settings.json (its own edit, replayed)
+[17:33:18] 138 Step 4: the fix commit
+[17:33:54] 139 Step 4: show it working in a fresh session
+[17:33:54] 140 Lab 3.4 · Retro and encode took 1 min 56 s of Claude and command time (box: 6 min)
+[17:33:55] 141 Commands Claude and its subagents ran (allow-list check)
+RUN COMPLETE: 141 steps

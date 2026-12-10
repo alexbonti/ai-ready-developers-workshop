@@ -274,21 +274,32 @@ checks a value against itself, or one that passes before the code exists, proves
 
 **Lab 2.4 (8 min):** `workbooks/module-2.md`, Lab 2.4. Call "swap" at 4:00.
 
-**Debrief (2 min):** "Did you see it red before green? What seam did you test through?" Takeaway: *no
-red, no slice.*
+**Debrief (2 min):** "Which seam did you pick, and why? And what did the failing test actually
+check?" Takeaway: *no red, no slice.*
 
 If the room needs a break, take 5 minutes here, from the cut list.
 
 ### Lab 2.4 answers
 
 - **The slice is fixed:** `/tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it
-  matches.` Re-measured 2026-12-10 (2.1.341) after the fixed Lab 2.2 answers: `/tdd` read ADR 0003,
+  matches.` There is no scripted seam reply any more: pairs choose the seam and say why. The measured
+  runs below are the reference; in both, `/tdd` proposed testing at the HTTP API. Slice 2, not built
+  today, would combine `?filter=` with `?status=` using the Lab 2.3 decision.
+- **Measured 2026-12-10 (2.1.341)** after the fixed Lab 2.2 answers: `/tdd` read ADR 0003,
   proposed the seams and waited; after "Take your recommendation." it built `POST /filters` and
   `?filter=` on `GET /tasks`, following the ADR's 400s (unknown id, `filter` plus another
   parameter). One commit, 6 files (`src/routes/filters.ts`, `src/routes/tasks.ts`, `src/server.ts`,
   `src/store/memory.ts`, `tests/filters.test.ts`, `fixtures/sample-requests.http`), 33 tests,
   `npm run check` green. **If a pair's ADR says something else** (they didn't give the fixed
   answer), `/tdd` stops and asks which to follow; tell them to follow the slice and note it.
+- **Re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs 2.4 to 2.6, new workbook
+  text): `/tdd` again proposed the HTTP seam; the pair picked "the store function". The first test
+  called `store.createSavedFilter` and `store.runSavedFilter` and failed for the right reason (the
+  function didn't exist), then passed. Claude flagged that `GET /tasks?filter=<id>` was still untested
+  and, on "go", added one HTTP test for it in the same slice. One commit, 5 files, 26 tests, check
+  green, 2:49. Lab 2.5's reviewer ran clean on it (1:15) and Lab 2.6's `/prove-it-works` produced a
+  report with red, green, a deliberate break and real `curl` output (2:22). So a store pick still
+  carries Labs 2.5 and 2.6; if a pair's slice has no route test, the reviewer should name it.
 - **The earlier measured slice** ("save a filter and apply it with `GET /tasks?filter=<id>`"),
   as measured on 2.1.340 with only the repo's skills loaded: `POST /filters` with `name` and
   optional `projectId`/`status` returns 201 and an `flt_` id; `GET /tasks?filter=<id>` returns only
@@ -305,8 +316,8 @@ If the room needs a break, take 5 minutes here, from the cut list.
   duplicate names are allowed, `projectId` isn't checked against existing projects.
 - **`/tdd` asks about the seam first** (measured on 2.1.340): before any test it proposed testing at
   the HTTP API, listed 3 or 4 small decisions with its picks (unknown id → 404, mixing `?filter=`
-  with other parameters out of scope), and waited. The scripted reply "Take your recommendation."
-  was enough; it then showed the failing test and waited for "go".
+  with other parameters out of scope), and waited. Once the pair picks, it shows the failing test
+  and waits for "go".
 - **The `tdd` skill runs single tests with `npx vitest run <file>`;** the repo allows that, so it
   doesn't prompt.
 - **Spot the bad test:** a test that passes before the code exists, or that asserts the response

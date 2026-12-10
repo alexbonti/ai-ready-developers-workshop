@@ -17,8 +17,9 @@ unless a step says otherwise.
 
 ## Before Lab 3.1, install today's skills
 
-Run this once, on `main`, before you start `claude`. Still on `slice` from Module 2? Commit
-anything left and switch first. Commit before you switch branches. Uncommitted changes come with you.
+Run this once, on `main`, before you start `claude`. Still on `module-2`? Commit anything left,
+then `git switch main` first (the first line below). Commit before you switch branches. Uncommitted
+changes come with you.
 
 ```bash
 git switch main

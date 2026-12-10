@@ -32,7 +32,7 @@ keep the decisions.
 
 | What | Detail |
 |---|---|
-| Attendee setup | Same clone as Module 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min); everything later depends on that commit. |
+| Attendee setup | Same clone as Module 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min), then `git switch -c module-2`; everything later depends on that commit, and every lab builds on `module-2`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in and the folder trusted. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
 | Print | The take-home sheet, `internal/handouts/pdf/module-2.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
@@ -46,7 +46,7 @@ with a stopwatch, on a fresh clone:
 | 2.1 | The prompt to edit `.claude/settings.json` (the hook) appears and "yes" writes it; after a restart the probe's output shows at session start. |
 | 2.2 | The grill's rounds fit in 4:30 with a real product owner; the scripted closing reply stops it from building. |
 | 2.4 | The `ask` rule on `git commit` prompts once per commit. |
-| 2.8 | `/pr` on the `slice` branch finds `proof/report.html` (copied out in Lab 2.6 step 4) and fits in 2 minutes. |
+| 2.8 | `/pr` on the `module-2` branch finds `proof/report.html` (copied out in Lab 2.6 step 4) and fits in 2 minutes. |
 | 2.5 | The prompt to write `.claude/agents/reviewer.md` appears; `@agent-reviewer` autocompletes after a restart. |
 | 2.6 | `cd .claude/worktrees/proof` then `claude`: if it asks to trust the folder, attendees will see the same, so add it to the lab call. Note how long `/prove-it-works` takes on your machine (about 2 minutes headless in our run, including `npm ci`). |
 | 2.7 | After the restart the hook runs; if Claude tries to stop with the broken test, you see the Stop hook message in the UI. |
@@ -123,9 +123,9 @@ which is wrong. Takeaway: *silence must never look like green.*
   4310 ("in use") and **Could not check** ("live remote state: no fetch was run"). On the messy repo
   the SessionStart hook printed all four pieces of mess before the first message. It asked before
   editing `.claude/settings.json` and added only the `hooks` key.
-- **The probe stays.** Step 4 tidies the mess and commits `scripts/probe.sh` and the hook on `main`,
-  so every later session (and Lab 2.6's worktree) starts with it, and Lab 2.7 checks that Claude's
-  edit didn't drop it.
+- **The probe stays.** Step 5 commits `scripts/probe.sh` and the hook on `module-2`, so every later
+  session (and Lab 2.6's worktree) starts with it, and Lab 2.7 checks that Claude's edit didn't drop
+  it. The Module 2 close copies both files to `main` for Module 3.
 - **Our run on Windows (2.1.339):** with the workbook's prompt, Claude wrote a 40-line probe that
   asked each remote with `git ls-remote` (10-second limit), fell back from `lsof` to `ss` to
   `netstat` for the port (only `netstat` exists in Git Bash), and found all four. It asked before
@@ -134,10 +134,24 @@ which is wrong. Takeaway: *silence must never look like green.*
   lesson in miniature: it should say "could not check: no lsof or ss", not stay silent.
 - **Watch for:** probes that print nothing when a check fails; pairs who read the probe in the same
   session (the hook only runs at start-up); hooks pasted outside the top-level object (make them run the
-  `node -e "JSON.parse(…)"` check); pairs who forget `tidy.sh`, leaving a server on 4310 that
-  breaks Lab 2.6's `curl`.
-- **After the lab,** pairs run `bash scripts/tidy.sh` and commit the probe and hook on `main`.
-  `git status --short` must be empty before Lab 2.2.
+  `node -e "JSON.parse(…)"` check); pairs who skip step 5's cleanup, leaving a server on 4310
+  that breaks Lab 2.6's `curl`.
+- **After the lab (step 5),** pairs commit the probe and hook on `module-2`, then undo the mess by
+  hand: `git stash drop`, `rm notes.txt`, `git branch -D wip/probe-demo`, and stop the server with
+  `node -e "process.kill($(cat .scratch/mess-server.pid))" && rm .scratch/mess-server.pid`
+  (`mess.sh` starts it detached with `node` and saves its pid there; `node` kills it the same way on
+  macOS, Linux and Git Bash, where `kill` may not see a Windows pid). `git status --short` must be
+  empty before Lab 2.2, whose check expects only `GLOSSARY.md` and `docs/`. `bash scripts/tidy.sh`
+  does the same four undos and stays as the Stuck? fallback.
+- **Re-tested 2026-12-11** (2.1.341, headless, fresh clone of the built public repo): setup, then
+  `git switch -c module-2`; the workbook's prompt wrote the probe in 38 s (the hook edit was added by
+  hand: headless runs can't write `.claude/`); `mess.sh`; the probe found all four; step 5's commands
+  left `git status --short` empty, no stash, no `wip/probe-demo`, nothing on 4310. Lab 2.2 on the
+  same clone (grill, the fixed answers, the scripted close, `/grill-with-docs`; 44 + 30 + 14 + 27 +
+  33 + 16 s) left only ` M GLOSSARY.md` and `?? docs/adr/0003-…` at step 4's check. Lab 2.7's
+  commit and the new Module 2 close then left `main` with the skills, the probe, the `SessionStart`
+  and `Stop` hooks and the deny rule, clean, `npm run check` green. Files in
+  `internal/lab-runs/2026-12-11-module-2-branch/`.
 
 ## Grill (0:16–0:29)
 
@@ -464,6 +478,11 @@ code 2 sends it back to work. Then try to get past your own rules."
   hook's stderr when it exits 2.
 - **Watch for:** hooks pasted outside the top-level object; pairs who forget to restart `claude`;
   pairs who leave the broken assertion in (`git restore src/ tests/`).
+- **Step 5 commits the rules on `module-2`.** Don't let pairs switch to `main` with the settings
+  change uncommitted: `main`'s `.claude/settings.json` has no probe hook, so git refuses ("Your local
+  changes … would be overwritten"; measured 2026-12-11). The Module 2 close copies
+  `.claude/settings.json` and `scripts/probe.sh` from `module-2` to `main` in one commit, which is how
+  Module 3 gets the deny rule and the Stop hook.
 
 ## PR (1:26–1:34)
 
@@ -484,14 +503,16 @@ Takeaway:
 
 ### Lab 2.8 answers
 
-- **Branch:** the `slice` branch from Labs 2.2 to 2.6. `git log --oneline main..slice` shows the
-  glossary and ADR commit and the slice commit (Lab 2.7's rules are on `main`, so they're not in it).
+- **Branch:** `module-2`, made at setup. `git log --oneline main..module-2` shows, newest first,
+  Lab 2.7's rules, the slice commit, the glossary and ADR commit, and Lab 2.1's probe. The probe and
+  rules are setup: the body should be about the slice, with a line each for those two. If `/pr`
+  makes them the story, the workbook's Stuck? line refocuses it.
   No per-commit `npm run check` step: the slice was checked in Labs 2.4 and 2.6.
 - **The proof page:** Lab 2.6 step 4 copies `proof/report.html` into the main checkout (`proof/` is
-  gitignored, so it survives the branch switch to `main` and back). The worktree is removed only at
+  gitignored, so it stays in the folder whatever branch is checked out). The worktree is removed only at
   the end of the module, after Lab 2.8.
 - **Re-tested 2026-12-11 with the worktree kept** (2.1.341, headless, state built from the
-  `solutions` commits; no Lab 2.1 probe): `/pr` on `slice` wrote the body in 38 s; the follow-up
+  `solutions` commits; no Lab 2.1 probe; the branch was still called `slice`): `/pr` on `slice` wrote the body in 38 s; the follow-up
   "Add proof/report.html…" read the main folder's copy, not the worktree's, and rewrote Evidence from
   it (15 s). It also said `proof/` is gitignored, so attach the HTML to the PR by hand. One side effect:
   a bare `npx vitest run` in the main folder also runs the worktree's copy of the tests (54, not 27).
@@ -522,8 +543,9 @@ Takeaway:
 **Say:** "The loop, once more: measure, decide, build, verify, ship. Claude measured, asked, built,
 reviewed, verified and wrote the PR; you answered, read the proof and approved. Which stage is your own
 project weakest at today? That's the one to fix first." Then the six takeaways: pick one for Monday,
-tell your neighbour. Then: "End of Module 2 in the workbook: remove the worktree and
-`git switch main`. Module 3 starts there."
+tell your neighbour. Then: "End of Module 2 in the workbook: commit what's left, remove
+the worktree, `git switch main`, and bring the probe and the rules to `main`. Module 3 starts
+there."
 
 **Show:** the loop recap slide.
 

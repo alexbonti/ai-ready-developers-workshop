@@ -32,7 +32,7 @@ same feature, `briefs/brief-3.md` (CSV bulk import), and every lab has a fallbac
 
 | What | Detail |
 |---|---|
-| Attendee setup | The same `taskflow` clone, on `main` (Module 2 ends with `git switch main`; anyone still on `slice` commits and switches first), clean, with Module 2's skills and Lab 2.7's deny rule and Stop hook committed on `main`. Setup installs today's skills on `main`, then `git switch -c module-3`: Labs 3.1 and 3.2 build there, and only Lab 3.3's fix goes on `main`. `briefs/brief-3.md` is in the repo. |
+| Attendee setup | The same `taskflow` clone, on `main` (Module 2 ends with `git switch main` and one commit that copies the probe and Lab 2.7's rules from `module-2`; anyone still on `module-2` commits and switches first), clean, with Module 2's skills, Lab 2.1's probe and `SessionStart` hook, and Lab 2.7's deny rule and Stop hook committed on `main`. The probe prints the repo state at the start of every session today; that's expected. Setup installs today's skills on `main`, then `git switch -c module-3`: Labs 3.1 and 3.2 build there, and only Lab 3.3's fix goes on `main`. `briefs/brief-3.md` is in the repo. |
 | Your laptop | One finished map for `brief-3` (Lab 3.1 rehearsed), and one Lab 3.2 build session rehearsed and kept: it's your fallback for Lab 3.3's retro. |
 | Fallbacks (committed in the repo) | `fixtures/csv-import/map/`: `brief-3` fully mapped, the Lab 3.2 fallback. |
 | Print | The take-home sheet, `internal/handouts/pdf/module-3.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |

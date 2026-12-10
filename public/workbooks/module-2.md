@@ -42,6 +42,12 @@ git add .claude/skills && git commit -m "chore: add skills for Module 2"
 ls .claude/skills      # eight folders
 ```
 
+Then make today's branch. Every lab today builds on it:
+
+```bash
+git switch -c module-2
+```
+
 **To undo all changes in the repo** (when you get stuck):
 
 ```bash
@@ -55,8 +61,8 @@ git restore . && git clean -fd
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Run every command from the `taskflow` folder. Keep anything you write by hand (tickets, notes) in
   your editor or on paper, not in the repo.
-- **Labs 2.2 to 2.8 build on each other,** on the `slice` branch: don't undo between them. Lab 2.1's
-  probe is committed on `main` and stays for the whole module.
+- **Labs 2.1 to 2.8 build on each other,** on the `module-2` branch: don't undo between them. Lab
+  2.1's probe is committed there and stays for the whole module.
 - Commit before you switch branches. Uncommitted changes come with you.
 - The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
 - Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
@@ -98,15 +104,23 @@ Then you test it on a messy repo. A check that stays silent must never look like
 3. **Start a new session** (30 s). Start `claude` again. The hook runs the probe before you type
    anything.
 
-4. **Read what the probe printed** (2 min). Find the four pieces of mess in its output, and read the
-   **Could not check** list. Then quit `claude`, clear the mess, and keep the probe: commit it on
-   `main`, so every later session starts with it.
+4. **Read what the probe printed** (1:30). Find the four pieces of mess in its output, and read the
+   **Could not check** list. Then quit `claude`.
+
+5. **Keep the probe, clear the mess** (1:30). Commit the probe and its hook, so every later session
+   starts with it. Then undo the four things `mess.sh` made: the stash, `notes.txt`, the branch, and
+   the server on port 4310 (`mess.sh` started it in the background and saved its process id in
+   `.scratch/mess-server.pid`).
 
    ```bash
-   bash scripts/tidy.sh
    git add scripts/probe.sh .claude/settings.json
    git commit -m "chore: probe the repo at session start"
-   git status --short     # nothing left
+
+   git stash drop                     # the "probe demo" stash
+   rm notes.txt
+   git branch -D wip/probe-demo
+   node -e "process.kill($(cat .scratch/mess-server.pid))" && rm .scratch/mess-server.pid
+   git status --short                 # nothing left
    ```
 
 ### Done when
@@ -114,7 +128,7 @@ Then you test it on a messy repo. A check that stays silent must never look like
 - [ ] The probe found all four pieces of mess when the new session started, and said
       `wip/probe-demo` is not on any remote instead of staying quiet about it.
 - [ ] Every check either printed a result or appears under **Could not check**.
-- [ ] The probe and its hook are committed on `main`.
+- [ ] The probe and its hook are committed on `module-2`, and `git status --short` prints nothing.
 
 ### Stuck?
 
@@ -136,6 +150,8 @@ Then you test it on a messy repo. A check that stays silent must never look like
   ```
 
 - `mess.sh` says the mess is already there? Run `bash scripts/tidy.sh` first.
+- `cat: .scratch/mess-server.pid: No such file`? The server is already stopped. Check nothing is
+  left on the port: `curl -s localhost:4310/health` should fail.
 - Remove one piece of mess and run the probe again. If the output looks just as "clean" as before,
   that check is silent when it should speak.
 - Finished early? Add a fake remote, push one branch, and check the probe tells pushed and
@@ -166,13 +182,8 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
 
 ### Steps
 
-1. **Branch** (30 s). Read `briefs/brief-2.md` while you're at it: it's the request you'll grill.
-
-   ```bash
-   git switch -c slice
-   ```
-
-   Start `claude` (restart it if it was running).
+1. **Read the request** (30 s). Read `briefs/brief-2.md`: it's the request you'll grill. Then start
+   `claude` (restart it if it was running).
 
 2. **Step 1: grill** (4 min). The driver types:
 
@@ -221,7 +232,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
 - [ ] `GLOSSARY.md` has a **Saved filter** entry.
 - [ ] A new ADR in `docs/adr/` says saved filters are shared with the whole team, and that users are
       out of scope.
-- [ ] Both are committed on the `slice` branch, and no code changed.
+- [ ] Both are committed on the `module-2` branch, and no code changed.
 - [ ] The driver can name one decision Claude would have made differently on its own.
 
 ### Stuck?
@@ -304,7 +315,7 @@ then all the routes".
 
 ### Steps
 
-1. **Check the branch** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows
+1. **Check the branch** (30 s). You're still on the `module-2` branch (`git branch` shows
    it). Restart `claude`.
 
 2. **Build** (6 min). Everyone builds the same slice:
@@ -328,7 +339,7 @@ then all the routes".
    ```
 
    ```bash
-   git log --oneline -3       # your slice, then the Lab 2.2 docs, then the initial commit
+   git log --oneline -3       # your slice, the Lab 2.2 docs, then Lab 2.1's probe
    npm run check
    ```
 
@@ -337,7 +348,7 @@ then all the routes".
 - [ ] You chose the seam and can say why.
 - [ ] The test failed for the right reason, then passed.
 - [ ] One slice only: one new behavior, its tests, nothing else.
-- [ ] `npm run check` passes, and the slice is committed on the `slice` branch.
+- [ ] `npm run check` passes, and the slice is committed on the `module-2` branch.
 
 ### Stuck?
 
@@ -517,12 +528,10 @@ Claude is sent back to keep working. Then you try to get past both.
    Claude puts `toBe(200)` back, runs `npm run check`, and this time the hook lets it stop.
 
 5. **Clean up, and keep the rules** (1 min). Quit `claude`. Undo the broken test, then commit the
-   rules on `main`, so every later lab and every worktree runs with them. This is the one time you
-   switch with a change uncommitted, on purpose: the settings change comes with you to `main`.
+   rules, so every later session runs with them. At the end of the module they go to `main` too.
 
    ```bash
    git restore src/ tests/
-   git switch main
    git add .claude/settings.json
    git commit -m "chore: deny git reset --hard, block finishing with a failing check"
    ```
@@ -533,7 +542,7 @@ Claude is sent back to keep working. Then you try to get past both.
       hook.
 - [ ] `git reset --hard` was refused and never ran.
 - [ ] Claude could not finish while the check was failing.
-- [ ] `git log --oneline -1` on `main` shows the rules commit.
+- [ ] `git log --oneline -1` shows the rules commit.
 - [ ] You can say which of your own team's rules should move from a doc into settings.
 
 ### Stuck?
@@ -558,11 +567,11 @@ proof page. Push is denied in this repo, so the PR is written, not opened.
 
 ### Steps
 
-1. **Write the PR** (2 min). Stay on the `slice` branch:
+1. **Write the PR** (2 min). Stay on the `module-2` branch:
 
    ```bash
-   git switch slice
-   git log --oneline main..slice
+   git switch module-2
+   git log --oneline main..module-2   # newest first: the rules, your slice, the docs, the probe
    ```
 
    ```text
@@ -572,7 +581,8 @@ proof page. Push is denied in this repo, so the PR is written, not opened.
    Copy the PR body into your editor.
 
 2. **Read it** (2 min). Check it says:
-   - **What changed:** the files and behavior in your slice, nothing else.
+   - **What changed:** the files and behavior in your slice. The probe and rules commits are setup:
+     one line each is enough.
    - **Why:** the decision from your glossary and ADR.
    - **How it was checked:** the test, `npm run check`, and the proof page from Lab 2.6. If the
      proof page is missing, say:
@@ -595,19 +605,26 @@ proof page. Push is denied in this repo, so the PR is written, not opened.
 - No `proof/report.html`? Lab 2.6 was skipped or its copy step missed. Use `lab-2.6-proof-report.html`
   from the `solutions` branch: `git show origin/solutions:lab-2.6-proof-report.html > proof/report.html`
   (make the folder first: `mkdir -p proof`).
-- The body lists commits that aren't yours? Check `git log --oneline main..slice` shows only your
-  slice.
+- The body is mostly about the probe or the rules? Say: "Write it for the saved-filter slice. List
+  the probe and rules commits as setup, one line each."
 - Finished early? Ask: "What in this PR would a reviewer ask about first?" Then answer it in the body.
 
 ---
 
 ## End of Module 2
 
-Remove Lab 2.6's worktree, then go back to `main` for Module 3. Your slice stays on `slice`, and
-`proof/report.html` stays in the folder (git ignores it):
+Commit what's left on `module-2`, remove Lab 2.6's worktree and its branch, then go back to `main`
+for Module 3. Your work stays on `module-2`, and `proof/report.html` stays in the folder (git
+ignores it). Module 3 runs with the probe and Lab 2.7's rules, so the last two lines bring those
+two files to `main`:
 
 ```bash
-git status            # only your reviewer (.claude/agents/) untracked? fine: it comes with you
+git status --short    # what's left, usually your reviewer in .claude/agents/
+git add -A && git commit -m "chore: reviewer and the rest of Module 2"
 git worktree remove --force .claude/worktrees/proof && git branch -D proof
 git switch main
+git checkout module-2 -- .claude/settings.json scripts/probe.sh
+git commit -m "chore: keep the probe and the rules"
 ```
+
+Nothing left to commit on the second line? `git commit` says so; go on to the next line.

@@ -161,7 +161,11 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   share an understanding. Don't write any code; the glossary and ADR are fine." Measured on 2.1.340.
 - **Module 2's skills are installed once, committed on `main`, before Lab 2.1** (workbook setup), so
   `.claude/skills/` never shows in `git status`, stays out of Lab 2.8's PR, and reaches Lab 2.6's
-  worktree. The starter repo itself still ships without them (Module 1 must not see them).
+  worktree. The starter repo itself still ships without them (Module 1 must not see them). Then
+  `git switch -c module-2`: every Module 2 lab, Lab 2.1's probe and Lab 2.7's rules included, is
+  committed on `module-2`. Switching to `main` with `.claude/settings.json` changed fails (`main`
+  has no probe hook), so the close copies `.claude/settings.json` and `scripts/probe.sh` to `main`
+  with `git checkout module-2 -- …` in one commit; Module 3 relies on that.
 - **A machine with the `mattpocock-skills` plugin has these skills at user level too.** Re-measure skill
   labs with `claude -p --setting-sources project,local` so only the repo's copies load.
 - **Headless runs (`claude -p`) can't answer prompts:** an `ask` rule becomes a refusal, writes into
@@ -179,7 +183,11 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
-- 2026-12-11 (last) — Branch policy: Module 1 works on `module-1` (commits `specs/search.md`, the
+- 2026-12-11 (last) — Module 2 on its own branch (decks): `git switch -c module-2` at setup
+  replaces Lab 2.2's `slice` branch. Lab 2.1 gets step 5 (commit the probe, undo `mess.sh` by hand);
+  Lab 2.7 commits on `module-2`; the close copies the probe and rules to `main`; Lab 2.8 treats the
+  probe and rules commits as setup. Re-test in `internal/lab-runs/2026-12-11-module-2-branch/`.
+- 2026-12-11 — Branch policy: Module 1 works on `module-1` (commits `specs/search.md`, the
   skill and `AGENTS.md`; `main` keeps the original, which Module 2's Lab 2.7 and Module 3's retro
   rely on), then `git switch main`. Lab 2.6's worktree stays until the end of Module 2, then
   `git switch main`. Module 3 works on `module-3`; Lab 3.3's fix goes on `main` and is merged back.

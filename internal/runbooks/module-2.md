@@ -160,14 +160,18 @@ which is wrong. Takeaway: *silence must never look like green.*
 
 ## Grill (0:16–0:29)
 
-**Say:** "Module 1 showed Claude makes about 26 choices on a one-line request; brief-2 leaves six real
-ones open. Most bad output is a decision nobody made, so the model made it for you. Today Claude
+**Say (slide 10):** "In Module 1 you saw a lazy prompt's top 5 decisions, made for you: the sort
+syntax, where tasks with no due date go, what an unknown field does. Brief-2 leaves six real ones
+open. Most bad output is a decision nobody made, so the model made it for you. Today Claude
 grills you: it looks facts up itself and asks you only for decisions. The product owner decides; the
 driver types and stops the room if Claude decides alone. Then, in the same session, pin the words: what
 'saved filter' means goes in the glossary, the big decision goes in an ADR."
 
 **Show:** slide 10 ("Planning: You own the decision, always grill before everything"), slide 11
 (glossary and ADRs): open `GLOSSARY.md` and show the ambiguous "archive"; open one ADR.
+
+**Say (slide 11):** "ADRs are short on purpose: what, why, and what you turned down. ADR 0002 comes
+back in Module 3: it's the fence that tells you what the date bug is."
 
 **Lab 2.2 (8 min, slide 12):** `workbooks/module-2.md`, Lab 2.2. Pairs: product owner, and a driver who also checks decisions. Solo attendees play both. Call
 "stop grilling, pin the words" at 4:30 and "commit" at 6:30.
@@ -387,7 +391,7 @@ If the room needs a break, take 5 minutes here, from the cut list.
 **Say:** "A subagent is a helper with its own instructions and its own tools. Take away Write and
 Edit and it can only point at problems. You fix the first one, and commit it."
 
-**Show:** slide 17 ("Review with a subagent").
+**Show:** slide 17 ("Review your code with a subagent").
 
 **Lab 2.5 (6 min, slide 18, "Build your code reviewer"):** `workbooks/module-2.md`, Lab 2.5. At
 3:00: "Swap." Finished early: work down the rest of the list the same way.
@@ -616,7 +620,7 @@ code 2 sends it back to work. Then try to get past your own rules."
 
 ## PR (1:26–1:34)
 
-**Say (slide 25, "Rule of thumb: Create a PR reviewer can trust"):** "Your slice is built, reviewed
+**Say (slide 25, "Rule of thumb: Create a PR a reviewer can trust"):** "Your slice is built, reviewed
 and verified. Now someone else has to trust it, and the PR is how they decide." Walk the five rules:
 01 say why, not just what (the problem, for whom, the ticket or decision behind it); 02 show how you
 checked it (real commands and output, a test that fails before and passes after); 03 name what could

@@ -326,7 +326,7 @@ then all the routes".
 
 ### Done when
 
-- [ ] The test failed for the right reason, `npm run check` passes, and it's committed on your
+- [ ] The test failed for the right reason, `npm run check` passes when done, and it's committed on your
       `module-2` branch.
 
 ### Stuck?

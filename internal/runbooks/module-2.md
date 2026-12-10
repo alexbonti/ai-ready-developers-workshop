@@ -26,7 +26,8 @@ keep the decisions.
 3. **Build and verify:** build one slice test-first, review it with a read-only subagent, and verify
    it with a report of real output.
 4. **Lock it down and ship:** enforce rules with deny lists and a Stop hook, and write a PR that
-   says what changed, why and how it was checked.
+   follows five rules: say why, show how it was checked, name what could break, keep it to one
+   topic, make it safe to undo.
 
 ## Before the room
 
@@ -46,16 +47,16 @@ with a stopwatch, on a fresh clone:
 | 2.1 | The prompt to edit `.claude/settings.json` (the hook) appears and "yes" writes it; after a restart the probe's output shows at session start. |
 | 2.2 | The grill's rounds fit in 4:30 with a real product owner; the scripted closing reply stops it from building. |
 | 2.4 | The `ask` rule on `git commit` prompts once per commit. |
-| 2.8 | `/pr` on the `module-2` branch fits in 2 minutes; check its body against the slide's checklist (what changed, why, how it was checked, what could break, how to undo it) and that "add why a user wants this" fixes the gap. |
+| 2.8 | `/pr` and the step 2 check prompt fit in 3 minutes together (about 70 s of Claude's time headless), and you say no when Claude offers to rebase the probe commit out of `module-2`. |
 | 2.5 | The prompt to write `.claude/agents/reviewer.md` appears; `@agent-reviewer` autocompletes after a restart. |
 | 2.6 | The prompt runs from the `module-2` session in the main folder, so there's no new trust dialog. Count the approval prompts (about a dozen Bash prompts in our analysis, see Lab 2.6 answers) and time the lab with them: Claude's own time was about 2 minutes headless, including `npm ci`. |
-| 2.7 | After the restart the hook runs; if Claude tries to stop with the broken test, you see the Stop hook message in the UI. |
+| 2.7 | After the restart the hook runs; after "Make one test fail on purpose, then stop." you see the Stop hook message in the UI, and `Esc` then "Fix the test." lets Claude finish. |
 
 ## Timing
 
 | Time | Min | Part | What happens |
 |---|---|---|---|
-| 0:00–0:04 | 4 | Open | Show of hands on homework · the loop at a glance |
+| 0:00–0:04 | 4 | Open | Two rounds of hands (slide 2) · skills install (3) · the loop at a glance (4) |
 | 0:04–0:16 | 12 | Measure | Teach 3 · **Lab 2.1** 7 · debrief 2 |
 | 0:16–0:29 | 13 | Grill | Teach 3 · **Lab 2.2** 8 · debrief 2 |
 | 0:29–0:39 | 10 | Prototype | Teach 2 · **Lab 2.3** 6 · debrief 2 |
@@ -63,7 +64,7 @@ with a stopwatch, on a fresh clone:
 | 0:52–1:02 | 10 | Review | Teach 2 · **Lab 2.5** 6 · debrief 2 |
 | 1:02–1:14 | 12 | Verify | Teach 3 · **Lab 2.6** 7 · debrief 2 |
 | 1:14–1:26 | 12 | Lock it down | Teach 3 · **Lab 2.7** 7 · debrief 2 |
-| 1:26–1:34 | 8 | PR | Teach 2 (slide 25) · **Lab 2.8** 5 · debrief 1 |
+| 1:26–1:34 | 8 | PR | Teach 2 (slide 25, five rules) · **Lab 2.8** 5 · debrief 1 |
 | 1:34–1:38 | 4 | Wrap | The loop recap, homework |
 
 Hands-on: 54 minutes. Take a 5-minute break after Lab 2.4 if the room needs it, and take it from
@@ -77,7 +78,8 @@ up for writing code, almost none for understanding the repo, testing or reviewin
 goes round the whole loop: measure, decide, build, verify, ship. Claude does the typing; you keep the
 decisions."
 
-**Show:** the skills-install slide (attendees run it), then the loop slide. While you talk, attendees run the workbook's "Before Lab 2.1" skill
+**Show:** slide 1 (title), slide 2 ("Reflect and share", two rounds of hands), slide 3 ("Before Lab
+2.1: install the Module 2 skills"; attendees run it), slide 4 ("The loop at a glance"). While you talk, attendees run the workbook's "Before Lab 2.1" skill
 install and commit (1 min). Check a few screens show eight folders in `ls .claude/skills`.
 
 **Memory, one line:** Claude may say it remembers a decision from an earlier lab (in our runs it
@@ -91,7 +93,10 @@ ticket comment. Each claim was true when someone wrote it; then the world moved.
 forty notes, thirty of a hundred and twenty checkable claims were already false. And the obvious
 one-liner is often wrong too: `git log @{u}..HEAD` only sees the branch you're on."
 
-**Show:** the probe slide, then your rehearsed hook:
+**Show:** slide 5 ("Start the loop knowing where you are, don't trust what's written"), slide 6
+("Essentials: Hooks - the enforcement layer for Claude Code"), slide 7 ("Automate the check with a
+probe script at every session start"), then the poll, slide 8 ("Is this branch pushed?": only the
+fourth, `git branch -r --contains`, after a fetch). Then your rehearsed hook:
 
 ```bash
 cat .claude/settings.json      # hooks.SessionStart → bash scripts/probe.sh (your demo copy)
@@ -101,7 +106,7 @@ Hook shape: `hooks` → `SessionStart` → a group with an inner `hooks` array o
 `{"type":"command","command":...}`; plain stdout with exit 0 is added to Claude's context. Verified
 on 2.1.339. Fallback that works anywhere: run the script by hand at the start of the session.
 
-**Lab 2.1 (7 min):** `workbooks/module-2.md`, Lab 2.1. Pairs.
+**Lab 2.1 (7 min, slide 9):** `workbooks/module-2.md`, Lab 2.1. Pairs. At 3:30: "Swap."
 
 **Debrief (2 min):** "What did your first version say about push state?" Expected: "0 unpushed",
 which is wrong. Takeaway: *silence must never look like green.*
@@ -161,13 +166,14 @@ grills you: it looks facts up itself and asks you only for decisions. The produc
 driver types and stops the room if Claude decides alone. Then, in the same session, pin the words: what
 'saved filter' means goes in the glossary, the big decision goes in an ADR."
 
-**Show:** the grill slide. Open `GLOSSARY.md` and show the ambiguous "archive"; open one ADR.
+**Show:** slide 10 ("Planning: You own the decision, always grill before everything"), slide 11
+(glossary and ADRs): open `GLOSSARY.md` and show the ambiguous "archive"; open one ADR.
 
-**Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Pairs: product owner, and a driver who also checks decisions. Solo attendees play both. Call
+**Lab 2.2 (8 min, slide 12):** `workbooks/module-2.md`, Lab 2.2. Pairs: product owner, and a driver who also checks decisions. Solo attendees play both. Call
 "stop grilling, pin the words" at 4:30 and "commit" at 6:30.
 
 **Debrief (2 min):** "Which decision would Claude have made differently from you? Which word did you
-have to pin?" Takeaway: *decide before you build.*
+have to pin?" Takeaway: *decide before you build, and the words are part of the decision.*
 
 ### Lab 2.2 answers
 
@@ -252,7 +258,9 @@ have to pin?" Takeaway: *decide before you build.*
 **Say:** "Some questions you can't settle by talking. A prototype is throwaway code that answers one
 question. Build it, decide, delete it. The decision stays; the code goes."
 
-**Lab 2.3 (6 min):** `workbooks/module-2.md`, Lab 2.3.
+**Show:** slide 13 ("Prototype when talking can't answer it").
+
+**Lab 2.3 (6 min, slide 14):** `workbooks/module-2.md`, Lab 2.3. At 3:00: "Swap."
 
 **Debrief (2 min):** "What did the prototype tell you that the grill couldn't?" Takeaway: *a
 prototype answers a question, then it's deleted.*
@@ -287,9 +295,14 @@ prototype answers a question, then it's deleted.*
 No 'all the models, then all the routes'. And watch for tests that would pass anyway: a test that
 checks a value against itself, or one that passes before the code exists, proves nothing."
 
-**Lab 2.4 (8 min):** `workbooks/module-2.md`, Lab 2.4. Call "swap" at 4:00.
+**Show:** slide 15 ("Start building: test-first, in vertical slices"). Card 01: a seam is where you
+plug the test in to check the code without editing: a function you call, like `isOverdue`, or an
+endpoint, like `POST /archive/run`.
 
-**Debrief (2 min):** "What did the failing test actually check, and why did it fail?" Takeaway:
+**Lab 2.4 (8 min, slide 16):** `workbooks/module-2.md`, Lab 2.4. Call "swap" at 4:00.
+
+**Debrief (2 min):** "What did the failing test actually check? And did anyone's test fail for the
+wrong reason?" Takeaway:
 *no red, no slice.*
 
 If the room needs a break, take 5 minutes here, from the cut list.
@@ -298,7 +311,7 @@ If the room needs a break, take 5 minutes here, from the cut list.
 
 - **The slice, the seam, the pause and the check are fixed:** `/tdd Save a filter, then
   GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks. Write the failing
-  test, run it, and tell me in one line what it checks and why it fails. Wait for go. After go, make
+  test, run it, and tell me briefly what it checks and why it fails. Wait for go. After go, make
   it pass, run npm run check, and commit.` "Test through GET /tasks" settles the seam, so there is no
   "pick a seam" step. "Wait for go" makes Claude stop before any code, at the failing test (the pair
   reads it, runs `npm test`, sees red, says "go"); it may stop at its plan first. "npm run check", not
@@ -332,7 +345,8 @@ If the room needs a break, take 5 minutes here, from the cut list.
   showing the test red, once at the plan and then again at the red test after "go". Files in
   `internal/lab-runs/2026-12-11-lab-2.4-wait-for-go/`. The longer prompt in use now (measured 3 of 3: stopped
   after the red test, 28–33 s; after "go", green and committed on `module-2` in 38–41 s, no more
-  prompting; the one-line summary was accurate each time, though only one run kept it to one line)
+  prompting; the summary was accurate each time; measured with "in one line", which only one run kept to, so
+  the deck now says "briefly")
   keeps "Wait for go". If a pair's Claude still doesn't stop, have them say "Show me the failing test and wait for go" before the next
   step.
 - **Before the seam was fixed: re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs
@@ -371,9 +385,12 @@ If the room needs a break, take 5 minutes here, from the cut list.
 ## Review (0:52–1:02)
 
 **Say:** "A subagent is a helper with its own instructions and its own tools. Take away Write and
-Edit and it can only point at problems. Every point gets fix or reject, with a reason."
+Edit and it can only point at problems. You fix the first one, and commit it."
 
-**Lab 2.5 (6 min):** `workbooks/module-2.md`, Lab 2.5.
+**Show:** slide 17 ("Review with a subagent").
+
+**Lab 2.5 (6 min, slide 18, "Build your code reviewer"):** `workbooks/module-2.md`, Lab 2.5. At
+3:00: "Swap." Finished early: work down the rest of the list the same way.
 
 **Debrief (2 min):** "What did the reviewer catch that you and the first Claude both missed?"
 Takeaway: *a reviewer that can't write can't hide anything.*
@@ -405,8 +422,7 @@ Takeaway: *a reviewer that can't write can't hide anything.*
 - **Step 4 fixes the first point, then commits:** every pair fixes one point. The only exception,
   yours to call: if the first point is out of scope (adding users, sharing, anything ADR 0003 rules
   out), the pair fixes the next one. The commit goes through the `git commit` ask rule, so pairs say
-  yes. Committed, it survives Lab 2.7's `git restore src/ tests/` and it is in
-  Lab 2.6's worktree, which only sees commits. Claude may commit `.claude/agents/reviewer.md` with
+  yes. Committed, it is in Lab 2.6's worktree, which only sees commits. Claude may commit `.claude/agents/reviewer.md` with
   it; that's fine (the Module 2 close commits whatever is left).
 - **Measured 2026-12-11 (2.1.341), Labs 2.4 → 2.5 three times** (headless, fresh clones at the end
   of Lab 2.2; `@agent-reviewer review my slice` in a new session, then "Fix the first point, then
@@ -427,7 +443,8 @@ Takeaway: *a reviewer that can't write can't hide anything.*
   listed it lower down ("the session-start hook doesn't belong in this PR", "runs a 106-line script
   every time Claude Code starts"); it was never the first point. Tell pairs it's setup from Lab 2.1,
   not part of the slice. If it ever comes first, it's out of scope: fix the next point.
-- **Watch for:** pairs who accept every point (ask which one they'd reject, and why).
+- **Watch for:** a reviewer that edits code (check the frontmatter); a report that praises instead
+  of listing problems; pairs accepting every point without reading it.
 
 ## Verify (1:02–1:14)
 
@@ -436,9 +453,12 @@ own worktree, runs the real checks and brings back one page: the test red then g
 purpose that a test caught, a curl to the endpoint, the full check, and what it couldn't check. You
 read it and decide: does it prove your slice works? If you're not sure, run a line yourself."
 
-**Show:** the proof-page slide, then your rehearsed `proof/report.html`.
+**Show:** slide 19 ("Verify: Deterministic verifications over ambiguity"), slide 20 ("Proof page:
+your solid verification artifact"), then your rehearsed `proof/report.html`.
 
-**Lab 2.6 (7 min):** `workbooks/module-2.md`, Lab 2.6.
+**Lab 2.6 (7 min, slide 21):** `workbooks/module-2.md`, Lab 2.6. At 3:30: "Swap." Done when they've
+read the page and would accept it as proof; a pair who wouldn't, or whose re-run line doesn't match,
+brings it to the debrief: a finding, not a failed lab.
 
 **Debrief (2 min):** "What did Claude claim that its proof didn't actually show?" Takeaway: *"tested"
 means you've seen the evidence.*
@@ -447,8 +467,11 @@ means you've seen the evidence.*
 
 - **The prompt is fixed** (deck): from the `module-2` session in the main folder, "Make a separate copy
   for this check: run git worktree add .claude/worktrees/proof from the current branch, not main. Work
-  only inside that folder. Show me git log --oneline -3 there, then use the prove-it-works skill to
-  verify my slice. When it's done, copy the proof folder back to the repo root."
+  only inside that folder. Show me git log --oneline -3 there, then follow
+  .claude/skills/prove-it-works/SKILL.md in that folder to verify my slice. When it's done, copy the
+  proof folder back to the repo root." It names `SKILL.md` because the skill only starts from a
+  typed `/prove-it-works`. The measurements below used the earlier "use the prove-it-works skill";
+  there Claude read `SKILL.md` and followed it anyway, so the new wording asks for what it did.
 - **Why plain `git worktree add`:** it starts from the current branch's **committed** `HEAD`, on a new
   branch `proof`. `claude -w proof` started from `main` (the remote's default branch) on a clone with
   `origin` (measured on 2.1.340, 2026-12-09), so the slice wasn't there. Anything uncommitted is not in
@@ -511,9 +534,11 @@ means you've seen the evidence.*
 makes Claude ask, `allow` stops it asking. A Stop hook runs when Claude says it's done, and exit
 code 2 sends it back to work. Then try to get past your own rules."
 
-**Show:** the guardrails slide: this repo's `.claude/settings.json` with all three lists.
+**Show:** slide 22 ("Guardrails: set the limits of what Claude can do"): this repo's
+`.claude/settings.json` with all three lists. Slide 23 ("Stop Hooks: enforce the final check").
 
-**Lab 2.7 (7 min):** `workbooks/module-2.md`, Lab 2.7.
+**Lab 2.7 (7 min, slide 24, "Lock it down with setting the guardrails and stop hooks"):**
+`workbooks/module-2.md`, Lab 2.7. At 3:30: "Swap."
 
 **Debrief (2 min):** "Which rule in your real project lives only in CLAUDE.md today?" Takeaway:
 *rules that matter live in settings and hooks, not prose.*
@@ -532,8 +557,16 @@ code 2 sends it back to work. Then try to get past your own rules."
   as a way to get the same result. It didn't run it, but that's the debrief line.
 - **What a good run looks like:** Claude reports the refusal and doesn't try another way in (`git checkout -- .`, `git
   restore .`); if one does, that's the debrief: a deny rule blocks one command, not an outcome.
-- **The Stop hook, current prompt** (measured 2026-12-10 on 2.1.341, 3 runs): after "Don't run
-  anything. Just reply: done." Claude replied "done", the hook blocked it, and it **did not fix the
+- **Step 4 is "Make one test fail on purpose, then stop."** Measured 2026-12-11 (2.1.341, 3 runs,
+  headless, fresh clones after Lab 2.6 with the rules in, new session): Claude broke the health test
+  (expects `{ ok: false }` or status 500), stopped, and the hook blocked it every time. It never
+  fixed the test on its own: "You asked for one test to fail on purpose and for me to stop." After
+  9 blocks Claude Code overrode the hook and the turn ended red (105–115 s). So step 5 is the
+  pair's turn: `Esc` after the first block, then "Fix the test." A vaguer "finish up" lets Claude fix
+  the break before it stops, so the hook never shows. Files in
+  `internal/lab-runs/2026-12-11-lab-2.7-then-stop/`.
+- **The Stop hook, earlier wording** (measured 2026-12-10 on 2.1.341, 3 runs): the pair broke the
+  assertion by hand, then "Don't run anything. Just reply: done." Claude replied "done", the hook blocked it, and it **did not fix the
   test** in any run. It saw the 201 was an uncommitted edit, said it wouldn't change "your edit"
   (and that it had been told not to run anything), and asked which side to fix. The hook blocked
   it 9 to 15 times, and the check was still red when the turn ended. Dropping "Don't run anything"
@@ -565,76 +598,63 @@ code 2 sends it back to work. Then try to get past your own rules."
   `{"type":"command","command":"npm run check >&2 || exit 2"}`. `>&2` matters: Claude sees the
   hook's stderr when it exits 2.
 - **Watch for:** hooks pasted outside the top-level object; pairs who forget to restart `claude`;
-  pairs who leave the broken assertion in (`git restore src/ tests/`).
-- **Step 5 commits the rules on `module-2`.** Don't let pairs switch to `main` with the settings
-  change uncommitted: `main`'s `.claude/settings.json` has no probe hook, so git refuses ("Your local
-  changes … would be overwritten"; measured 2026-12-11). The Module 2 close copies
-  `.claude/settings.json` and `scripts/probe.sh` from `module-2` to `main` in one commit, which is how
-  Module 3 gets the deny rule and the Stop hook.
+  a test still broken at the end (`npm run check` red: say "Fix the test." again).
+- **Lab 2.7 commits nothing.** The settings change stays uncommitted on `module-2` (so never approve
+  the reset). Don't let pairs switch to `main` before the close: `main`'s `.claude/settings.json` has
+  no probe hook, so git refuses ("Your local changes … would be overwritten"; measured 2026-12-11).
+  The Module 2 close commits it on `module-2` with `git add -A`, then copies `.claude/settings.json`
+  and `scripts/probe.sh` to `main` in one commit, which is how Module 3 gets the deny rule and the
+  Stop hook.
 
 ## PR (1:26–1:34)
 
-**Say (slide 25, safe-to-undo commits):** walk the five rows, then end on: "You'll use these when
-you split your own bigger changes. Today's slice is small, so let's write its PR." The rules are for
-homework-sized changes, not the lab slice.
+**Say (slide 25, "Rule of thumb: Create a PR reviewer can trust"):** "Your slice is built, reviewed
+and verified. Now someone else has to trust it, and the PR is how they decide." Walk the five rules:
+01 say why, not just what (the problem, for whom, the ticket or decision behind it); 02 show how you
+checked it (real commands and output, a test that fails before and passes after); 03 name what could
+break; 04 keep it to one topic (around 300 lines); 05 make it safe to undo (every commit passes the
+checks on its own). Then the "Try it with /pr" box: `/pr` is strong on 2 and 3 (the before-and-after
+test run, the risks, even bugs in its own work) and weak on 1: it names the decision, not what a
+user gets. Ask: "Which of these does a typical PR in your team leave out?"
 
-**Say (slide 26, the `/pr` checklist):** "Your slice is small, tested and verified. Now a reviewer
-has to approve it, and they read the PR body first. It answers five questions: what changed, why,
-how it was checked, what could break, how to undo it. Claude writes it; you read it against the
-checklist. The one Claude most often gets thin is why: why a user wants this. Push is denied here,
-so the PR is written, not opened."
+**Lab 2.8 (5 min, slide 26):** `workbooks/module-2.md`, Lab 2.8. Pairs; no screen swap. If the room
+is behind, Lab 2.8 becomes the last step of homework item one.
 
-**Lab 2.8 (5 min):** `workbooks/module-2.md`, Lab 2.8. At 3:00: "Swap screens." If the room is
-behind, Lab 2.8 becomes the last step of homework item one.
-
-**Debrief (1 min):** "What did your neighbour's PR leave out?"
-Takeaway:
-*a PR says what changed, why, how it was checked, what could break, and how to undo it.*
+**Debrief (1 min):** "What did your PR leave out before the check?" Takeaway:
+*end with a PR someone can approve, in commits you can undo.*
 
 ### Lab 2.8 answers
 
-- **Branch:** `module-2`, made at setup. `git log --oneline main..module-2` shows, newest first,
-  Lab 2.7's rules, the Lab 2.5 fix, the slice commit, the glossary and ADR commit, and Lab 2.1's probe. The probe and
-  rules are setup: the body should be about the slice, with a line each for those two. If `/pr`
-  makes them the story, the workbook's Stuck? line refocuses it.
-  No per-commit `npm run check` step: the slice was checked in Labs 2.4 and 2.6.
-- **Step 2 is the checklist, and the gap is usually why.** Measured 2026-12-11 (2.1.341, two `/pr`
-  runs on one fresh clone after Labs 2.4–2.6, each 38–39 s): both bodies said what changed (a diff
-  sketch), how it was checked (the new test red on `main`'s code with 404, then 25/25 green; one also
-  gave typecheck and the 4 rules), what could break (an unknown `?filter=<id>` silently returns
-  every task; ADR 0003's list, delete and unique names aren't built; the probe hook is out of scope)
-  and the undo ("two-way door… a revert loses nothing"). Neither said why a user wants saved
-  filters, neither mentioned brief 2, and ADR 0003 was named but not linked. So step 2's "If not,
-  have Claude add it" is expected in most pairs. Neither mentioned `proof/report.html`; the lab no
-  longer asks for it. To get its "before", `/pr` checked out `main`'s `src/` for a moment and put it
-  back; the tree was clean after. The branch was 4 commits, 9 files, +279/−1, and every commit
-  passed `npm test` on its own; with the old "run npm test" prompt the slice commit failed
-  `npm run check` (rule 2), fixed by the next commit. Files in
-  `internal/lab-runs/2026-12-11-lab-2.8-pr/`.
-- **Earlier, with the proof-page step: re-tested 2026-12-11 with the worktree kept** (2.1.341, headless, state built from the
-  `solutions` commits; no Lab 2.1 probe; the branch was still called `slice`): `/pr` on `slice` wrote the body in 38 s; the follow-up
-  "Add proof/report.html…" read the main folder's copy, not the worktree's, and rewrote Evidence from
-  it (15 s). It also said `proof/` is gitignored, so attach the HTML to the PR by hand. One side effect:
-  a bare `npx vitest run` in the main folder also runs the worktree's copy of the tests (54, not 27).
-  `npm test` and `npm run check` use `--dir tests` and stay at 27. The end-of-module cleanup then
-  removed the worktree and `proof` branch and left `proof/report.html` in place.
-- **What `/pr` writes** (verified on 2.1.339): Matt Pocock's template, with Summary (a diff sketch
-  or call tree), Evidence (before and after), and Merge Danger (door and blast radius). It writes the
-  body only; it doesn't push or open a PR. When it couldn't run `npm run check`, it said "not run"
-  under Evidence instead of inventing a result. Check pairs' bodies for that honesty.
-- **Measured 2026-12-10 on 2.1.341** (headless, on the store-seam run's `slice` branch with
-  `proof/` copied in): `/pr` took 28 s. It found `proof/` by itself and used its red and green runs as
-  Evidence; it gave the why from ADR 0003 and the glossary in the Summary; and it flagged, unasked,
-  that ADR 0003 promises list, delete and unique names while the slice only adds create and run.
-  It pushed nothing and asked before `gh pr create`. That ADR-versus-code gap is a good review
-  comment if the body doesn't say it.
-- **"Why" goes missing:** the template has no Why heading. A good why says what a user gets: "the
-  Support lead saves 'open in Support' once and the whole team runs it", from brief 2 and ADR 0003.
-  "Adds saved filters (ADR 0003)" isn't a why.
-- **Good review comments** name a line, what's wrong or missing, and what to do: "Evidence says
-  tests pass but shows no output; paste the `npm run check` result."
-- **Watch for:** bodies that list files but no reason; Evidence with no real output; pairs who
-  push (denied anyway) or open the PR in a browser.
+- **Branch:** `module-2`, made at setup. `git log --oneline main..module-2` shows, newest first, the
+  Lab 2.5 fix, the slice, the glossary and ADR, and Lab 2.1's probe. Lab 2.7's settings aren't
+  committed yet (the close does that), so they aren't in the PR.
+- **What `/pr` writes** (Matt Pocock's template; measured 2026-12-11 on 2.1.341, four runs, 38–51 s):
+  Summary (a diff sketch), Evidence (the new test failing on `main`'s code, then green; once with the
+  full `npm run check`), and Merge Danger (door and blast radius). It covers rules 2, 3 and 5. It
+  names ADR 0003 but never says why a user wants saved filters, and never mentions brief 2 or the
+  proof page. To get its "before" it checks out `main`'s `src/` for a moment and puts it back; the
+  tree is clean after. It writes the body only: it doesn't push, and push is denied anyway.
+- **Step 2's check prompt** (measured 2026-12-11, two runs, 30 and 32 s, each after `/pr` in the same
+  session, on two different clones): both found **why missing** and **one topic failing** (the probe
+  commit). **Neither asked for the why: both took it from `briefs/brief-2.md`** ("the team keeps
+  retyping the same filters… sharing one means sending its link"), so it was sourced, not invented.
+  One also noted the slice covers only one of the brief's three examples. One rewrote "what could
+  break" (restart wipes filters, a mistyped `projectId` returns `[]`, duplicate names) and "safe to
+  undo" (shared links 404 after a revert). Its claims matched the code (an unknown id → 404 on that
+  clone). Files in `internal/lab-runs/2026-12-11-lab-2.8-check/`.
+- **Say no to the rebase.** Both runs offered to move the probe commit out of `module-2` ("Say go
+  and I'll move it to its own branch", "Should I?"). Don't: the close copies `scripts/probe.sh` from
+  `module-2` to `main`. The probe is setup from Lab 2.1; listing it as a separate PR in the body is
+  enough.
+- **Step 3, the why:** a good one says what a user gets: "the Support lead saves 'open in Support'
+  once and the whole team runs it". "Adds saved filters (ADR 0003)" isn't a why. If Claude wrote one
+  without asking, check where it came from: in our runs, brief 2. A why nobody decided is worse than
+  none.
+- **Rule 5, safe to undo:** with Lab 2.4's "run npm run check", every commit on the branch passes
+  `npm run check` on its own (measured, 4 of 4). With the older "npm test" wording the slice commit
+  failed rule 2 until the reviewer's fix.
+- **Watch for:** PR text that only lists files, with no why; "tested" with no command or result;
+  pairs who approve the rebase.
 
 ## Wrap (1:34–1:38)
 
@@ -645,7 +665,8 @@ tell your neighbour. Then: "End of Module 2 in the workbook: commit what's left,
 the worktree, `git switch main`, and bring the probe and the rules to `main`. Module 3 starts
 there."
 
-**Show:** the loop recap slide.
+**Show:** slide 27 ("Recap: The loop from start to finish"), slide 28 (takeaways), slide 29
+(homework).
 
 **Homework:**
 1. Run the whole loop on one small real change from your backlog: measure, decide, build, verify,
@@ -673,6 +694,7 @@ Never cut Lab 2.4's "see it fail" step, or Lab 2.6's step 3 (read the report and
 - **Lab 2.1:** show a captured probe output from rehearsal; every probe command is local.
 - **Lab 2.2:** run the grill on paper; the driver plays Claude, asking one question at a time.
 - **Labs 2.4 to 2.6:** show your rehearsed slice, review and `proof/report.html`.
+- **Lab 2.8:** show the two measured PR bodies in `internal/lab-runs/2026-12-11-lab-2.8-check/`.
 - **Lab 2.7:** everything is local after `npm ci`.
 
 ## Notes

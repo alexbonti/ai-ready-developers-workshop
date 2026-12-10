@@ -162,9 +162,9 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 - **Module 2's skills are installed once, committed on `main`, before Lab 2.1** (workbook setup), so
   `.claude/skills/` never shows in `git status`, stays out of Lab 2.8's PR, and reaches Lab 2.6's
   worktree. The starter repo itself still ships without them (Module 1 must not see them). Then
-  `git switch -c module-2`: every Module 2 lab, Lab 2.1's probe and Lab 2.7's rules included, is
-  committed on `module-2`. Switching to `main` with `.claude/settings.json` changed fails (`main`
-  has no probe hook), so the close copies `.claude/settings.json` and `scripts/probe.sh` to `main`
+  `git switch -c module-2`: every Module 2 lab is committed on `module-2`, Lab 2.1's probe included;
+  Lab 2.7's rules stay uncommitted until the close's `git add -A`. Switching to `main` with
+  `.claude/settings.json` changed fails (`main` has no probe hook), so the close copies `.claude/settings.json` and `scripts/probe.sh` to `main`
   with `git checkout module-2 -- …` in one commit; Module 3 relies on that.
 - **A machine with the `mattpocock-skills` plugin has these skills at user level too.** Re-measure skill
   labs with `claude -p --setting-sources project,local` so only the repo's copies load.
@@ -183,7 +183,12 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
-- 2026-12-11 (latest) — Lab 2.4's prompt asks for one line on the red test, waits for go, then
+- 2026-12-11 (deck final) — Module 2 aligned to the final 29-slide deck: every lab's prompt, steps
+  and "Done when" match its slide; Lab 2.4 is two steps ("tell me briefly"); Lab 2.5 checks
+  `disallowedTools`; Lab 2.6 points at `SKILL.md`; Lab 2.7's step 4 is "Make one test fail on
+  purpose, then stop." and commits nothing; Lab 2.8 runs `/pr` then a five-rule check prompt, no
+  neighbor review. Runs in `internal/lab-runs/2026-12-11-lab-2.7-then-stop/` and `-lab-2.8-check/`.
+- 2026-12-11 — Lab 2.4's prompt asks for one line on the red test, waits for go, then
   "run npm run check, and commit" (step 3 checks the commit). Lab 2.6 is three steps (step 3: read
   the report and decide). Lab 2.8 reads the `/pr` body against the slide's five-point checklist
   (what, why a user wants it, how checked, what could break, how to undo) and drops the proof-page

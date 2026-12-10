@@ -17,9 +17,11 @@ unless a step says otherwise.
 
 ## Before Lab 3.1, install today's skills
 
-Run this once, on `main`, before you start `claude`:
+Run this once, on `main`, before you start `claude`. Still on `slice` from Module 2? Commit
+anything left and switch first. Commit before you switch branches. Uncommitted changes come with you.
 
 ```bash
+git switch main
 mkdir -p .claude/skills
 cp -r skills-library/mattpocock/wayfinder .claude/skills/
 cp -r skills-library/mattpocock/grilling skills-library/mattpocock/domain-modeling .claude/skills/
@@ -43,6 +45,12 @@ git add .claude/settings.json && git commit -m "chore: let agents commit on thei
 
 `git push` stays on the deny list, so nothing leaves your machine without you.
 
+Then make today's branch. Labs 3.1 and 3.2 build on it; only Lab 3.3's fix goes on `main`:
+
+```bash
+git switch -c module-3
+```
+
 Check: `ls .claude/skills` shows the new folders: wayfinder, research, to-spec, to-tickets,
 implement, code-review, implement-spec, retro and writing-for-agents (plus any you installed in
 Module 2). Already running `claude`? Restart it so it loads them.
@@ -58,6 +66,7 @@ You don't need `/setup-matt-pocock-skills`: the repo already tells these skills 
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Don't undo the repo between these labs: each lab builds on the last. `.scratch/` is ignored by git,
   so `git status` stays quiet while your map and tickets grow there.
+- You work on `module-3`. Commit before you switch branches. Uncommitted changes come with you.
 
 ---
 
@@ -243,19 +252,37 @@ fix where every future session will meet it.
 
    No suggestion fits? Use a correction from Module 2 instead.
 
-4. **Make it, commit it, show it working** (3 min). Make the change and commit it on `main`, so every later
-   session gets it, with a message that says what went wrong and how the fix will be checked. Then
-   start a fresh `claude` and show it working without mentioning it. Swap with another pair and
-   review each other's commit.
+4. **Make it, commit it, show it working** (3 min). Commit anything left on `module-3`, then make
+   the change on `main`, so every later session gets it, and commit it with a message that says what
+   went wrong and how the fix will be checked:
+
+   ```bash
+   git status                 # nothing to commit on module-3? good
+   git switch main
+   # make the change
+   git add <the file> && git commit -m "<what went wrong, and how it's checked>"
+   ```
+
+   Then bring the fix to your build and show it there. Merge `main` into `module-3`, start a fresh
+   `claude`, and show it working without mentioning it:
+
+   ```bash
+   git switch module-3 && git merge main
+   ```
+
+   Swap with another pair and review each other's commit.
 
 ### Done when
 
-- [ ] One commit with the fix, and one line showing it worked in a fresh session.
+- [ ] One commit with the fix on `main`, merged into `module-3`, and one line showing it worked in a
+      fresh session.
 - [ ] The fix lives in one place, and it's the first place the five questions point to.
 
 ### Stuck?
 
 - About to add a `CLAUDE.md` line for something a command could check? Go back to question 2.
 - The same fix in two places (a rule and a sentence)? Keep the stronger one.
+- `git merge main` stops with a conflict? Your fix and the build touched the same lines. Keep both,
+  `git add` the file and `git commit`, or ask Claude to resolve it and show you the result.
 - `/resume` doesn't list your build session? Run `/retro` in the session you have open, or use a
   correction from Module 2.

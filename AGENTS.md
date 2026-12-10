@@ -179,7 +179,12 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
-- 2026-12-10 (last) — Kit follows the decks again. Module 1's demo is two pre-recorded videos
+- 2026-12-11 (last) — Branch policy: Module 1 works on `module-1` (commits `specs/search.md`, the
+  skill and `AGENTS.md`; `main` keeps the original, which Module 2's Lab 2.7 and Module 3's retro
+  rely on), then `git switch main`. Lab 2.6's worktree stays until the end of Module 2, then
+  `git switch main`. Module 3 works on `module-3`; Lab 3.3's fix goes on `main` and is merged back.
+  Re-tests in `internal/lab-runs/2026-12-11-branch-policy/`.
+- 2026-12-10 — Kit follows the decks again. Module 1's demo is two pre-recorded videos
   (lazy sorting, then the spec, each followed by "list the 5 most important decisions"); Lab 1.1
   runs a lazy search prompt that lists 5 decisions without building, and pairs write a spec that
   decides them. Module 2's stage "Prove" is now "Verify" (Lab 2.6 "Send Claude to verify it";

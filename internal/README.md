@@ -64,8 +64,9 @@ keep the model in its sharp zone while you work.
   short and true (decisions, not state).
 
 **Labs:** 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Make AGENTS.md short and accurate.
-**Artifact:** a spec prompt that decides what the lazy one left open, one skill that loads on its
-own, and a pruned `AGENTS.md`.
+**Artifact:** a spec that decides what the lazy prompt left open (`specs/search.md`), one skill
+that loads on its own, and a pruned `AGENTS.md`, committed on a `module-1` branch so `main` keeps the
+original for Modules 2 and 3.
 
 The part 1 demo (slides 6–8) is two pre-recorded videos, played by the facilitator; laptops stay
 closed until Lab 1.1.
@@ -109,8 +110,8 @@ losing control, and make what you learn compound.
 **Labs:** 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Retro and encode (on the Lab 3.2 build
 session). Pairs or solo; everyone works `briefs/brief-3.md`, with a prepared map in
 `fixtures/csv-import/map/`.
-**Artifact:** a finished map, a spec with build tickets and one reviewed commit, one committed fix
-from a retro, and a 30-day plan.
+**Artifact:** a finished map, a spec with build tickets and one reviewed commit (on a `module-3`
+branch), one committed fix from a retro (on `main`, merged into `module-3`), and a 30-day plan.
 
 **Known limit for home runs of `/implement-spec`** (measured 2026-12-10, Claude Code 2.1.341, in a
 clone with a remote): its worktrees started from the remote's default branch, not the local branch

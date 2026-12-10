@@ -32,7 +32,7 @@ same feature, `briefs/brief-3.md` (CSV bulk import), and every lab has a fallbac
 
 | What | Detail |
 |---|---|
-| Attendee setup | The same `taskflow` clone, on `main`, clean, with Module 2's skills and Lab 2.7's deny rule and Stop hook committed on `main`. `briefs/brief-3.md` is in the repo. |
+| Attendee setup | The same `taskflow` clone, on `main` (Module 2 ends with `git switch main`; anyone still on `slice` commits and switches first), clean, with Module 2's skills and Lab 2.7's deny rule and Stop hook committed on `main`. Setup installs today's skills on `main`, then `git switch -c module-3`: Labs 3.1 and 3.2 build there, and only Lab 3.3's fix goes on `main`. `briefs/brief-3.md` is in the repo. |
 | Your laptop | One finished map for `brief-3` (Lab 3.1 rehearsed), and one Lab 3.2 build session rehearsed and kept: it's your fallback for Lab 3.3's retro. |
 | Fallbacks (committed in the repo) | `fixtures/csv-import/map/`: `brief-3` fully mapped, the Lab 3.2 fallback. |
 | Print | The take-home sheet, `internal/handouts/pdf/module-3.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
@@ -75,7 +75,8 @@ tells you where to slow down; come back to it on the takeaways slide.
 **Do (slide 3):** "Run the **whole** setup block at the top of the workbook, not just the lines on
 this slide." The block installs the nine skills and commits them on `main`, then moves
 `"Bash(git commit:*)"` from `ask` to `allow` in `.claude/settings.json` and commits that: today's
-runs commit many times, unattended. `git push` stays denied. It takes about a minute and runs while
+runs commit many times, unattended. `git push` stays denied. Last, `git switch -c module-3`: the
+labs build there, and only Lab 3.3's fix goes on `main`. It takes about a minute and runs while
 you talk. Check a few screens: `ls .claude/skills` shows wayfinder, research, to-spec, to-tickets,
 implement, code-review, implement-spec, retro and writing-for-agents.
 
@@ -260,7 +261,8 @@ when someone calls it. In `taskflow`, the reviewer rule goes in the Lab 2.5 suba
 
 **Lab 3.3 (6 min, slide 17):** `workbooks/module-3.md`, Lab 3.3. Pairs, then swap and review. Go back
 to the Lab 3.2 build session (closed it? `/resume`); `/retro` (2 min); pick one suggestion and check
-its place with the five questions (1 min); make it, commit it on `main`, then show it working in a
+its place with the five questions (1 min); make it and commit it on `main`, then
+`git switch module-3 && git merge main` so the build has the fix, and show it working there in a
 fresh session without mentioning it (3 min). Then swap with the next pair
 and review each other's commit. At 6:00, bring the room back: "What did you fix, and where did it end
 up?" Take two answers.
@@ -300,6 +302,13 @@ commit. Make it this week."
   and committed it on `main` with what went wrong and how it's checked. A fresh session, told only to
   put back the comment "the file as a whole" and run `npm run check`, passed first time: the fix
   worked without being mentioned. It also noted that nothing tests `check-rules.mjs` itself.
+- **Re-tested 2026-12-11 with the branch steps** (2.1.341, headless; `internal/lab-runs/2026-12-11-branch-policy/`):
+  the build was on `module-3`; `/retro` (50 s) led with `npm run lint`/`npm run tests` in `AGENTS.md`.
+  After `git switch main`, the same session placed it at question 2 and added `check:rules` rule 5
+  (docs may name only real npm scripts), corrected `AGENTS.md` and README, and committed on `main`
+  (69 s). `git switch module-3 && git merge main` was clean. A fresh session on `module-3`, asked for
+  a coverage row in README, refused to name a script that doesn't exist and cited the check (28 s).
+  Without the merge, `module-3` would still have the old docs and no rule 5.
 - **A good commit:** one fix in one place; the message says what went wrong and how the fix was
   checked; a fresh session shows it working without being told about it. Committed on `main`, so
   every later session and worktree gets it.

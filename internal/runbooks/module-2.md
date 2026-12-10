@@ -399,8 +399,9 @@ means you've seen the evidence.*
   `<=` and run `npm test`; it stays 24/24 green. A deliberate break no test catches is a finding.
 - **Cleanup:** the run left its dev server running once; Claude found and stopped it. If port 4311
   is busy afterwards, a pair's server is still up.
-- **Watch for:** pairs who read the report but don't re-run a line; pairs who skip step 4 and keep
-  the worktree (`git worktree list` shows it).
+- **Watch for:** pairs who read the report but don't re-run a line; pairs who skip step 4's copy
+  (Lab 2.8 needs `proof/report.html` in the main folder). The worktree stays until the end of the
+  module (`git worktree list` shows it); the workbook's "End of Module 2" removes it.
 
 ## Lock it down (1:14–1:26)
 
@@ -486,8 +487,16 @@ Takeaway:
 - **Branch:** the `slice` branch from Labs 2.2 to 2.6. `git log --oneline main..slice` shows the
   glossary and ADR commit and the slice commit (Lab 2.7's rules are on `main`, so they're not in it).
   No per-commit `npm run check` step: the slice was checked in Labs 2.4 and 2.6.
-- **The proof page:** Lab 2.6 step 4 copies `proof/report.html` into the main checkout before the
-  worktree is removed (`proof/` is gitignored, so it survives the branch switch to `main` and back).
+- **The proof page:** Lab 2.6 step 4 copies `proof/report.html` into the main checkout (`proof/` is
+  gitignored, so it survives the branch switch to `main` and back). The worktree is removed only at
+  the end of the module, after Lab 2.8.
+- **Re-tested 2026-12-11 with the worktree kept** (2.1.341, headless, state built from the
+  `solutions` commits; no Lab 2.1 probe): `/pr` on `slice` wrote the body in 38 s; the follow-up
+  "Add proof/report.html…" read the main folder's copy, not the worktree's, and rewrote Evidence from
+  it (15 s). It also said `proof/` is gitignored, so attach the HTML to the PR by hand. One side effect:
+  a bare `npx vitest run` in the main folder also runs the worktree's copy of the tests (54, not 27).
+  `npm test` and `npm run check` use `--dir tests` and stay at 27. The end-of-module cleanup then
+  removed the worktree and `proof` branch and left `proof/report.html` in place.
   Missed it? The `solutions` branch has `lab-2.6-proof-report.html`; the workbook's Stuck? shows the
   `git show` line.
 - **What `/pr` writes** (verified on 2.1.339): Matt Pocock's template, with Summary (a diff sketch
@@ -513,7 +522,8 @@ Takeaway:
 **Say:** "The loop, once more: measure, decide, build, verify, ship. Claude measured, asked, built,
 reviewed, verified and wrote the PR; you answered, read the proof and approved. Which stage is your own
 project weakest at today? That's the one to fix first." Then the six takeaways: pick one for Monday,
-tell your neighbour.
+tell your neighbour. Then: "End of Module 2 in the workbook: remove the worktree and
+`git switch main`. Module 3 starts there."
 
 **Show:** the loop recap slide.
 

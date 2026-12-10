@@ -57,6 +57,7 @@ git restore . && git clean -fd
   your editor or on paper, not in the repo.
 - **Labs 2.2 to 2.8 build on each other,** on the `slice` branch: don't undo between them. Lab 2.1's
   probe is committed on `main` and stays for the whole module.
+- Commit before you switch branches. Uncommitted changes come with you.
 - The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
 - Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
   folder. Check what it remembers against what you decided today.
@@ -428,15 +429,15 @@ page with every command and what it printed.
 3. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
    the worktree folder, and compare the output.
 
-4. **Leave the worktree, and keep the report** (30 s). Quit `claude`, then copy the report out
-   (Lab 2.8 links it; `proof/` is ignored by git) and remove the worktree:
+4. **Leave the worktree, and keep the report** (30 s). Quit `claude`, then go back to the main
+   folder and copy the report out (Lab 2.8 links it; `proof/` is ignored by git):
 
    ```bash
    cd ../../..
    cp -r .claude/worktrees/proof/proof .
-   git worktree remove --force .claude/worktrees/proof
-   git branch -D proof
    ```
+
+   Leave the worktree for now: you remove it at the end of the module, after Lab 2.8.
 
 ### Done when
 
@@ -516,7 +517,8 @@ Claude is sent back to keep working. Then you try to get past both.
    Claude puts `toBe(200)` back, runs `npm run check`, and this time the hook lets it stop.
 
 5. **Clean up, and keep the rules** (1 min). Quit `claude`. Undo the broken test, then commit the
-   rules on `main`, so every later lab and every worktree runs with them:
+   rules on `main`, so every later lab and every worktree runs with them. This is the one time you
+   switch with a change uncommitted, on purpose: the settings change comes with you to `main`.
 
    ```bash
    git restore src/ tests/
@@ -596,3 +598,16 @@ proof page. Push is denied in this repo, so the PR is written, not opened.
 - The body lists commits that aren't yours? Check `git log --oneline main..slice` shows only your
   slice.
 - Finished early? Ask: "What in this PR would a reviewer ask about first?" Then answer it in the body.
+
+---
+
+## End of Module 2
+
+Remove Lab 2.6's worktree, then go back to `main` for Module 3. Your slice stays on `slice`, and
+`proof/report.html` stays in the folder (git ignores it):
+
+```bash
+git status            # only your reviewer (.claude/agents/) untracked? fine: it comes with you
+git worktree remove --force .claude/worktrees/proof && git branch -D proof
+git switch main
+```

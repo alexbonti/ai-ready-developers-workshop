@@ -296,10 +296,11 @@ If the room needs a break, take 5 minutes here, from the cut list.
 
 ### Lab 2.4 answers
 
-- **The slice and the seam are fixed:** `/tdd Save a filter, then GET /tasks?filter=<id> returns only
-  the tasks it matches. Test through GET /tasks.` The last sentence settles the seam, so there is no
-  "pick a seam" step: `/tdd` still lists its seams and cycles and waits once (the skill agrees seams
-  before the first test), and the pair says "go". Slice 2, not built today, would combine `?filter=`
+- **The slice, the seam and the pause are fixed:** `/tdd Save a filter, then GET /tasks?filter=<id>
+  returns only the tasks it matches. Test through GET /tasks. Show me the failing test and wait for
+  go.` "Test through GET /tasks" settles the seam, so there is no "pick a seam" step. "Wait for go"
+  makes Claude stop before any code: sometimes at its plan first (the pair reads it and says "go"),
+  always at the failing test (the pair reads it, runs `npm test`, sees red, says "go"). Slice 2, not built today, would combine `?filter=`
   with `?status=` using the Lab 2.3 decision.
 - **Re-measured 2026-12-11 (2.1.341) with "Test through GET /tasks"** (headless, fresh clone, Lab 2.2
   docs from the `solutions` commit): `/tdd` read ADR 0003 and the routes, named `GET /tasks?filter=<id>`
@@ -322,9 +323,9 @@ If the room needs a break, take 5 minutes here, from the cut list.
   stopping, so the navigator never reads the red test first. Ending the prompt with **"Show me the
   failing test and wait for go."** stopped all 3 of 3 runs before any `src/` change: twice right after
   showing the test red, once at the plan and then again at the red test after "go". Files in
-  `internal/lab-runs/2026-12-11-lab-2.4-wait-for-go/`. The workbook keeps the deck's prompt until the
-  slide changes; meanwhile, if a pair's Claude doesn't stop, have them say "Show me the failing test
-  and wait for go" before the next step.
+  `internal/lab-runs/2026-12-11-lab-2.4-wait-for-go/`. The prompt now ends with that sentence. If a pair's
+  Claude still doesn't stop, have them say "Show me the failing test and wait for go" before the next
+  step.
 - **Before the seam was fixed: re-measured 2026-12-10 (2.1.341) with a store-level seam pick** (Labs
   2.4 to 2.6, the workbook then let pairs pick): `/tdd` again proposed the HTTP seam; the pair picked "the store function". The first test
   called `store.createSavedFilter` and `store.runSavedFilter` and failed for the right reason (the

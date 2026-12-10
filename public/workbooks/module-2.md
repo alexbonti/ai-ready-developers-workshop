@@ -318,17 +318,17 @@ then all the routes".
 1. **Check the branch** (30 s). You're still on the `module-2` branch (`git branch` shows
    it). Restart `claude`.
 
-2. **Read Claude's plan and say go** (6 min). Everyone builds the same slice:
+2. **Build** (6 min). Everyone builds the same slice:
 
    ```text
-   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks.
+   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks. Show me the failing test and wait for go.
    ```
 
-   - Claude reads your ADR, lists where it will test (`GET /tasks`, the way a user would call it)
-     and the small cycles it plans, then waits for your "go".
-   - *Navigator:* read the failing test before any code exists. Does it check which tasks come
-     back? A test that fails because of a typo, or only checks that a function was called, proves
-     nothing. Run `npm test` and see it red, then say "go".
+   If Claude stops at its plan, read it and say "go". When it shows the failing test, read it: does
+   it check which tasks come back? Run `npm test`: red. Then say "go".
+
+   - A test that fails because of a typo, or only checks that a function was called, proves
+     nothing.
    - Stop Claude if it starts a second slice.
 
 3. **Commit the slice** (1 min). Claude asks before committing; say yes:

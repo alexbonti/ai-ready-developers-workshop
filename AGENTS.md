@@ -1,7 +1,7 @@
 # AI-Ready Developers workshop kit — agent field guide
 
 Read this first, then only the files a task touches. Deep docs: `workshop/README.md` (program and
-philosophy), `workshop/facilitator-guide.md` (running a cohort), `workshop/internal/repo-spec.md`
+philosophy, running a cohort), `workshop/internal/repo-spec.md`
 (authoritative starter-repo contract and seeded faults).
 
 If this guide disagrees with a runbook or a test, trust the executable source (`starter-repo` tests,
@@ -55,7 +55,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | Change or review a module | `workshop/README.md` → `workshop/runbooks/module-N.md` → `workshop/workbooks/module-N.md` → `workshop/internal/repo-spec.md` |
 | Change the starter repo or a fixture | `workshop/internal/repo-spec.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
 | Change a lab | the lab in `workbooks/module-N.md` (attendee steps) and its "answers" in `runbooks/module-N.md`, together |
-| Run a cohort | `workshop/facilitator-guide.md` → the module runbook |
+| Run a cohort | `workshop/README.md` ("Run it") → the module runbook |
 | Add a concept | Module plan in `workshop/README.md` → runbook → workbook (lab) → deck, in that order |
 
 ## Architecture map
@@ -65,10 +65,9 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 | `workshop/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
 | `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
 | `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `scripts/brief.sh`, ADRs, patch fixtures |
-| `workshop/solutions/` | Module 2 answers (slice patch, `reviewer.md`, sample proof report) that the build script turns into the public repo's `solutions` branch |
+| `workshop/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
 | `workshop/internal/` | Facilitator-only: repo contract (seeded faults, mutation answers), starter-repo bundle and restore script, attendee-repo build script |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
-| `workshop/facilitator-guide.md` | Pre-work, room setup, timing recovery, risks, assessment, tool swaps |
 
 ## Hard contracts
 
@@ -197,5 +196,4 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 ## Docs index
 
 - Program and design: `workshop/README.md`
-- Facilitation: `workshop/facilitator-guide.md`
 - Repo contract and answers: `workshop/internal/repo-spec.md`

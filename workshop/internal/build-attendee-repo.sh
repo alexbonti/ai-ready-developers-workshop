@@ -11,7 +11,7 @@
 #                                     Lab 2.5 reviewer, a Lab 2.6 proof report, the Lab 2.7 rules
 #
 # Usage: internal/build-attendee-repo.sh <empty-output-dir>
-# It never pushes. Review the result, then push it yourself (see facilitator-guide.md).
+# It never pushes. Review the result, then push it yourself.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -45,19 +45,19 @@ GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAM
 export GIT_AUTHOR_NAME=taskflow GIT_AUTHOR_EMAIL=dev@taskflow.invalid GIT_COMMITTER_NAME=taskflow GIT_COMMITTER_EMAIL=dev@taskflow.invalid
 sol="$kit/solutions"
 git -C "$out" switch --quiet -c solutions
-cp "$sol/GLOSSARY.md" "$out/GLOSSARY.md"
-cp "$sol/0003-saved-filters-are-shared.md" "$out/docs/adr/"
+cp "$sol/lab-2.2-glossary.md" "$out/GLOSSARY.md"
+cp "$sol/lab-2.2-adr-0003-saved-filters-are-shared.md" "$out/docs/adr/0003-saved-filters-are-shared.md"
 git -C "$out" add GLOSSARY.md docs/adr
 git -C "$out" commit --quiet -m "docs: glossary and ADR for saved filters (Lab 2.2)"
-git -C "$out" apply "$sol/slice.patch"
+git -C "$out" apply "$sol/lab-2.4-slice.patch"
 git -C "$out" add -A
 git -C "$out" commit --quiet -m "feat(filters): save a filter and apply it with GET /tasks?filter=<id> (Lab 2.4)"
 mkdir -p "$out/.claude/agents"
-cp "$sol/reviewer.md" "$out/.claude/agents/reviewer.md"
+cp "$sol/lab-2.5-reviewer.md" "$out/.claude/agents/reviewer.md"
 git -C "$out" add .claude/agents/reviewer.md
 git -C "$out" commit --quiet -m "chore: add the reviewer subagent (Lab 2.5)"
 mkdir -p "$out/proof"
-cp "$sol/report.html" "$out/proof/report.html"
+cp "$sol/lab-2.6-proof-report.html" "$out/proof/report.html"
 git -C "$out" add -f proof/report.html
 git -C "$out" commit --quiet -m "docs: sample proof report for the slice (Lab 2.6)"
 node -e '

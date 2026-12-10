@@ -122,8 +122,10 @@ npm run dev       # http://localhost:4310
 
 ## Run it
 
-1. **Two weeks before** — send pre-work (install Claude Code, clone the repo, run the tests, submit
-   one prompt that failed). See `facilitator-guide.md`.
+1. **Two weeks before** — send pre-work: install Claude Code and sign in; run
+   `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`
+   (taskflow tests green, 24 pass); reply with one prompt that didn't work for you. Anyone whose
+   setup fails replies before the session, not in the room.
 2. **One week before** — confirm licenses and laptops; decide pairs (senior + junior); print the
    workbooks; run each demo once and time it.
 3. **In the room** — present the module's Claude Slides deck and follow its runbook. Attendees work
@@ -135,10 +137,10 @@ npm run dev       # http://localhost:4310
 
 ```
 README.md                  this program
-facilitator-guide.md       pre-work, room setup, timing recovery, assessment, risks
 runbooks/                  FACILITATOR: one per module — script, timings, demos, cut lists, lab answers
 workbooks/                 ATTENDEES: one per module — setup and hands-on labs (templates inline)
 starter-repo/              the taskflow repo attendees work in
+solutions/                 Module 2 answers, one file per lab (lab-2.2-…, lab-2.4-…); become the public repo's solutions branch
 internal/                  FACILITATOR ONLY: seeded faults, answers, build scripts. Never ship it.
 ```
 
@@ -166,7 +168,7 @@ is MIT-licensed; the labs here are written from scratch for this workshop, not c
 ## Customize it
 
 - **Another tool?** Keep the concepts; swap the config surface (`CLAUDE.md` for Cursor, `AGENTS.md`
-  for Codex) and the skill/hook syntax. `facilitator-guide.md` has the swap table.
+  for Codex) and the skill/hook syntax.
 - **Another language?** Replace `starter-repo/` with an equivalent small service; the seeded faults
   are listed in `internal/repo-spec.md` and transfer directly.
 - **Shorter?** Run Modules 1 and 2 only; Module 3 is explicitly optional.

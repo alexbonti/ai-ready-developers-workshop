@@ -11,7 +11,6 @@ workbook for attendees, and every lab runs in the same small starter repo (`task
 - `workshop/workbooks/module-{1,2,3}.md` — what attendees use: setup and the hands-on labs, with
   the templates they fill in. No answers.
 - `workshop/README.md` — the program and the design rules.
-- `workshop/facilitator-guide.md` — pre-work, room setup, timing recovery, risks.
 - `workshop/starter-repo/` — the `taskflow` repo every lab uses (Node ≥22).
 
 The slide decks are Claude Slides artifacts, one per module; they are not stored in this repo.

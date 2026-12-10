@@ -102,7 +102,7 @@ losing control, and make what you learn compound.
 **Labs:** 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode.
 Pairs or solo; everyone works `briefs/brief-3.md`, with prepared fallbacks in `fixtures/csv-import/`.
 **Artifact:** a finished map, a spec with build tickets and one reviewed commit, an integration branch
-built in parallel, one committed fix from a retro, and a 30-day card.
+built in parallel, one committed fix from a retro, and a 30-day plan.
 
 ## The through-line repo
 
@@ -136,7 +136,6 @@ list and "If the demo fails" section; this is what they assume.
 | Pairs decided (senior + junior, two laptops per pair) | 1 week before | facilitator |
 | Every demo run once and timed, on the current Claude Code version | 1 week before | facilitator |
 | Public repo rebuilt and checked (see "Publish the attendee repo") | 1 week before | facilitator |
-| Workbooks printed, exit-ticket cards (3 per attendee) | 2 days before | organizer |
 | Pre-work done: Claude Code signed in, `taskflow` tests green, one failed prompt posted | 48 h before | attendee |
 | Timer, clicker, spare laptop, power strips, backup hotspot | day of | organizer |
 
@@ -168,8 +167,7 @@ from the cut list.
   fallback. The decks are facilitator-only: answers and poll reveals are in the speaker notes.
 - A visible countdown started at the session's length (50:00, 100:00, 70:00); never paused.
 - Power strips (agent sessions drain laptops), Wi-Fi plus a phone hotspot.
-- Print: `workbooks/module-N.md` for each attendee, exit-ticket cards, sticky notes for the parking
-  lot, and a one-page agenda (the runbook's timing table). Never hand out a runbook.
+- Never hand out a runbook.
 
 ### Roles
 

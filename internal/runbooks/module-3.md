@@ -33,7 +33,6 @@ same feature, `briefs/brief-3.md` (CSV bulk import), and every lab has a prepare
 | Attendee setup | The same `taskflow` clone, on `main`, clean, with Module 2's skills and Lab 2.7's deny rule and Stop hook committed on `main`. `briefs/brief-3.md` is in the repo. |
 | Your laptop | One finished map for `brief-3` (Lab 3.1 rehearsed), and one `/implement-spec` run rehearsed end to end. Keep that run's branch: it's your fallback for Lab 3.3's check and Lab 3.4's retro. |
 | Fallbacks (committed in the repo) | `fixtures/csv-import/map/`: `brief-3` fully mapped, the Lab 3.2 fallback. `fixtures/csv-import/build/`: a spec and three build tickets (two independent, one blocked by both), the Lab 3.3 fallback. |
-| Print | `workbooks/module-3.md`, a 30-day card and an exit card for each attendee. |
 
 **Measured run times** (headless `claude -p`, Claude Code 2.1.341, 2026-12-10; a real room adds
 reading, typing and approvals):
@@ -54,10 +53,10 @@ reading, typing and approvals):
 | 0:22–0:38 | 16 | Build chain | Teach 2 (to-spec → to-tickets → implement: slide 8) · **Lab 3.2** 12 (slide 9) · debrief 2 |
 | 0:38–0:54 | 16 | 2. Parallel | Teach 5 (slides 10–12) · **Lab 3.3** 7 (slide 13; started, runs in the background) · AFK night and morning review 3 (slides 14–15) · debrief 1 |
 | 0:54–1:04 | 10 | 3. Compound | Teach 3 (retro, where the fix lives: slides 16–17) · **Lab 3.4** 6 (slide 18) · share with the team 1 (slide 19) |
-| 1:04–1:10 | 6 | Close | Keep learning 1 (slide 20) · takeaways 1 (slide 21) · 30-day card 3 (slide 22) · thanks and "your Lab 3.3 branch is waiting" 1 (slide 23) |
+| 1:04–1:10 | 6 | Close | Keep learning 1 (slide 20) · takeaways 1 (slide 21) · your next 30 days 3 (slide 22) · thanks and "your Lab 3.3 branch is waiting" 1 (slide 23) |
 
 Hands-on: 37 minutes (12 + 12 + 7 + 6). If you'd rather hold the Lab 3.3 debrief at the close, when
-the runs have finished, take its minute from the 30-day card and keep the total at 70.
+the runs have finished, take its minute from slide 22 and keep the total at 70.
 
 ## Open (0:00–0:03)
 
@@ -341,11 +340,11 @@ posts.
 with the part that fixes your own wall. Which one will you use first on Monday? That becomes day one
 of your 30 days."
 
-**Do (slide 22, the 30-day card, 3 min):** "This is the whole module again, once, on your own code.
+**Do (slide 22, your next 30 days, 3 min):** "This is the whole module again, once, on your own code.
 Day one: one real feature from your backlog, and the date you start. 'Soon' is not a date." Give them
-a minute to write it, then say it to a neighbour. Model an honest card: one feature, small enough to
+a minute to write it, then say it to a neighbour. Model an honest one: one feature, small enough to
 finish in a month. Remind them week three only runs behind the Module 2 harness, and the morning review
-is not optional. Hand out the exit cards.
+is not optional.
 
 **Say (slide 23, 1 min):** "Thank you. One last thing: your Lab 3.3 branch is waiting. Read the
 `/code-review` findings, and run `npm run check` yourself before you keep any of it." Stop there. No
@@ -353,7 +352,7 @@ summary, no bonus demo. If anyone asks what to do first, the answer is their day
 
 **Exit ticket:** "Your day one: which feature, and what date?"
 
-**Homework (the 30-day card, slide 22):**
+**Homework (your next 30 days, slide 22):**
 
 | When | Do |
 |---|---|
@@ -370,7 +369,7 @@ summary, no bonus demo. If anyone asks what to do first, the answer is their day
 | 2 min | Slide 10's diagram walk-through; one sentence instead | Slides 11–12 and Lab 3.3's plan step |
 | 3 min | Slides 14–15 shrink to one minute: "start it before you leave; review it with `/code-review` and the check" | Lab 3.3 itself |
 | 4 min | Lab 3.1 stops after one ticket; everyone continues from the prepared map | Lab 3.2's fresh-session step |
-| 5 min | Slide 20 (keep learning); send the links in the follow-up message | The 30-day card and the exit ticket |
+| 5 min | Slide 20 (keep learning); send the links in the follow-up message | Slide 22 and the exit ticket |
 
 Never cut the close's "your Lab 3.3 branch is waiting" line: it's where they check the run with
 their own eyes.

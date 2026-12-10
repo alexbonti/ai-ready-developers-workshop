@@ -33,7 +33,7 @@ same feature, `briefs/brief-3.md` (CSV bulk import), and every lab has a prepare
 | Attendee setup | The same `taskflow` clone, on `main`, clean, with Module 2's skills and Lab 2.7's deny rule and Stop hook committed on `main`. `briefs/brief-3.md` is in the repo. |
 | Your laptop | One finished map for `brief-3` (Lab 3.1 rehearsed), and one `/implement-spec` run rehearsed end to end. Keep that run's branch: it's your fallback for Lab 3.3's check and Lab 3.4's retro. |
 | Fallbacks (committed in the repo) | `fixtures/csv-import/map/`: `brief-3` fully mapped, the Lab 3.2 fallback. `fixtures/csv-import/build/`: a spec and three build tickets (two independent, one blocked by both), the Lab 3.3 fallback. |
-| Print | The take-home sheet, `handouts/module-3.html`, one per attendee (one A4 page, single-sided; print from a browser at 100%, no headers or footers). Plus 3–4 spare printed workbooks; everyone else reads the workbook on screen. |
+| Print | The take-home sheet, `internal/handouts/module-3.pdf`, one per attendee (one A4 page, single-sided). Plus 3–4 spare printed workbooks; everyone else reads the workbook on screen. |
 
 **Measured run times** (headless `claude -p`, Claude Code 2.1.341, 2026-12-10; a real room adds
 reading, typing and approvals):

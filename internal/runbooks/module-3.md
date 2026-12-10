@@ -1,10 +1,10 @@
 # Module 3 — SDLC Overlay (The Multipliers) · runbook
 
-**63 min · 3 parts · 3 labs · pairs or solo · Claude Code**
+**64 min · 3 parts · 3 labs · pairs or solo · Claude Code**
 
 This is your script for the session. Attendees never see it.
 
-- **Deck:** the Module 3 Claude Slides deck (22 slides). Its speaker notes are the script; this page
+- **Deck:** the Module 3 Claude Slides deck (23 slides). Its speaker notes are the script; this page
   follows them and adds the clock, the answers and the fallbacks.
 - **Attendee labs:** `workbooks/module-3.md`, labs 3.1 to 3.3, chained: Lab 3.1's map feeds Lab 3.2,
   and Lab 3.3 runs a retro on Lab 3.2's build session.
@@ -53,11 +53,11 @@ reading, typing and approvals):
 | 0:00–0:03 | 3 | Open | Title, poll (slide 2: hands for A/B/C, tally), the skills install runs (slide 3), multiply (slide 4) |
 | 0:03–0:22 | 19 | 1. Bigger | Teach 5 (map, one ticket per session: slides 5–6) · **Lab 3.1** 12 (slide 7) · debrief 2 |
 | 0:22–0:38 | 16 | Build chain | Teach 2 (to-spec → to-tickets → implement: slide 8) · **Lab 3.2** 12 (slide 9) · debrief 2 |
-| 0:38–0:47 | 9 | 2. Parallel | Teach 5 (slides 10–12) · AFK night and morning review 3 (slides 13–14) · debrief 1 |
-| 0:47–0:57 | 10 | 3. Compound | Teach 3 (retro, where the fix lives: slides 15–16) · **Lab 3.3** 6 (slide 17) · share with the team 1 (slide 18) |
-| 0:57–1:03 | 6 | Close | Keep learning 1 (slide 19) · takeaways 1 (slide 20) · your next 30 days 3 (slide 21) · thanks 1 (slide 22) |
+| 0:38–0:48 | 10 | 2. Parallel | Teach 5 (slides 10, 12–13) · spot it 1 (slide 11) · AFK night and morning review 3 (slides 14–15) · debrief 1 |
+| 0:48–0:58 | 10 | 3. Compound | Teach 3 (retro, where the fix lives: slides 16–17) · **Lab 3.3** 6 (slide 18) · share with the team 1 (slide 19) |
+| 0:58–1:04 | 6 | Close | Keep learning 1 (slide 20) · takeaways 1 (slide 21) · your next 30 days 3 (slide 22) · thanks 1 (slide 23) |
 
-Hands-on: 30 minutes (12 + 12 + 6). Slide 13 (the old parallel lab) is skipped; Part 2 is talk only.
+Hands-on: 30 minutes (12 + 12 + 6). Slide 14 (the old parallel lab) is skipped; Part 2 is talk only.
 
 ## Open (0:00–0:03)
 
@@ -88,12 +88,12 @@ place."
 
 ## Part 1 — Bigger (0:03–0:22)
 
-**Say (slide 5, 3 min):** "A context window is a hard budget. When a job is too big for one session,
+**Say (slide 5, "Big work, step 1: list the questions first", 3 min):** "A context window is a hard budget. When a job is too big for one session,
 you don't push harder: you break it into questions and settle one per session. In Lab 2.2 you grilled
 one feature in one session; `/wayfinder` is for when the grilling won't fit in one." Point at the
 example map: it's plain Markdown in `.scratch/`. "The map is an index: each decision is one line,
-linked to the ticket that holds the reasoning, and what can't be pinned down yet waits under 'Not yet
-specified'. Each ticket is a question, and you own the decisions by answering them. Charting settles
+linked to the ticket that holds the reasoning. Clear ones become tickets. Anything still vague waits
+under 'Not yet specified'. Each ticket is a question, and you own the decisions by answering them. Charting settles
 nothing: wayfinder asks where you want to end up, writes the map and the tickets, and stops."
 
 Facilitator detail: the map has five sections (Destination, Notes, Decisions so far, Not yet
@@ -102,13 +102,14 @@ not "can you answer it?". Each ticket fits one session and has a type. `taskflow
 tickets to local Markdown in `.scratch/` (`docs/agents/issue-tracker.md`), which git ignores, so no
 `/setup-matt-pocock-skills` is needed.
 
-**Say (slide 6, 2 min):** "One ticket per session. A fresh session runs `/wayfinder` with your map
+**Say (slide 6, "Big work, step 2: answer one question per session", 2 min):** "One ticket per session. A fresh session runs `/wayfinder` with your map
 and does five things: loads the map, not every ticket; claims one ticket, the one you name or the
 first open one with no blockers; resolves it the way its type says; records the answer, closes the
-ticket and adds one line to the map; adds any new tickets and stops." Point at the table: grilling
-(the default, a conversation with you), prototype (a quick build to see it), research (a subagent
-reads docs and APIs alone), task (work a decision waits on). "Grilling and prototype need you. The
-agent never answers its own questions." Never more than one ticket per session, except research.
+ticket and adds one line to the map; adds any new tickets and stops." Point at the table, "How a
+ticket gets answered" (Type | Example | Who answers): a choice → you; a design → you, after a quick
+demo; a fact → Claude looks it up; a job → Claude does it. "Choices and designs need you. The agent
+never answers its own questions." End on the Try line: "Done when no ticket is open: the map is your
+spec, ready to build." Never more than one ticket per session, except research.
 
 **Lab 3.1 (12 min, slide 7):** `workbooks/module-3.md`, Lab 3.1. Pairs: the **owner** answers
 Claude's questions about the feature; the **driver** types and plays skeptic ("can we state it
@@ -190,7 +191,7 @@ answers. Close: "You built one ticket while you watched. The rest don't need you
   needed in the measured run (two rounds on seams).
 - **Out of time:** let the build finish during Part 2's talk; keep the session open for Lab 3.3.
 
-## Part 2 — Parallel (0:38–0:47)
+## Part 2 — Parallel (0:38–0:48)
 
 **Say (slide 10, 2 min):** "So far one agent works while you watch. That's wall B. Part one made the
 work small and decided, so the build tickets can spread out. Several agents at once, each on one
@@ -202,7 +203,11 @@ build in isolation, merge in dependency order onto one branch, review, you decid
 Facilitator detail: five agents on grilling tickets would just queue on the same owner. The cost of
 parallel: more tokens, and more work coming back to review at once.
 
-**Say (slide 11, 2 min):** "Two ways; the difference is who hands out the tickets. You dispatch: one
+**Spot it (slide 11, "Spot it: which tickets can run at the same time?", 1 min):** four tickets: 1
+parse CSV, 2 check rows (needs 1), 3 error report page (format agreed), 4 decide max file size. Take
+calls, then: 1 and 3 run together; 2 waits for 1; 4 is a choice for a person, not an agent's job.
+
+**Say (slide 12, 2 min):** "Two ways; the difference is who hands out the tickets. You dispatch: one
 session per ticket with `claude -w <name>` and `/implement`, and you track what's ready. Good when you
 want to review each ticket as it lands. Or an orchestrator dispatches: `/implement-spec` gives each
 ready ticket to a subagent in its own worktree, merges, then runs `/code-review` once over the whole
@@ -213,21 +218,21 @@ Facilitator detail: `claude -w` starts its worktree from the remote's default br
 a remote (measured on 2.1.340), which is why Lab 2.6 made its worktree by hand. Two tickets touching
 the same file need a blocking edge between them.
 
-**Say (slide 12, 1 min):** "Unwatched, not unguarded. The deny list holds in every worktree: no push,
+**Say (slide 13, 1 min):** "Unwatched, not unguarded. The deny list holds in every worktree: no push,
 no `rm -rf`, no `.env`. The Stop hook holds: no agent says 'done' with the check red. And each run
 comes back with proof: you review evidence, not a chat log. That's why Module 2 came first."
 
 Parallel and AFK are taught only: there's no parallel run in the room; attendees run it at home in
 week 3. Known limit for home runs: see "Notes" below.
 
-**Say (slide 13, AFK night, 1.5 min, no demo):** "AFK, away from keyboard: you start the run and
+**Say (slide 14, AFK night, 1.5 min, no demo):** "AFK, away from keyboard: you start the run and
 leave. Before you leave, settle the decisions: an agent left
 alone picks a default and builds on it, coherently, in the wrong direction. Overnight, each agent is
 isolated in its own worktree or sandbox, and the tests, the Stop hook and the deny list watch for you.
 By morning: commits on a branch, not merged and not pushed." Sandcastle (Matt Pocock's library, one
 container per agent) is a mention only: it needs Docker or another sandbox set up first.
 
-**Say (slide 14, the morning after, 1.5 min):** "An agent reviews first, then you decide. `/code-review`
+**Say (slide 15, the morning after, 1.5 min):** "An agent reviews first, then you decide. `/code-review`
 checks the diff against your standards and the spec before you read a line; `/implement-spec` already
 runs it, so your findings are waiting. Verify it yourself: `npm run check` on the branch, or
 `/prove-it-works` for a proof page. Keep, rework or discard. And fix the setup, not just the code: the
@@ -237,9 +242,9 @@ same mistake twice means the harness is missing something. That's part three."
 would collide?" Take one answer. A healthy plan: independent tickets touch different files; any two
 that share a file have a blocking edge.
 
-## Part 3 — Compound (0:47–0:57)
+## Part 3 — Compound (0:48–0:58)
 
-**Say (slide 15, 2 min):** "This is the part people skip, and where the multiplying really happens.
+**Say (slide 16, 2 min):** "This is the part people skip, and where the multiplying really happens.
 You don't get faster by typing faster; you get faster because the same mistake never costs you twice.
 If you corrected Claude on the same thing twice, the harness is missing something, so end each loop
 with a two-minute retro: where did you step in, will it happen again (yes, the next session won't
@@ -248,7 +253,7 @@ Take one or two (a filter question Claude guessed, a test with no fixed date, a 
 praised, a commit that only passed because a later one existed). "The skill is `/retro`. You run it;
 it never runs on its own. It suggests, most severe first; you choose."
 
-**Say (slide 16, 1 min):** "Where should the fix live? Ask in order and stop at the first yes. Did
+**Say (slide 17, 1 min):** "Where should the fix live? Ask in order and stop at the first yes. Did
 Claude go somewhere it should never go? A limit in settings. Could a test or lint catch it? An
 automated check. Does it need judgement? A reviewer rule. Did Claude miss something it should have
 read? A one-line pointer in `CLAUDE.md`. Do you keep repeating a step? A skill. The most common
@@ -259,7 +264,7 @@ Facilitator detail: the order is the point. A limit blocks the action before it 
 fails the run, a reviewer rule is applied every review, a pointer is only read, and a skill only helps
 when someone calls it. In `taskflow`, the reviewer rule goes in the Lab 2.5 subagent.
 
-**Lab 3.3 (6 min, slide 17):** `workbooks/module-3.md`, Lab 3.3. Pairs, then swap and review. Go back
+**Lab 3.3 (6 min, slide 18):** `workbooks/module-3.md`, Lab 3.3. Pairs, then swap and review. Go back
 to the Lab 3.2 build session (closed it? `/resume`); `/retro` (2 min); pick one suggestion and check
 its place with the five questions (1 min); make it and commit it on `main`, then
 `git switch module-3 && git merge main` so the build has the fix, and show it working there in a
@@ -267,7 +272,7 @@ fresh session without mentioning it (3 min). Then swap with the next pair
 and review each other's commit. At 6:00, bring the room back: "What did you fix, and where did it end
 up?" Take two answers.
 
-**Say (slide 18, share with the team, 1 min):** "Everything you set up today is files and tickets.
+**Say (slide 19, share with the team, 1 min):** "Everything you set up today is files and tickets.
 Commit `.claude/`: settings, hooks, skills, the reviewer and `CLAUDE.md` reach everyone on the next
 pull; review harness changes like code. Move maps and tickets from `.scratch/` to your team's tracker.
 Package your skills as a plugin to carry them across repos; personal settings stay in
@@ -316,9 +321,9 @@ commit. Make it this week."
   lines that state something a command could measure (send them back to question 2).
 - **Nothing fits?** Use a correction from Module 2.
 
-## Close (0:57–1:03)
+## Close (0:58–1:04)
 
-**Say (slide 19, keep learning, 1 min):** "Nobody knows where this is heading, including the people
+**Say (slide 20, keep learning, 1 min):** "Nobody knows where this is heading, including the people
 building the tools. The skills in this course changed several times while we wrote it, so the habit to
 leave with is learning. Anthropic Academy is free: Claude Code 101, Claude Code in Action for long
 hands-off sessions, AI Fluency for managers and teammates. Matt Pocock wrote most of today's skills;
@@ -327,20 +332,20 @@ And the books the skills take their words from: Ousterhout, Feathers, Evans, Bec
 Courses at anthropic.skilljar.com; docs at code.claude.com change often, so check them rather than old
 posts.
 
-**Say (slide 20, takeaways, 1 min):** read the six; don't re-teach them. "Remember the poll? Start
+**Say (slide 21, takeaways, 1 min):** read the six; don't re-teach them. "Remember the poll? Start
 with the part that fixes your own wall. Which one will you use first on Monday? That becomes day one
 of your 30 days."
 
-**Do (slide 21, your next 30 days, 3 min):** "This is the whole module again, once, on your own code.
+**Do (slide 22, your next 30 days, 3 min):** "This is the whole module again, once, on your own code.
 Day one: one real feature from your backlog, and the date you start. 'Soon' is not a date." Give them
 a minute to write it, then say it to a neighbour. Model an honest one: one feature, small enough to
 finish in a month. Remind them week three only runs behind the Module 2 harness, and the morning review
 is not optional.
 
-**Say (slide 22, 1 min):** "Thank you. Your day one is written down; start on that date." Stop there. No
+**Say (slide 23, 1 min):** "Thank you. Your day one is written down; start on that date." Stop there. No
 summary, no bonus demo. If anyone asks what to do first, the answer is their day one.
 
-**Homework (your next 30 days, slide 21):**
+**Homework (your next 30 days, slide 22):**
 
 | When | Do |
 |---|---|
@@ -354,10 +359,10 @@ summary, no bonus demo. If anyone asks what to do first, the answer is their day
 
 | Behind by | Cut | Keep |
 |---|---|---|
-| 2 min | Slide 10's diagram walk-through; one sentence instead | Slides 11–12 |
-| 3 min | Slides 14–15 shrink to one minute: "start it before you leave; review it with `/code-review` and the check" | Lab 3.3 |
+| 2 min | Slide 10's diagram walk-through; one sentence instead | Slides 12–13 |
+| 3 min | Slides 15–16 shrink to one minute: "start it before you leave; review it with `/code-review` and the check" | Lab 3.3 |
 | 4 min | Lab 3.1 stops after one ticket; everyone continues from the prepared map | Lab 3.2's fresh-session step |
-| 5 min | Slide 20 (keep learning); send the links in the follow-up message | Slide 22 |
+| 5 min | Slide 21 (keep learning); send the links in the follow-up message | Slide 23 |
 
 Never cut Lab 3.3's fresh-session check: it's where they see the fix work without being told.
 

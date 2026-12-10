@@ -1,10 +1,10 @@
 # Module 2 — AI Agent and Agent Harness (Advanced Core) · runbook
 
-**About 98 min · 8 labs · pairs or solo · Claude Code**
+**About 99 min · 8 labs · pairs or solo · Claude Code**
 
 This is your script for the session. Attendees never see it.
 
-- **Deck:** the Module 2 Claude Slides deck (29 slides).
+- **Deck:** the Module 2 Claude Slides deck (30 slides).
 - **Attendee labs:** `workbooks/module-2.md`, one page: labs 2.1 to 2.8.
 - **Answers:** under each lab below. Repo facts come from the repo contract (facilitator-only).
 - **Solutions branch:** the public repo's `solutions` branch has the Lab 2.2 glossary entries and ADR 0003,
@@ -63,9 +63,9 @@ with a stopwatch, on a fresh clone:
 | 0:39–0:52 | 13 | Test-first | Teach 3 · **Lab 2.4** 8 · debrief 2 |
 | 0:52–1:02 | 10 | Review | Teach 2 · **Lab 2.5** 6 · debrief 2 |
 | 1:02–1:14 | 12 | Verify | Teach 3 · **Lab 2.6** 7 · debrief 2 |
-| 1:14–1:26 | 12 | Lock it down | Teach 3 · **Lab 2.7** 7 · debrief 2 |
-| 1:26–1:34 | 8 | PR | Teach 2 (slide 25, five rules) · **Lab 2.8** 5 · debrief 1 |
-| 1:34–1:38 | 4 | Wrap | The loop recap, homework |
+| 1:14–1:27 | 13 | Lock it down | Call it 1 (slide 22) · teach 3 (slides 23–24) · **Lab 2.7** 7 · debrief 2 |
+| 1:27–1:35 | 8 | PR | Teach 2 (slide 26, five rules) · **Lab 2.8** 5 · debrief 1 |
+| 1:35–1:39 | 4 | Wrap | The loop recap, homework |
 
 Hands-on: 54 minutes. Take a 5-minute break after Lab 2.4 if the room needs it, and take it from
 the cut list below.
@@ -78,7 +78,10 @@ up for writing code, almost none for understanding the repo, testing or reviewin
 goes round the whole loop: measure, decide, build, verify, ship. Claude does the typing; you keep the
 decisions."
 
-**Show:** slide 1 (title), slide 2 ("Reflect and share", two rounds of hands), slide 3 ("Before Lab
+**Homework question (slide 2, part of its 1.5 min):** "What did Claude decide on its own that you
+didn't ask for?" Module 1's homework item 1 asked them to bring it; take one or two answers.
+
+**Show:** slide 1 (title), slide 2 ("Reflect and share", two rounds of hands, 1.5 min), slide 3 ("Before Lab
 2.1: install the Module 2 skills"; attendees run it), slide 4 ("The loop at a glance"). While you talk, attendees run the workbook's "Before Lab 2.1" skill
 install and commit (1 min). Check a few screens show eight folders in `ls .claude/skills`.
 
@@ -540,16 +543,20 @@ means you've seen the evidence.*
   to the first prompt (Claude may then use its own worktree tool). The worktree stays until the end of the
   module (`git worktree list` shows it); the workbook's "End of Module 2" removes it.
 
-## Lock it down (1:14–1:26)
+## Lock it down (1:14–1:27)
 
 **Say:** "A rule in `AGENTS.md` is a request. A rule in settings is enforced. `deny` blocks, `ask`
 makes Claude ask, `allow` stops it asking. A Stop hook runs when Claude says it's done, and exit
 code 2 sends it back to work. Then try to get past your own rules."
 
-**Show:** slide 22 ("Guardrails: set the limits of what Claude can do"): this repo's
-`.claude/settings.json` with all three lists. Slide 23 ("Stop Hooks: enforce the final check").
+**Call it (slide 22, "Call it: deny, ask or allow?", 1 min, whole room):** it opens the Ship stage.
+Read each command, take a call from the room, then reveal: `npm test` → allow; `git commit` → ask;
+`npm install left-pad` → ask; `git push` → deny.
 
-**Lab 2.7 (7 min, slide 24, "Lock it down with setting the guardrails and stop hooks"):**
+**Show (2 min teach):** slide 23 ("Guardrails: set the limits of what Claude can do"): this repo's
+`.claude/settings.json` with all three lists. Slide 24 ("Stop Hooks: enforce the final check").
+
+**Lab 2.7 (7 min, slide 25, "Lock it down with setting the guardrails and stop hooks"):**
 `workbooks/module-2.md`, Lab 2.7. At 3:30: "Swap."
 
 **Debrief (2 min):** "Which rule in your real project lives only in CLAUDE.md today?" Takeaway:
@@ -618,9 +625,9 @@ code 2 sends it back to work. Then try to get past your own rules."
   and `scripts/probe.sh` to `main` in one commit, which is how Module 3 gets the deny rule and the
   Stop hook.
 
-## PR (1:26–1:34)
+## PR (1:27–1:35)
 
-**Say (slide 25, "Rule of thumb: Create a PR a reviewer can trust"):** "Your slice is built, reviewed
+**Say (slide 26, "Rule of thumb: Create a PR a reviewer can trust"):** "Your slice is built, reviewed
 and verified. Now someone else has to trust it, and the PR is how they decide." Walk the five rules:
 01 say why, not just what (the problem, for whom, the ticket or decision behind it); 02 show how you
 checked it (real commands and output, a test that fails before and passes after); 03 name what could
@@ -629,7 +636,7 @@ checks on its own). Then the "Try it with /pr" box: `/pr` is strong on 2 and 3 (
 test run, the risks, even bugs in its own work) and weak on 1: it names the decision, not what a
 user gets. Ask: "Which of these does a typical PR in your team leave out?"
 
-**Lab 2.8 (5 min, slide 26):** `workbooks/module-2.md`, Lab 2.8. Pairs; no screen swap. If the room
+**Lab 2.8 (5 min, slide 27):** `workbooks/module-2.md`, Lab 2.8. Pairs; no screen swap. If the room
 is behind, Lab 2.8 becomes the last step of homework item one.
 
 **Debrief (1 min):** "What did your PR leave out before the check?" Takeaway:
@@ -673,7 +680,7 @@ is behind, Lab 2.8 becomes the last step of homework item one.
   a why that contradicts the pair's Lab 2.2 decisions (for example per-person filters when ADR 0003
   says shared); pairs who approve the rebase (the workbook's Stuck? says no).
 
-## Wrap (1:34–1:38)
+## Wrap (1:35–1:39)
 
 **Say:** "The loop, once more: measure, decide, build, verify, ship. Claude measured, asked, built,
 reviewed, verified and wrote the PR; you answered, read the proof and approved. Which stage is your own
@@ -682,7 +689,7 @@ tell your neighbour. Then: "End of Module 2 in the workbook: commit what's left,
 the worktree, `git switch main`, and bring the probe and the rules to `main`. Module 3 starts
 there."
 
-**Show:** slide 27 ("Recap: The loop from start to finish"), slide 28 (takeaways), slide 29
+**Show:** slide 28 ("Recap: The loop from start to finish"), slide 29 (takeaways), slide 30
 (homework).
 
 **Homework:**

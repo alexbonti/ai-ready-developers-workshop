@@ -122,7 +122,9 @@ only fallback is for a Claude that writes code anyway: `Esc`, `git restore . && 
 the prompt again in `claude --permission-mode plan`. Lab 1.2 turns the habit into a skill.
 
 **Debrief (at 8:00) and poll (3 min, slide 11):** "Which decision on Claude's list would you least
-want it to make for you?" Take two or three answers, then the poll.
+want it to make for you?" Take two or three answers, then the poll. Option B now reads "Add search to
+GET /tasks by title. Write tests for it." and the captions are neutral, so expect the room to split
+between B and C; that split is the discussion.
 Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
 
 ### Lab 1.1 answers
@@ -164,8 +166,9 @@ logic; Module 2's proof-page demo sits right next to it.
 
 ## Part 2 — Skills over prompts (0:19–0:33)
 
-**Say (slides 12–13, discipline and skills over prompts):** "If you type the same instruction three
-times, save it once. A skill is a short file Claude loads by itself when your request matches its
+**Say (slides 12–13, discipline and skills over prompts):** Hands up: "Who's written a really good
+prompt once, then had to type it all over again from memory the next time?" Then: "If you type the
+same instruction three times, save it once. A skill is a short file Claude loads by itself when your request matches its
 description."
 
 **Show (slide 14, skill anatomy, 1 min):** optionally `cat` your demo skill's SKILL.md and point at the
@@ -260,8 +263,10 @@ npm test`. Measured 2026-12-10 on Claude Code 2.1.341, two runs of the cleanup p
 - **Careful: the cleanup writes down the `isOverdue` date bug.** Both runs added a trap saying
   `isOverdue` in `src/domain/date.ts` compares against UTC midnight and that ADR 0002 says otherwise.
   Don't confirm or discuss it: "good catch, park it". Module 2's proof-page demo sits next to it.
-- **Poll answers ("In or out?"):** 1 out (generic), 2 out (the command doesn't exist), 3 in (a real
-  trap with a source), 4 out (it tells people to paste secrets).
+- **Poll answers ("In or out?"):** the slide states the test: in only if it's true, safe, and Claude
+  couldn't work it out from the repo. 1 out: Claude could work it out from the repo (it's generic).
+  2 out: not true (the command doesn't exist). 3 in: true, safe, and a trap Claude couldn't find on
+  its own (a real trap with a source). 4 out: not safe (it tells people to paste secrets).
 
 ## Wrap (0:46–0:50)
 
@@ -279,7 +284,8 @@ neighbour." Then: "Commit anything left and `git switch main`. Your three commit
    transcript shows it loading on its own: the skill-load line, not a spec-shaped answer (20 min).
 3. Be mindful of your context: on one long task, check `/context` as you go and hand off before
    150k. Note where you stopped and why (answers getting worse, a compaction warning, or reaching
-   150k). Module 2 opens with a pair share on this.
+   150k). Module 2 opens with a pair share on this, and by asking what Claude decided on its own
+   that you didn't ask for (item 1).
 
 ## If you're running late
 

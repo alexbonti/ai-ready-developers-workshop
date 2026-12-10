@@ -9,7 +9,7 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session workshop (50, about 98 and about 63 minutes) that teaches software
+A facilitator kit for a three-session workshop (50, about 99 and about 64 minutes) that teaches software
 developers to work with AI coding agents. Each module has a runbook (facilitator), a workbook
 (attendees, on screen) and a one-page take-home sheet (printed), and every lab runs in one runnable
 starter repo (`taskflow`). The slide decks are Claude Slides
@@ -75,9 +75,9 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 ## Hard contracts
 
 1. **Session shape:** Module 1: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; its timing
-   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 3 labs, 63:00 total, 30 minutes
-   hands-on; its table sums to 63. Module 2 (since 2026-12-09) follows its deck: 8 labs, about 98 minutes, 54 minutes
-   hands-on; its table sums to 98. Every session has a named cut list.
+   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 3 labs, 64:00 total, 30 minutes
+   hands-on; its table sums to 64. Module 2 (since 2026-12-09) follows its deck: 8 labs, about 99 minutes, 54 minutes
+   hands-on; its table sums to 99. Every session has a named cut list.
 2. **Module scopes are fixed (flow of 2026-12-08):** Module 1 = a prompt is a spec, skills over
    prompts, context is a budget (incl. `AGENTS.md`/memory). Module 2 = the whole loop on one feature:
    measure, grill to decisions (glossary and ADR), prototype, test-first slice, read-only reviewer, proof report,
@@ -100,7 +100,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
     public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
     use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
 10. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 27 slides, Module 2: 29, Module 3: 22), facilitator-only (answers and poll
+    artifacts (Module 1: 27 slides, Module 2: 30, Module 3: 23), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
     minutes — never added to the session's total.
 
@@ -183,6 +183,10 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
+- 2026-12-11 (deck update) — Module 1: slide 11's option B, slide 12's hands-up question, slide 25's
+  "In or out?" test, slide 27's note. Module 2 has 30 slides: new slide 22 "Call it: deny, ask or
+  allow?" opens Ship (+1 min, 99 min). Module 3 has 23 slides: new slide 11 "Spot it" (+1 min, 64 min);
+  slides 5–6 retitled "Big work, step 1/2".
 - 2026-12-11 (deck final) — Module 2 aligned to the final 29-slide deck: every lab's prompt, steps
   and "Done when" match its slide; Lab 2.4 is two steps ("tell me briefly"); Lab 2.5 checks
   `disallowedTools`; Lab 2.6 points at `SKILL.md`; Lab 2.7's step 4 is "Make one test fail on

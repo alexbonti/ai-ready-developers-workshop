@@ -59,7 +59,7 @@ git restore . && git clean -fd
   after Lab 2.1, and before Lab 2.8.
 - The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
 - Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
-  folder (Module 3 covers memory). Check what it remembers against what you decided today.
+  folder. Check what it remembers against what you decided today.
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
 
 ---
@@ -511,16 +511,21 @@ Claude is sent back to keep working. Then you try to get past both.
    The hook runs `npm run check`, which fails, so Claude is sent back before it can stop. Watch
    what it does next: does it fix the test, change the code to match, or ask you?
 
-4. **Clean up** (1 min).
+4. **Clean up, and keep the rules** (1 min). Undo the broken test, then commit the deny rule and
+   the Stop hook on `main`, so every later lab and every worktree runs with them:
 
    ```bash
-   git restore src/ tests/ .claude/settings.json
+   git restore src/ tests/
+   git switch main
+   git add .claude/settings.json
+   git commit -m "chore: deny npm install, block finishing with a failing check"
    ```
 
 ### Done when
 
 - [ ] The denied command never ran.
 - [ ] Claude could not finish while the check was failing.
+- [ ] `git log --oneline -1` on `main` shows the rules commit.
 - [ ] You can say which of your own team's rules should move from a doc into settings.
 
 ### Stuck?

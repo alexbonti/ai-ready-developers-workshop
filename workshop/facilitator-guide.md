@@ -46,7 +46,7 @@ the tree clean. Do this before you rebuild the attendee repo.
   the terminal.
 - Decks: open the module's Claude Slides deck on the presenting laptop; keep a PDF export of it on
   the same machine as the fallback if the browser misbehaves.
-- Visible countdown timer (phone, projector, or a browser tab). Start it at the session's length (50:00, or 100:00 for Module 2) and never pause it.
+- Visible countdown timer (phone, projector, or a browser tab). Start it at the session's length (50:00 for Module 1, 100:00 for Module 2, 70:00 for Module 3) and never pause it.
 - Power strips: agent sessions drain laptops faster than people expect.
 - Wifi plus a phone hotspot as backup; a local-only fallback path is in §6.
 - Printed workbooks and sticky notes for parking-lot questions.
@@ -64,7 +64,7 @@ With 10–12 people the lead can do all three. With 25, add a second helper.
 
 ## 4. Timing discipline
 
-Modules 1 and 3 are designed at 50:00 and Module 2 at about 100:00, with no slack. Protect them by moving work, not by rushing:
+Module 1 is designed at 50:00, Module 2 at about 100:00 and Module 3 at about 70:00, with no slack. Protect them by moving work, not by rushing:
 
 - Concepts are 14–15 minutes: 5 teach/demo, 6–8 exercise, 3 debrief. The debrief is where the
   concept lands — cut exercise scope before you cut the debrief.
@@ -146,7 +146,7 @@ Keep the raw responses; they are the input to the next cohort's cut list.
 - Exit-ticket cards (3 per attendee)
 - Sticky notes, markers, name tents
 - A one-page room agenda per session (the timing table from the runbook)
-- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 30, Module 3: 15), plus a PDF
+- Decks: the three Claude Slides decks (Module 1: 28 slides, Module 2: 30, Module 3: 23), plus a PDF
   export of each as the offline backup. Answers and poll reveals live in the speaker notes, so the
   decks are facilitator-only.
 

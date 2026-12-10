@@ -1,446 +1,330 @@
-# Module 3 · Big features, parallel agents and memory that sticks
+# Module 3 · Bigger work, parallel agents, a harness that learns
 
-Everything you need for Session 3 is on this page: three labs, with every template you fill in. Work
-top to bottom.
+Everything you need for Module 3 is on this page: four labs, chained. Lab 3.1's map feeds Lab 3.2,
+Lab 3.2's spec and tickets feed Lab 3.3, and Lab 3.4 looks back on Lab 3.3. Work top to bottom.
 
-**Bring with you:** a feature from your own work that is too big for one agent session. No feature?
-Use `briefs/brief-3.md` in the repo (CSV bulk import). Lab 3.2 has tickets ready for you.
+Everyone works from the same brief: `briefs/brief-3.md` (CSV bulk import). If you fall behind, each
+lab has a prepared starting point so you can carry on.
 
 | Lab | Time |
 |---|---|
-| [3.1 Map a feature](#lab-31--map-a-feature) | 8 min |
-| [3.2 Parallel tickets](#lab-32--parallel-tickets) | 7 min |
-| [3.3 Skill and hook](#lab-33--skill-and-hook) | 6 min |
+| [3.1 Map and decide](#lab-31--map-and-decide) | 12 min |
+| [3.2 Spec, tickets, build](#lab-32--spec-tickets-build) | 12 min |
+| [3.3 Parallel tickets](#lab-33--parallel-tickets) | 7 min |
+| [3.4 Retro and encode](#lab-34--retro-and-encode) | 6 min |
 
 Setup is in [module-1.md](module-1.md), in this folder. Run every command from the `taskflow` folder
 unless a step says otherwise.
 
-**To undo all changes in the repo** (between labs, or when you get stuck):
+## Before Lab 3.1, install today's skills
+
+Run this once, on `main`, before you start `claude`:
 
 ```bash
-git restore . && git clean -fd
+mkdir -p .claude/skills
+cp -r skills-library/mattpocock/wayfinder .claude/skills/
+cp -r skills-library/mattpocock/grilling skills-library/mattpocock/domain-modeling .claude/skills/
+cp -r skills-library/mattpocock/research skills-library/mattpocock/prototype .claude/skills/
+cp -r skills-library/mattpocock/to-spec skills-library/mattpocock/to-tickets .claude/skills/
+cp -r skills-library/mattpocock/implement skills-library/mattpocock/tdd .claude/skills/
+cp -r skills-library/mattpocock/code-review skills-library/mattpocock/implement-spec .claude/skills/
+cp -r skills-library/mattpocock/retro skills-library/mattpocock/writing-for-agents .claude/skills/
+git add .claude/skills && git commit -m "chore: add skills for Module 3"
 ```
+
+Then let agents commit without asking. In Module 2, `git commit` was an `ask` rule so you could check
+each commit. Today's runs work unattended and commit many times, and a run that stops to ask just
+waits. Open `.claude/settings.json`, move `"Bash(git commit:*)"` from the `ask` list to the `allow`
+list, then check and commit it:
+
+```bash
+node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json'))"
+git add .claude/settings.json && git commit -m "chore: let agents commit on their own"
+```
+
+`git push` stays on the deny list, so nothing leaves your machine without you.
+
+Check: `ls .claude/skills` shows the new folders: wayfinder, research, to-spec, to-tickets,
+implement, code-review, implement-spec, retro and writing-for-agents (plus any you installed in
+Module 2). Already running `claude`? Restart it so it loads them.
+
+You don't need `/setup-matt-pocock-skills`: the repo already tells these skills where tickets live.
+`docs/agents/issue-tracker.md` says they are Markdown files under `.scratch/`, which git ignores.
 
 ## How every lab works
 
-- Lab 3.1 is in **groups of three**, each with a role. Labs 3.2 and 3.3 are in **pairs**: one person
-  types (the driver), the other reads, checks and says what's next (the navigator).
+- Work in **pairs**. Lab 3.1 has two roles: the **owner** answers Claude's questions about the
+  feature, and the **driver** types and plays skeptic. In Labs 3.2 to 3.4 the driver types and the
+  navigator reads, checks and says what's next.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
-- Keep anything you write in your editor or on paper, not in the repo. Undoing the repo between labs
-  deletes new files.
+- Don't undo the repo between these labs: each lab builds on the last. `.scratch/` is ignored by git,
+  so `git status` stays quiet while your map and tickets grow there.
 
 ---
 
-## Lab 3.1 · Map a feature
+## Lab 3.1 · Map and decide
 
-**8 min · groups of three: owner (knows the feature), mapper (writes), skeptic (asks "decided, or
-fog?")**
-
-### What and why
-
-Some features are too big for one session: the context window fills, and the session drifts. In this
-lab you plan one as a **map** of decision tickets, then find the **frontier**: the open tickets whose
-blockers are all closed. A session picks one frontier ticket, resolves it, updates the map, and stops.
-
-### Steps
-
-1. **Set up** (before the clock). The mapper copies the template below into their editor. Use your
-   own feature, or `briefs/brief-3.md`. Keep the map open for the debrief.
-
-2. **Destination** (1 min). One or two lines: what is true when this is done, from the user's side.
-
-3. **Decisions so far** (2 min). One line each, each linked to the ticket that holds the reasoning
-   (`→ #3`). A line with no ticket is not decided yet: move it to **Fog**.
-
-4. **Fog** (2 min). Every question nobody has answered. The skeptic's job is to push lines here.
-
-5. **Out of scope** (1 min). At least two lines. This is what stops the build from wandering.
-
-6. **Tickets and blockers** (1 min). One question per ticket. Mark which ticket blocks which.
-
-7. **Find the frontier** (1 min). Circle (or bold) every open ticket whose blockers are all closed.
-   That's what a session may pick up next. Everything else waits.
-
-### The map template
-
-```markdown
-# Map: <feature>
-
-## Destination
-<What is true for the user when this is done. One or two lines.>
-
-## Decisions
-- <decision, one line> → #<ticket>
-- <decision, one line> → #<ticket>
-
-## Fog
-- <open question nobody has answered>
-- <open question>
-
-## Out of scope
-- <thing we will not do>
-- <thing we will not do>
-
-## Tickets
-| # | Question this ticket answers | Blocked by | Status |
-|---|---|---|---|
-| 1 | | — | open |
-| 2 | | 1 | open |
-
-## Frontier
-<Open tickets whose blockers are all closed. A session picks one of these.>
-```
-
-Rules for the map:
-
-- One question per ticket.
-- A line in Decisions without a link is not decided. Move it to Fog.
-- A session picks one frontier ticket, resolves it, updates the map, and stops.
-
-### Done when
-
-- [ ] The map has Destination, Decisions, Fog and Out of scope, plus a ticket list with blockers.
-- [ ] Nothing in Decisions is missing a link.
-- [ ] A teammate could open the map cold, pick the circled ticket, and know what to decide without
-      asking you.
-
-### Stuck?
-
-- Writing code-shaped detail ("use a Map keyed by …")? You've left planning. The map is done when
-  nothing is left to decide, not when the design is complete.
-- Finished early? Write a handoff for a fresh session that will resolve the circled
-  ticket. Use the handoff template below.
-
-### The handoff template
-
-Write a handoff when a session reaches its budget (about 150–200k tokens) and the work isn't done.
-The next session starts lean: point at things, don't copy them.
-
-```markdown
-# HANDOFF: <ticket or feature>
-
-Ticket: <link>
-Spec: <path>
-Decisions: <ADR or ticket links>
-Done so far: <commit shas, one line each>
-Next: <the one next step, test-first>
-Open questions: <only the ones the next session must decide>
-Load these skills: <names>
-Check first: <the command that shows the real state, e.g. npm run check, git status>
-```
-
-Rules for the handoff:
-
-- Links, not pasted content. The spec and commits already exist.
-- No state the next session can measure ("tests pass", "branch is pushed"). Give the command instead.
-- One next step, not a plan. The plan lives in the map and tickets.
-
----
-
-## Lab 3.2 · Parallel tickets
-
-**7 min · pairs: the driver writes the plan, the navigator questions the contract**
+**12 min · pairs: owner and driver**
 
 ### What and why
 
-Agents working in parallel only save time if they never edit the same file. That's decided in the
-plan, not fixed afterwards. In this lab you plan three tickets so three agents could work at the same
-time, each in its own **worktree** (a second folder checked out from the same repo, on its own
-branch). Then you start one agent in the background and walk away.
-
-### Your tickets
-
-Use these tickets, or your own from Module 2, Lab 2.2 if you kept them (*new* = the file doesn't
-exist yet). A **one-way
-door** is a decision that's expensive to undo (data shape, public API); a **two-way door** is one you
-can simply change later.
-
-| # | Ticket | Files it touches | Blocked by | Door |
-|---|---|---|---|---|
-| T1 | Filter model + in-memory store | `src/domain/filter.ts` *(new)*, `src/store/memory.ts` | none | one-way |
-| T2 | `GET/POST/DELETE /filters`, and apply a filter on `GET /tasks?savedFilterId=` | `src/routes/filters.ts` *(new)*, `src/routes/tasks.ts`, `src/server.ts` | T1 | one-way |
-| T3 | Tests for the agreed behavior + error responses (400/404) | `tests/filters.test.ts` *(new)*, `AGENTS.md` | none | two-way |
+A feature too big for one session needs a plan you can work through one session at a time.
+`/wayfinder` charts the feature as a **map**: one index file (where we're going, what's decided,
+what's still unclear, what's out of scope) plus one **ticket** per open question. Then each session
+takes one ticket, answers it, updates the map, and stops. The map is done when nothing is left to
+decide. No code is written in this lab.
 
 ### Steps
 
-1. **Check the repo is clean** (before the clock):
-
-   ```bash
-   git status --porcelain   # prints nothing
-   git worktree list        # one line
-   ```
-
-2. **Agree the contract first** (1 min). At the top of your plan, in your editor, write five lines
-   that every ticket can rely on. Fill in the blanks. No agent starts until these exist:
+1. **Chart the map** (5 min). Start `claude` and run:
 
    ```text
-   Filter:  { id: string, name: string, query: ____ }
-   Routes:  POST /filters -> ___ | GET /filters -> ___ | DELETE /filters/:id -> ___
-   Apply:   GET /tasks?savedFilterId=<id> -> ___ ; unknown id -> ___
-   Errors:  { error: { code, message } }
-   Owners:  src/store/memory.ts -> T_ · src/routes/tasks.ts -> T_ · src/server.ts -> T_
+   /wayfinder briefs/brief-3.md Chart the map and its tickets, then stop. We'll answer each ticket in its own session.
    ```
 
-3. **Give T1 its own folder** (2 min). In your plan, write one row per ticket:
-   `ticket | branch | worktree | owner (agent or subagent) | files`. (A **subagent** is a separate
-   agent that does a side task and returns only the answer.) Then create T1's worktree next to the
-   repo, never inside it:
+   Claude asks where the feature should end up, then which questions are still open. The owner
+   answers. If it offers to skip the map or to answer everything now, say no: "Write the map and its
+   tickets, and stop." When it stops, it has written `.scratch/<name>/map.md` and one file per ticket in
+   `.scratch/<name>/issues/`. It answers none of them yet.
 
-   ```bash
-   git worktree add ../taskflow-t1 -b feat/filters-t1
-   npm --prefix ../taskflow-t1 ci --offline
-   ```
+   The driver's question for every open point: can we state it precisely now? Then it's a ticket.
+   If not, it belongs under **Not yet specified**.
 
-   The second line installs packages in the new folder (about 5 seconds, no internet needed).
-   **Don't skip it:** without it, `npm run check` fails in that folder with `tsc` not found.
-
-4. **Decide the merge order** (1 min). T2 needs T1's code, so build it on top of T1's branch:
-
-   ```bash
-   git worktree add ../taskflow-t2 -b feat/filters-t2 feat/filters-t1
-   git worktree list      # you should see three lines: the repo, t1, t2
-   ```
-
-   In your plan, write the order as arrows: `T1 → T2 → T3`.
-
-5. **Start one agent and walk away** (2 min). Go into T1's folder:
-
-   ```bash
-   cd ../taskflow-t1
-   ```
-
-   Write a prompt for T1 that ends with this **done-contract** (the last paragraph, which says
-   exactly how the agent knows it's finished):
+2. **Work one ticket** (in the next 7 min). Clear the context (`/clear`, or quit and start `claude`
+   again) and run `/wayfinder` with your map's path:
 
    ```text
-   You are done when `npm run check` exits 0, you have changed only src/domain/filter.ts and
-   src/store/memory.ts, and your last line is `DONE: <files you changed>`.
+   /wayfinder .scratch/<name>/map.md
    ```
 
-   Then start it in the background (verified on Claude Code 2.1.251):
+   It picks one open ticket whose blockers are all closed, works it with you, writes the answer in
+   the ticket, closes it, adds one line to the map's **Decisions so far**, and stops.
 
-   ```bash
-   claude --bg "<your prompt>"
-   claude agents          # lists background runs
-   claude logs <id>       # shows what one is doing
-   ```
-
-   If your version rejects `--bg`:
-
-   ```bash
-   claude -p "<your prompt>" > run.log 2>&1 &
-   ```
-
-   Then go back to the main repo:
-
-   ```bash
-   cd -
-   ```
-
-6. **Name the risk** (1 min). One sentence in your plan: what would make these tickets *not* safe to
-   run in parallel?
-
-7. **Note where things stand** (as you leave). Write down where the background run's log is and its
-   first line of output.
-
-Your plan has four parts: **Contract** (5 lines), **Tickets** (the table), **Merge order** (arrows),
-**Why not parallel** (one sentence). Keep it under 40 lines.
+3. **Repeat step 2** until no ticket is open and **Not yet specified** is empty. If you feel the pull
+   to start building, you've reached the edge of the map: stop there.
 
 ### Done when
 
-- [ ] No file appears under two tickets in your plan.
-- [ ] The merge order is written as arrows and never loops back.
-- [ ] The background run has shown some progress, or printed `DONE:`.
+- [ ] `.scratch/<name>/map.md` has a line under **Decisions so far** for every ticket, each linking
+      to the ticket that holds the reasoning.
+- [ ] Every file in `.scratch/<name>/issues/` is closed.
+- [ ] You wrote down the map's path. Lab 3.2 starts from it.
 
 ### Stuck?
 
-- Two tickets need the same file? Merge them into one ticket, or run them one after the other. Don't
-  plan to "coordinate".
-- Out of time? A correct contract with no run started still counts. Say so in the debrief.
-- Finished early? Review the stack the way a reviewer would. This should show only T2's change:
+- Claude starts writing code or a spec? Say: "Stop. We are only deciding, not building."
+- Out of time with tickets still open? Note which ones, then use the prepared map in Lab 3.2.
+- `/wayfinder` isn't found? Check the install above, then restart `claude`. Still nothing? Write the
+  map by hand from this template and skip to Lab 3.2's prepared map:
 
-  ```bash
-  git diff feat/filters-t1...feat/filters-t2
+  ```markdown
+  # <feature>
+
+  ## Destination
+  <What is true for the user when this is done. One or two lines.>
+
+  ## Notes
+  <Constraints every session needs: the brief, the docs to read, the checks that must pass.>
+
+  ## Decisions so far
+  - [<ticket title>](issues/01-<slug>.md): <the decision, one line>
+
+  ## Not yet specified
+  - <a question nobody can state precisely yet>
+
+  ## Out of scope
+  - <thing we will not do>
   ```
 
-**Clean up** (after the debrief):
-
-```bash
-git worktree remove ../taskflow-t1
-git worktree remove ../taskflow-t2
-```
-
-If git refuses because the agent left changes you don't need, add `--force`.
-
 ---
 
-## Lab 3.3 · Skill and hook
+## Lab 3.2 · Spec, tickets, build
 
-**6 min · pairs: one writes the skill, one writes the hook, then swap and review**
+**12 min · same pairs**
 
 ### What and why
 
-A **skill** teaches the agent what to do. A **hook** is a script that runs at a fixed moment (here,
-before a commit) and blocks the action when a check fails, so the part that matters happens every
-time, whoever forgets. In this lab you save a task you keep re-explaining as a skill, and enforce its
-must-never-skip part with a hook.
+The map holds the decisions. Now turn them into work: `/to-spec` writes one spec from the map,
+`/to-tickets` cuts it into small build tickets that each work end to end, and `/implement` builds one
+ticket test-first, commits it, and reviews it with `/code-review`.
+
+**Didn't finish Lab 3.1?** Copy in the prepared map (the same brief, fully decided) and use
+`.scratch/csv-import-map/map.md` as your map's path:
+
+```bash
+cp -r fixtures/csv-import/map .scratch/csv-import-map
+```
 
 ### Steps
 
-1. **Make a branch:**
+1. **A fresh session with only the map** (2 min). Start a new `claude` and give it only your map's
+   path: "Here is our map: `.scratch/<name>/map.md`. What are you doing next?" If it asks something
+   the map should have answered, note what was missing. That gap is the lesson.
 
-   ```bash
-   git switch -c skill-and-hook
-   ```
-
-2. **Write the skill** (2 min). Create a new `.claude/skills/<name>/SKILL.md`, 40 lines or fewer, from
-   the template below, or rewrite the one from Module 1, Lab 1.2 if you still have it.
-
-   The `description:` line is the trigger: it says what the skill does *and* when to use it. Either
-   way, the skill must say exactly what it prints at the end. (This format is verified on Claude Code
-   2.1.251. If your version ignores it, the same steps still work pasted as a normal prompt.)
-
-3. **Write the hook** (2 min). This one blocks any commit that breaks the repo's rules:
-
-   ```bash
-   mkdir -p .githooks
-   printf '#!/bin/sh\nnode scripts/check-rules.mjs || exit 1\n' > .githooks/pre-commit
-   chmod +x .githooks/pre-commit
-   git config core.hooksPath .githooks
-   ```
-
-   *Optional, Claude Code version* (verified on 2.1.251): add a `hooks` key to
-   `.claude/settings.json` that runs your own guard script before every Bash command:
-
-   ```json
-   "hooks": { "PreToolUse": [ { "matcher": "Bash",
-     "hooks": [ { "type": "command", "command": "node .claude/hooks/guard-commit.mjs" } ] } ] }
-   ```
-
-   `.claude/hooks/guard-commit.mjs` *(new, you write it)* reads the tool call as JSON on stdin and
-   exits 2 to block. If the format differs in your version, keep the git hook and say so in your PR
-   body.
-
-4. **Prove both work** (1 min).
-   - *Skill:* start a **new** `claude` session so it picks up the file, and ask for the task in plain
-     words, without naming the skill. You should see it follow the skill's steps and end with the
-     output the skill promises.
-   - *Hook:* try to commit a line that breaks a rule:
-
-     ```bash
-     echo "// TODO later" >> src/domain/task.ts
-     git add -A
-     git commit -m wip
-     ```
-
-     You should see `FAIL rule-4 every TODO has an owner (1 compliant, 1 bare)`, and **no commit is
-     made**. Undo it:
-
-     ```bash
-     git reset && git restore src/domain/task.ts
-     ```
-
-5. **Commit and write it up** (30 s):
-
-   ```bash
-   git add .claude/skills .githooks
-   git commit -m "chore: add skill and pre-commit rules hook"
-   ```
-
-   In your editor, write three lines for the PR body:
+2. **Write the spec** (3 min).
 
    ```text
-   skill fired: <how you saw it>
-   hook blocked: <exit code + the message you saw>
-   restore: <the command that undid the test change>
+   /to-spec .scratch/<name>/map.md
    ```
 
-   Swap with your partner and review each other's work with the checklist below. A skill is code:
-   check the trigger, the steps, and the output it promises.
+   It asks no new questions, except to agree where the tests go. It writes
+   `.scratch/<name>/spec.md`.
 
-### The skill template
+3. **Cut the build tickets** (2 min).
 
-```markdown
----
-name: <three-words-max>
-description: Use when <the situation, in the words you would actually type>. <What it makes Claude do.>
----
+   ```text
+   /to-tickets
+   ```
 
-1. <First step. A verb: read, ask, run, write.>
-2. <Next step.>
-3. <Next step.>
+   It shows the list first. The owner approves it (or asks for changes). Then it writes one file per
+   ticket, each with a **Blocked by** line. It may put them in a new folder next to the map, such as
+   `.scratch/<name>-build/issues/`: `find .scratch -name '*.md'` shows where.
 
-Stop when <the condition that means the skill is done>.
+4. **Build the smallest ticket** (5 min). Clear the context (`/clear` or a new `claude`), then:
 
-Never <the one shortcut the model will be tempted to take>.
+   Pick a ticket whose **Blocked by** says none, the smallest one:
 
-Last line: <exactly what it prints at the end>.
-```
+   ```text
+   /implement <path to that ticket>
+   ```
 
-No idea what to write? Use this one:
+   It builds the ticket test-first, runs the checks, commits, then runs `/code-review` and commits
+   any fixes.
 
-```markdown
----
-name: taskflow-verify
-description: Run the three repo gates before a commit or PR and report pass/fail. Use when asked to verify, before commit, or before opening a PR.
----
+5. **Close the ticket** (30 sec). `/implement` stops at the commit and doesn't touch the ticket. Ask:
 
-1. Run `npm run typecheck`.
-2. Run `npm run check:rules`.
-3. Run `npm test`.
-Stop at the first failure and report the file and line.
-Last line: `verify: PASS` or `verify: FAIL <which gate>`.
-```
-
-Check before you save it:
-
-- [ ] The description says **when**, not what it is. "Use when I ask to verify" beats "A verify
-      skill".
-- [ ] Every line changes what Claude does. Advice ("write clean code") gets cut.
-- [ ] There's a stop condition and a stated last line.
-
-### Review checklist (short)
-
-Tick what holds. Look for the things an agent can't spot in its own work.
-
-- [ ] **Trigger:** the skill's `description:` says when to use it, in words you'd really type.
-- [ ] **Steps:** every step is an action, there's a stop condition, and the last line is stated.
-- [ ] **Scope:** the commit holds only the skill and the hook. No unrelated changes, no new packages.
-- [ ] **Enforcement:** the hook really blocked a bad commit, with a message a person can understand.
-- [ ] **No double rules:** judgment lives in the skill; what must never be skipped lives in the hook.
-- [ ] **Security:** no secrets in the diff, and the agent's permissions weren't widened.
-- [ ] **Repeatable:** your partner can redo both proofs from your PR body alone.
-
-Start each comment with a label so the author knows what must be fixed:
-
-```text
-blocking:   correctness, security, data loss
-should-fix: scope, missing test, convention
-nit:        style, naming, comment
-question:   I might be missing context
-praise:     this is the pattern I want more of
-```
-
-A good comment names the file and line, says what goes wrong, and suggests the smallest fix.
+   ```text
+   Tick the acceptance criteria this commit meets and close the ticket in the tracker.
+   ```
 
 ### Done when
 
-- [ ] The skill is 40 lines or fewer, has a clear trigger line, and says exactly what it prints at
-      the end.
-- [ ] The hook refused a bad commit with a message a person can understand.
-- [ ] Your partner could repeat both proofs from your PR body alone.
+- [ ] `.scratch/<name>/spec.md` exists, and the build tickets each have a **Blocked by** line.
+- [ ] `git log --oneline -3` shows the ticket's commit, and `npm run check` passes.
+- [ ] That ticket's file says `Status: done`, with its criteria ticked.
 
 ### Stuck?
 
-- Not sure where a line goes? If it needs judgment, it goes in the skill. If it must never be
-  skipped, it goes in the hook. Don't put the same instruction in both.
-- Skill didn't load? Check the path is exactly `.claude/skills/<name>/SKILL.md`, that you started a
-  new session, and that the description says *when*.
+- `/to-spec` starts asking design questions? The map wasn't finished. Answer briefly, or use the
+  prepared map.
+- `/implement` asks where to test? Take its recommendation.
+- Out of time before the build ends? Let it finish while Lab 3.3 starts. Lab 3.3 has a fallback.
 
-**Clean up** (to switch the hook off afterwards):
+---
+
+## Lab 3.3 · Parallel tickets
+
+**7 min · pairs (the driver runs it, the navigator checks the plan), or solo**
+
+### What and why
+
+`/implement-spec` builds the rest of the spec for you. It reads the tickets as a graph, makes an
+**integration branch**, and gives each ready ticket to a fresh subagent in its own worktree. It
+merges each one back, which can make more tickets ready, then runs `/code-review` once over the
+whole spec and fixes what it finds. You start it and walk away. The rules you committed in Module 2,
+Lab 2.7 keep watching: the deny list applies in every worktree, and the Stop hook won't let the run
+finish while `npm run check` fails.
+
+### Steps
+
+1. **Read the plan first** (3 min). Open your build tickets from Lab 3.2. The one you built should be
+   closed. For every other ticket, note its **Blocked by** line and the files it will
+   touch. Two tickets that touch the same file with no blocking edge between them will collide:
+   name that risk before you start.
+
+2. **Start the run** (1 min).
+
+   ```text
+   /implement-spec .scratch/<name>/spec.md (the smallest ticket is already built and closed)
+   ```
+
+3. **Walk away.** Leave it running while the session carries on. If Claude asks for approval,
+   approve it once and write the command down: it belongs in the allow list (Lab 3.4).
+
+4. **At the end of the module, prove it yourself.** Don't take the run's word for it:
+
+   ```bash
+   git branch                    # find the integration branch it made
+   git switch <integration-branch>
+   npm run check
+   git log --oneline --graph -15 # one merge per ticket
+   ```
+
+   Then check that every ticket file says `Status: done`. Want a proof page too? Run
+   `/prove-it-works` on that branch.
+
+**Behind, or your tickets have no blocking edges or share files?** Use the prepared spec and three
+tickets (two independent, one blocked by both) on a new branch, so your own Lab 3.2 work stays
+apart:
 
 ```bash
-git config --unset core.hooksPath
-git switch main
+git switch -c lab-3-3 main
+cp -r fixtures/csv-import/build .scratch/csv-import-build
 ```
 
+Then run `/implement-spec .scratch/csv-import-build/spec.md`.
+
+### Done when
+
+- [ ] You know the integration branch's name, and `npm run check` passes on it.
+- [ ] Every ticket file says `Status: done`.
+
+### Stuck?
+
+- `git push` is refused? Correct: the deny list keeps the work local.
+- A ticket stalled because a command was refused? Subagents running in the background can't stop to
+  ask you, so they can only run what `.claude/settings.json` already allows. Add that command to the
+  `allow` list (never to get past a `deny` rule), commit it, and ask Claude to carry on.
+- No Stop hook in `.claude/settings.json`? You skipped Lab 2.7's last step. Add the hook from Lab 2.7,
+  step 1 in [module-2.md](module-2.md), and commit it on `main` before you start the run.
+- The run finished in a few minutes with no subagents? Your tickets were one straight chain. Use the
+  prepared set to see the parallel version.
+
+---
+
+## Lab 3.4 · Retro and encode
+
+**6 min · pairs, then swap and review**
+
+### What and why
+
+If you corrected Claude on the same thing twice, the setup is missing something. `/retro` reads a
+session and suggests changes to the agent's environment, most severe first. You pick one and put the
+fix where every future session will meet it.
+
+### Steps
+
+1. **Go back to your Lab 3.3 session.** Still running? Let it finish (or run the retro on your Lab 3.2
+   session instead).
+
+2. **Run the retro** (2 min).
+
+   ```text
+   /retro
+   ```
+
+3. **Pick one suggestion and check where it goes** (1 min). Ask these in order and stop at the first
+   yes:
+
+   1. Did Claude go somewhere it should never go? → a deny or ask rule in `.claude/settings.json`.
+   2. Could a test or lint catch it? → an automated check: a rule in `scripts/check-rules.mjs`, a
+      hook, or a CI job.
+   3. Does it need judgement? → a rule for the reviewer (`.claude/agents/`, from Module 2).
+   4. Did Claude miss something it should have read? → a one-line pointer in `CLAUDE.md` to the doc.
+   5. Do you keep repeating a step? → a skill.
+
+   No suggestion fits? Use a correction from Module 2 instead.
+
+4. **Make it and prove it** (3 min). Make the change. Start a fresh `claude` and show it working
+   without mentioning it. Then commit it on `main` (`git switch main` first), so every later session
+   and every worktree gets it, with a message that says what went wrong and how you checked the fix. Swap with another pair and review each other's commit.
+
+### Done when
+
+- [ ] One commit with the fix, and one line showing it worked in a fresh session.
+- [ ] The fix lives in one place, and it's the first place the five questions point to.
+
+### Stuck?
+
+- About to add a `CLAUDE.md` line for something a command could check? Go back to question 2.
+- The same fix in two places (a rule and a sentence)? Keep the stronger one.

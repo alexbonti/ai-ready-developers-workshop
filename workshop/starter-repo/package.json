@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
-    "test": "vitest run",
+    "test": "vitest run --dir tests",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "check:rules": "node scripts/check-rules.mjs",

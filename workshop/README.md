@@ -21,7 +21,7 @@ hooks.
 ## Design rules
 
 1. **Three concepts, not thirty.** Anything else goes to the parking lot or the reading list.
-2. **A hard stop.** Modules 1 and 3 run 50:00: every concept is 5 minutes of teach/demo, 6–8
+2. **A hard stop.** Module 1 runs 50:00: every concept is 5 minutes of teach/demo, 6–8
    minutes of practice, 3 minutes of debrief. Module 2 runs about 100 minutes: eight short labs, each
    with 2–3 minutes of teach and 2 of debrief. Each session has a named cut list for when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
@@ -43,7 +43,7 @@ don't trust.**
 Each module has two files: the **runbook** (`runbooks/module-N.md`) is the facilitator's script with
 every lab's answers, and the **workbook** (`workbooks/module-N.md`) is the attendee's page of
 hands-on labs, with the templates they fill in. The decks are Claude Slides artifacts (Module 1: 28
-slides, Module 2: 30, Module 3: 15); they are not stored in this repo.
+slides, Module 2: 30, Module 3: 23); they are not stored in this repo.
 
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
@@ -86,7 +86,7 @@ then create PRs.
 a split change with its PR body.
 **Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).
 
-## Module 3 — The Multipliers (50 min)
+## Module 3 — The Multipliers (70 min)
 
 **Outcome:** you can plan work bigger than one session, run agents in parallel or overnight without
 losing control, and make what you learn compound.

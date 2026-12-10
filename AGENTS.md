@@ -9,7 +9,7 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session workshop (Modules 1 and 3: 50 minutes; Module 2: about 100) that teaches software developers to
+A facilitator kit for a three-session workshop (Module 1: 50 minutes; Module 2: about 100; Module 3: about 70) that teaches software developers to
 work with AI coding agents. Each module has one runbook (facilitator) and one workbook (attendees),
 and every lab runs in one runnable starter repo (`taskflow`). The slide decks are Claude Slides
 artifacts and are not stored here. There is no build step at the kit root: the artifacts are
@@ -76,8 +76,9 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 
 ## Hard contracts
 
-1. **Session shape:** Modules 1 and 3: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; timing
-   tables sum to 50. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 55 minutes
+1. **Session shape:** Module 1: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; its timing
+   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 4 labs, 70:00 total, 37 minutes
+   hands-on; its table sums to 70. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 55 minutes
    hands-on; its table sums to 100. Every session has a named cut list.
 2. **Session scopes are fixed (flow of 2026-12-08):** Session 1 = a prompt is a spec, skills over
    prompts, context is a budget (incl. `AGENTS.md`/memory). Session 2 = the whole loop on one feature:
@@ -89,7 +90,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 60 tracked files.
+   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 80 tracked files.
 5. **Fixtures apply cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417);
    `review-me.patch` fails rules 2 and 3 while tests stay green. Never leave either applied.
 6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
@@ -104,7 +105,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
     public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
     use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
 11. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 28 slides, Module 2: 30, Module 3: 15), facilitator-only (answers and poll
+    artifacts (Module 1: 28 slides, Module 2: 30, Module 3: 23), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
     minutes — never added to the session's total.
 
@@ -129,7 +130,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
-  `git -C workshop/starter-repo log --oneline` shows `175cbe8 chore: initial commit` and the tree is
+  `git -C workshop/starter-repo log --oneline` shows `4c2655f chore: initial commit` and the tree is
   clean.
 - Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
   tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract.

@@ -24,7 +24,7 @@ run sheets drift.
 |---|---|---|
 | `dev` | `tsx watch src/server.ts` | serve on 4310 |
 | `start` | `tsx src/server.ts` | serve once |
-| `test` | `vitest run` | ≥14 tests, all pass |
+| `test` | `vitest run --dir tests` (so tests inside `.claude/worktrees/` never run) | ≥14 tests, all pass |
 | `test:watch` | `vitest` | watch |
 | `typecheck` | `tsc --noEmit` | clean |
 | `check:rules` | `node scripts/check-rules.mjs` | pass on `main`, exit 1 with a readable report when a rule fails |
@@ -61,15 +61,23 @@ briefs/brief-2.md                ambiguous feature (saved filters)
 briefs/brief-3.md                bounded multi-part feature (CSV bulk import)
 docs/adr/0001-in-memory-store.md
 docs/adr/0002-dates-are-calendar-days.md
+docs/agents/issue-tracker.md     tells Matt Pocock's skills: tickets are local Markdown under .scratch/
+docs/agents/domain.md            tells the skills where GLOSSARY.md and docs/adr/ are
 fixtures/agent-dump.patch        applies cleanly to main
 fixtures/review-me.patch         applies cleanly to main
 fixtures/injected-note.md        harmless prompt-injection sample
 fixtures/sample-requests.http    curl/http examples for the API
+fixtures/csv-import/map/         Lab 3.2 fallback: brief-3 fully mapped (map.md + 3 resolved tickets)
+fixtures/csv-import/build/       Lab 3.3 fallback: spec.md + 3 build tickets (01 and 02 independent,
+                                 different files; 03 blocked by both)
 scripts/check-rules.mjs          deterministic guardrail
 scripts/mess.sh                  Lab 2.1: makes a local-only branch, a stash, notes.txt, a server on 4310
 scripts/tidy.sh                  Lab 2.1: removes exactly what mess.sh made
-.claude/settings.json            deny / ask / allow lists (no hooks: Lab 2.7 adds the Stop hook)
-skills-library/                  third-party skills to copy in, MIT: mattpocock/ (8 skills),
+.claude/settings.json            deny / ask / allow lists (no hooks: Lab 2.7 adds and commits the
+                                 Stop hook). `git commit` is `ask` (Module 2); Module 3's setup moves
+                                 it to `allow`. The allow list covers what /implement-spec's
+                                 background subagents run (they cannot answer a prompt).
+skills-library/                  third-party skills to copy in, MIT: mattpocock/ (17 skills),
                                  pstack/ (create-verification-skill, plus our prove-it-works)
 package.json  package-lock.json  tsconfig.json  .gitignore
 src/server.ts
@@ -188,7 +196,9 @@ check:rules` fails. Revert afterwards.
   shareable, how applied). Used in Session 2 C2 and Session 3 C1.
 - `brief-3.md` — "CSV bulk import" — bounded but multi-part: parse/validate, dry-run, apply,
   idempotency key, error report, tests. Used as the real feature behind `agent-dump.patch` in
-  Session 1 C3.
+  Lab 2.8, and mapped and built in Module 3. Its "Already settled" and "Still open" sections are
+  sized so `/wayfinder` charts exactly three grilling tickets (measured three times, 2026-12-10, Claude
+  Code 2.1.340 and 2.1.341); without them it charted 5 to 7, including research tickets that reach the web.
 
 The briefs must read like a product request, **not** a ticket, and must not leak the seeded faults.
 

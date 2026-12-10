@@ -68,7 +68,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 |---|---|
 | `workshop/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
 | `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
-| `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, briefs, ADRs, patch fixtures |
+| `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `scripts/brief.sh`, ADRs, patch fixtures |
 | `workshop/solutions/` | Module 2 answers (slice patch, `reviewer.md`, sample proof report) that the build script turns into the public repo's `solutions` branch |
 | `workshop/internal/` | Facilitator-only: repo contract (seeded faults, mutation answers), starter-repo bundle and restore script, attendee-repo build script |
 | `workshop/README.md` | Program, design rules, session summaries, sources |
@@ -90,7 +90,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 80 tracked files.
+   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 78 tracked files.
 5. **Fixtures apply cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417);
    `review-me.patch` fails rules 2 and 3 while tests stay green. Never leave either applied.
 6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
@@ -130,7 +130,7 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
-  `git -C workshop/starter-repo log --oneline` shows `4c2655f chore: initial commit` and the tree is
+  `git -C workshop/starter-repo log --oneline` shows `f8fb21d chore: initial commit` and the tree is
   clean.
 - Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
   tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract.
@@ -151,9 +151,10 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   on one tree gives a state nobody designed.
 - **Worktree demos create sibling directories** (`../taskflow-t1`); rehearse in `/tmp` so the kit
   folder stays clean.
-- **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337: a vague
-  "Add sorting…" passes every `brief-1` check because the agent finds `briefs/brief-1.md` (and
-  recovers it from git history if deleted). Vague prompts build working code; Lab 1.1 therefore
+- **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337, and again
+  2026-12-10 on 2.1.341: a vague "Add sorting…" found `briefs/brief-1.md` (and recovered it from git
+  history if deleted) and built the brief. So no brief is in the starter repo or its history any more:
+  `scripts/brief.sh N` writes one when a lab needs it (sources in `workshop/internal/briefs/`). Vague prompts build working code; Lab 1.1 therefore
   measures the agent's *unstated decisions*, and its default prompt ("Add search…") has no brief.
   The measured numbers are in the Module 1 runbook, under Lab 1.1 answers.
 - **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite

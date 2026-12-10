@@ -70,20 +70,28 @@ Read the plan, say "Go ahead", and ask the same question. Undo before Lab 1.1.
 
 ### Demo numbers (slide 9)
 
-Measured 2026-12-10 on Claude Code 2.1.341, three lazy sorting runs and two spec runs, fresh clones:
+Measured 2026-12-10 on Claude Code 2.1.341: three runs of each prompt, each on a fresh clone with no
+`briefs/` folder (the repo has none; `scripts/brief.sh` hands briefs out in Modules 2 and 3). After
+each run: "List every decision you made that my request did not specify."
 
-| | Lazy (3 runs) | Spec (2 runs) |
-|---|---|---|
-| What it built | **The brief, not you:** every run found `briefs/brief-1.md` and built `sort=priority\|dueDate` | Exactly the rules: `sort=dueDate\|title`, 400 otherwise |
-| Choices it listed | 29 to 32, about 7 of them taken from the brief | 21 to 25, all small: tie order, case, message wording |
-| Files touched | 4: route, domain, tests, `fixtures/sample-requests.http` | 3 to 4: the route and tests you named, plus the fixtures example (and once `src/domain/task.ts`) |
-| `README.md` | Not edited in any run (the search runs used to edit it) | Not edited |
-| `npm run check` | Passes (29 tests). Two runs first tripped `check:rules` on the word "as" in a comment and reworded it | Passes (29 to 30 tests) |
+| Run | Choices listed | The biggest choice | Files touched | README |
+|---|---|---|---|---|
+| Lazy 1 | 25 | Invented the API: `sort=<field>&order=asc\|desc` over 5 fields (`createdAt`, `updatedAt`, `dueDate`, `priority`, `title`) | 4: route, `src/domain/task.ts`, tests, `fixtures/sample-requests.http` | Not changed |
+| Lazy 2 | 27 | Invented the API: `sort=-field` for descending, over 6 fields including `status` | the same 4 | Not changed |
+| Lazy 3 | 26 | Invented the API: `sort=-field`, 5 fields; listed the parameter syntax as the choice "clients will depend on" | the same 4 | Not changed |
+| Spec 1 | 28 | Title sort also ignores accents and uses the server's locale (not raised before) | 4: the same | Not changed |
+| Spec 2 | 25 | A repeated `sort` silently uses the first value (not raised) | 4: the same | Not changed |
+| Spec 3 | 25 | A repeated `sort=title&sort=bogus` returns 200, which "arguably breaks" the 400 rule | 3: route, tests, `fixtures/sample-requests.http` | Not changed |
 
-So the honest headline for slide 9 is not the count: both lists are long, because the question asks
-for everything. It's **whose** decisions they are. The lazy run quietly built a different feature
-(priority, from a brief nobody mentioned); the spec run built yours and its leftover choices are
-trivia. "README too" no longer happens with sorting; say "files you didn't name" instead.
+`npm run check` passed in every run (28 to 31 tests).
+
+**What to say on slide 9:** the counts are the same on both sides, because the question asks for
+*every* decision. The difference is which decisions. The lazy prompt let Claude design the public
+API (parameter syntax, direction, which fields), which clients will depend on. The spec run built
+your API, and its leftovers are edge cases you can settle in review: a repeated parameter, accents,
+error wording. Both kinds of run touched `fixtures/sample-requests.http` because `AGENTS.md` asks for
+it ("Document the endpoint in `fixtures/sample-requests.http`"), so that's good behaviour, not
+drift. README stayed untouched in all six runs, so don't claim "README too".
 
 **Lab 1.1 (8 min):** `workbooks/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
 

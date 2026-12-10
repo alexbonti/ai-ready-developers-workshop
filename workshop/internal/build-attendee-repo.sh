@@ -64,7 +64,7 @@ node -e '
   const fs = require("fs");
   const p = process.argv[1];
   const s = JSON.parse(fs.readFileSync(p, "utf8"));
-  s.permissions.deny.push("Bash(npm install:*)");
+  s.permissions.deny.push("Bash(git reset --hard:*)");
   s.hooks = { Stop: [ { hooks: [ { type: "command", command: "npm run check >&2 || exit 2" } ] } ] };
   fs.writeFileSync(p, JSON.stringify(s, null, 2) + "\n");
 ' "$out/.claude/settings.json"

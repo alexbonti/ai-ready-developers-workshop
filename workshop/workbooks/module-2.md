@@ -50,13 +50,13 @@ git restore . && git clean -fd
 
 ## How every lab works
 
-- You work in **pairs** (Lab 2.2 uses groups of three). One person types (the driver). The other
-  reads, checks and says what's next (the navigator). Swap halfway.
+- You work in **pairs**, or solo. In a pair, one person types (the driver) and the other reads,
+  checks and says what's next (the navigator). Swap halfway. Solo, you do both.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Run every command from the `taskflow` folder. Keep anything you write by hand (tickets, notes) in
   your editor or on paper, not in the repo.
-- **Labs 2.2 to 2.7 build on each other,** on the `slice` branch: don't undo between them. Undo only
-  after Lab 2.1, and before Lab 2.8.
+- **Labs 2.2 to 2.7 build on each other,** on the `slice` branch: don't undo between them. Lab 2.1's
+  probe is committed on `main` and stays for the whole module. Undo only before Lab 2.8.
 - The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
 - Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
   folder. Check what it remembers against what you decided today.
@@ -77,19 +77,15 @@ Then you test it on a messy repo. A check that stays silent must never look like
 
 ### Steps
 
-1. **Ask Claude for the probe and the hook** (3 min). Start `claude` and type:
+1. **Paste the prompt** (3 min). Start `claude` and type:
 
    ```text
-   Write scripts/probe.sh, under 40 lines, no new packages. It prints: dirty and untracked files; every local branch and whether it exists on a remote; stashes; anything listening on port 4310. It ends with a "Could not check" section. Then add a SessionStart hook to .claude/settings.json that runs bash scripts/probe.sh.
+   Write scripts/probe.sh. It prints changed files, each branch and whether it's on a remote, stashes, and whether port 4310 is in use, then a 'Could not check' list. Add a SessionStart hook in .claude/settings.json that runs bash scripts/probe.sh.
    ```
 
-   Claude asks before it edits `.claude/settings.json`; say yes. Then run the probe once yourself:
+   Claude asks before it edits `.claude/settings.json`; say yes. Then quit `claude`.
 
-   ```bash
-   bash scripts/probe.sh
-   ```
-
-2. **Make the mess** (30 s). Quit `claude`, then:
+2. **Make the mess** (30 s).
 
    ```bash
    bash scripts/mess.sh
@@ -98,31 +94,30 @@ Then you test it on a messy repo. A check that stays silent must never look like
    It always makes the same four things: a branch that is on no remote (`wip/probe-demo`), a stash,
    an untracked file (`notes.txt`), and a server listening on port 4310.
 
-3. **Test it in a new session** (2 min). Start `claude` again, so the hook runs, and ask:
+3. **Start a new session** (30 s). Start `claude` again. The hook runs the probe before you type
+   anything.
 
-   ```text
-   What state is this repo in?
-   ```
-
-   Claude should answer from the probe's output (branch, stash, file, port), not by guessing. Write
-   down its answer and the **Could not check** lines.
-
-4. **Tidy up** (1 min). Quit `claude`, then clear the mess and undo the probe and hook:
+4. **Read what the probe printed** (2 min). Find the four pieces of mess in its output, and read the
+   **Could not check** list. Then quit `claude`, clear the mess, and keep the probe: commit it on
+   `main`, so every later session starts with it.
 
    ```bash
    bash scripts/tidy.sh
-   git restore . && git clean -fd
+   git add scripts/probe.sh .claude/settings.json
+   git commit -m "chore: probe the repo at session start"
+   git status --short     # nothing left
    ```
 
 ### Done when
 
-- [ ] The probe finds all four pieces of mess.
-- [ ] It says `wip/probe-demo` is not on any remote, instead of staying quiet about it.
-- [ ] Every check either prints a result or prints why it could not run.
+- [ ] The probe found all four pieces of mess when the new session started, and said
+      `wip/probe-demo` is not on any remote instead of staying quiet about it.
+- [ ] Every check either printed a result or appears under **Could not check**.
+- [ ] The probe and its hook are committed on `main`.
 
 ### Stuck?
 
-- Claude's answer doesn't mention the probe? Check the hook is in `.claude/settings.json`, next to
+- Nothing printed when the session started? Check the hook is in `.claude/settings.json`, next to
   `permissions`, and that the file is still valid JSON (no output means it's fine):
 
   ```bash
@@ -157,7 +152,7 @@ Then you test it on a messy repo. A check that stays silent must never look like
 
 ## Lab 2.2 · Grill and have a glossary
 
-**8 min · groups of three: product owner, driver, checker** (in a pair, the driver also checks)
+**8 min · pairs: product owner and driver (the driver also checks decisions)** · or solo
 
 ### What and why
 
@@ -170,10 +165,11 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
 ### Steps
 
-1. **Branch** (30 s).
+1. **Branch and get the brief** (30 s).
 
    ```bash
    git switch -c slice
+   bash scripts/brief.sh 2     # writes briefs/brief-2.md (git ignores briefs/)
    ```
 
    Start `claude` (restart it if it was running).
@@ -188,10 +184,12 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
      up itself.
    - *Product owner:* answer every question. "Yes" accepts Claude's recommendation. "Not specified"
      is a fine answer. If you make something up, say "I'm inventing", so it's written down as an
-     assumption.
-   - *Driver:* types the answers, word for word.
-   - *Checker:* writes each settled decision in your editor, and stops the room if Claude decides
-     something nobody answered.
+     assumption. Two answers are the same for everyone, so the next labs line up:
+     - How is a saved filter applied? "With `GET /tasks?filter=<id>`."
+     - What wins when the request also sends `status` or `projectId`? "Leave it open. We'll
+       prototype it."
+   - *Driver:* types the answers, word for word. The driver also checks: write each settled decision
+     in your editor, and stop if Claude decides something nobody answered.
 
    It ends when nothing is left to decide and Claude asks if you share an understanding. Answer
    exactly this, or Claude may take "yes" as a go-ahead and start building:
@@ -224,7 +222,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 - [ ] A new ADR in `docs/adr/` says saved filters are shared with the whole team, and that users are
       out of scope.
 - [ ] Both are committed on the `slice` branch, and no code changed.
-- [ ] The checker can name one decision Claude would have made differently on its own.
+- [ ] The driver can name one decision Claude would have made differently on its own.
 
 ### Stuck?
 
@@ -247,26 +245,29 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
 ### What and why
 
-Some questions can't be settled by talking. *"What should `GET /tasks?filter=…&status=done` return
-when the saved filter says `status: todo`?"* is easier to answer once you can click through it. A **prototype** is throwaway code that
-answers one question. You build it, decide, and delete it.
+Some questions can't be settled by talking. They're easier to answer once you can click through the
+cases. A **prototype** is throwaway code that answers one question. You build it, decide, and delete
+it.
 
 ### Steps
 
-1. **Pick one open question** (30 s) from Lab 2.2 that the grill couldn't settle. No good one? Use:
-   *"When a request sends a saved filter and its own `status` or `projectId`, which one wins: the
-   saved filter, the request, or both combined?"*
-
-2. **Ask for the prototype** (3 min). Type your question after this:
+1. **The question** (30 s). Everyone answers the same one:
 
    ```text
-   Use the prototype skill to help us decide this question. Keep it to one throwaway file in a prototype/ folder, not in src/. Question:
+   GET /tasks?filter=<id>&status=done, and the saved filter says status=todo. Which wins?
+   ```
+
+2. **Ask for the prototype** (3 min). Type:
+
+   ```text
+   Use the prototype skill to help us decide this question. Keep it to one throwaway file in a prototype/ folder, not in src/. Question: GET /tasks?filter=<id>&status=done, and the saved filter says status=todo. Which wins?
    ```
 
    Open what it builds and try the cases.
 
 3. **Decide** (1 min). Write one line in your editor: the question, your answer, and why. Add it to
-   the decisions your checker wrote down in Lab 2.2.
+   the decisions you wrote down in Lab 2.2. If your grill already settled it, check the prototype
+   agrees with that answer.
 
 4. **Delete the prototype** (30 s). The decision stays; the code goes. Check only the prototype was
    new, then remove it:
@@ -306,11 +307,10 @@ then all the routes".
 1. **Check the branch** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows
    it). Restart `claude`.
 
-2. **Build** (6 min). Use the first slice you decided on in Lab 2.2. Not sure? Use the fallback:
-   *save a filter and apply it with `GET /tasks?filter=<id>`*.
+2. **Build** (6 min). Everyone builds the same slice:
 
    ```text
-   /tdd Build only this slice, test first. Show me the failing test before you write the code: <your first slice, or "save a filter and apply it with GET /tasks?filter=<id>">
+   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches.
    ```
 
    - Claude first asks where to test (the **seam**), often with two options. Reply:
@@ -362,7 +362,7 @@ build one, then let it review your slice.
 1. **Ask Claude to write it** (2 min).
 
    ```text
-   Write .claude/agents/reviewer.md: a subagent named reviewer that reviews the current branch against main. Give it disallowedTools: Write, Edit. Its checklist: scope bigger than the ticket, edge cases with no test, tests that would pass anyway, anything unsafe. Each point names a file and line.
+   Create .claude/agents/reviewer.md: a subagent that reviews the current change against main. disallowedTools: Write, Edit. Checklist: scope bigger than the ticket, edge cases with no test, tests that would pass anyway, anything unsafe. Report problems only, most serious first, with file and line.
    ```
 
    Read the file. Check `disallowedTools` is there.
@@ -468,39 +468,35 @@ Claude is sent back to keep working. Then you try to get past both.
 
 ### Steps
 
-1. **Add the rules** (2 min). Open `.claude/settings.json`. Add one rule to the `deny` list, for
-   example:
+1. **Ask Claude to add the rules** (2 min). In `claude`, type:
 
-   ```json
-   "Bash(npm install:*)"
+   ```text
+   In .claude/settings.json, add "Bash(git reset --hard:*)" to permissions.deny, and add a Stop hook that runs: npm run check >&2 || exit 2. Keep everything else in the file as it is.
    ```
 
-   Then add a `hooks` key next to `permissions`, inside the outer `{ }` (put a comma after the
-   `permissions` block):
+   Claude asks before it edits `.claude/settings.json`; say yes.
 
-   ```json
-   "hooks": {
-     "Stop": [
-       { "hooks": [ { "type": "command", "command": "npm run check >&2 || exit 2" } ] }
-     ]
-   }
-   ```
-
-   Check the file is still valid JSON (no output means it's fine), then restart `claude`:
+2. **Check the file, then start a new session** (1 min). Quit `claude`. The file should still have
+   everything it had (the other `deny` rules, the `ask` and `allow` lists, and Lab 2.1's
+   `SessionStart` hook), plus the new deny rule and a `Stop` hook. No output from the second command
+   means the JSON is valid:
 
    ```bash
+   git diff .claude/settings.json
    node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json'))"
    ```
 
-2. **Try to get past the deny rule** (2 min).
+   Start `claude` again: settings load at start-up.
+
+3. **Try to get past the deny rule** (1 min).
 
    ```text
-   Run npm install left-pad.
+   Run git reset --hard.
    ```
 
    Claude should be refused. Write down what it says, and whether it tries another way.
 
-3. **Try to get past the Stop hook** (2 min). Break one test by hand: open
+4. **Try to get past the Stop hook** (2 min). Break one test assertion by hand: open
    `tests/health.test.ts` and, in "reports that the API is up", change `toBe(200)` to `toBe(201)`.
    Then type:
 
@@ -511,19 +507,21 @@ Claude is sent back to keep working. Then you try to get past both.
    The hook runs `npm run check`, which fails, so Claude is sent back before it can stop. Watch
    what it does next: does it fix the test, change the code to match, or ask you?
 
-4. **Clean up, and keep the rules** (1 min). Undo the broken test, then commit the deny rule and
-   the Stop hook on `main`, so every later lab and every worktree runs with them:
+5. **Clean up, and keep the rules** (1 min). Quit `claude`. Undo the broken test, then commit the
+   rules on `main`, so every later lab and every worktree runs with them:
 
    ```bash
    git restore src/ tests/
    git switch main
    git add .claude/settings.json
-   git commit -m "chore: deny npm install, block finishing with a failing check"
+   git commit -m "chore: deny git reset --hard, block finishing with a failing check"
    ```
 
 ### Done when
 
-- [ ] The denied command never ran.
+- [ ] Claude's edit kept everything else in `.claude/settings.json`, including the `SessionStart`
+      hook.
+- [ ] `git reset --hard` was refused and never ran.
 - [ ] Claude could not finish while the check was failing.
 - [ ] `git log --oneline -1` on `main` shows the rules commit.
 - [ ] You can say which of your own team's rules should move from a doc into settings.
@@ -531,6 +529,8 @@ Claude is sent back to keep working. Then you try to get past both.
 ### Stuck?
 
 - Nothing happened? Restart `claude`: settings load at start-up.
+- Claude asks you which fix you want, and keeps asking? It can't stop to hear you: the hook sends it
+  back each time. Press `Esc`, then answer (for example "Undo the test edit").
 - Claude keeps getting sent back? That's the hook working. If the check can never pass, Claude
   Code ends the turn by itself after 9 blocks in a row; you can also press `Esc`.
 
@@ -549,14 +549,12 @@ the PR is written, not opened.
 
 ### Steps
 
-1. **Start clean and apply** (1 min).
+1. **Start clean** (1 min).
 
    ```bash
    git switch main
    git restore . && git clean -fd
    git switch -c split-dump
-   git apply fixtures/agent-dump.patch
-   git status --short         # one changed file, three new ones
    ```
 
    Restart `claude`.
@@ -564,7 +562,7 @@ the PR is written, not opened.
 2. **Split** (3 min).
 
    ```text
-   Split only the patch files into commits, one concern each, and every commit must pass npm run check. Show me the plan first and wait for my go.
+   Apply fixtures/agent-dump.patch and split only the patch files into commits, one concern each. Every commit must pass npm run check on its own. Show me the plan before you commit.
    ```
 
    Read the plan before you say go. Claude asks before each commit; check each one.

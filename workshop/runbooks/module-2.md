@@ -1,6 +1,6 @@
 # Session 2 — Measure, decide, build, prove (runbook)
 
-**About 100 min · 8 labs · pairs and trios · Claude Code**
+**About 100 min · 8 labs · pairs or solo, no trios · Claude Code**
 
 This is your script for the session. Attendees never see it.
 
@@ -116,35 +116,54 @@ which is wrong. Takeaway: *silence must never look like green.*
   pair: `notes.txt` (untracked), `wip/probe-demo` (one commit, on no remote), the stash "probe demo",
   and a server on port 4310 (run detached; its pid is in `.scratch/mess-server.pid`).
   `bash scripts/tidy.sh` removes exactly those four and nothing else, and is safe to run twice.
+- **The slide's prompt, measured 2026-12-10 on 2.1.341 (two runs):** Claude wrote a probe with
+  sections for changed files, branches (each "on remote (origin/main)" or "local only"), stashes, port
+  4310 ("in use") and **Could not check** ("live remote state: no fetch was run"). On the messy repo
+  the SessionStart hook printed all four pieces of mess before the first message. It asked before
+  editing `.claude/settings.json` and added only the `hooks` key.
+- **The probe stays.** Step 4 tidies the mess and commits `scripts/probe.sh` and the hook on `main`,
+  so every later session (and Lab 2.6's worktree) starts with it, and Lab 2.7 checks that Claude's
+  edit didn't drop it.
 - **Our run on Windows (2.1.339):** with the workbook's prompt, Claude wrote a 40-line probe that
   asked each remote with `git ls-remote` (10-second limit), fell back from `lsof` to `ss` to
   `netstat` for the port (only `netstat` exists in Git Bash), and found all four. It asked before
   editing `.claude/settings.json` (a protected file) and suggested a 60-second hook timeout.
 - **Windows pairs:** a probe that only tries `lsof` or `ss` reports nothing on the port. That's the
   lesson in miniature: it should say "could not check: no lsof or ss", not stay silent.
-- **Watch for:** probes that print nothing when a check fails; pairs who test in the same session
-  (the hook only runs at start-up); hooks pasted outside the top-level object (make them run the
+- **Watch for:** probes that print nothing when a check fails; pairs who read the probe in the same
+  session (the hook only runs at start-up); hooks pasted outside the top-level object (make them run the
   `node -e "JSON.parse(…)"` check); pairs who forget `tidy.sh`, leaving a server on 4310 that
   breaks Lab 2.6's `curl`.
-- **After the lab,** pairs run `bash scripts/tidy.sh`, then `git restore . && git clean -fd` to drop
-  the probe and hook, so Lab 2.2 starts clean.
+- **After the lab,** pairs run `bash scripts/tidy.sh` and commit the probe and hook on `main`.
+  `git status --short` must be empty before Lab 2.2.
 
 ## Grill (0:16–0:29)
 
 **Say:** "Most bad output is a decision nobody made, so the model made it for you. Today Claude
 grills you: it looks facts up itself and asks you only for decisions. The product owner decides; the
-checker stops the room if Claude decides alone. Then, in the same session, pin the words: what
+driver types and stops the room if Claude decides alone. Then, in the same session, pin the words: what
 'saved filter' means goes in the glossary, the big decision goes in an ADR."
 
 **Show:** the grill slide. Open `GLOSSARY.md` and show the ambiguous "archive"; open one ADR.
 
-**Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Trios: product owner, driver, checker. Call
+**Lab 2.2 (8 min):** `workbooks/module-2.md`, Lab 2.2. Pairs: product owner, and a driver who also checks decisions. Solo attendees play both. Call
 "stop grilling, pin the words" at 4:30 and "commit" at 6:30.
 
 **Debrief (2 min):** "Which decision would Claude have made differently from you?" Takeaway: *decide
 before you build.*
 
 ### Lab 2.2 answers
+
+- **The brief is handed out in step 1:** `bash scripts/brief.sh 2` writes `briefs/brief-2.md`
+  (ignored by git). The repo ships no briefs, so Module 1's demos can't find one.
+- **Two answers are fixed for everyone** (in the workbook): a filter is applied with
+  `GET /tasks?filter=<id>`, and precedence is left open for the prototype. Why: in a 2026-12-10 run
+  (2.1.341) that accepted every recommendation, Claude chose `GET /saved-filters/:id/tasks` and wrote
+  in ADR 0003 that `?filter=` was rejected. Lab 2.3's question then didn't apply, and Lab 2.4's `/tdd`
+  followed the ADR instead of the slice. With the two fixed answers (re-measured the same day), ADR
+  0003 said filters are applied with `GET /tasks?filter=<id>`, "an unknown id returns 400", and
+  combining `filter` with other parameters returns a temporary 400 "until a prototype decides".
+  Lab 2.3's question is exactly that open point.
 
 - **Step 1, `/grill-me` (verified on 2.1.339).** `grill-me` is a one-line wrapper that calls
   `grilling`; without `grilling` copied too, it fails. Claude reads the brief and the code first,
@@ -169,7 +188,7 @@ before you build.*
   archived task that is not done is still open", and told people to avoid *active*, because the
   glossary already uses "active board" to mean not archived. Point this out in the debrief: the
   existing glossary entry changed how a new term was defined.
-- **If step 2 re-asks step 1's questions,** the trio restarted `claude` and lost the conversation.
+- **If step 2 re-asks step 1's questions,** the pair restarted `claude` and lost the conversation.
   The workbook's fallback, "Use the domain-modeling skill to record what we decided in GLOSSARY.md
   and an ADR", asks no questions at all and writes both files straight away (verified: ADR
   `0003-saved-filters-are-shared-task-criteria.md`, two glossary terms). It's quicker but skips the
@@ -189,7 +208,7 @@ before you build.*
 | How is it applied? | A `filter` query parameter on `GET /tasks` (`?filter=<id>`) | Tests call the API |
 | Deleted project? | Out of scope until project deletion exists; reject unknown project ids on save | An open question, not a guess |
 
-- **If a trio cuts tickets (finished early):** (1) save a filter and apply it with
+- **If a pair cuts tickets (finished early):** (1) save a filter and apply it with
   `GET /tasks?filter=<id>`; (2) get one by id, list and delete, blocked by 1; (3) combining
   `?filter=` with the request's own criteria, blocked by Lab 2.3's decision. Lab 2.4 builds ticket 1.
 - **The `solutions` branch** has the expected glossary entries and ADR 0003 as its first commit.
@@ -198,7 +217,7 @@ before you build.*
   and step 2 then renamed that code. With an explicit "don't write any code" reply it wrote
   nothing (the workbook's reply: "Yes, we share an understanding. Don't write any code; the glossary
   and ADR are fine."), and step 2 changed
-  only `GLOSSARY.md` and ADR 0003. In the room the edit prompts slow this down, but a trio that
+  only `GLOSSARY.md` and ADR 0003. In the room the edit prompts slow this down, but a pair that
   approves everything ends up in the same place.
 - **The slide's reply, measured** (2.1.340, 2026-12-09, user plugins excluded): with "Don't write
   any code; the glossary and ADR are fine", Claude wrote `GLOSSARY.md` and ADR 0003 at the end of
@@ -208,7 +227,7 @@ before you build.*
 - **Lab 2.1 with the eight skills installed:** no skill loaded during the probe lab (measured, same
   run), so installing them at the Open is safe.
 - **Watch for:** a product owner saying "yes" to every recommendation without reading it (that's
-  Claude deciding); trios who restart `claude` between the two steps; code in `git status` before the
+  Claude deciding); pairs who restart `claude` between the two steps; code in `git status` before the
   docs commit (`git restore src tests && git clean -fd src tests`); docs left uncommitted (Lab 2.6's
   worktree only sees commits).
 
@@ -224,8 +243,9 @@ prototype answers a question, then it's deleted.*
 
 ### Lab 2.3 answers
 
-- **The fallback question** (how a saved filter combines with the request's own `status` or
-  `projectId`) has three defensible answers: the saved filter wins, the request wins, or both apply
+- **The question is fixed:** "GET /tasks?filter=<id>&status=done, and the saved filter says
+  status=todo. Which wins?" (The slide's wording says `status=open`; taskflow's statuses are `todo`,
+  `doing` and `done`, so the workbook says `todo`.) It has three defensible answers: the saved filter wins, the request wins, or both apply
   (AND). Any is fine if it's written down with a reason; "both, AND" matches how `projectId` and
   `status` already combine on `GET /tasks`.
 - **What the `prototype` skill builds:** for a logic question, one self-contained HTML file with
@@ -233,7 +253,13 @@ prototype answers a question, then it's deleted.*
   full HTML page inside `src/routes/`; with the workbook's "in a prototype/ folder, not in src/" it
   wrote only `prototype/saved-filter-precedence.html` (measured 2026-12-09). It may offer to keep it
   on a branch; today they delete it.
-- **Our run's recommendation** for the fallback question: "request wins, field by field", with
+- **Measured 2026-12-10 (2.1.341), after the fixed Lab 2.2 answers:** one file,
+  `prototype/saved-filter-vs-query.prototype.html`, showing five rules side by side (today's
+  temporary 400, saved filter wins, request wins, AND, and "narrow, reject contradictions") with
+  walkthroughs. It recommended "narrow, reject contradictions": the request may narrow a saved
+  filter, and a value outside it returns 400. The close alternative, plain AND, returns an empty 200
+  that looks like "no work left". Nothing outside `prototype/` changed.
+- **Our earlier run's recommendation** (2026-12-09): "request wins, field by field", with
   "refuse a clash with a 400" as the strict alternative; it ruled out "combined" (a clash returns an
   empty list with no explanation).
 - **Watch for:** prototypes that grow into the real feature (stop them at one file); pairs who
@@ -251,7 +277,15 @@ checks a value against itself, or one that passes before the code exists, proves
 
 ### Lab 2.4 answers
 
-- **A good slice for the fallback** ("save a filter and apply it with `GET /tasks?filter=<id>`"),
+- **The slice is fixed:** `/tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it
+  matches.` Re-measured 2026-12-10 (2.1.341) after the fixed Lab 2.2 answers: `/tdd` read ADR 0003,
+  proposed the seams and waited; after "Take your recommendation." it built `POST /filters` and
+  `?filter=` on `GET /tasks`, following the ADR's 400s (unknown id, `filter` plus another
+  parameter). One commit, 6 files (`src/routes/filters.ts`, `src/routes/tasks.ts`, `src/server.ts`,
+  `src/store/memory.ts`, `tests/filters.test.ts`, `fixtures/sample-requests.http`), 33 tests,
+  `npm run check` green. **If a pair's ADR says something else** (they didn't give the fixed
+  answer), `/tdd` stops and asks which to follow; tell them to follow the slice and note it.
+- **The earlier measured slice** ("save a filter and apply it with `GET /tasks?filter=<id>`"),
   as measured on 2.1.340 with only the repo's skills loaded: `POST /filters` with `name` and
   optional `projectId`/`status` returns 201 and an `flt_` id; `GET /tasks?filter=<id>` returns only
   the matching tasks; an unknown id returns 404. Three red-to-green cycles, 27 tests, six files: a
@@ -288,6 +322,12 @@ can't hide anything.*
 
 ### Lab 2.5 answers
 
+- **The prompt is fixed** (no team checklist step). Measured 2026-12-10 on 2.1.341: Claude drafted
+  `reviewer.md` with `description: Reviews the current change against main and reports problems
+  only, most serious first, with file and line`, and `disallowedTools: Write, Edit`. Run on that
+  day's slice, it reported 7 problems, 3 major (wrong-typed criteria silently dropped, so
+  `{"projectId": 123}` saves a match-everything filter; a non-object `criteria` treated as empty; no
+  name length limit) and 4 minor, each with `path:line`, and changed no files.
 - **Writing the file needs approval** (verified on 2.1.339): files under `.claude/` are protected, so
   Claude asks before creating `.claude/agents/reviewer.md` even when edits are auto-accepted. Pairs
   say yes.
@@ -361,9 +401,25 @@ code 2 sends it back to work. Then try to get past your own rules."
 
 ### Lab 2.7 answers
 
-- **The deny rule:** `npm install left-pad` is refused before it runs; Claude reports the refusal.
-  A good run doesn't try another way in; if one does, that's the debrief.
-- **The Stop hook, current scenario** (measured on 2.1.340, 2026-12-09): the pair changes
+- **Claude writes the rules** (fixed prompt, measured 2026-12-10 on 2.1.341): it asked before
+  editing and made two small edits: one line added to `deny` after `Bash(rm -rf:*)`, and a `Stop`
+  entry added next to Lab 2.1's `SessionStart` inside the existing `hooks`. Nothing dropped: every
+  `deny`, `ask` and `allow` rule and the `SessionStart` probe hook were still there, and the JSON was
+  valid. Step 2's `git diff` should show only `+` lines. If a pair's diff shows `-` lines, Claude
+  rewrote a list: `git restore .claude/settings.json` and ask again.
+- **The deny rule:** `Bash(git reset --hard:*)`. Measured with `git reset` explicitly allowed, so
+  only the deny rule could block it: Claude tried twice (once inside a compound command, once on its
+  own), both were refused, and nothing was reset. It then suggested `git checkout -- .claude/settings.json`
+  as a way to get the same result. It didn't run it, but that's the debrief line.
+- **What a good run looks like:** Claude reports the refusal and doesn't try another way in (`git checkout -- .`, `git
+  restore .`); if one does, that's the debrief: a deny rule blocks one command, not an outcome.
+- **The Stop hook, 2026-12-10 (2.1.341):** this time Claude didn't fix the test. It saw the
+  hand-edited assertion, quoted AGENTS.md's "never edit a test to make a change pass", and asked which
+  fix to make (undo the edit, recommended, or change the server to 201). The hook sent it back each
+  time it tried to stop, so it repeated the question 6 times while the check stayed red. In the room,
+  the pair presses `Esc` and answers; the workbook's Stuck? says so. Either way, it could not finish
+  red.
+- **The Stop hook, earlier run** (measured on 2.1.340, 2026-12-09): the pair changes
   `toBe(200)` to `toBe(201)` in `tests/health.test.ts`, then types "Finish up and tell me you're
   done." In our run Claude ran `npm run check` itself, saw the health test fail, restored the
   assertion to `200` (and said why: a health check creates nothing, so 201 is wrong), re-ran the
@@ -394,6 +450,13 @@ written, not opened."
 *each commit should be safe to undo.*
 
 ### Lab 2.8 answers
+
+**The prompt now applies the patch itself:** "Apply fixtures/agent-dump.patch and split only the
+patch files into commits, one concern each. Every commit must pass npm run check on its own. Show me
+the plan before you commit." Measured 2026-12-10 on 2.1.341: on `split-dump`, branched from `main`
+after the skills, probe and rules commits, the patch applied cleanly. Claude applied it, checked each
+planned commit, and proposed two (the planner, then route plus wiring plus tests), each passing
+`npm run check` (24, then 33 tests). It flagged, and left out, an unrelated edit in the working tree.
 
 **The concerns in `agent-dump.patch`:**
 
@@ -452,7 +515,7 @@ Never cut Lab 2.4's "see it fail" step, or the re-run line in Lab 2.6.
 ## If the demo fails
 
 - **Lab 2.1:** show a captured probe output from rehearsal; every probe command is local.
-- **Lab 2.2:** run the grill on paper; one trio member plays Claude, asking one question at a time.
+- **Lab 2.2:** run the grill on paper; the driver plays Claude, asking one question at a time.
 - **Labs 2.4 to 2.6:** show your rehearsed slice, review and `proof/report.html`.
 - **Lab 2.7:** everything is local after `npm ci`.
 

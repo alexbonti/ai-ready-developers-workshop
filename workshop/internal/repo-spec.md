@@ -56,9 +56,8 @@ POST   /archive/run                   -> 200 {archived:n,tasks:task[]}  (archive
 AGENTS.md                        teaching artifact, see below
 README.md                        stale commands, see below
 GLOSSARY.md                      ~25 lines, 3 terms, one ambiguous
-briefs/brief-1.md                small change (one-shot-able)
-briefs/brief-2.md                ambiguous feature (saved filters)
-briefs/brief-3.md                bounded multi-part feature (CSV bulk import)
+scripts/brief.sh                `bash scripts/brief.sh N` writes briefs/brief-N.md (N = 2 or 3);
+                                 briefs/ is gitignored, so no brief is in the repo or its history
 docs/adr/0001-in-memory-store.md
 docs/adr/0002-dates-are-calendar-days.md
 docs/agents/issue-tracker.md     tells Matt Pocock's skills: tickets are local Markdown under .scratch/
@@ -190,10 +189,15 @@ check:rules` fails. Revert afterwards.
 
 ## Briefs (what attendees see)
 
-- `brief-1.md` — "Add sorting to `GET /tasks` (`?sort=priority|dueDate`), high priority first" —
-  small, one-shot-able, used in Session 1 C1.
+The sources live in `internal/briefs/`. `node internal/build-brief-script.mjs` (from `workshop/`)
+regenerates `starter-repo/scripts/brief.sh`, which stores them gzipped and base64-encoded; amend the
+initial commit afterwards. Labs hand a brief out with `bash scripts/brief.sh N` (Lab 2.2: 2, Module 3
+setup: 3). Why: in Module 1, the lazy "Add sorting…" demo found the old `brief-1.md` (a sorting
+brief) in every run and built it, and a lazy search run read `brief-2.md`. Module 1 must find no
+brief. There is no `brief-1` any more.
+
 - `brief-2.md` — "Saved filters" — deliberately ambiguous (per-user vs team, where stored, named,
-  shareable, how applied). Used in Session 2 C2 and Session 3 C1.
+  shareable, how applied). Used in Lab 2.2.
 - `brief-3.md` — "CSV bulk import" — bounded but multi-part: parse/validate, dry-run, apply,
   idempotency key, error report, tests. Used as the real feature behind `agent-dump.patch` in
   Lab 2.8, and mapped and built in Module 3. Its "Already settled" and "Still open" sections are

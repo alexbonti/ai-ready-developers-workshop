@@ -17,7 +17,7 @@ Then keep Claude sharp while it works: manage the context.
 |---|---|
 | Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass), on `main`. All of this is at the top of `module-1.md`. There is no lab branch: nothing in Module 1 gets committed. |
 | Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so `/context` shows a real context %. |
-| Print | The take-home sheet, `internal/handouts/module-1.pdf`, one per attendee (one A4 page, single-sided). Plus 3–4 spare printed workbooks; everyone else reads the workbook on screen. |
+| Print | The take-home sheet, `internal/handouts/module-1.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
 
 ## Timing
 

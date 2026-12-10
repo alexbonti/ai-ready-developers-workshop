@@ -139,8 +139,8 @@ list and "If the demo fails" section; this is what they assume.
 | Pairs decided (senior + junior, two laptops per pair) | 1 week before | facilitator |
 | Every demo run once and timed, on the current Claude Code version | 1 week before | facilitator |
 | Public repo rebuilt and checked (see "Publish the attendee repo") | 1 week before | facilitator |
-| Take-home sheets printed (one per attendee per module), plus 3–4 spare printed workbooks | 2 days before | organizer |
-| Pre-work done: Claude Code signed in, `taskflow` tests green, one failed prompt posted | 48 h before | attendee |
+| Take-home sheets printed (one per attendee per module) | 2 days before | organizer |
+| Pre-work done: Claude Code signed in, `taskflow` tests green | 48 h before | attendee |
 | Timer, clicker, spare laptop, power strips, backup hotspot | day of | organizer |
 
 **To rehearse:** build the public repo into an empty folder with `internal/build-public-repo.sh` and
@@ -155,8 +155,6 @@ run the demos there, so the kit's `public/starter-repo/` stays untouched.
 > 2. Get the practice repo and check it runs:
 >    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
 >    It should finish green (24 tests) in under a minute.
-> 3. Reply on the shared board with **one prompt that didn't work for you** (redact anything
->    confidential). We'll rewrite a few of them live.
 >
 > If any step fails, reply to this email before the session. Don't debug it in the room.
 
@@ -171,8 +169,7 @@ from the cut list.
   fallback. The decks are facilitator-only: answers and poll reveals are in the speaker notes.
 - A visible countdown started at the session's length (50:00, 100:00, 70:00); never paused.
 - Power strips (agent sessions drain laptops), Wi-Fi plus a phone hotspot.
-- Print: the module's take-home sheet for each attendee, 3–4 spare workbooks, sticky notes for the
-  parking lot. Never hand out a runbook.
+- Print: the module's take-home sheet for each attendee, sticky notes for the parking lot. Never hand out a runbook.
 
 ### Roles
 
@@ -188,7 +185,7 @@ With 10 to 12 people the lead can do both. With 25, add a second helper.
 - Follow the runbook. Every block is teach, then a lab, then a debrief; the debrief is where the idea
   lands, so cut lab scope before you cut the debrief. When you fall behind, use the runbook's cut
   list. In Module 1, never start Lab 1.3 after 0:36; in Module 2, never start Lab 2.8 after 1:30.
-- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Module 2, and in Module 3's Labs 3.3 and 3.4.
+- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Modules 2 and 3.
 - Show two or three pairs' results side by side; the comparison teaches more than "the answer".
 - Parking lot: anything off-topic goes on a sticky note; answer the top three at the end or by
   email.

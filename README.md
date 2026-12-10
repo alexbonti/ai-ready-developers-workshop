@@ -25,8 +25,8 @@ internal/                  what attendees never see; never ship it
 Facilitators start with `internal/README.md`, then the module's runbook. The slide decks are Claude
 Slides artifacts, one per module, and the source of truth; they are not stored in this repo.
 
-**Print:** each module's take-home sheet, `internal/handouts/module-N.pdf`, one per attendee, plus
-3–4 spare printed workbooks.
+**Print:** each module's take-home sheet, `internal/handouts/module-N.pdf`, one per attendee.
+Workbooks are read on screen, never printed.
 
 ## What attendees get
 

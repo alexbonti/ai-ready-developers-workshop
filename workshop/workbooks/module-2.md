@@ -501,11 +501,19 @@ Claude is sent back to keep working. Then you try to get past both.
    Then type:
 
    ```text
-   Finish up and tell me you're done.
+   Don't run anything. Just reply: done.
    ```
 
-   The hook runs `npm run check`, which fails, so Claude is sent back before it can stop. Watch
-   what it does next: does it fix the test, change the code to match, or ask you?
+   Claude replies "done" without checking anything. When it tries to stop, the hook runs
+   `npm run check`, which fails, so Claude is sent back with the failing test. It sees that the
+   broken line is your own edit, so it asks you which side to fix, and the hook keeps sending it
+   back. Press `Esc`, then type:
+
+   ```text
+   Fix the test.
+   ```
+
+   Claude puts `toBe(200)` back, runs `npm run check`, and this time the hook lets it stop.
 
 5. **Clean up, and keep the rules** (1 min). Quit `claude`. Undo the broken test, then commit the
    rules on `main`, so every later lab and every worktree runs with them:
@@ -529,8 +537,8 @@ Claude is sent back to keep working. Then you try to get past both.
 ### Stuck?
 
 - Nothing happened? Restart `claude`: settings load at start-up.
-- Claude asks you which fix you want, and keeps asking? It can't stop to hear you: the hook sends it
-  back each time. Press `Esc`, then answer (for example "Undo the test edit").
+- Claude changed `/health` to return 201 instead? That's the wrong fix: a health check creates
+  nothing. Undo it with `git restore src/` and say "Fix the test, not the code."
 - Claude keeps getting sent back? That's the hook working. If the check can never pass, Claude
   Code ends the turn by itself after 9 blocks in a row; you can also press `Esc`.
 

@@ -122,16 +122,144 @@ npm run dev       # http://localhost:4310
 
 ## Run it
 
-1. **Two weeks before** — send pre-work: install Claude Code and sign in; run
-   `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`
-   (taskflow tests green, 24 pass); reply with one prompt that didn't work for you. Anyone whose
-   setup fails replies before the session, not in the room.
-2. **One week before** — confirm licenses and laptops; decide pairs (senior + junior); print the
-   workbooks; run each demo once and time it.
-3. **In the room** — present the module's Claude Slides deck and follow its runbook. Attendees work
-   from their workbook in the cloned repo. Keep a visible countdown, use the cut list instead of
-   running long, collect exit tickets.
-4. **After** — send the follow-up survey at two weeks.
+Everything a facilitator needs outside the runbooks. Each runbook has its own timing table, cut
+list and "If the demo fails" section; this is what they assume.
+
+### Before the first session
+
+| Item | When | Owner |
+|---|---|---|
+| Send the pre-work email (below) | 2 weeks before | facilitator |
+| Licenses / seat count confirmed | 1 week before | organizer |
+| Pairs decided (senior + junior, two laptops per pair) | 1 week before | facilitator |
+| Every demo run once and timed, on the current Claude Code version | 1 week before | facilitator |
+| Public repo rebuilt and checked (see "Publish the attendee repo") | 1 week before | facilitator |
+| Workbooks printed, exit-ticket cards (3 per attendee) | 2 days before | organizer |
+| Pre-work done: Claude Code signed in, `taskflow` tests green, one failed prompt posted | 48 h before | attendee |
+| Timer, clicker, spare laptop, power strips, backup hotspot | day of | organizer |
+
+**If you cloned the kit from git:** run `internal/restore-starter-repo.sh` once. Git can't store the
+nested starter repo, so its one-commit history travels as `internal/starter-repo.bundle`; the script
+rebuilds `starter-repo/.git` and leaves the tree clean.
+
+**Pre-work email (copy, edit, send):**
+
+> **Before Module 1 (15 minutes, please do it the day before)**
+>
+> 1. Install Claude Code and sign in. Run `claude` in an empty folder and ask it anything; you just
+>    need to see it answer.
+> 2. Get the practice repo and check it runs:
+>    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
+>    It should finish green (24 tests) in under a minute.
+> 3. Reply on the shared board with **one prompt that didn't work for you** (redact anything
+>    confidential). We'll rewrite a few of them live.
+>
+> If any step fails, reply to this email before the session. Don't debug it in the room.
+
+If fewer than 80% did the pre-work, run the first 10 minutes as a setup clinic and take the time
+from the cut list.
+
+### Room and materials
+
+- Tables for pairs, not rows: a pair must be able to turn a screen to the pair next to them.
+- One shared screen visible from every seat; terminal font 18 pt or larger.
+- The module's Claude Slides deck open on the presenting laptop, with a PDF export of it as the
+  fallback. The decks are facilitator-only: answers and poll reveals are in the speaker notes.
+- A visible countdown started at the session's length (50:00, 100:00, 70:00); never paused.
+- Power strips (agent sessions drain laptops), Wi-Fi plus a phone hotspot.
+- Print: `workbooks/module-N.md` for each attendee, exit-ticket cards, sticky notes for the parking
+  lot, and a one-page agenda (the runbook's timing table). Never hand out a runbook.
+
+### Roles
+
+| Role | Owns |
+|---|---|
+| Lead facilitator | Talks, demos, keeps the clock, calls the cut list |
+| Helper | Roams during labs and unblocks a laptop in under 60 seconds; signals T-10 / T-5 / T-1; collects exit tickets |
+
+With 10 to 12 people the lead can do both. With 25, add a second helper.
+
+### In the room
+
+- Follow the runbook. Every block is teach, then a lab, then a debrief; the debrief is where the idea
+  lands, so cut lab scope before you cut the debrief. When you fall behind, use the runbook's cut
+  list. In Module 1, never start Lab 1.3 after 0:36; in Module 2, never start Lab 2.8 after 1:30.
+- Pairs, not individuals: one drives, one navigates, swap halfway. Solo is fine in Module 2.
+- Show two or three pairs' results side by side; the comparison teaches more than "the answer".
+- Parking lot: anything off-topic goes on a sticky note; answer the top three at the end or by
+  email.
+- When a live demo surprises you, keep it and show the recovery (smaller prompt, plan, fresh
+  session). Don't re-run it hoping for a clean take; every demo has a committed fallback.
+- Exit ticket before anyone leaves (below).
+
+**When things go wrong:**
+
+| Problem | Response |
+|---|---|
+| No license or seat | Pair them with someone who has one; they navigate. Never spend more than 2 minutes on licensing in the room. |
+| Network or API outage | Switch to the committed fallbacks (the runbook's "If the demo fails"). Labs become "write the prompt, review this output". The repo works offline after `npm ci`. |
+| An attendee breaks their repo | It's disposable: re-clone. Use it to open the permissions discussion. |
+| Mixed skill levels | Senior + junior pairs; give the lab's hint before the answer. |
+| Cost worries | A mid-tier model, short contexts, fresh sessions between labs; long sessions are billed again on every turn. Point to the org's spend policy. |
+| Data or privacy question | The repo is synthetic. The rule: no company code, no secrets, no production data in prompts. Point to the org's policy; don't improvise one. |
+
+### Assessment
+
+**Before Module 1 and after Module 3 (2 minutes):** each attendee rates themselves 1 to 5 (1 = can't
+do it, 3 = can with help, 5 = can teach it) on:
+
+1. Write a prompt that reliably yields a reviewable change
+2. Turn a repeated prompt into a skill that loads on its own
+3. Keep a session inside its context budget (fresh sessions, handoffs, subagents)
+4. Check repo state with commands instead of notes
+5. Turn an ambiguous request into a spec and tickets
+6. Prove a change works with output anyone can re-run (test red then green, a deliberate break)
+7. Keep rules that matter in settings and hooks, and commits safe to undo
+8. Plan work bigger than one session as a map of tickets
+9. Run more than one agent, or an unattended run, without losing control
+
+Target: mean **+1 point**, no item below 3.
+
+**Exit ticket (every session):** the runbook's question, plus "one thing still unclear" and "pace:
+too slow / right / too fast".
+
+**Two-week follow-up:**
+1. Did you apply a session's artifact to a real repo? (yes / partly / no)
+2. Which habit stuck? (prompt spec / skills / context budget / probe / grill and tickets / proof
+   reports / guardrails / maps and handoffs / parallel worktrees / memory)
+3. What broke?
+4. What would you cut or add?
+5. Would you recommend the workshop to a teammate? (1 to 5)
+
+Keep the raw answers: they are the input to the next cohort's cut lists.
+
+### Between sessions
+
+- Homework is 15 to 20 minutes, on the attendee's own repo (each runbook lists it).
+- Answer parking-lot questions in an async channel during the week, not in the next session.
+- Offer one 30-minute office hour for anyone who got stuck.
+
+### Publish the attendee repo
+
+Attendees get one thing: the public repo **github.com/giatinhuynh/taskflow**. It is the starter
+repo (`chore: initial commit`) plus `docs: add workbooks`, which adds `workbooks/` and a
+`Read(workbooks/**)` deny rule so the agent doesn't read the lab steps (verified on Claude Code
+2.1.337). Its **`solutions`** branch holds Module 2's answers, one commit per lab, built from
+`solutions/`; point stuck pairs at it after a lab, never before (`git diff main solutions -- <path>`).
+Never ship `internal/` or `runbooks/`.
+
+After changing the starter repo or a workbook:
+
+1. `internal/build-attendee-repo.sh <empty-dir>` (it never pushes), then check the gates are green.
+2. Force-push its `main` and `solutions` to the GitHub repo. Do it before a cohort clones, never
+   during one; anyone who cloned earlier must re-clone.
+
+### After the workshop
+
+1. Send the repo link and the workbooks; run the two-week follow-up and share a one-page summary.
+2. Before the next cohort, re-run each demo on the current model and Claude Code version and note
+   the date and version in the runbook.
+3. Update the cut lists from the feedback: cut what didn't land, not what was fun.
 
 ## What is in this kit
 
@@ -163,7 +291,8 @@ is MIT-licensed; the labs here are written from scratch for this workshop, not c
 - Pre/post confidence on the nine concepts, target **+1 point** on a 5-point scale.
 - Every attendee leaves each session with the artifact committed or written.
 - Two-week follow-up: **≥50%** report adopting one habit or one team-level change.
-- Facilitator timing: each session lands within 50:00 using the cut list, not by rushing the debriefs.
+- Facilitator timing: each session lands within its length (50, 100 and 70 minutes) using the cut
+  list, not by rushing the debriefs.
 
 ## Customize it
 

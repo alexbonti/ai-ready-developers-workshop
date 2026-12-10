@@ -533,7 +533,5 @@ Never cut Lab 2.4's "see it fail" step, or the re-run line in Lab 2.6.
 
 - **Removed from this session:** the kill-a-mutant lab. Its idea lives on inside `/prove-it-works`
   (the deliberate break). The planted mutation survivors are still in the repo contract.
-- **Still available, not on the clock:** `fixtures/review-me.patch` (red-team review) and
-  `fixtures/injected-note.md` (prompt injection) make good stretch material.
 - **Don't leak.** The repo contract is facilitator-only: it holds the planted faults and the answer
   keys. Attendees see only `taskflow` and their workbook.

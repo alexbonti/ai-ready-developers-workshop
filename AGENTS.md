@@ -34,15 +34,11 @@ npm run check             # typecheck + rules + tests = end-to-end truth for the
 PORT=4310 npm run dev     # curl -s localhost:4310/health -> {"ok":true}
 ```
 
-Patch fixtures are applied on scratch copies, never left on `main`:
+The patch fixture is applied on scratch copies, never left on `main`:
 
 ```bash
 git apply --check fixtures/agent-dump.patch   # 4 files, 417 insertions
-git apply --check fixtures/review-me.patch    # 4 files, 85 insertions, 1 deletion
 ```
-
-`review-me.patch` is intentionally red: applied, tests stay green and `check:rules` exits 1. It was
-the red-team exercise in the previous flow and is kept as stretch material, not a bug.
 
 After cloning the kit repo, rebuild the nested starter repo's history once, and rebuild the public
 attendee repo after changing the starter repo or a workbook:
@@ -90,9 +86,9 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 78 tracked files.
-5. **Fixtures apply cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417);
-   `review-me.patch` fails rules 2 and 3 while tests stay green. Never leave either applied.
+   10.2% comment ratio, one commit (`chore: initial commit`), clean working tree, 70 tracked files.
+5. **The fixture applies cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417).
+   Never leave it applied.
 6. **Repo facts have one source:** `workshop/internal/repo-spec.md`. Every command and path cited in
    a runbook or workbook must exist in `starter-repo/` or be clearly marked as a target file
    (e.g. `src/domain/filter.ts` *(new)*).
@@ -125,15 +121,16 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
 
 - Fast loop for the repo: `cd workshop/starter-repo && npm run check`.
 - Before handoff: the full acceptance list in `workshop/internal/repo-spec.md` §Acceptance, plus
-  `git apply --check` on both fixtures, plus the timing table sums, plus a grep for `TODO(verify)`.
+  `git apply --check` on `agent-dump.patch`, plus the timing table sums, plus a grep for `TODO(verify)`.
 - Attendee distribution check: `workshop/internal/build-attendee-repo.sh <empty-dir>` builds the
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Fresh-clone check: clone the repo, run `workshop/internal/restore-starter-repo.sh`, confirm
-  `git -C workshop/starter-repo log --oneline` shows `f8fb21d chore: initial commit` and the tree is
+  `git -C workshop/starter-repo log --oneline` shows `e76305e chore: initial commit` and the tree is
   clean.
-- Last verified 2026-12-07 (Node 24.15.0, npm 11.12.1, vitest 3.2.x, Claude Code 2.1.251): 24/24
-  tests, typecheck clean, `check:rules` 10.2%, both patches apply, patched states match the contract.
+- Last verified 2026-12-10 (Node 22.23.2, npm 10.9.8, vitest 3.2.x, Claude Code 2.1.341): 24/24
+  tests, typecheck clean, `check:rules` 10.2%, `agent-dump.patch` applies, the attendee build is
+  clean, and every lab was dry-run.
 
 ## Gotchas
 
@@ -147,8 +144,6 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   not guidance for you. This file is the guide.
 - **The date bug is timezone-dependent:** it reproduces after UTC midnight passes on the due date
   (after 01:00 in Rome). Fine for a midday session; set `TZ` if demoing right after midnight.
-- **Fixtures are applied one at a time on scratch clones.** They are file-disjoint but applying both
-  on one tree gives a state nobody designed.
 - **Worktree demos create sibling directories** (`../taskflow-t1`); rehearse in `/tmp` so the kit
   folder stays clean.
 - **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337, and again
@@ -187,39 +182,17 @@ workshop/internal/build-attendee-repo.sh <empty-dir>  # starter repo + workbooks
   on the current four devDependencies.
 ## Recent milestones
 
-- 2026-12-09 — Module 2 rebuilt to match its 28-slide deck: 8 labs, about 100 minutes (probe, grill
-  to tickets, prototype, test-first slice, reviewer subagent, proof report, lock it down, split and
-  PR). Kill-a-mutant removed. The starter repo gained `skills-library/` (Matt Pocock's skills and
-  pstack, MIT; `prove-it-works` is ours, adapted from pstack), deny/ask/allow lists in
-  `.claude/settings.json`, and `proof/` in `.gitignore`.
-
-- 2026-12-08 — kit restructured to one runbook + one workbook per module (`runbooks/`,
-  `workbooks/`); `sessions/`, `exercises/`, `handouts/` and the HTML decks in `slides/` removed. The
-  public repo ships `workbooks/` with a `Read(workbooks/**)` deny rule.
-- 2026-12-08 — Session 1 simplified: one attendee page for the module
-  (`handouts/module-1.md`: setup plus labs 1.1–1.3), plain wording, templates inside the lab; facilitator answers
-  merged into `sessions/01-foundations.md`; `exercises/s1-*` removed; Lab 1.1 is 8 min. Sessions 2
-  and 3 still use `handouts/lab-steps.md` and `exercises/` until they get the same treatment.
-
-- 2026-12-08 — attendee repo published as github.com/giatinhuynh/taskflow (public template, built by
-  `internal/build-attendee-repo.sh`, handouts unreadable by the agent); Lab 1.1 rebuilt around the
-  agent's decision list after measuring vague vs. spec prompts; `handouts/lab-steps.md` covers the
-  new flow's labs.
-- 2026-12-08 — new flow: Session 1 prompting → skills → context; Session 2 the seven-step loop
-  (measure, grill, prove); Session 3 bigger-than-one-session work, parallel and overnight runs,
-  compounding memory. New exercises (`s1-first-skill`, `s2-write-probe`, `s2-kill-a-mutant`,
-  `s3-map-a-feature`), split-the-dump moved to Session 2, context-triage / red-team / evals retired,
-  new handouts (skill, map, handoff templates), concept cards and run sheets rewritten. Starter repo
-  unchanged.
-
-- 2026-12-07 — kit built end to end; starter repo, both patch fixtures, 9 exercises, 3 run sheets,
-  handouts, facilitator guide and timing audit verified.
-- 2026-12-07 — three rendered HTML decks with four audience stops each, a deck index, PDF exports,
-  a design system (`slides/DESIGN.md`) and a PDF rebuild script.
-- 2026-12-07 — editable PowerPoint versions of all three decks (`export/pptx/`), generated from the
-  HTML by `slides/build-pptx.py`; speaker notes carried across, Arial for portability.
-- 2026-12-07 — 3-slide overture (`slides/overture.html`) framing the method, the nine-concept arc
-  and the artifacts; wired into the deck index, both export paths and the session run sheets.
+- 2026-12-10 — All three modules match their current decks. Module 1 reordered (Labs 1.2 and 1.3
+  follow their anatomy and agent-file slides); Module 2 takes pairs or solo, fixed prompts, two fixed
+  product-owner answers in Lab 2.2, the probe committed in Lab 2.1, Claude writing Lab 2.7's rules;
+  Module 3 is 70 minutes and 4 labs on the 23-slide deck, with nine more Matt Pocock skills and the
+  `fixtures/csv-import/` fallbacks. The starter repo ships no briefs (`scripts/brief.sh` hands them
+  out), and the unused skills and the `review-me`/`injected-note` fixtures are gone.
+- 2026-12-09 — Module 2 rebuilt around 8 labs (probe, grill, prototype, test-first slice, reviewer,
+  proof report, lock it down, split and PR); `skills-library/` and the deny/ask/allow lists added.
+- 2026-12-08 — Kit restructured to one runbook and one workbook per module; the public attendee repo
+  (github.com/giatinhuynh/taskflow) is built by `internal/build-attendee-repo.sh`.
+- 2026-12-07 — Kit built end to end.
 
 ## Docs index
 

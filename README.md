@@ -1,6 +1,6 @@
 # AI-Ready Developers workshop kit
 
-A facilitator kit for a three-module, in-person workshop (Modules 1 and 3: 50 minutes; Module 2: about 100) that teaches software
+A facilitator kit for a three-module, in-person workshop (Module 1: 50 minutes; Module 2: about 100; Module 3: about 70) that teaches software
 developers to work with AI coding agents. Each module has one runbook for the facilitator and one
 workbook for attendees, and every lab runs in the same small starter repo (`taskflow`).
 

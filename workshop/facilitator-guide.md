@@ -66,14 +66,12 @@ With 10–12 people the lead can do all three. With 25, add a second helper.
 
 Module 1 is designed at 50:00, Module 2 at about 100:00 and Module 3 at about 70:00, with no slack. Protect them by moving work, not by rushing:
 
-- Concepts are 14–15 minutes: 5 teach/demo, 6–8 exercise, 3 debrief. The debrief is where the
-  concept lands — cut exercise scope before you cut the debrief.
-- If you are **3 minutes behind**, drop the peer-review step of the last exercise.
-- If you are **5 minutes behind**, skip the live demo and show the committed fixture output instead
-  (every demo has one).
-- If you are **8 minutes behind**, move the last concept's exercise to homework and say so explicitly.
-- Never start a new concept after 0:36 in Session 1 or 0:33 in Session 3. In Session 2, never start
-  Lab 2.8 after 1:30; set it as homework instead.
+- Every block in a runbook's timing table is teach, then a lab, then a debrief. The debrief is where
+  the idea lands: cut lab scope before you cut the debrief.
+- When you fall behind, use the runbook's cut list (3, 5 and 8 minutes behind). Every live demo has
+  a committed fallback to show instead.
+- In Module 1, never start Lab 1.3 after 0:36. In Module 2, never start Lab 2.8 after 1:30; set it as
+  homework instead.
 
 Each runbook has its own **cut list**. Use it; do not improvise a shorter version of the same
 concept.
@@ -102,7 +100,6 @@ concept.
 | Attendee runs a destructive command | The repo is disposable; restore from the pristine copy. Use it as the hook for the permissions discussion. |
 | Overrun | Cut list, helper signals, no new concept after the cutoff. |
 | Mixed skill levels | Senior + junior pairs; every exercise has a hint (one line) and a stretch task. Give the hint before the answer. |
-| Prompt-injection demo feels risky | Only use `fixtures/injected-note.md`. It is inert: no `.env`, `.invalid` never resolves, no real credentials. Never demonstrate against the company network or a real repo. |
 | Cost anxiety | Default to a mid-tier model, keep contexts short, clear between concepts, warn that long sessions are billed repeatedly. Mention the org's spend policy. |
 | Data/privacy question | The repo is synthetic. State the rule: no company code, no secrets, no production data in prompts. Point to the org policy, do not improvise it. |
 

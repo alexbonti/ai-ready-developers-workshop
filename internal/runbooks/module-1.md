@@ -96,13 +96,13 @@ built working code with tests, and `npm run check` passed.
 
 **Spec prompt, top 5:**
 
-1. Title sort ignores case (`localeCompare` with the `'en'` locale), so `alpha` comes before `Bravo`.
-2. `sort` values must match exactly: `DueDate`, an empty value or `-title` all return 400.
-3. Ties keep the store's order (a stable sort), with no secondary sort key.
-4. The sorting code went into `src/domain/task.ts` (`sortTasks`, `isTaskSort`), not the route handler.
+1. The sorting logic went into `src/domain/task.ts`, not the route or the store.
+2. `sort` is case-sensitive, and an empty `?sort=` returns 400.
+3. Titles are compared with `localeCompare`, so case doesn't decide the order.
+4. Ties, including all tasks with no due date, keep the store's order (no secondary sort).
 5. An example request in `fixtures/sample-requests.http`, because `AGENTS.md` asks for one.
 
-(It built the spec exactly, with a test per rule, in 75 s.)
+(It built the spec exactly, with a test per rule, in 69 s.)
 
 **What to say on slide 8:** both work. The lazy list is your public API: the parameter syntax, the
 fields, the direction, what a bad value does. Claude designed it, and on our dry runs it designed it
@@ -147,6 +147,10 @@ decisions are stable.
   phrase or every word), a repeated `q`, and the 400 message. Each is a rule to add.
 - **Vague rules decide nothing:** "handle edge cases sensibly" or "search should be fast". Ask "what
   would Claude do differently because of this line?"
+- **What a good spec leaves open** (the recorded Lab 1.1 video, the spec in the notes pane run with
+  the same "don't build, list 5" ending): archived tasks when there's no `q`, how the 120-character
+  limit is counted, Unicode forms of accented letters, extra spaces inside `q`, and which error wins
+  when `status` and `q` are both bad. All small: that's the spec doing its job.
 - **The sorting example in the five-parts table is the demo's,** on purpose: pairs write their own
   rules for search.
 

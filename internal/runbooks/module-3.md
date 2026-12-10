@@ -1,4 +1,4 @@
-# Module 3 — The Multipliers (runbook)
+# Module 3 — SDLC Overlay (The Multipliers) · runbook
 
 **70 min · 3 parts · pairs or solo · Claude Code**
 

@@ -1,4 +1,4 @@
-# Module 3 · The Multipliers
+# Module 3 · SDLC Overlay (The Multipliers)
 
 Everything you need for Module 3 is on this page: four labs, chained. Lab 3.1's map feeds Lab 3.2,
 Lab 3.2's spec and tickets feed Lab 3.3, and Lab 3.4 looks back on Lab 3.3. Work top to bottom.

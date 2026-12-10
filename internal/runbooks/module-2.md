@@ -1,4 +1,4 @@
-# Module 2 — AI Agent and Agent Harness (runbook)
+# Module 2 — AI Agent and Agent Harness (Advanced Core) · runbook
 
 **About 100 min · 8 labs · pairs or solo · Claude Code**
 

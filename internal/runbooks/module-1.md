@@ -1,4 +1,4 @@
-# Module 1 — Claude Foundations (runbook)
+# Module 1 — Claude Foundations · runbook
 
 **50 min · 3 parts · pairs · Claude Code**
 

@@ -37,8 +37,8 @@ don't trust.**
 | Module | Theme | Concepts | Hands-on labs (in `public/workbooks/module-N.md`) |
 |---|---|---|---|
 | 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md |
-| 2 | AI Agent and Agent Harness | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
-| 3 | The Multipliers (optional) | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
+| 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
+| 3 | SDLC Overlay (The Multipliers), optional | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
 
 Each module has three files: the **runbook** (`internal/runbooks/module-N.md`) is the facilitator's script
 with every lab's answers; the **workbook** (`public/workbooks/module-N.md`) is the attendee's page of
@@ -49,7 +49,7 @@ slides, Module 2: 29, Module 3: 23); they are not stored in this repo.
 Sessions are designed to run weekly. The gap is deliberate: each session's homework is applied to the
 attendee's own repo before the next one.
 
-## Module 1 — Claude Foundations (50 min)
+## Module 1 — Claude Foundations · 50 min
 
 **Outcome:** you can get a useful change out of an agent, stop re-prompting the same discipline, and
 keep the model in its sharp zone while you work.
@@ -66,7 +66,7 @@ keep the model in its sharp zone while you work.
 **Labs:** 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md.
 **Artifact:** a rewritten prompt, one skill that loads on its own, and a ≤80-line `AGENTS.md`.
 
-## Module 2 — AI Agent and Agent Harness (about 100 min)
+## Module 2 — AI Agent and Agent Harness (Advanced Core) · about 100 min
 
 The loop on one feature: measure, decide, build, prove, ship.
 
@@ -89,7 +89,7 @@ then create PRs.
 report, a deny rule and a Stop hook, and a split change with its PR body.
 **Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).
 
-## Module 3 — The Multipliers (70 min)
+## Module 3 — SDLC Overlay (The Multipliers) · 70 min
 
 **Outcome:** you can plan work bigger than one session, run agents in parallel or overnight without
 losing control, and make what you learn compound.

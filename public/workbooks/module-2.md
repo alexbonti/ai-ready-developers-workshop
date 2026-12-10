@@ -1,4 +1,4 @@
-# Module 2 · AI Agent and Agent Harness
+# Module 2 · AI Agent and Agent Harness (Advanced Core)
 
 Everything you need for Module 2 is on this page: eight labs, top to bottom.
 

@@ -25,8 +25,8 @@ keep the decisions.
    can't with a throwaway prototype.
 3. **Build and prove:** build one slice test-first, review it with a read-only subagent, and prove
    it with a report of real output.
-4. **Lock it down and ship:** enforce rules with deny lists and a Stop hook, split a big change into
-   commits, and write the PR.
+4. **Lock it down and ship:** enforce rules with deny lists and a Stop hook, and write a PR that
+   says what changed, why and how it was checked.
 
 ## Before the room
 
@@ -45,7 +45,8 @@ with a stopwatch, on a fresh clone:
 |---|---|
 | 2.1 | The prompt to edit `.claude/settings.json` (the hook) appears and "yes" writes it; after a restart the probe's output shows at session start. |
 | 2.2 | The grill's rounds fit in 4:30 with a real product owner; the scripted closing reply stops it from building. |
-| 2.4, 2.8 | The `ask` rule on `git commit` prompts once per commit; Lab 2.8's split needs several approvals (`git stash`, `npm run check` per commit) and still fits in 3 minutes. |
+| 2.4 | The `ask` rule on `git commit` prompts once per commit. |
+| 2.8 | `/pr` on the `slice` branch finds `proof/report.html` (copied out in Lab 2.6 step 4) and fits in 2 minutes. |
 | 2.5 | The prompt to write `.claude/agents/reviewer.md` appears; `@agent-reviewer` autocompletes after a restart. |
 | 2.6 | `cd .claude/worktrees/proof` then `claude`: if it asks to trust the folder, attendees will see the same, so add it to the lab call. Note how long `/prove-it-works` takes on your machine (about 2 minutes headless in our run, including `npm ci`). |
 | 2.7 | After the restart the hook runs; if Claude tries to stop with the broken test, you see the Stop hook message in the UI. |
@@ -62,10 +63,10 @@ with a stopwatch, on a fresh clone:
 | 0:52–1:02 | 10 | Review | Teach 2 · **Lab 2.5** 6 · debrief 2 |
 | 1:02–1:14 | 12 | Prove | Teach 3 · **Lab 2.6** 7 · debrief 2 |
 | 1:14–1:26 | 12 | Lock it down | Teach 3 · **Lab 2.7** 7 · debrief 2 |
-| 1:26–1:36 | 10 | Split and PR | Teach 2 · **Lab 2.8** 6 · debrief 2 |
+| 1:26–1:36 | 10 | PR | Teach 3 · **Lab 2.8** 5 · debrief 2 |
 | 1:36–1:40 | 4 | Wrap | The loop recap, homework |
 
-Hands-on: 55 minutes. Take a 5-minute break after Lab 2.4 if the room needs it, and take it from
+Hands-on: 54 minutes. Take a 5-minute break after Lab 2.4 if the room needs it, and take it from
 the cut list below.
 
 ## Open (0:00–0:04)
@@ -463,53 +464,44 @@ code 2 sends it back to work. Then try to get past your own rules."
 - **Watch for:** hooks pasted outside the top-level object; pairs who forget to restart `claude`;
   pairs who leave the broken assertion in (`git restore src/ tests/`).
 
-## Split and PR (1:26–1:36)
+## PR (1:26–1:36)
 
-**Say:** "Claude hands you one big change. Small commits, one concern each, can be reviewed and
-undone one at a time. Plan first, then commit, then the PR body. Push is denied here, so the PR is
-written, not opened."
+**Say:** "Your slice is small, tested and proved. Now a reviewer has to approve it, and they read the
+PR body first: what changed, why, and how it was checked. Claude writes it; you check it says those
+three things. Push is denied here, so the PR is written, not opened."
 
-**Lab 2.8 (6 min):** `workbooks/module-2.md`, Lab 2.8.
+**Lab 2.8 (5 min):** `workbooks/module-2.md`, Lab 2.8.
 
-**Debrief (2 min):** "If the dry-run endpoint broke in production, which commit would you revert?"
+**Debrief (2 min):** "What did your neighbor's review comment catch that the PR body didn't say?"
 Takeaway:
-*each commit should be safe to undo.*
+*a PR says what changed, why, and how it was checked.*
 
 ### Lab 2.8 answers
 
-**The prompt now applies the patch itself:** "Apply fixtures/agent-dump.patch and split only the
-patch files into commits, one concern each. Every commit must pass npm run check on its own. Show me
-the plan before you commit." Measured 2026-12-10 on 2.1.341: on `split-dump`, branched from `main`
-after the skills, probe and rules commits, the patch applied cleanly. Claude applied it, checked each
-planned commit, and proposed two (the planner, then route plus wiring plus tests), each passing
-`npm run check` (24, then 33 tests). It flagged, and left out, an unrelated edit in the working tree.
-
-**The concerns in `agent-dump.patch`:**
-
-| Commit | Files | What it holds |
-|---|---|---|
-| 1 | `src/domain/import.ts` | CSV parsing, row validation, `ImportPlan` |
-| 2 | `src/routes/import.ts` + `src/server.ts` wiring | `POST /imports` dry-run and apply |
-| 3 | `tests/import.test.ts` | Tests for both |
-
-- **Any of these splits is fine if every commit passes `npm run check` on its own:**
-  - **Three commits** (the table above). Revert answer: reverting only the route commit breaks
-    typecheck, because `tests/import.test.ts` imports `src/routes/import.ts`. Revert the tests,
-    then the route, newest first: `git revert HEAD HEAD~1`.
-  - **Two commits** (measured 2026-12-09): the planner (`src/domain/import.ts`), then the route,
-    wiring and tests together. Claude argued the tests only reach the planner through the route, so
-    they belong with it. Revert answer: `git revert HEAD` takes out the route and its tests; the
-    planner stays, unused but harmless.
-  - **One commit** (all four files, measured once before). Revert answer: `git revert HEAD`; the
-    debrief question is then whether one concern really was one commit.
-- **"Only the patch files"** is in the prompt so the split leaves out anything else in the tree.
-  In our run Claude left `.claude/settings.json` out on its own and asked about it.
+- **Branch:** the `slice` branch from Labs 2.2 to 2.6. `git log --oneline main..slice` shows the
+  glossary and ADR commit and the slice commit (Lab 2.7's rules are on `main`, so they're not in it).
+  No per-commit `npm run check` step: the slice was checked in Labs 2.4 and 2.6.
+- **The proof page:** Lab 2.6 step 4 copies `proof/report.html` into the main checkout before the
+  worktree is removed (`proof/` is gitignored, so it survives the branch switch to `main` and back).
+  Missed it? The `solutions` branch has `lab-2.6-proof-report.html`; the workbook's Stuck? shows the
+  `git show` line.
 - **What `/pr` writes** (verified on 2.1.339): Matt Pocock's template, with Summary (a diff sketch
   or call tree), Evidence (before and after), and Merge Danger (door and blast radius). It writes the
   body only; it doesn't push or open a PR. When it couldn't run `npm run check`, it said "not run"
   under Evidence instead of inventing a result. Check pairs' bodies for that honesty.
-- **Watch for:** pairs who say go before reading the plan; one commit holding the whole patch; a
-  middle commit that doesn't build.
+- **Measured 2026-12-10 on 2.1.341** (headless, on the store-seam run's `slice` branch with
+  `proof/` copied in): `/pr` took 28 s. It found `proof/` by itself and used its red and green runs as
+  Evidence; it gave the why from ADR 0003 and the glossary in the Summary; and it flagged, unasked,
+  that ADR 0003 promises list, delete and unique names while the slice only adds create and run.
+  It pushed nothing and asked before `gh pr create`. That ADR-versus-code gap is a good review
+  comment if the body doesn't say it.
+- **"Why" can go missing:** the template has no Why heading. A good body names the decision from
+  `GLOSSARY.md` or the ADR (what a saved filter is, who sees it). If it's missing, that's the review
+  comment.
+- **Good review comments** name a line, what's wrong or missing, and what to do: "Evidence says
+  tests pass but shows no output; paste the `npm test` line from the proof page."
+- **Watch for:** bodies that list files but no reason; Evidence with no real output; pairs who
+  push (denied anyway) or open the PR in a browser.
 
 ## Wrap (1:36–1:40)
 

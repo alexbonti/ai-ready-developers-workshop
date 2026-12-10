@@ -82,12 +82,12 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 1. **Session shape:** Module 1: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; its timing
    table sums to 50. Module 3 (since 2026-12-10) follows its deck: 4 labs, 70:00 total, 37 minutes
-   hands-on; its table sums to 70. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 55 minutes
+   hands-on; its table sums to 70. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 54 minutes
    hands-on; its table sums to 100. Every session has a named cut list.
 2. **Module scopes are fixed (flow of 2026-12-08):** Module 1 = a prompt is a spec, skills over
    prompts, context is a budget (incl. `AGENTS.md`/memory). Module 2 = the whole loop on one feature:
    measure, grill to decisions (glossary and ADR), prototype, test-first slice, read-only reviewer, proof report,
-   guardrails (deny lists and a Stop hook), commit splitting and the PR. Module 3 = work bigger than
+   guardrails (deny lists and a Stop hook), and the PR for the slice. Module 3 = work bigger than
    one session, parallel and unattended, every loop compounds (retro). No concept is taught in two modules;
    later sessions may only point back.
 3. **Nothing in `internal/` ships.** Nothing in `public/` references it. It holds the seeded faults
@@ -168,7 +168,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 - **A bare "yes" at the end of `/grill-me` can start a build.** Lab 2.2's reply is scripted: "Yes, we
   share an understanding. Don't write any code; the glossary and ADR are fine." Measured on 2.1.340.
 - **Module 2's skills are installed once, committed on `main`, before Lab 2.1** (workbook setup), so
-  `.claude/skills/` never shows in `git status`, stays out of Lab 2.8's split, and reaches Lab 2.6's
+  `.claude/skills/` never shows in `git status`, stays out of Lab 2.8's PR, and reaches Lab 2.6's
   worktree. The starter repo itself still ships without them (Module 1 must not see them).
 - **A machine with the `mattpocock-skills` plugin has these skills at user level too.** Re-measure skill
   labs with `claude -p --setting-sources project,local` so only the repo's copies load.

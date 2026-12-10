@@ -15,7 +15,7 @@ it, lock the rules in, and ship it as small commits with a PR.
 | [2.5 Build your reviewer](#lab-25--build-your-reviewer) | 6 min |
 | [2.6 Send Claude to prove it](#lab-26--send-claude-to-prove-it) | 7 min |
 | [2.7 Lock it down](#lab-27--lock-it-down) | 7 min |
-| [2.8 Split a big patch then create PRs](#lab-28--split-a-big-patch-then-create-prs) | 6 min |
+| [2.8 Write the PR for your slice](#lab-28--write-the-pr-for-your-slice) | 5 min |
 
 **Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone. Check
 it has the skills library:
@@ -55,8 +55,8 @@ git restore . && git clean -fd
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Run every command from the `taskflow` folder. Keep anything you write by hand (tickets, notes) in
   your editor or on paper, not in the repo.
-- **Labs 2.2 to 2.7 build on each other,** on the `slice` branch: don't undo between them. Lab 2.1's
-  probe is committed on `main` and stays for the whole module. Undo only before Lab 2.8.
+- **Labs 2.2 to 2.8 build on each other,** on the `slice` branch: don't undo between them. Lab 2.1's
+  probe is committed on `main` and stays for the whole module.
 - The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
 - Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
   folder. Check what it remembers against what you decided today.
@@ -161,7 +161,7 @@ you: it asks about a vague feature request until every decision is made, and the
 them. Then, in the same session, it pins the words: what "saved filter" means, written in
 `GLOSSARY.md`, and the big decision written as an ADR in `docs/adr/`. All before anyone writes code.
 
-The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on what you decide here.
+The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on what you decide here.
 
 ### Steps
 
@@ -428,10 +428,12 @@ page with every command and what it printed.
 3. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
    the worktree folder, and compare the output.
 
-4. **Leave the worktree** (30 s). Quit `claude`, then:
+4. **Leave the worktree, and keep the report** (30 s). Quit `claude`, then copy the report out
+   (Lab 2.8 links it; `proof/` is ignored by git) and remove the worktree:
 
    ```bash
    cd ../../..
+   cp -r .claude/worktrees/proof/proof .
    git worktree remove --force .claude/worktrees/proof
    git branch -D proof
    ```
@@ -542,42 +544,24 @@ Claude is sent back to keep working. Then you try to get past both.
 
 ---
 
-## Lab 2.8 · Split a big patch then create PRs
+## Lab 2.8 · Write the PR for your slice
 
-**6 min · pairs, then swap screens with the pair next to you**
+**5 min · pairs, then swap screens with the pair next to you**
 
 ### What and why
 
-Claude often hands you one big change. `fixtures/agent-dump.patch` is 417 lines in one patch, mixing
-several **concerns** (reasons for a change). Claude splits it into small commits, one concern each,
-then writes the **PR body**: the description a reviewer reads first. Push is denied in this repo, so
-the PR is written, not opened.
+A reviewer reads the **PR body** before any code: what changed, why, and how it was checked. Your
+slice is already small, tested and proved, so Claude writes that body from your branch and the
+proof page. Push is denied in this repo, so the PR is written, not opened.
 
 ### Steps
 
-1. **Start clean** (1 min).
+1. **Write the PR** (2 min). Stay on the `slice` branch:
 
    ```bash
-   git switch main
-   git restore . && git clean -fd
-   git switch -c split-dump
+   git switch slice
+   git log --oneline main..slice
    ```
-
-   Restart `claude`.
-
-2. **Split** (3 min).
-
-   ```text
-   Apply fixtures/agent-dump.patch and split only the patch files into commits, one concern each. Every commit must pass npm run check on its own. Show me the plan before you commit.
-   ```
-
-   Read the plan before you say go. Claude asks before each commit; check each one.
-
-   ```bash
-   git log --oneline -4
-   ```
-
-3. **Write the PR** (1 min).
 
    ```text
    /pr
@@ -585,18 +569,30 @@ the PR is written, not opened.
 
    Copy the PR body into your editor.
 
-4. **Swap and review** (1 min). On your neighbor's screen, read their commits and PR body. Leave one
-   comment: the file, what's wrong, and what to do.
+2. **Read it** (2 min). Check it says:
+   - **What changed:** the files and behavior in your slice, nothing else.
+   - **Why:** the decision from your glossary and ADR.
+   - **How it was checked:** the test, `npm run check`, and the proof page from Lab 2.6. If the
+     proof page is missing, say:
+
+     ```text
+     Add proof/report.html from Lab 2.6 to the Evidence section.
+     ```
+
+3. **Swap and review** (1 min). On your neighbor's screen, read their PR body. Leave one review
+   comment: the line, what's wrong or missing, and what to do.
 
 ### Done when
 
-- [ ] You can describe each commit in one sentence.
-- [ ] Every commit passes `npm run check` on its own.
-- [ ] The PR body says what changed, how it was checked, and how risky it is to undo.
+- [ ] The PR says what changed, why, and how it was checked.
+- [ ] Your neighbor's PR has your review comment.
 - [ ] Nothing was pushed.
 
 ### Stuck?
 
-- One file holds two concerns? Ask Claude to use `git add -p` for that file.
-- Finished early? Ask: "If the route broke in production, which commits would you revert, and in
-  what order?" Then check what `tests/import.test.ts` imports.
+- No `proof/report.html`? Lab 2.6 was skipped or its copy step missed. Use `lab-2.6-proof-report.html`
+  from the `solutions` branch: `git show origin/solutions:lab-2.6-proof-report.html > proof/report.html`
+  (make the folder first: `mkdir -p proof`).
+- The body lists commits that aren't yours? Check `git log --oneline main..slice` shows only your
+  slice.
+- Finished early? Ask: "What in this PR would a reviewer ask about first?" Then answer it in the body.

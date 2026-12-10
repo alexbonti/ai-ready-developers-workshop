@@ -37,7 +37,7 @@ don't trust.**
 | Module | Theme | Concepts | Hands-on labs (in `public/workbooks/module-N.md`) |
 |---|---|---|---|
 | 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md |
-| 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch then create PRs |
+| 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Write the PR for your slice |
 | 3 | SDLC Overlay (The Multipliers), optional | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
 
 Each module has three files: the **runbook** (`internal/runbooks/module-N.md`) is the facilitator's script
@@ -79,14 +79,14 @@ yourself, and show proof instead of claims.
   pins them in `GLOSSARY.md` and an ADR; a throwaway prototype settles what talk can't.
 - **Build and prove** — one slice test-first (`/tdd`), a read-only reviewer subagent, and
   `/prove-it-works` in a worktree: a page of real output anyone can re-run.
-- **Lock it down and ship** — deny/ask/allow lists and a Stop hook; a big change split into commits,
-  and the PR body written with `/pr`.
+- **Lock it down and ship** — deny/ask/allow lists and a Stop hook; the PR body written with `/pr`:
+  what changed, why, and how it was checked.
 
 **Labs:** 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice
-test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Split a big patch
-then create PRs.
+test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Write the PR for
+your slice.
 **Artifact:** a probe, a glossary entry and an ADR, a committed slice with a reviewer and a proof
-report, a deny rule and a Stop hook, and a split change with its PR body.
+report, a deny rule and a Stop hook, and the slice's PR body with one review comment.
 **Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).
 
 ## Module 3 — SDLC Overlay (The Multipliers) · 70 min

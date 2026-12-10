@@ -266,4 +266,4 @@ Never cut a lab's test step.
 
 ## Moved
 
-Commit splitting ("Split the dump") is now in Module 2.
+Commit splitting ("Split the dump") is no longer a lab (Module 2's Lab 2.8 writes the PR for the slice instead). `fixtures/agent-dump.patch` stays in the repo as a spare demo.

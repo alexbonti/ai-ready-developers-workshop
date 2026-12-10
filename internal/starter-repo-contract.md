@@ -58,7 +58,7 @@ README.md                        stale commands, see below
 GLOSSARY.md                      ~25 lines, 3 terms, one ambiguous
 briefs/brief-1.md               "Comments on tasks", unused by any lab (a spare)
 briefs/brief-2.md               "Saved filters", Lab 2.2
-briefs/brief-3.md               "CSV bulk import", Lab 2.8 and Module 3
+briefs/brief-3.md               "CSV bulk import", Module 3
 docs/adr/0001-in-memory-store.md
 docs/adr/0002-dates-are-calendar-days.md
 docs/agents/issue-tracker.md     tells Matt Pocock's skills: tickets are local Markdown under .scratch/
@@ -181,8 +181,8 @@ changes or a Module 1 prompt does.
 - `brief-2.md` — "Saved filters" — deliberately ambiguous (per-user vs team, where stored, named,
   shareable, how applied). Used in Lab 2.2.
 - `brief-3.md` — "CSV bulk import" — bounded but multi-part: parse/validate, dry-run, apply,
-  idempotency key, error report, tests. Used as the real feature behind `agent-dump.patch` in
-  Lab 2.8, and mapped and built in Module 3. Its "Already settled" and "Still open" sections are
+  idempotency key, error report, tests. The real feature behind `agent-dump.patch` (a spare
+  demo since 2026-12-10; no lab applies it), and mapped and built in Module 3. Its "Already settled" and "Still open" sections are
   sized so `/wayfinder` charts exactly three grilling tickets (measured three times, 2026-12-10, Claude
   Code 2.1.340 and 2.1.341); without them it charted 5 to 7, including research tickets that reach the web.
 

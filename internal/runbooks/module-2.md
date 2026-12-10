@@ -384,8 +384,10 @@ Takeaway: *a reviewer that can't write can't hide anything.*
   It changed no files.
 - **Pickup:** with the file in place before `claude` starts, `@agent-reviewer` works at once. If a
   pair created it mid-session and it isn't found, restart.
-- **Step 4 commits the first fix** (or a one-line reason not to). It goes through the `git commit` ask
-  rule, so pairs say yes. Committed, it survives Lab 2.7's `git restore src/ tests/` and it is in
+- **Step 4 fixes the first point, then commits:** every pair fixes one point. The only exception,
+  yours to call: if the first point is out of scope (adding users, sharing, anything ADR 0003 rules
+  out), the pair fixes the next one. The commit goes through the `git commit` ask rule, so pairs say
+  yes. Committed, it survives Lab 2.7's `git restore src/ tests/` and it is in
   Lab 2.6's worktree, which only sees commits. Claude may commit `.claude/agents/reviewer.md` with
   it; that's fine (the Module 2 close commits whatever is left).
 - **Watch for:** pairs who accept every point (ask which one they'd reject, and why).
@@ -412,8 +414,8 @@ means you've seen the evidence.*
   verify my slice. When it's done, copy the proof folder back to the repo root."
 - **Why plain `git worktree add`:** it starts from the current branch's **committed** `HEAD`, on a new
   branch `proof`. `claude -w proof` started from `main` (the remote's default branch) on a clone with
-  `origin` (measured on 2.1.340, 2026-12-09), so the slice wasn't there. Anything uncommitted, such as
-  a reviewer fix not committed in Lab 2.5 step 4, is not in the worktree. It has no `node_modules`, so
+  `origin` (measured on 2.1.340, 2026-12-09), so the slice wasn't there. Anything uncommitted is not in
+  the worktree; Lab 2.5 step 4's fix is committed, so it is. It has no `node_modules`, so
   Claude runs `npm ci` there.
 - **Measured 2026-12-11 (2.1.341, headless, fresh clone at the end of Lab 2.5:** skills, probe, Lab 2.2
   docs and Lab 2.4 slice committed on `module-2`, reviewer untracked). Files in

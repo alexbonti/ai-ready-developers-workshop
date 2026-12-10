@@ -386,15 +386,15 @@ build one, then let it review your slice.
 
 3. **Answer every point** (1 min). For each one, write *fix* or *reject* and a reason.
 
-4. **Fix the first point, and commit it** (1 min). The reviewer can't fix anything; Claude can. Have
-   Claude fix the first point and commit, or write one line on why not. Claude asks before
-   committing; say yes. A committed fix is safe from Lab 2.7's cleanup.
+4. **Fix the first point, then commit** (1 min). The reviewer can't fix anything; Claude can. Have
+   Claude fix the first point, then commit. Claude asks before committing; say yes. A committed fix
+   is safe from Lab 2.7's cleanup.
 
 ### Done when
 
 - [ ] The reviewer ran and changed no files.
 - [ ] Every point has *fix* or *reject* with a reason.
-- [ ] The first point is fixed and committed, or has one line on why not.
+- [ ] The first point is fixed and committed.
 
 ### Stuck?
 

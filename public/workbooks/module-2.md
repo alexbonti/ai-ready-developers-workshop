@@ -165,11 +165,10 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.7 build on wha
 
 ### Steps
 
-1. **Branch and get the brief** (30 s).
+1. **Branch** (30 s). Read `briefs/brief-2.md` while you're at it: it's the request you'll grill.
 
    ```bash
    git switch -c slice
-   bash scripts/brief.sh 2     # writes briefs/brief-2.md (git ignores briefs/)
    ```
 
    Start `claude` (restart it if it was running).

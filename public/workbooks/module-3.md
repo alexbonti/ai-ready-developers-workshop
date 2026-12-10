@@ -21,7 +21,6 @@ unless a step says otherwise.
 Run this once, on `main`, before you start `claude`:
 
 ```bash
-bash scripts/brief.sh 3     # writes briefs/brief-3.md (git ignores briefs/)
 mkdir -p .claude/skills
 cp -r skills-library/mattpocock/wayfinder .claude/skills/
 cp -r skills-library/mattpocock/grilling skills-library/mattpocock/domain-modeling .claude/skills/

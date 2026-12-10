@@ -139,7 +139,7 @@ list and "If the demo fails" section; this is what they assume.
 | Timer, clicker, spare laptop, power strips, backup hotspot | day of | organizer |
 
 **To rehearse:** build the public repo into an empty folder with `internal/build-public-repo.sh` and
-run the demos there, so the kit's `starter-repo/` stays untouched.
+run the demos there, so the kit's `public/starter-repo/` stays untouched.
 
 **Pre-work email (copy, edit, send):**
 
@@ -244,8 +244,8 @@ Attendees get one thing: the public repo **github.com/giatinhuynh/taskflow**. It
 repo (`chore: initial commit`) plus `docs: add workbooks`, which adds `workbooks/` and a
 `Read(workbooks/**)` deny rule so the agent doesn't read the lab steps (verified on Claude Code
 2.1.337). Its **`solutions`** branch holds Module 2's answers, one commit per lab, built from
-`solutions/`; point stuck pairs at it after a lab, never before (`git diff main solutions -- <path>`).
-Never ship `internal/` or `runbooks/`.
+`public/solutions/`; point stuck pairs at it after a lab, never before (`git diff main solutions -- <path>`).
+Never ship anything from `internal/`.
 
 After changing the starter repo or a workbook:
 
@@ -263,18 +263,22 @@ After changing the starter repo or a workbook:
 ## What is in this kit
 
 ```
-README.md                  this program
-runbooks/                  FACILITATOR: one per module — script, timings, demos, cut lists, lab answers
-workbooks/                 ATTENDEES: one per module — setup and hands-on labs (templates inline)
-starter-repo/              the taskflow repo attendees work in
-solutions/                 Module 2 answers, one file per lab (lab-2.2-…, lab-2.4-…); become the public repo's solutions branch
-internal/                  FACILITATOR ONLY: seeded faults, answers, build scripts. Never ship it.
+public/                    what attendees see: it becomes github.com/giatinhuynh/taskflow
+  starter-repo/            the taskflow repo every lab runs in (the public repo's first commit)
+  workbooks/               one per module: setup and the hands-on labs, no answers
+  solutions/               Module 2 answers, one file per lab (the public repo's solutions branch)
+internal/                  what attendees never see; never ship it
+  README.md                the program, design rules, and how to run a cohort
+  runbooks/                one per module: script, timings, demos, cut lists, every lab's answers
+  starter-repo-contract.md the starter repo's planted faults, answer keys and acceptance checks
+  briefs/                  editable brief sources; attendees get them only through scripts/brief.sh
+  build-public-repo.sh     builds the public repo from public/ (never pushes)
+  pack-briefs.mjs          packs briefs/ into scripts/brief.sh
 ```
 
-**Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow: the starter repo
-plus `workbooks/`, built by `internal/build-public-repo.sh`. Facilitators get the whole folder.
-`runbooks/` and `internal/` contain the seeded faults, answer keys and solutions — do not ship them
-to the room.
+**Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow, which holds only
+`public/`: the starter repo, `workbooks/` and the `solutions` branch. Everything in `internal/`, this
+file included, holds the seeded faults and answer keys: never ship it to the room.
 
 ## Sources and attribution
 
@@ -297,7 +301,7 @@ is MIT-licensed; the labs here are written from scratch for this workshop, not c
 
 - **Another tool?** Keep the concepts; swap the config surface (`CLAUDE.md` for Cursor, `AGENTS.md`
   for Codex) and the skill/hook syntax.
-- **Another language?** Replace `starter-repo/` with an equivalent small service; the seeded faults
+- **Another language?** Replace `public/starter-repo/` with an equivalent small service; the seeded faults
   are listed in `internal/starter-repo-contract.md` and transfer directly.
 - **Shorter?** Run Modules 1 and 2 only; Module 3 is explicitly optional.
 - **Longer?** Add a fourth module that is a full capstone: one ambiguous brief, end to end, with

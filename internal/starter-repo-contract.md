@@ -168,8 +168,8 @@ change, `git add -N .`, `git diff > fixtures/agent-dump.patch`, then restore `ma
 ## Briefs (what attendees see)
 
 The sources live in `internal/briefs/` (`brief-2-saved-filters.md`, `brief-3-csv-import.md`; the
-number is what `scripts/brief.sh N` takes). `node internal/pack-briefs.mjs` (from `workshop/`)
-regenerates `starter-repo/scripts/brief.sh`, which stores them gzipped and base64-encoded; commit,
+number is what `scripts/brief.sh N` takes). `node internal/pack-briefs.mjs`
+regenerates `public/starter-repo/scripts/brief.sh`, which stores them gzipped and base64-encoded; commit,
 then rebuild the public repo. Labs hand a brief out with `bash scripts/brief.sh N` (Lab 2.2: 2, Module 3
 setup: 3). Why: in Module 1, the lazy "Add sorting…" demo found the old `brief-1.md` (a sorting
 brief) in every run and built it, and a lazy search run read `brief-2.md`. Module 1 must find no

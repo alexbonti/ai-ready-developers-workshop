@@ -1,7 +1,7 @@
 # AI-Ready Developers workshop kit — agent field guide
 
-Read this first, then only the files a task touches. Deep docs: `workshop/README.md` (program and
-philosophy, running a cohort), `workshop/internal/starter-repo-contract.md`
+Read this first, then only the files a task touches. Deep docs: `internal/README.md` (program and
+philosophy, running a cohort), `internal/starter-repo-contract.md`
 (authoritative starter-repo contract and seeded faults).
 
 If this guide disagrees with a runbook or a test, trust the executable source (`starter-repo` tests,
@@ -16,14 +16,15 @@ artifacts and are not stored here. There is no build step at the kit root: the a
 content plus one small npm project.
 
 - Stack: Markdown (kit) · Node ≥22, TypeScript strict, vitest, npm, zero runtime deps (starter repo).
-- Entry points: `workshop/README.md`, `workshop/runbooks/module-N.md`, `workshop/starter-repo/package.json`.
+- Entry points: `internal/README.md`, `internal/runbooks/module-N.md`, `public/starter-repo/package.json`.
 - Primary outputs: facilitator materials + a `taskflow` repo with one clean commit and green gates.
-- Not shipped to attendees: `workshop/internal/`, `workshop/runbooks/` and this file.
-  `workshop/solutions/` ships, deliberately, as the public repo's `solutions` branch.
+- Layout: `public/` is everything attendees see (it becomes github.com/giatinhuynh/taskflow:
+  `starter-repo/` as the first commit, `workbooks/`, and `solutions/` as the `solutions` branch).
+  `internal/` is everything they never see. This file ships with neither.
 
 ## Commands
 
-The only executable artifact is the starter repo. Run everything from `workshop/starter-repo/`:
+The only executable artifact is the starter repo. Run everything from `public/starter-repo/`:
 
 ```bash
 npm ci                    # install; see cache gotcha below if ~/.npm is unwritable
@@ -45,30 +46,34 @@ first: it builds from the kit's last commit, with fixed authors and dates, so th
 when the content does.
 
 ```bash
-workshop/internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + solutions branch, never pushes
-node workshop/internal/pack-briefs.mjs               # from workshop/: after editing internal/briefs/
+internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + solutions branch, never pushes
+node internal/pack-briefs.mjs                         # after editing internal/briefs/
 ```
 
 ## Read order by task
 
 | Task | Read first |
 |---|---|
-| Change or review a module | `workshop/README.md` → `workshop/runbooks/module-N.md` → `workshop/workbooks/module-N.md` → `workshop/internal/starter-repo-contract.md` |
-| Change the starter repo or a fixture | `workshop/internal/starter-repo-contract.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
+| Change or review a module | `internal/README.md` → `internal/runbooks/module-N.md` → `public/workbooks/module-N.md` → `internal/starter-repo-contract.md` |
+| Change the starter repo or a fixture | `internal/starter-repo-contract.md` (authoritative) → the repo's `scripts/check-rules.mjs` and `tests/` |
 | Change a lab | the lab in `workbooks/module-N.md` (attendee steps) and its "answers" in `runbooks/module-N.md`, together |
-| Run a cohort | `workshop/README.md` ("Run it") → the module runbook |
-| Add a concept | Module plan in `workshop/README.md` → runbook → workbook (lab) → deck, in that order |
+| Run a cohort | `internal/README.md` ("Run it") → the module runbook |
+| Add a concept | Module plan in `internal/README.md` → runbook → workbook (lab) → deck, in that order |
 
 ## Architecture map
 
 | Path | Responsibility |
 |---|---|
-| `workshop/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
-| `workshop/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
-| `workshop/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `scripts/brief.sh`, ADRs, patch fixtures |
-| `workshop/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
-| `workshop/internal/` | Facilitator-only: `starter-repo-contract.md` (seeded faults, mutation answers), `build-public-repo.sh`, the brief sources in `briefs/` and `pack-briefs.mjs`, which packs them into the starter repo's `scripts/brief.sh`; build script |
-| `workshop/README.md` | Program, design rules, session summaries, sources |
+| `public/` | Everything attendees see; `internal/build-public-repo.sh` turns it into the public repo |
+| `internal/` | Everything attendees never see |
+| `internal/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
+| `public/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
+| `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `scripts/brief.sh`, ADRs, patch fixtures |
+| `public/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
+| `internal/README.md` | Program, design rules, session summaries, running a cohort, sources |
+| `internal/starter-repo-contract.md` | Seeded faults, mutation answers, acceptance checks |
+| `internal/briefs/` + `pack-briefs.mjs` | Editable brief sources, packed into `public/starter-repo/scripts/brief.sh`; attendees get a brief only when a lab runs that script |
+| `internal/build-public-repo.sh` | Builds the public repo from `public/` at the kit's last commit (never pushes) |
 
 ## Hard contracts
 
@@ -82,14 +87,14 @@ node workshop/internal/pack-briefs.mjs               # from workshop/: after edi
    guardrails (deny lists and a Stop hook), commit splitting and the PR. Session 3 = work bigger than
    one session, parallel and unattended, memory that compounds. No concept is taught in two sessions;
    later sessions may only point back.
-3. **`workshop/internal/` and `workshop/runbooks/` never ship.** Workbooks never reference either
+3. **Nothing in `internal/` ships.** Workbooks never reference it
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
    10.2% comment ratio, 70 files; the build makes them one commit (`chore: initial commit`).
 5. **The fixture applies cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417).
    Never leave it applied.
-6. **Repo facts have one source:** `workshop/internal/starter-repo-contract.md`. Every command and path cited in
+6. **Repo facts have one source:** `internal/starter-repo-contract.md`. Every command and path cited in
    a runbook or workbook must exist in `starter-repo/` or be clearly marked as a target file
    (e.g. `src/domain/filter.ts` *(new)*).
 7. **Tool behavior is versioned:** claims about Claude Code carry "verified on 2.1.251" or a portable
@@ -115,14 +120,14 @@ node workshop/internal/pack-briefs.mjs               # from workshop/: after edi
   command a lab needs is on the page.
 - Demos and rehearsals run in a built copy of the public repo; `starter-repo/` in the kit stays clean.
 - Keep the workshop at 9 concepts / 3 runbooks / 3 workbooks. Anything extra goes to the parking lot or
-  `workshop/README.md` "Customize it".
+  `internal/README.md` "Customize it".
 
 ## Verification
 
-- Fast loop for the repo: `cd workshop/starter-repo && npm run check`.
-- Before handoff: the full acceptance list in `workshop/internal/starter-repo-contract.md` §Acceptance, plus
+- Fast loop for the repo: `cd public/starter-repo && npm run check`.
+- Before handoff: the full acceptance list in `internal/starter-repo-contract.md` §Acceptance, plus
   `git apply --check` on `agent-dump.patch`, plus the timing table sums, plus a grep for `TODO(verify)`.
-- Attendee distribution check: `workshop/internal/build-public-repo.sh <empty-dir>` builds the
+- Attendee distribution check: `internal/build-public-repo.sh <empty-dir>` builds the
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Reproducible build: building twice from the same kit commit gives the same hashes (initial
@@ -147,7 +152,7 @@ node workshop/internal/pack-briefs.mjs               # from workshop/: after edi
 - **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337, and again
   2026-12-10 on 2.1.341: a vague "Add sorting…" found `briefs/brief-1.md` (and recovered it from git
   history if deleted) and built the brief. So no brief is in the starter repo or its history any more:
-  `scripts/brief.sh N` writes one when a lab needs it (sources in `workshop/internal/briefs/`). Vague prompts build working code; Lab 1.1 therefore
+  `scripts/brief.sh N` writes one when a lab needs it (sources in `internal/briefs/`). Vague prompts build working code; Lab 1.1 therefore
   measures the agent's *unstated decisions*, and its default prompt ("Add search…") has no brief.
   The measured numbers are in the Module 1 runbook, under Lab 1.1 answers.
 - **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite
@@ -194,5 +199,5 @@ node workshop/internal/pack-briefs.mjs               # from workshop/: after edi
 
 ## Docs index
 
-- Program and design: `workshop/README.md`
-- Repo contract and answers: `workshop/internal/starter-repo-contract.md`
+- Program and design: `internal/README.md`
+- Repo contract and answers: `internal/starter-repo-contract.md`

@@ -6,31 +6,37 @@ workbook for attendees, and every lab runs in the same small starter repo (`task
 
 ## Start here
 
-- `workshop/runbooks/module-{1,2,3}.md` — the facilitator's script: timings, what to say, demos,
-  cut lists, and every lab's answers. Attendees never see these.
-- `workshop/workbooks/module-{1,2,3}.md` — what attendees use: setup and the hands-on labs, with
-  the templates they fill in. No answers.
-- `workshop/README.md` — the program and the design rules.
-- `workshop/starter-repo/` — the `taskflow` repo every lab uses (Node ≥22).
+The kit has two folders, split by who may see them:
 
-The slide decks are Claude Slides artifacts, one per module; they are not stored in this repo.
+```
+public/                    what attendees see: it becomes github.com/giatinhuynh/taskflow
+  starter-repo/            the taskflow repo every lab runs in (the public repo's first commit)
+  workbooks/               one per module: setup and the hands-on labs, no answers
+  solutions/               Module 2 answers, one file per lab (the public repo's solutions branch)
+internal/                  what attendees never see; never ship it
+  README.md                the program, design rules, and how to run a cohort
+  runbooks/                one per module: script, timings, demos, cut lists, every lab's answers
+  starter-repo-contract.md the starter repo's planted faults, answer keys and acceptance checks
+  briefs/                  editable brief sources; attendees get them only through scripts/brief.sh
+  build-public-repo.sh     builds the public repo from public/ (never pushes)
+  pack-briefs.mjs          packs briefs/ into scripts/brief.sh
+```
+
+Facilitators start with `internal/README.md`, then the module's runbook. The slide decks are Claude
+Slides artifacts, one per module; they are not stored in this repo.
 
 ## What attendees get
 
-Attendees clone the public repo **github.com/giatinhuynh/taskflow**: the starter repo plus
-`workbooks/`. Rebuild it after changing the starter repo or a workbook:
+Attendees clone the public repo **github.com/giatinhuynh/taskflow**, built from `public/`. Rebuild it
+after changing anything in `public/` (commit first; the build reads the last commit):
 
 ```bash
-workshop/internal/build-public-repo.sh <empty-dir>
+internal/build-public-repo.sh <empty-dir>
 ```
 
 ## After cloning this kit
 
-`workshop/starter-repo/` is an ordinary folder in this repo; the build script above turns it into the
-public repo's one commit. To run it locally: `cd workshop/starter-repo && npm ci && npm run check`.
+`public/starter-repo/` is an ordinary folder in this repo; the build script above turns it into the
+public repo's one commit. To run it locally: `cd public/starter-repo && npm ci && npm run check`.
 To rehearse a lab, build the public repo into an empty folder and work there.
 
-## Facilitator-only material
-
-`workshop/internal/` holds the starter repo contract (seeded faults, answer keys), the public-repo
-build script, and the brief sources with the script that packs them. `workshop/runbooks/` holds lab answers. Never ship either.

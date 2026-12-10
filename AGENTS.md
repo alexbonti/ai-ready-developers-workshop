@@ -189,6 +189,9 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   probe and rules commits as setup. Re-test in `internal/lab-runs/2026-12-11-module-2-branch/`.
   Lab 2.4's `/tdd` prompt now ends "Test through GET /tasks" (no seam pick); re-test in
   `internal/lab-runs/2026-12-11-lab-2.4-seam/`.
+  Lab 2.6: Claude makes the worktree itself from the `module-2` session (one prompt, plain
+  `git worktree add`, report copied back); Lab 2.5 step 4 commits the first fix. Re-test in
+  `internal/lab-runs/2026-12-11-lab-2.6-claude-worktree/`.
 - 2026-12-11 — Branch policy: Module 1 works on `module-1` (commits `specs/search.md`, the
   skill and `AGENTS.md`; `main` keeps the original, which Module 2's Lab 2.7 and Module 3's retro
   rely on), then `git switch main`. Lab 2.6's worktree stays until the end of Module 2, then

@@ -318,14 +318,14 @@ then all the routes".
 1. **Check the branch** (30 s). You're still on the `module-2` branch (`git branch` shows
    it). Restart `claude`.
 
-2. **Build** (6 min). Everyone builds the same slice:
+2. **Read Claude's plan and say go** (6 min). Everyone builds the same slice:
 
    ```text
    /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks.
    ```
 
    - Claude reads your ADR, lists where it will test (`GET /tasks`, the way a user would call it)
-     and the small cycles it plans, then waits. Read the plan and say "go".
+     and the small cycles it plans, then waits for your "go".
    - *Navigator:* read the failing test before any code exists. Does it check which tasks come
      back? A test that fails because of a typo, or only checks that a function was called, proves
      nothing. Run `npm test` and see it red, then say "go".
@@ -376,7 +376,7 @@ build one, then let it review your slice.
 
    Read the file. Check `disallowedTools` is there.
 
-2. **Run it** (3 min).
+2. **Run it** (2 min).
 
    ```text
    @agent-reviewer review my slice
@@ -384,13 +384,17 @@ build one, then let it review your slice.
 
    Not found? Restart `claude` and try again.
 
-3. **Answer every point** (1 min). For each one, write *fix* or *reject* and a reason. Fix the ones
-   worth fixing (Claude can do it; the reviewer can't).
+3. **Answer every point** (1 min). For each one, write *fix* or *reject* and a reason.
+
+4. **Fix the first point, and commit it** (1 min). The reviewer can't fix anything; Claude can. Have
+   Claude fix the first point and commit, or write one line on why not. Claude asks before
+   committing; say yes. A committed fix is safe from Lab 2.7's cleanup.
 
 ### Done when
 
 - [ ] The reviewer ran and changed no files.
 - [ ] Every point has *fix* or *reject* with a reason.
+- [ ] The first point is fixed and committed, or has one line on why not.
 
 ### Stuck?
 
@@ -412,57 +416,59 @@ page with every command and what it printed.
 
 ### Steps
 
-1. **Start Claude in a worktree** (1 min). Quit `claude`, then make a worktree from your branch and
-   start Claude inside it:
-
-   ```bash
-   git worktree add .claude/worktrees/proof
-   cd .claude/worktrees/proof
-   git log --oneline -3      # your slice should be on top
-   claude
-   ```
-
-   (`claude -w proof` also makes a worktree, but it starts from `main`, the default branch on
-   GitHub, not from your branch, so your slice wouldn't be in it.)
-
-2. **Verify it** (4 min).
+1. **Send Claude to a worktree to verify it** (5 min). In the same `claude` session, in the main
+   folder on `module-2`, type:
 
    ```text
-   /prove-it-works
+   Make a separate copy for this check: run git worktree add .claude/worktrees/proof from the current branch, not main. Work only inside that folder. Show me git log --oneline -3 there, then use the prove-it-works skill to verify my slice. When it's done, copy the proof folder back to the repo root.
    ```
 
-   Claude may run `npm ci` first (a new worktree has no `node_modules`). It writes the report to
-   `proof/report.html` in the worktree and tells you the path. It shows each check's real output:
-   the test failing first, then passing; a deliberate break that a test caught; a `curl` to the
-   endpoint; `npm run check`; and what it couldn't check.
+   - Check the `git log` it shows: your slice on top. A worktree only has committed files.
+   - Claude asks before many of its commands: `npm ci` (a new worktree has no `node_modules`), the
+     test runs, starting and stopping a server, writing the report, and the copy back. Everything
+     but the copy runs inside `.claude/worktrees/proof`. Read each one and say yes.
+   - The report shows each check's real output: the test failing first, then passing; a deliberate
+     break that a test caught; a `curl` to the endpoint; `npm run check`; and what it couldn't check.
 
-3. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
-   the worktree folder, and compare the output.
-
-4. **Leave the worktree, and keep the report** (30 s). Quit `claude`, then go back to the main
-   folder and copy the report out (Lab 2.8 links it; `proof/` is ignored by git):
+2. **Re-run one line yourself** (1 min). Open `proof/report.html`, pick one command, and run it in a
+   terminal in the worktree folder. Compare the output, then come back:
 
    ```bash
+   cd .claude/worktrees/proof
+   # paste the command here
    cd ../../..
-   cp -r .claude/worktrees/proof/proof .
    ```
 
-   Leave the worktree for now: you remove it at the end of the module, after Lab 2.8.
+3. **Check the report came back** (30 s). Lab 2.8 links it; `proof/` is ignored by git:
+
+   ```bash
+   ls proof/report.html
+   git worktree list      # the proof worktree stays until the end of the module
+   ```
 
 ### Done when
 
+- [ ] The worktree was made from `module-2`: its `git log` showed your slice on top.
 - [ ] The report shows a test going red, then green.
 - [ ] It shows a deliberate break that a test caught, or says plainly that none did.
 - [ ] You re-ran one line and got the same output.
 - [ ] Its "could not check" section isn't empty for no reason.
+- [ ] `proof/report.html` is in the repo root.
 
 ### Stuck?
 
-- `/prove-it-works` not found in the worktree? The setup commit is missing: the worktree only has
-  committed files. Check `ls .claude/skills` in the main folder and `git log --oneline` for
-  "chore: add skills for Module 2".
-- The report says there's no change to verify? The worktree isn't on your slice. Check
-  `git log --oneline -3` inside it.
+- The `git log` in the worktree doesn't show your slice? It was made from the wrong place. Remove
+  it and paste the prompt again:
+
+  ```bash
+  git worktree remove --force .claude/worktrees/proof && git branch -D proof
+  ```
+
+- Claude says it can't use the prove-it-works skill? Say: "Read .claude/skills/prove-it-works/SKILL.md
+  in the worktree and follow it."
+- `.claude/skills/prove-it-works` is missing in the worktree? The setup commit is missing: the
+  worktree only has committed files. Check `git log --oneline` for "chore: add skills for Module 2".
+- No `proof/report.html` in the repo root? Copy it yourself: `cp -r .claude/worktrees/proof/proof .`
 - No break caught? That's a real finding: your slice needs a test at that edge. Write it down.
 
 ---
@@ -570,7 +576,7 @@ proof page. Push is denied in this repo, so the PR is written, not opened.
 
    ```bash
    git switch module-2
-   git log --oneline main..module-2   # newest first: the rules, your slice, the docs, the probe
+   git log --oneline main..module-2   # newest first: rules, reviewer fix, slice, docs, probe
    ```
 
    ```text

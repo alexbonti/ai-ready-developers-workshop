@@ -46,9 +46,9 @@ with a stopwatch, on a fresh clone:
 | 2.1 | The prompt to edit `.claude/settings.json` (the hook) appears and "yes" writes it; after a restart the probe's output shows at session start. |
 | 2.2 | The grill's rounds fit in 4:30 with a real product owner; the scripted closing reply stops it from building. |
 | 2.4 | The `ask` rule on `git commit` prompts once per commit. |
-| 2.8 | `/pr` on the `module-2` branch finds `proof/report.html` (copied out in Lab 2.6 step 4) and fits in 2 minutes. |
+| 2.8 | `/pr` on the `module-2` branch finds `proof/report.html` (Claude copies it back to the root at the end of Lab 2.6) and fits in 2 minutes. |
 | 2.5 | The prompt to write `.claude/agents/reviewer.md` appears; `@agent-reviewer` autocompletes after a restart. |
-| 2.6 | `cd .claude/worktrees/proof` then `claude`: if it asks to trust the folder, attendees will see the same, so add it to the lab call. Note how long `/prove-it-works` takes on your machine (about 2 minutes headless in our run, including `npm ci`). |
+| 2.6 | The prompt runs from the `module-2` session in the main folder, so there's no new trust dialog. Count the approval prompts (about a dozen Bash prompts in our analysis, see Lab 2.6 answers) and time the lab with them: Claude's own time was about 2 minutes headless, including `npm ci`. |
 | 2.7 | After the restart the hook runs; if Claude tries to stop with the broken test, you see the Stop hook message in the UI. |
 
 ## Timing
@@ -384,6 +384,10 @@ Takeaway: *a reviewer that can't write can't hide anything.*
   It changed no files.
 - **Pickup:** with the file in place before `claude` starts, `@agent-reviewer` works at once. If a
   pair created it mid-session and it isn't found, restart.
+- **Step 4 commits the first fix** (or a one-line reason not to). It goes through the `git commit` ask
+  rule, so pairs say yes. Committed, it survives Lab 2.7's `git restore src/ tests/` and it is in
+  Lab 2.6's worktree, which only sees commits. Claude may commit `.claude/agents/reviewer.md` with
+  it; that's fine (the Module 2 close commits whatever is left).
 - **Watch for:** pairs who accept every point (ask which one they'd reject, and why).
 
 ## Verify (1:02–1:14)
@@ -402,13 +406,42 @@ means you've seen the evidence.*
 
 ### Lab 2.6 answers
 
-- **Why `git worktree add`, not `claude -w`** (measured on 2.1.340, 2026-12-09): on a clone of the
-  public repo, `claude -w proof` started its worktree from `main` (the remote's default branch), not
-  from the attendee's `slice`, so `/prove-it-works` found nothing to prove. It only looked right in
-  an earlier test on a copy with no remote. `git worktree add .claude/worktrees/proof` starts from
-  the current branch's **committed** `HEAD`, on a new branch `proof`. Anything uncommitted, including
-  a freshly copied skill, is not there; that's why the skills are committed in setup and Labs 2.2 and 2.4 commit. The worktree has no
-  `node_modules`; Claude either runs `npm ci` or uses the main checkout's.
+- **The prompt is fixed** (deck): from the `module-2` session in the main folder, "Make a separate copy
+  for this check: run git worktree add .claude/worktrees/proof from the current branch, not main. Work
+  only inside that folder. Show me git log --oneline -3 there, then use the prove-it-works skill to
+  verify my slice. When it's done, copy the proof folder back to the repo root."
+- **Why plain `git worktree add`:** it starts from the current branch's **committed** `HEAD`, on a new
+  branch `proof`. `claude -w proof` started from `main` (the remote's default branch) on a clone with
+  `origin` (measured on 2.1.340, 2026-12-09), so the slice wasn't there. Anything uncommitted, such as
+  a reviewer fix not committed in Lab 2.5 step 4, is not in the worktree. It has no `node_modules`, so
+  Claude runs `npm ci` there.
+- **Measured 2026-12-11 (2.1.341, headless, fresh clone at the end of Lab 2.5:** skills, probe, Lab 2.2
+  docs and Lab 2.4 slice committed on `module-2`, reviewer untracked). Files in
+  `internal/lab-runs/2026-12-11-lab-2.6-claude-worktree/`.
+  - **(a) Plain git, from `module-2`:** Claude ran `git worktree add .claude/worktrees/proof` in Bash,
+    not its built-in `EnterWorktree` tool; Git made branch `proof` at the slice commit, and the
+    `git log` it showed had the slice on top, then the docs, then the probe. One exception: in a run
+    where its Bash commands were refused, it fell back to `EnterWorktree` on the existing folder. In
+    the room that only happens if a pair declines the first prompt.
+  - **(b) Stays in the worktree:** after one `cd`, every edit, test run, deliberate break, server and
+    `npm ci` was inside `.claude/worktrees/proof`. The only thing in the main folder afterwards was the
+    new `proof/` (git ignores it); `git status` was unchanged. It also killed its own dev server by
+    pid (it checked the command line first).
+  - **(c) Report and copy-back:** `proof/report.html` written in the worktree and copied to the repo
+    root, with the raw outputs beside it. 130 s, then 112 s on the second run.
+  - **The skill can't be called by name:** `prove-it-works` has `disable-model-invocation: true`, so
+    Claude can't invoke it from a sentence. Both times it said so, read
+    `.claude/skills/prove-it-works/SKILL.md` and followed it by hand, with the full report. A second
+    run with "then follow .claude/skills/prove-it-works/SKILL.md in that folder" did the same work
+    without the detour. The workbook's Stuck? has that line.
+  - **(d) Approval prompts:** headless runs can't show them, so they were counted two ways. With only
+    the repo's allow list, the first refusals were the `git worktree add … && cd … && git log`
+    compound, `git -C <worktree> log` and `npm ci`. Checking every command of the full run against
+    the allow list, about a dozen need a yes: the first compound with `cd`, `npm ci`, `mkdir` and the
+    `git restore`/`sed` breaks, writing raw output to files, starting the server in the background,
+    `netstat`/`powershell`/`taskkill` to stop it, writing the report, and the final `cp`. `npm test`,
+    `npm run check`, `curl` and plain `git log`/`diff`/`status` don't prompt. Plan about 3 minutes of
+    Claude time plus reading and saying yes: step 1's 5 minutes is tight, not loose.
 - **What the report held on the fallback slice** (the `solutions` branch's `proof/report.html`,
   measured 2026-12-09 on 2.1.340): red then green (all 3 new tests failed with `src/` set back to
   `main`); a deliberate break (dropping the saved `status` turned "applies a saved status filter"
@@ -423,8 +456,9 @@ means you've seen the evidence.*
   `<=` and run `npm test`; it stays 24/24 green. A deliberate break no test catches is a finding.
 - **Cleanup:** the run left its dev server running once; Claude found and stopped it. If port 4311
   is busy afterwards, a pair's server is still up.
-- **Watch for:** pairs who read the report but don't re-run a line; pairs who skip step 4's copy
-  (Lab 2.8 needs `proof/report.html` in the main folder). The worktree stays until the end of the
+- **Watch for:** pairs who read the report but don't re-run a line; a missing copy-back (Lab 2.8
+  needs `proof/report.html` in the main folder; the workbook's step 3 checks it); pairs who say no
+  to the first prompt (Claude may then use its own worktree tool). The worktree stays until the end of the
   module (`git worktree list` shows it); the workbook's "End of Module 2" removes it.
 
 ## Lock it down (1:14–1:26)
@@ -514,7 +548,7 @@ Takeaway:
 ### Lab 2.8 answers
 
 - **Branch:** `module-2`, made at setup. `git log --oneline main..module-2` shows, newest first,
-  Lab 2.7's rules, the slice commit, the glossary and ADR commit, and Lab 2.1's probe. The probe and
+  Lab 2.7's rules, the Lab 2.5 fix, the slice commit, the glossary and ADR commit, and Lab 2.1's probe. The probe and
   rules are setup: the body should be about the slice, with a line each for those two. If `/pr`
   makes them the story, the workbook's Stuck? line refocuses it.
   No per-commit `npm run check` step: the slice was checked in Labs 2.4 and 2.6.

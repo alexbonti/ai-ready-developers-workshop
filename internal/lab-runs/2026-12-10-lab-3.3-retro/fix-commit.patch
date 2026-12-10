@@ -1,0 +1,46 @@
+commit fec73c79ee4b633de99375edc67f749ebebc59b9
+Author: Gia Tin Huynh Duc <114885161+giatinhuynh@users.noreply.github.com>
+Date:   Thu Dec 10 19:38:31 2026 +1100
+
+    chore: stop check:rules flagging "as" in comments
+    
+    What went wrong: rule 2 (no "as" type assertions outside src/shared)
+    ran its regex over comment lines too, so prose like "the file as a
+    whole" in src/domain/import.ts failed the guardrail with no assertion
+    in sight, and the agent spent a cycle rewording a correct comment.
+    
+    Fix: rule 2 now skips whole-line comments, using the same comment test
+    the comment-ratio rule already uses. Code lines, including code with a
+    trailing comment, are still checked.
+    
+    How it is checked: `npm run check:rules`, which `npm run check` and the
+    Stop hook run. Verified by hand both ways: with the comment "as a
+    whole" plus a real `1 as unknown as number` cast added to
+    src/domain/import.ts, rule 2 reported only the cast line; with both
+    removed, all rules pass.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/scripts/check-rules.mjs b/scripts/check-rules.mjs
+index 66417ef..3ebbef2 100644
+--- a/scripts/check-rules.mjs
++++ b/scripts/check-rules.mjs
+@@ -48,7 +48,8 @@ for (const file of sourceFiles) {
+     if (trimmed.length === 0) continue;
+ 
+     sourceLines += 1;
+-    if (/^(\/\/|\/\*|\*)/.test(trimmed)) commentLines += 1;
++    const isComment = /^(\/\/|\/\*|\*)/.test(trimmed);
++    if (isComment) commentLines += 1;
+ 
+     if (line.includes('console.log')) {
+       const isListenLine = path === 'src/server.ts' && line.includes('listening');
+@@ -57,7 +58,7 @@ for (const file of sourceFiles) {
+       }
+     }
+ 
+-    if (!path.startsWith('src/shared/')) {
++    if (!isComment && !path.startsWith('src/shared/')) {
+       const withoutAsConst = line.replace(/\bas const\b/g, '');
+       if (/\bas\s+[A-Za-z<{(]/.test(withoutAsConst)) {
+         rule2.push(`${path}:${number} type assertion "as" is only allowed under src/shared/`);

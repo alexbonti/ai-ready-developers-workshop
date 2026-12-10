@@ -1,7 +1,7 @@
 # AI-Ready Developers
 
 A three-module, hands-on workshop for software developers: Module 1 is 50 minutes, Module 2 about
-100, Module 3 about 70, and at least half of each is hands on the keyboard. By the end, a developer
+100, Module 3 about 63, and at least half of each is hands on the keyboard. By the end, a developer
 can prompt an agent like a spec, turn repeated prompts into skills, keep the model inside its context
 budget, take one feature round the loop with proof instead of claims, and run work that is bigger
 than one session, in parallel, with a harness that learns.
@@ -21,7 +21,7 @@ hooks.
 ## Design rules
 
 1. **Three concepts, not thirty.** Anything else goes to the parking lot or the reading list.
-2. **A hard stop.** Module 1 runs 50:00, Module 2 100:00 (eight short labs), Module 3 70:00 (four
+2. **A hard stop.** Module 1 runs 50:00, Module 2 100:00 (eight short labs), Module 3 63:00 (three
    labs). Every block is a short teach, a lab, then a debrief. Each session has a named cut list for
    when it slips.
 3. **Learn → watch → do → say.** No concept is taught without attendees touching it.
@@ -38,7 +38,7 @@ don't trust.**
 |---|---|---|---|
 | 1 | Claude Foundations | 1. A prompt is a spec · 2. Skills over prompts · 3. Context is a budget | 1.1 Prompt makeover: search · 1.2 Your first skill: spec first · 1.3 Prune AGENTS.md |
 | 2 | AI Agent and Agent Harness (Advanced Core) | The loop on one feature: measure · grill · prototype · test-first · review · prove · lock it down · ship | 2.1 Write and test a probe · 2.2 Grill and have a glossary · 2.3 Make a prototype to decide · 2.4 Build one slice test-first · 2.5 Build your reviewer · 2.6 Send Claude to prove it · 2.7 Lock it down · 2.8 Write the PR for your slice |
-| 3 | SDLC Overlay (The Multipliers), optional | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode |
+| 3 | SDLC Overlay (The Multipliers), optional | 1. Bigger: one feature across many sessions · 2. Parallel and unattended · 3. Every loop compounds | 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Retro and encode |
 
 Each module has three files: the **runbook** (`internal/runbooks/module-N.md`) is the facilitator's script
 with every lab's answers; the **workbook** (`public/workbooks/module-N.md`) is the attendee's page of
@@ -89,7 +89,7 @@ your slice.
 report, a deny rule and a Stop hook, and the slice's PR body with one review comment.
 **Skills used:** copied from `taskflow/skills-library/` (Matt Pocock's skills and pstack, MIT).
 
-## Module 3 — SDLC Overlay (The Multipliers) · 70 min
+## Module 3 — SDLC Overlay (The Multipliers) · about 63 min
 
 **Outcome:** you can plan work bigger than one session, run agents in parallel or overnight without
 losing control, and make what you learn compound.
@@ -98,14 +98,23 @@ losing control, and make what you learn compound.
   nothing is left to decide; then `/to-spec` → `/to-tickets` → `/implement`.
 - **C2 · Parallel and unattended** — a worktree per agent, you dispatch vs. an orchestrator
   (`/implement-spec`), collisions decided in the plan, AFK runs behind the Module 2 harness, and the
-  morning review.
+  morning review. Taught, not run in the room: the parallel run is week 3 of the 30-day plan.
 - **C3 · Every loop compounds** — `/retro`, the five questions for where a fix lives, sharing the
   harness with the team; who to follow and what to read.
 
-**Labs:** 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Parallel tickets · 3.4 Retro and encode.
-Pairs or solo; everyone works `briefs/brief-3.md`, with prepared fallbacks in `fixtures/csv-import/`.
-**Artifact:** a finished map, a spec with build tickets and one reviewed commit, an integration branch
-built in parallel, one committed fix from a retro, and a 30-day plan.
+**Labs:** 3.1 Map and decide · 3.2 Spec, tickets, build · 3.3 Retro and encode (on the Lab 3.2 build
+session). Pairs or solo; everyone works `briefs/brief-3.md`, with a prepared map in
+`fixtures/csv-import/map/`.
+**Artifact:** a finished map, a spec with build tickets and one reviewed commit, one committed fix
+from a retro, and a 30-day plan.
+
+**Known limit for home runs of `/implement-spec`** (measured 2026-12-10, Claude Code 2.1.341, in a
+clone with a remote): its worktrees started from the remote's default branch, not the local branch
+the spec was built on, and its background subagents ran `git -C <worktree> …` commands that no allow
+rule matched, so they stalled (background agents can't stop to ask). This is why the parallel lab
+left the room. Tell attendees for week 3: commit the work on `main` (or a branch the remote has)
+before starting, and add the exact commands it needs to `allow`. Never allow `Bash(git -C:*)`
+wholesale: `git -C <path> push` would slip past the `git push` deny rule.
 
 ## The through-line repo
 
@@ -167,7 +176,7 @@ from the cut list.
 - One shared screen visible from every seat; terminal font 18 pt or larger.
 - The module's Claude Slides deck open on the presenting laptop, with a PDF export of it as the
   fallback. The decks are facilitator-only: answers and poll reveals are in the speaker notes.
-- A visible countdown started at the session's length (50:00, 100:00, 70:00); never paused.
+- A visible countdown started at the session's length (50:00, 100:00, 63:00); never paused.
 - Power strips (agent sessions drain laptops), Wi-Fi plus a phone hotspot.
 - Print: the module's take-home sheet for each attendee, sticky notes for the parking lot. Never hand out a runbook.
 
@@ -294,7 +303,7 @@ is MIT-licensed; the labs here are written from scratch for this workshop, not c
 - Pre/post confidence on the nine concepts, target **+1 point** on a 5-point scale.
 - Every attendee leaves each session with the artifact committed or written.
 - Two-week follow-up: **≥50%** report adopting one habit or one team-level change.
-- Facilitator timing: each session lands within its length (50, 100 and 70 minutes) using the cut
+- Facilitator timing: each session lands within its length (50, 100 and 63 minutes) using the cut
   list, not by rushing the debriefs.
 
 ## Customize it

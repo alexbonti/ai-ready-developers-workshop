@@ -66,8 +66,6 @@ docs/agents/domain.md            tells the skills where GLOSSARY.md and docs/adr
 fixtures/agent-dump.patch        applies cleanly to main
 fixtures/sample-requests.http    curl/http examples for the API
 fixtures/csv-import/map/         Lab 3.2 fallback: brief-3 fully mapped (map.md + 3 resolved tickets)
-fixtures/csv-import/build/       Lab 3.3 fallback: spec.md + 3 build tickets (01 and 02 independent,
-                                 different files; 03 blocked by both)
 scripts/check-rules.mjs          deterministic guardrail
 scripts/mess.sh                  Lab 2.1: makes a local-only branch, a stash, notes.txt, a server on 4310
 scripts/tidy.sh                  Lab 2.1: removes exactly what mess.sh made

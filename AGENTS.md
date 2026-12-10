@@ -9,7 +9,7 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session workshop (50, 100 and 70 minutes) that teaches software
+A facilitator kit for a three-session workshop (50, 100 and 63 minutes) that teaches software
 developers to work with AI coding agents. Each module has a runbook (facilitator), a workbook
 (attendees, on screen) and a one-page take-home sheet (printed), and every lab runs in one runnable
 starter repo (`taskflow`). The slide decks are Claude Slides
@@ -81,8 +81,8 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 ## Hard contracts
 
 1. **Session shape:** Module 1: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; its timing
-   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 4 labs, 70:00 total, 37 minutes
-   hands-on; its table sums to 70. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 54 minutes
+   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 3 labs, 63:00 total, 30 minutes
+   hands-on; its table sums to 63. Module 2 (since 2026-12-09) follows its deck: 8 labs, 100:00 total, 54 minutes
    hands-on; its table sums to 100. Every session has a named cut list.
 2. **Module scopes are fixed (flow of 2026-12-08):** Module 1 = a prompt is a spec, skills over
    prompts, context is a budget (incl. `AGENTS.md`/memory). Module 2 = the whole loop on one feature:
@@ -93,7 +93,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 3. **Nothing in `internal/` ships.** Nothing in `public/` references it. It holds the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, 72 files; the build makes them one commit (`chore: initial commit`).
+   10.2% comment ratio, 68 files; the build makes them one commit (`chore: initial commit`).
 5. **The fixture applies cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417).
    Never leave it applied.
 6. **Repo facts have one source:** `internal/starter-repo-contract.md`. Every command and path cited in
@@ -187,6 +187,10 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
+- 2026-12-10 (later) — Module 3 drops the parallel lab: 3 labs, about 63 minutes; the retro is now
+  Lab 3.3 and runs on the resumed Lab 3.2 build session. `fixtures/csv-import/build/` removed.
+  `/implement-spec` stays in the 30-day plan, with its worktree and `git -C` limit noted in
+  `internal/README.md`. Module 2's Lab 2.8 writes the PR for the slice instead of splitting a patch.
 - 2026-12-10 — All three modules match their current decks. Module 1 reordered (Labs 1.2 and 1.3
   follow their anatomy and agent-file slides); Module 2 takes pairs or solo, fixed prompts, two fixed
   product-owner answers in Lab 2.2, the probe committed in Lab 2.1, Claude writing Lab 2.7's rules;

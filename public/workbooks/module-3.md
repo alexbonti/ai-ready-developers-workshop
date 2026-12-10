@@ -1,17 +1,16 @@
 # Module 3 · SDLC Overlay (The Multipliers)
 
-Everything you need for Module 3 is on this page: four labs, chained. Lab 3.1's map feeds Lab 3.2,
-Lab 3.2's spec and tickets feed Lab 3.3, and Lab 3.4 looks back on Lab 3.3. Work top to bottom.
+Everything you need for Module 3 is on this page: three labs, chained. Lab 3.1's map feeds Lab 3.2,
+and Lab 3.3 looks back on Lab 3.2's build session. Work top to bottom.
 
-Everyone works from the same brief: `briefs/brief-3.md` (CSV bulk import). If you fall behind, each
-lab has a prepared starting point so you can carry on.
+Everyone works from the same brief: `briefs/brief-3.md` (CSV bulk import). If you fall behind in Lab 3.1,
+Lab 3.2 has a prepared map so you can carry on.
 
 | Lab | Time |
 |---|---|
 | [3.1 Map and decide](#lab-31--map-and-decide) | 12 min |
 | [3.2 Spec, tickets, build](#lab-32--spec-tickets-build) | 12 min |
-| [3.3 Parallel tickets](#lab-33--parallel-tickets) | 7 min |
-| [3.4 Retro and encode](#lab-34--retro-and-encode) | 6 min |
+| [3.3 Retro and encode](#lab-33--retro-and-encode) | 6 min |
 
 Setup is in [module-1.md](module-1.md), in this folder. Run every command from the `taskflow` folder
 unless a step says otherwise.
@@ -33,8 +32,8 @@ git add .claude/skills && git commit -m "chore: add skills for Module 3"
 ```
 
 Then let agents commit without asking. In Module 2, `git commit` was an `ask` rule so you could check
-each commit. Today's runs work unattended and commit many times, and a run that stops to ask just
-waits. Open `.claude/settings.json`, move `"Bash(git commit:*)"` from the `ask` list to the `allow`
+each commit. Today `/implement` commits and then commits its review fixes, and the unattended run in
+your 30-day plan commits many times; a run that stops to ask just waits. Open `.claude/settings.json`, move `"Bash(git commit:*)"` from the `ask` list to the `allow`
 list, then check and commit it:
 
 ```bash
@@ -54,7 +53,7 @@ You don't need `/setup-matt-pocock-skills`: the repo already tells these skills 
 ## How every lab works
 
 - Work in **pairs**. Lab 3.1 has two roles: the **owner** answers Claude's questions about the
-  feature, and the **driver** types and plays skeptic. In Labs 3.2 to 3.4 the driver types and the
+  feature, and the **driver** types and plays skeptic. In Labs 3.2 and 3.3 the driver types and the
   navigator reads, checks and says what's next.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Don't undo the repo between these labs: each lab builds on the last. `.scratch/` is ignored by git,
@@ -189,7 +188,7 @@ cp -r fixtures/csv-import/map .scratch/csv-import-map
    ```
 
    It builds the ticket test-first, runs the checks, commits, then runs `/code-review` and commits
-   any fixes.
+   any fixes. Keep this session open: Lab 3.3 retros it.
 
 5. **Close the ticket** (30 sec). `/implement` stops at the commit and doesn't touch the ticket. Ask:
 
@@ -208,81 +207,11 @@ cp -r fixtures/csv-import/map .scratch/csv-import-map
 - `/to-spec` starts asking design questions? The map wasn't finished. Answer briefly, or use the
   prepared map.
 - `/implement` asks where to test? Take its recommendation.
-- Out of time before the build ends? Let it finish while Lab 3.3 starts. Lab 3.3 has a fallback.
+- Out of time before the build ends? Let it finish, and keep the session open for Lab 3.3.
 
 ---
 
-## Lab 3.3 · Parallel tickets
-
-**7 min · pairs (the driver runs it, the navigator checks the plan), or solo**
-
-### What and why
-
-`/implement-spec` builds the rest of the spec for you. It reads the tickets as a graph, makes an
-**integration branch**, and gives each ready ticket to a fresh subagent in its own worktree. It
-merges each one back, which can make more tickets ready, then runs `/code-review` once over the
-whole spec and fixes what it finds. You start it and walk away. The rules you committed in Module 2,
-Lab 2.7 keep watching: the deny list applies in every worktree, and the Stop hook won't let the run
-finish while `npm run check` fails.
-
-### Steps
-
-1. **Read the plan first** (3 min). Open your build tickets from Lab 3.2. The one you built should be
-   closed. For every other ticket, note its **Blocked by** line and the files it will
-   touch. Two tickets that touch the same file with no blocking edge between them will collide:
-   name that risk before you start.
-
-2. **Start the run** (1 min).
-
-   ```text
-   /implement-spec .scratch/<name>/spec.md (the smallest ticket is already built and closed)
-   ```
-
-3. **Walk away.** Leave it running while the session carries on. If Claude asks for approval,
-   approve it once and write the command down: it belongs in the allow list (Lab 3.4).
-
-4. **At the end of the module, prove it yourself.** Don't take the run's word for it:
-
-   ```bash
-   git branch                    # find the integration branch it made
-   git switch <integration-branch>
-   npm run check
-   git log --oneline --graph -15 # one merge per ticket
-   ```
-
-   Then check that every ticket file says `Status: done`. Want a proof page too? Run
-   `/prove-it-works` on that branch.
-
-**Behind, or your tickets have no blocking edges or share files?** Use the prepared spec and three
-tickets (two independent, one blocked by both) on a new branch, so your own Lab 3.2 work stays
-apart:
-
-```bash
-git switch -c lab-3-3 main
-cp -r fixtures/csv-import/build .scratch/csv-import-build
-```
-
-Then run `/implement-spec .scratch/csv-import-build/spec.md`.
-
-### Done when
-
-- [ ] You know the integration branch's name, and `npm run check` passes on it.
-- [ ] Every ticket file says `Status: done`.
-
-### Stuck?
-
-- `git push` is refused? Correct: the deny list keeps the work local.
-- A ticket stalled because a command was refused? Subagents running in the background can't stop to
-  ask you, so they can only run what `.claude/settings.json` already allows. Add that command to the
-  `allow` list (never to get past a `deny` rule), commit it, and ask Claude to carry on.
-- No Stop hook in `.claude/settings.json`? You skipped Lab 2.7's last step. Add the hook from Lab 2.7,
-  step 1 in [module-2.md](module-2.md), and commit it on `main` before you start the run.
-- The run finished in a few minutes with no subagents? Your tickets were one straight chain. Use the
-  prepared set to see the parallel version.
-
----
-
-## Lab 3.4 · Retro and encode
+## Lab 3.3 · Retro and encode
 
 **6 min · pairs, then swap and review**
 
@@ -294,8 +223,7 @@ fix where every future session will meet it.
 
 ### Steps
 
-1. **Go back to your Lab 3.3 session.** Still running? Let it finish (or run the retro on your Lab 3.2
-   session instead).
+1. **Go back to your Lab 3.2 build session** (closed it? `/resume`).
 
 2. **Run the retro** (2 min).
 
@@ -315,9 +243,10 @@ fix where every future session will meet it.
 
    No suggestion fits? Use a correction from Module 2 instead.
 
-4. **Make it and prove it** (3 min). Make the change. Start a fresh `claude` and show it working
-   without mentioning it. Then commit it on `main` (`git switch main` first), so every later session
-   and every worktree gets it, with a message that says what went wrong and how you checked the fix. Swap with another pair and review each other's commit.
+4. **Make it, commit it, prove it** (3 min). Make the change and commit it on `main`, so every later
+   session gets it, with a message that says what went wrong and how the fix will be checked. Then
+   start a fresh `claude` and show it working without mentioning it. Swap with another pair and
+   review each other's commit.
 
 ### Done when
 
@@ -328,3 +257,5 @@ fix where every future session will meet it.
 
 - About to add a `CLAUDE.md` line for something a command could check? Go back to question 2.
 - The same fix in two places (a rule and a sentence)? Keep the stronger one.
+- `/resume` doesn't list your build session? Run `/retro` in the session you have open, or use a
+  correction from Module 2.

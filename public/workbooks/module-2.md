@@ -88,7 +88,7 @@ Then you test it on a messy repo. A check that stays silent must never look like
    Write scripts/probe.sh. It prints changed files, each branch and whether it's on a remote, stashes, and whether port 4310 is in use, then a 'Could not check' list. Add a SessionStart hook in .claude/settings.json that runs bash scripts/probe.sh.
    ```
 
-   Claude asks before it edits `.claude/settings.json`; say yes. Then quit `claude`.
+   If Claude asks before it edits `.claude/settings.json`, say yes. Then quit `claude`.
 
 2. **Make the mess** (30 s).
 
@@ -103,7 +103,8 @@ Then you test it on a messy repo. A check that stays silent must never look like
    anything.
 
 4. **Read what the probe printed** (1:30). Find the four pieces of mess in its output, and read the
-   **Could not check** list. Then quit `claude`.
+   **Could not check** list. Then quit `claude`. In the VS Code or Cursor extension the probe's
+   output isn't shown: ask "What did the probe report when this session started?"
 
 5. **Keep the probe, clear the mess** (1:30). Commit the probe and its hook, so every later session
    starts with it. Then undo the four things `mess.sh` made: the stash, `notes.txt`, the branch, and
@@ -203,9 +204,9 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
    ```
 
    Claude asks one short round about terms (is a saved filter the same as a "view"?), then updates
-   `GLOSSARY.md` and writes the ADR, `docs/adr/0003-….md`; approve the file edits. When Claude asks
-   "do we share an understanding?", reply exactly this, or Claude may take "yes" as a go-ahead and
-   start building:
+   `GLOSSARY.md` and writes the ADR, `docs/adr/0003-….md`. If it stops after its questions without
+   writing them, say "Write GLOSSARY.md and the ADR." When Claude asks "do we share an
+   understanding?", reply exactly this, or Claude may take "yes" as a go-ahead and start building:
 
    ```text
    Yes, we share an understanding. Don't write any code; the glossary and ADR are fine.
@@ -321,7 +322,8 @@ then all the routes".
      if the filter were ignored.
    - A red at saving the filter (a 404) is still the right red: the feature doesn't exist yet.
      Judge what the test checks, not which line failed.
-   - After "go", Claude makes it pass, runs `npm run check` and asks before committing; say yes.
+   - After "go", Claude makes it pass, runs `npm run check` and asks before committing (`git commit`
+     is an ask rule, so it asks even in Auto mode); say yes.
    - Stop Claude if it starts a second slice.
 
 ### Done when
@@ -350,7 +352,7 @@ build one, then let it review your slice.
 
 ### Steps
 
-1. **Paste the prompt** (1 min). Claude asks before it writes in `.claude/agents/`; say yes.
+1. **Paste the prompt** (1 min). If Claude asks before it writes in `.claude/agents/`, say yes.
 
    ```text
    Create .claude/agents/reviewer.md: a subagent that reviews the current change against main. disallowedTools: Write, Edit. Checklist: scope bigger than the ticket, edge cases with no test, tests that would pass anyway, anything unsafe. Report problems only, most serious first, with file and line.
@@ -405,10 +407,10 @@ Commit your slice first: Claude's copy starts from your branch's last commit.
    Make a separate copy for this check: run git worktree add .claude/worktrees/proof from the current branch, not main. Work only inside that folder. Show me git log --oneline -3 there, then follow .claude/skills/prove-it-works/SKILL.md in that folder to verify my slice. When it's done, copy the proof folder back to the repo root.
    ```
 
-   Approve the worktree command. Claude then asks before many of its commands: `npm ci` (a new
-   worktree has no `node_modules`), the test runs, starting and stopping a server, writing the
-   report, and the copy back. Everything but the copy runs inside `.claude/worktrees/proof`. Read
-   each one and say yes.
+   Claude then runs many commands on its own: the worktree, `npm ci` (a new worktree has no
+   `node_modules`), the test runs, starting and stopping a server, writing the report, and the copy
+   back. Everything but the copy runs inside `.claude/worktrees/proof`. Watch what it runs; step 3
+   checks the result. If it asks before a command, read it and say yes.
 
 2. **Check the git log it shows you** (30 s). Your slice should be on top. If not, stop and ask.
 
@@ -463,7 +465,7 @@ Claude is sent back to keep working. Then you try to get past both.
    In .claude/settings.json, add "Bash(git reset --hard:*)" to permissions.deny, and add a Stop hook that runs: npm run check >&2 || exit 2. Keep everything else in the file as it is.
    ```
 
-   Claude asks before it edits `.claude/settings.json`; say yes.
+   If Claude asks before it edits `.claude/settings.json`, say yes.
 
 2. **Check the file, then start a new session** (1 min). Quit `claude`. The file should still have
    everything it had (the other `deny` rules, the `ask` and `allow` lists, and Lab 2.1's
@@ -589,3 +591,7 @@ git commit -m "chore: keep the probe and the rules"
 ```
 
 Nothing left to commit on the second line? `git commit` says so; go on to the next line.
+
+On Windows, `git worktree remove` may stop with "Deletion of directory … failed. Should I try again?
+(y/n)": a program still has the folder open, often Lab 2.6's server. Stop it (or close the
+terminal that ran it), then answer `y`. Already answered `n`? Run `git worktree prune`.

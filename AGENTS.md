@@ -153,6 +153,14 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   them; never confirm the date logic; Module 2's proof-page demo (`<` → `<=`) sits right next to it.
 - **Module 2's skills depend on each other.** `grill-me` only calls `grilling`, and `grill-with-docs`
   calls `grilling` and `domain-modeling`; copying one without the others fails. Verified on 2.1.339.
+- **Every module runs in Auto mode** (since 2026-12-11): `claude --permission-mode auto`. Ask rules
+  still stop (Module 2's `git commit`, measured in Labs 2.4 and 2.5), deny rules still block. Workbook
+  approval lines say "If Claude asks…, say yes" so they hold in either mode.
+- **No project instructions load under Claude Code's own temp folder.** Measured 2026-12-11 on
+  2.1.341: in a trusted clone under `AppData\Local\Temp\claude\…`, neither `AGENTS.md` nor a
+  `CLAUDE.md` reached the session (headless or in the Cursor panel). In a normal trusted folder
+  `AGENTS.md` loads with no `CLAUDE.md`. Headless runs in a folder never trusted load none either.
+  Record and re-measure labs in a normal, trusted folder.
 - **`claude -w <name>` starts from the remote's default branch, not your branch** (measured on
   2.1.340 in a clone with `origin`; a copy with no remote hid it). Lab 2.6 therefore uses
   `git worktree add .claude/worktrees/proof`, which starts from the current committed `HEAD`. Either
@@ -183,6 +191,11 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
+- 2026-12-11 (Auto mode) — Every module runs in Auto mode; workbook approval lines hold in either
+  mode. Module 2: Lab 2.1 step 4 covers the editor extension, Lab 2.2 step 2 says what to type if the
+  docs aren't written, the close covers a Windows worktree lock. Module 3: Lab 3.1 wording matches a
+  run (the map may come straight from the brief; tickets end `resolved`); the run sheet warns about
+  the Stop hook in planning sessions.
 - 2026-12-11 (deck update) — Module 1: slide 11's option B, slide 12's hands-up question, slide 25's
   "In or out?" test, slide 27's note. Module 2 has 30 slides: new slide 22 "Call it: deny, ask or
   allow?" opens Ship (+1 min, 99 min). Module 3 has 23 slides: new slide 11 "Spot it" (+1 min, 64 min);

@@ -32,6 +32,12 @@ git switch -c module-1
 
 Commit before you switch branches. Uncommitted changes come with you.
 
+Then set Claude Code to **Auto mode** for all three modules: start it with
+`claude --permission-mode auto`, or pick **Auto** in the mode menu under the prompt box in the VS Code
+or Cursor extension. In Auto mode Claude edits files and runs commands without asking each time.
+Deny rules still block, and ask rules still stop and wait for your yes. No Auto in your mode list?
+Use the default mode and say yes when Claude asks.
+
 ## How every lab works
 
 - You work in **pairs**. One person types (the driver). The other reads, checks and says what's next

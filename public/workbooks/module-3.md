@@ -91,8 +91,8 @@ decide. No code is written in this lab.
    /wayfinder briefs/brief-3.md Chart the map and its tickets, then stop. We'll answer each ticket in its own session.
    ```
 
-   Claude asks where the feature should end up, then which questions are still open. The owner
-   answers. If it offers to skip the map or to answer everything now, say no: "Write the map and its
+   Claude may ask where the feature should end up and which questions are still open; the owner
+   answers. It may also chart the map straight from the brief without asking. If it offers to skip the map or to answer everything now, say no: "Write the map and its
    tickets, and stop." When it stops, it has written `.scratch/<name>/map.md` and one file per ticket in
    `.scratch/<name>/issues/`. It answers none of them yet.
 
@@ -116,7 +116,7 @@ decide. No code is written in this lab.
 
 - [ ] `.scratch/<name>/map.md` has a line under **Decisions so far** for every ticket, each linking
       to the ticket that holds the reasoning.
-- [ ] Every file in `.scratch/<name>/issues/` is closed.
+- [ ] Every ticket in `.scratch/<name>/issues/` is resolved: its status line says so.
 - [ ] You wrote down the map's path. Lab 3.2 starts from it.
 
 ### Stuck?

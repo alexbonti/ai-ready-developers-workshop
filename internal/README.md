@@ -169,6 +169,8 @@ run the demos there, so the kit's `public/starter-repo/` stays untouched.
 > 2. Get the practice repo and check it runs:
 >    `git clone https://github.com/giatinhuynh/taskflow.git && cd taskflow && npm ci && npm test`.
 >    It should finish green (24 tests) in under a minute.
+> 3. Check Claude Code offers Auto mode: `claude --permission-mode auto` starts without an error.
+>    The workshop runs in it.
 >
 > If any step fails, reply to this email before the session. Don't debug it in the room.
 

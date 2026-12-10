@@ -36,6 +36,7 @@ keep the decisions.
 | Attendee setup | Same clone as Module 1: `taskflow` on `main`, clean, 24 tests green, and `skills-library/` present. Setup is at the top of `workbooks/module-1.md`. At the start of Module 2, attendees copy the eight skills into `.claude/skills/` and commit them on `main` (workbook, "Before Lab 2.1", 1 min), then `git switch -c module-2`; everything later depends on that commit, and every lab builds on `module-2`. |
 | Your laptop | Clean `taskflow`, Claude Code signed in and the folder trusted. Write a probe once and wire it to `SessionStart` (keep this demo copy out of the attendee repo). |
 | Rehearse | Labs 2.4 → 2.6 once end to end on a scratch clone: a slice, `@agent-reviewer`, `git worktree add` and `/prove-it-works`. Keep the `proof/report.html` it writes as your fallback. |
+| Permission mode | Every module runs in Auto mode: `claude --permission-mode auto`, or **Auto** in the extension's mode menu (verified on 2.1.341). Deny rules still block and ask rules still stop for a yes. Today `git commit` is an ask rule, so Claude's commits in Labs 2.4 and 2.5 still stop for a yes (measured 2026-12-11). Anyone without Auto uses the default mode and says yes when Claude asks. |
 | Print | The take-home sheet, `internal/handouts/pdf/module-2.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
 
 **What only an interactive rehearsal can check.** Every lab was measured headless (`claude -p`, 2.1.340,
@@ -410,9 +411,9 @@ Takeaway: *a reviewer that can't write can't hide anything.*
   day's slice, it reported 7 problems, 3 major (wrong-typed criteria silently dropped, so
   `{"projectId": 123}` saves a match-everything filter; a non-object `criteria` treated as empty; no
   name length limit) and 4 minor, each with `path:line`, and changed no files.
-- **Writing the file needs approval** (verified on 2.1.339): files under `.claude/` are protected, so
-  Claude asks before creating `.claude/agents/reviewer.md` even when edits are auto-accepted. Pairs
-  say yes.
+- **Writing the file:** in Auto mode (2.1.341, measured 2026-12-11) Claude wrote
+  `.claude/agents/reviewer.md` without asking. With edits auto-accepted instead, files under
+  `.claude/` are protected and Claude asks first (verified on 2.1.339); pairs say yes.
 - **A good `reviewer.md`:** frontmatter with `name: reviewer`, a `description` that says when to use
   it, and `disallowedTools: Write, Edit`; then steps (`git diff main...HEAD`, `git log main..HEAD`,
   read each changed file with its tests), the four-point checklist, and a report where every point

@@ -17,6 +17,7 @@ Then keep Claude sharp while it works: manage the context.
 |---|---|
 | Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass), then `git switch -c module-1`. All of this is at the top of `module-1.md`. They commit after each lab (the spec, the skill, `AGENTS.md`) and `git switch main` at the end, so `main` keeps the original `AGENTS.md` that Modules 2 and 3 rely on. |
 | Your laptop | The two demo videos for slides 6 and 7, saved locally (`demo-1-lazy.mp4`, `demo-2-spec.mp4`; see "Recording the demo" below). Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for slide 14. Open one long session beforehand so `/context` shows a real context %. |
+| Permission mode | Every module runs in Auto mode: `claude --permission-mode auto`, or **Auto** in the extension's mode menu (verified on 2.1.341). Deny rules still block and ask rules still stop for a yes. It's set up at the end of the workbook's setup. Anyone without Auto uses the default mode and says yes when Claude asks. |
 | Print | The take-home sheet, `internal/handouts/pdf/module-1.pdf`, one per attendee (one A4 page, single-sided). The only print item; everyone reads the workbook on screen. |
 
 ## Timing

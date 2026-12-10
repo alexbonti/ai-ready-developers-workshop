@@ -156,8 +156,7 @@ have to pin?" Takeaway: *decide before you build.*
 
 ### Lab 2.2 answers
 
-- **The brief is handed out in step 1:** `bash scripts/brief.sh 2` writes `briefs/brief-2.md`
-  (ignored by git). The repo ships no briefs, so Module 1's demos can't find one.
+- **The brief is `briefs/brief-2.md`,** in the repo from the start; step 1 asks attendees to read it.
 - **Two answers are fixed for everyone** (in the workbook): a filter is applied with
   `GET /tasks?filter=<id>`, and precedence is left open for the prototype. Why: in a 2026-12-10 run
   (2.1.341) that accepted every recommendation, Claude chose `GET /saved-filters/:id/tasks` and wrote

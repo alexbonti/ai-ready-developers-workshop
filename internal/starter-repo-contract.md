@@ -57,8 +57,9 @@ POST   /archive/run                   -> 200 {archived:n,tasks:task[]}  (archive
 AGENTS.md                        teaching artifact, see below
 README.md                        stale commands, see below
 GLOSSARY.md                      ~25 lines, 3 terms, one ambiguous
-scripts/brief.sh                `bash scripts/brief.sh N` writes briefs/brief-N.md (N = 2 or 3);
-                                 briefs/ is gitignored, so no brief is in the repo or its history
+briefs/brief-1.md               "Comments on tasks", unused by any lab (a spare)
+briefs/brief-2.md               "Saved filters", Lab 2.2
+briefs/brief-3.md               "CSV bulk import", Lab 2.8 and Module 3
 docs/adr/0001-in-memory-store.md
 docs/adr/0002-dates-are-calendar-days.md
 docs/agents/issue-tracker.md     tells Matt Pocock's skills: tickets are local Markdown under .scratch/
@@ -167,13 +168,16 @@ change, `git add -N .`, `git diff > fixtures/agent-dump.patch`, then restore `ma
 
 ## Briefs (what attendees see)
 
-The sources live in `internal/briefs/` (`brief-2-saved-filters.md`, `brief-3-csv-import.md`; the
-number is what `scripts/brief.sh N` takes). `node internal/pack-briefs.mjs`
-regenerates `public/starter-repo/scripts/brief.sh`, which stores them gzipped and base64-encoded; commit,
-then rebuild the public repo. Labs hand a brief out with `bash scripts/brief.sh N` (Lab 2.2: 2, Module 3
-setup: 3). Why: in Module 1, the lazy "Add sorting…" demo found the old `brief-1.md` (a sorting
-brief) in every run and built it, and a lazy search run read `brief-2.md`. Module 1 must find no
-brief. There is no `brief-1` any more.
+They ship as plain files in `briefs/`. Rule: **no brief may cover what a Module 1 prompt asks for**
+(sorting, search, pagination). The old `brief-1.md` was a sorting brief, and the lazy "Add sorting…"
+demo found it in every run and built it. The current three are about other features. Measured 2026-12-10 on Claude
+Code 2.1.341, three lazy "Add sorting…" and three lazy "Add search…" runs on fresh clones: five
+opened `briefs/*.md` (the sixth saw `brief-3` in a grep), none built anything from a brief, and the
+choice counts matched the runs without briefs (sorting 28–30, search 21–26). Re-measure if a brief
+changes or a Module 1 prompt does.
+
+- `brief-1.md` — "Comments on tasks" — small and self-contained (add and list comments, three open
+  questions). No lab uses it; it's a spare for homework or a cohort's own variant.
 
 - `brief-2.md` — "Saved filters" — deliberately ambiguous (per-user vs team, where stored, named,
   shareable, how applied). Used in Lab 2.2.

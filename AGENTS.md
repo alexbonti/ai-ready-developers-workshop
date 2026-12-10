@@ -47,7 +47,6 @@ when the content does.
 
 ```bash
 internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + solutions branch, never pushes
-node internal/pack-briefs.mjs                         # after editing internal/briefs/
 ```
 
 ## Read order by task
@@ -68,11 +67,10 @@ node internal/pack-briefs.mjs                         # after editing internal/b
 | `internal/` | Everything attendees never see |
 | `internal/runbooks/` | Facilitator, one per module: timing, script, demos, cut lists, homework, and every lab's answers |
 | `public/workbooks/` | Attendees, one per module: setup and hands-on labs only, templates inside the labs. Shipped in the public repo |
-| `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `scripts/brief.sh`, ADRs, patch fixtures |
+| `public/starter-repo/` | Runnable `taskflow` API, tests, seeded faults, `briefs/brief-{1,2,3}.md`, ADRs, patch fixtures |
 | `public/solutions/` | Module 2 answers, one file per lab (`lab-2.2-glossary.md`, `lab-2.2-adr-0003-…`, `lab-2.4-slice.patch`, `lab-2.5-reviewer.md`, `lab-2.6-proof-report.html`) that the build script turns into the public repo's `solutions` branch |
 | `internal/README.md` | Program, design rules, session summaries, running a cohort, sources |
 | `internal/starter-repo-contract.md` | Seeded faults, mutation answers, acceptance checks |
-| `internal/briefs/` + `pack-briefs.mjs` | Editable brief sources, packed into `public/starter-repo/scripts/brief.sh`; attendees get a brief only when a lab runs that script |
 | `internal/build-public-repo.sh` | Builds the public repo from `public/` at the kit's last commit (never pushes) |
 
 ## Hard contracts
@@ -91,7 +89,7 @@ node internal/pack-briefs.mjs                         # after editing internal/b
    (runbooks may say "facilitator-only" but not link into `internal/`). It contains the seeded faults
    and answer keys.
 4. **`starter-repo` on `main` stays green:** 24 tests, clean typecheck, `check:rules` exit 0 at
-   10.2% comment ratio, 70 files; the build makes them one commit (`chore: initial commit`).
+   10.2% comment ratio, 72 files; the build makes them one commit (`chore: initial commit`).
 5. **The fixture applies cleanly to `main`:** `agent-dump.patch` ≥400 insertions (currently 417).
    Never leave it applied.
 6. **Repo facts have one source:** `internal/starter-repo-contract.md`. Every command and path cited in
@@ -151,10 +149,10 @@ node internal/pack-briefs.mjs                         # after editing internal/b
 - **Worktree demos create sibling directories** (`../taskflow-t1`); rehearse in `/tmp` so the kit
   folder stays clean.
 - **Strong agents read the repo for answers.** Measured 2026-12-08 on Claude Code 2.1.337, and again
-  2026-12-10 on 2.1.341: a vague "Add sorting…" found `briefs/brief-1.md` (and recovered it from git
-  history if deleted) and built the brief. So no brief is in the starter repo or its history any more:
-  `scripts/brief.sh N` writes one when a lab needs it (sources in `internal/briefs/`). Vague prompts build working code; Lab 1.1 therefore
-  measures the agent's *unstated decisions*, and its default prompt ("Add search…") has no brief.
+  2026-12-10 on 2.1.341: a vague "Add sorting…" found the old sorting `brief-1.md` (and recovered it
+  from git history if deleted) and built it. So no brief may cover what a Module 1 prompt asks for
+  (sorting, search, pagination); the three in `briefs/` don't (see the repo contract, "Briefs").
+  Vague prompts build working code; Lab 1.1 therefore measures the agent's *unstated decisions*.
   The measured numbers are in the Module 1 runbook, under Lab 1.1 answers.
 - **The agent volunteers planted faults.** In Session 1 runs it often mentions the README's SQLite
   claim, the missing `npm run lint`, and sometimes the `isOverdue` date logic. Run sheets say to park
@@ -190,8 +188,8 @@ node internal/pack-briefs.mjs                         # after editing internal/b
   follow their anatomy and agent-file slides); Module 2 takes pairs or solo, fixed prompts, two fixed
   product-owner answers in Lab 2.2, the probe committed in Lab 2.1, Claude writing Lab 2.7's rules;
   Module 3 is 70 minutes and 4 labs on the 23-slide deck, with nine more Matt Pocock skills and the
-  `fixtures/csv-import/` fallbacks. The starter repo ships no briefs (`scripts/brief.sh` hands them
-  out), and the unused skills and the `review-me`/`injected-note` fixtures are gone.
+  `fixtures/csv-import/` fallbacks. The briefs ship as plain files (`briefs/brief-1.md`, task comments, is
+  new and no lab uses it yet), and the unused skills and the `review-me`/`injected-note` fixtures are gone.
 - 2026-12-09 — Module 2 rebuilt around 8 labs (probe, grill, prototype, test-first slice, reviewer,
   proof report, lock it down, split and PR); `skills-library/` and the deny/ask/allow lists added.
 - 2026-12-08 — Kit restructured to one runbook and one workbook per module; the public attendee repo

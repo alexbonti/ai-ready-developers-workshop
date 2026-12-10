@@ -271,9 +271,7 @@ internal/                  what attendees never see; never ship it
   README.md                the program, design rules, and how to run a cohort
   runbooks/                one per module: script, timings, demos, cut lists, every lab's answers
   starter-repo-contract.md the starter repo's planted faults, answer keys and acceptance checks
-  briefs/                  editable brief sources; attendees get them only through scripts/brief.sh
   build-public-repo.sh     builds the public repo from public/ (never pushes)
-  pack-briefs.mjs          packs briefs/ into scripts/brief.sh
 ```
 
 **Two audiences.** Attendees clone the public repo github.com/giatinhuynh/taskflow, which holds only

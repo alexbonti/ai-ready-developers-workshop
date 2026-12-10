@@ -74,8 +74,8 @@ slide 10.
 
 ### Demo numbers (slide 8)
 
-Measured 2026-12-10 on Claude Code 2.1.341: three runs of each prompt, each on a fresh clone with no
-`briefs/` folder (the repo has none; `scripts/brief.sh` hands briefs out in Modules 2 and 3). After
+Measured 2026-12-10 on Claude Code 2.1.341: three runs of each prompt, each on a fresh clone (before
+the briefs shipped as plain files; their re-measure is in the repo contract, "Briefs"). After
 each run: "List every decision you made that my request did not specify."
 
 | Run | Choices listed | The biggest choice | Files touched | README |

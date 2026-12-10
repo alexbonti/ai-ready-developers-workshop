@@ -91,12 +91,9 @@ The example is sorting, the one from the demo. Write your own for search.
 
 ### Stuck?
 
-- Claude started coding anyway? Press `Esc`, undo with `git restore . && git clean -fd`, and run the
-  prompt again in plan mode: `claude --permission-mode plan`.
+- Claude started writing code anyway? Press `Esc`, undo it with `git restore . && git clean -fd`,
+  and run the prompt again in plan mode: `claude --permission-mode plan`. Nobody builds in this lab.
 - A rule like "handle edge cases sensibly"? It decides nothing. Say which case, and what happens.
-- Finished early? Run your spec in a new session, ending it the same way (*"Don't write any code
-  yet … list the 5 most important decisions you'd make that I haven't specified"*), and compare the
-  two lists.
 
 ---
 

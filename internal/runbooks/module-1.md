@@ -115,10 +115,10 @@ don't claim "README too". Update slide 8 if you re-record: it should show the li
 (it tells Claude not to write code, and to list the 5 most important decisions it would make), write
 a spec with the five parts that decides all 5, swap so the partner reads it as Claude, then fix the
 gaps. At 5:00: "If you haven't swapped yet, swap now." Done when the partner can't find a decision
-Claude would still make. If Claude starts coding anyway: `Esc`, `git restore . && git clean -fd`, or
-restart with `claude --permission-mode plan`. Nobody builds or commits. Fast pairs: run the spec in a
-new session with the same "don't build, list 5" ending and compare. Remind them to keep the spec
-text: Lab 1.2 turns it into a skill.
+Claude would still make. Nobody builds or commits: the spec is text, read by the partner, not run.
+The only fallback is for a Claude that writes code anyway: `Esc`, `git restore . && git clean -fd`,
+then the prompt again in `claude --permission-mode plan`. Remind them to keep the spec text: Lab 1.2
+turns it into a skill.
 
 **Debrief (at 8:00) and poll (3 min, slide 11):** "Which decision on Claude's list would you least
 want it to make for you?" Take two or three answers, then the poll.
@@ -147,10 +147,10 @@ decisions are stable.
   phrase or every word), a repeated `q`, and the 400 message. Each is a rule to add.
 - **Vague rules decide nothing:** "handle edge cases sensibly" or "search should be fast". Ask "what
   would Claude do differently because of this line?"
-- **What a good spec leaves open** (the recorded Lab 1.1 video, the spec in the notes pane run with
-  the same "don't build, list 5" ending): archived tasks when there's no `q`, how the 120-character
-  limit is counted, Unicode forms of accented letters, extra spaces inside `q`, and which error wins
-  when `status` and `q` are both bad. All small: that's the spec doing its job.
+- **What a careful partner still finds in a good spec** (measured by asking Claude what the Lab 1.1
+  video's spec leaves open): archived tasks when there's no `q`, how the 120-character limit is
+  counted, Unicode forms of accented letters, extra spaces inside `q`, and which error wins when
+  `status` and `q` are both bad. All small: that's the spec doing its job.
 - **The sorting example in the five-parts table is the demo's,** on purpose: pairs write their own
   rules for search.
 

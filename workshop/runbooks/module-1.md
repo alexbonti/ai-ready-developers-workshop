@@ -15,7 +15,7 @@ Then keep Claude sharp while it works: manage the context.
 
 | What | Detail |
 |---|---|
-| Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass). All of this is at the top of `module-1.md`. |
+| Attendee setup | They clone `giatinhuynh/taskflow` and run `npm ci` and `npm test` (24 pass), on `main`. All of this is at the top of `module-1.md`. There is no lab branch: nothing in Module 1 gets committed. |
 | Your laptop | Clean `taskflow`, Claude Code signed in, and one working skill in `.claude/skills/` for the demo. Open one long session beforehand so you can show a real context %. |
 | Print | `workbooks/module-1.md`, one exit card each. |
 
@@ -38,16 +38,52 @@ what's in its window and remembers nothing between chats. Today has three parts:
 stop asking the same thing twice, and how to keep Claude sharp while it works."
 
 **Show:** the setup slide. Everyone runs `npm test` and should see 24 pass. Anyone red sits next to a
-working laptop; don't fix installs on the clock.
+working laptop; don't fix installs on the clock. Say it once: "All three labs are in
+`workbooks/module-1.md`, top to bottom, and nothing in the labs gets committed. `git restore . && git
+clean -fd` undoes a lab, and after Lab 1.2 it deletes your skill too."
 
 ## Part 1 — A prompt is a spec (0:04–0:19)
 
 **Say:** "A lazy prompt still gets working code from today's Claude. What it costs you is the choices
 Claude makes for you without asking. Let's count them."
 
-**Live demo (2 min):** on your screen, run `Add search to the tasks endpoint.`, then
-`List every decision you made that my request did not specify. One line each.` Read three lines out
-loud and ask the room: agree, disagree, or didn't know it was a choice?
+**Live demo (slides 6 and 7, 2 min each):** on a clean `taskflow`, run `Add sorting to the tasks
+endpoint.`, then `List every decision you made that my request did not specify. One line each.` Read
+three lines out loud and ask the room: agree, disagree, or didn't know it was a choice? Undo
+(`git restore . && git clean -fd`), start a new session and paste the spec:
+
+```text
+GOAL:    Let users see their tasks in a useful order.
+WHERE:   GET /tasks in src/routes/tasks.ts
+RULES:   Add sort=dueDate or sort=title, ascending.
+         Tasks with no due date go last.
+         Any other sort value returns 400.
+         No new packages. Don't touch README.md.
+EXAMPLE: ?sort=dueDate lists the earliest due task first
+VERIFICATION:
+         npm run check passes, with a test per rule.
+
+Show me your plan before you change anything.
+```
+
+Read the plan, say "Go ahead", and ask the same question. Undo before Lab 1.1.
+
+### Demo numbers (slide 9)
+
+Measured 2026-12-10 on Claude Code 2.1.341, three lazy sorting runs and two spec runs, fresh clones:
+
+| | Lazy (3 runs) | Spec (2 runs) |
+|---|---|---|
+| What it built | **The brief, not you:** every run found `briefs/brief-1.md` and built `sort=priority\|dueDate` | Exactly the rules: `sort=dueDate\|title`, 400 otherwise |
+| Choices it listed | 29 to 32, about 7 of them taken from the brief | 21 to 25, all small: tie order, case, message wording |
+| Files touched | 4: route, domain, tests, `fixtures/sample-requests.http` | 3 to 4: the route and tests you named, plus the fixtures example (and once `src/domain/task.ts`) |
+| `README.md` | Not edited in any run (the search runs used to edit it) | Not edited |
+| `npm run check` | Passes (29 tests). Two runs first tripped `check:rules` on the word "as" in a comment and reworded it | Passes (29 to 30 tests) |
+
+So the honest headline for slide 9 is not the count: both lists are long, because the question asks
+for everything. It's **whose** decisions they are. The lazy run quietly built a different feature
+(priority, from a brief nobody mentioned); the spec run built yours and its leftover choices are
+trivia. "README too" no longer happens with sorting; say "files you didn't name" instead.
 
 **Lab 1.1 (8 min):** `workbooks/module-1.md`, Lab 1.1. Call "4 minutes, swap" halfway.
 
@@ -56,29 +92,33 @@ Takeaway: *a good prompt makes the decisions, so Claude doesn't have to.*
 
 ### Lab 1.1 answers
 
-We measured this on 2026-12-08 with Claude Code 2.1.337 (eight lazy runs, two good ones).
+Measured 2026-12-10 on Claude Code 2.1.341 (two lazy search runs, two rewritten-prompt runs).
 
-- **The code works.** The lazy runs added tests and the tests pass. That's why the lab counts choices,
-  not bugs. Some runs also break `check:rules` (an `as` cast in `src/routes/tasks.ts`, seen on
-  2.1.339), so run `npm run check` in the debrief: a passing test suite isn't the whole check.
-- **Each lazy run made 15 to 20 choices.** Two runs of the search prompt made almost the same ones.
-  The point isn't that Claude is random; it's that it decided for you.
-- **Choices pairs usually mark ✗ or ?:** archived tasks show up in results; an empty search returns
-  everything; only the title is searched; no limit on results; a shared type gained a field without
-  the decision record `AGENTS.md` asks for.
-- **Other choices you'll see:** the parameter is `q` on `GET /tasks`; matching ignores upper and
-  lower case; `q` works together with the `projectId` and `status` filters; results keep their order.
-- **Five of six lazy runs also edited `README.md`,** which nobody asked for.
-- **A good second prompt** names the parameter, the fields searched, what an empty search does,
-  whether archived tasks count, the files to touch, and how to check it (`npm run check` passes with a
-  test per rule). Its choice list should show only small ✓ items.
-- **"Add sorting…" (finished-early task):** Claude finds `briefs/brief-1.md` on its own and follows it.
-  That's the bridge to part 3: the repo is context too.
-- **Don't use "add filters" as the demo.** Claude finds `briefs/brief-2.md` and often stops at a design
-  without writing code.
+- **The code works.** Both lazy runs added tests and `npm run check` passes (27 to 28 tests). That's
+  why the lab counts choices, not bugs.
+- **Each lazy run lists 27 or 28 choices.** The ones it makes every time:
+  - search goes on `GET /tasks` (no `/tasks/search`), with the parameter named `q`;
+  - title only, substring anywhere in the title, case-insensitive with plain lowercasing (no accent
+    folding: `cafe` doesn't find "café"), several words matched as one phrase;
+  - `q` is trimmed; no maximum length; no ranking, results keep the store order; no pagination;
+  - `q` combines with `projectId` and `status` (all must match);
+  - archived tasks still show up in results;
+  - the matching goes into the store: `TaskFilter` in `src/store/memory.ts` gains a field, and the
+    route is tidied to use it (an unasked refactor);
+  - an example is added to `fixtures/sample-requests.http`; no README, no ADR.
+- **It varies on the empty query:** one run ignored an empty `q` and returned everything, the other
+  returned 400. Two pairs comparing notes will see different answers to the same lazy prompt.
+- **Choices pairs usually mark ✗ or ?:** archived tasks in results, the empty-query behaviour, the
+  change to the store's public `TaskFilter`, and no pagination.
+- **The rewritten prompt stops at a plan,** with nothing changed. Asked what the plan still decides,
+  it lists about 20 small things (the 400 message wording, which error wins when `q` and `status` are
+  both bad, a repeated `q`). Those are ✓ for most pairs, which is the Done when.
+- **The sorting example in the five-questions table is the demo's,** on purpose: pairs write their
+  own rules for search.
 
-**Watch for:** pairs who skip marking the list (marking *is* the lab), and pairs who run the second
-prompt in the same session (it copies its first answer).
+**Watch for:** pairs who skip marking the list (marking *is* the lab), pairs who run the second
+prompt in the same session (it copies its first answer), and pairs who let the second prompt build
+(the lab stops at the plan; `Esc` and undo).
 
 **If Claude mentions problems in the repo** (the README says SQLite, `AGENTS.md` lists `npm run lint`,
 or the `isOverdue` date logic): say "good catch, write it down" and move on. Never confirm the date
@@ -101,26 +141,28 @@ it once, from *what it is* to *when to use it*. Takeaway: *the description is th
 
 ### Lab 1.2 answers
 
-- **A good skill** (the template in the lab is already a good one):
+Measured 2026-12-10 on Claude Code 2.1.341.
 
-  ```markdown
-  ---
-  name: plan-first
-  description: Use when I ask to add, build or change a feature. Interview me before any code.
-  ---
-  1. Ask one question at a time.
-  2. Look facts up yourself; ask me only for decisions.
-  3. Stop when nothing is left to decide, and show me a short plan.
-  4. Do not edit files until I say go.
-  ```
-
+- **The template in the lab loads.** With `description: Use when asked to add or change a feature.
+  Turns a short request into a spec and asks before building.`, a new session given "Add pagination
+  to the search results." loaded `spec-first` by itself, read the code, wrote a GOAL / WHERE / RULES /
+  EXAMPLE / VERIFICATION spec with its open choices as recommendations, and asked before building.
+  Nothing was edited.
+- **"The search results" don't exist** (Lab 1.1 was undone). Claude says so first, then specs
+  pagination on `GET /tasks`. That's fine, and a nice example of the skill doing its job: it looked the
+  fact up instead of asking.
+- **The trap: `description: spec skill` looks like it works.** The skill did **not** load, but Claude
+  listed `.claude/`, read `SKILL.md` as an ordinary file and followed it anyway, so the spec looks the
+  same. Tell pairs to look for the skill-load line in the transcript (Claude Code shows the skill
+  being used), not just a spec-shaped answer. In a repo where Claude doesn't go looking, nothing would
+  happen.
 - **It didn't load?** First check the path is `.claude/skills/<name>/SKILL.md` and that `claude` was
   restarted (a new skills folder needs a restart). Then try `/<name>` to prove the file works. If it
   does, the description is the problem.
-- **Watch for:** skills that are a paragraph of advice ("write clean code"). Ask: "What will Claude
-  do differently because of this line?" Also pairs who name the skill in their test sentence; that
-  proves nothing about the description.
-- **Claude can't read `workbooks/`** (the repo blocks it), so pairs must copy the template by hand.
+- **Watch for:** pairs who name the skill in their test sentence (that proves nothing about the
+  description), and pairs who say yes to the build. Nobody builds pagination.
+- **Claude can't read `workbooks/`** (the repo blocks it), so pairs copy the template by hand.
+- **The undo deletes the skill.** Pairs who want to keep it copy it outside the repo first.
 
 ## Part 3 — Context is a budget (0:33–0:46)
 
@@ -139,17 +181,28 @@ AGENTS.md costs context, every session, so keep it short and accurate.*
 
 ### Lab 1.3 answers
 
-- **Commands that fail:** `npm run lint` and `npm run tests` don't exist. The file also says "Never
-  edit tests", which blocks normal work here: tests change with the feature.
-- **A good result is 60 to 75 lines:**
-  - Commands: `dev`, `start`, `test`, `test:watch`, `typecheck`, `check:rules`, `check`.
-  - Folder map in five lines: `src/server.ts` → `src/http` → `src/routes` → `src/domain` → `src/store`.
-  - Team rules: strict TypeScript; no `as` casts outside `src/shared/`; no bare `TODO`; comments under 15%.
-  - Traps: the store empties on restart (ADR 0001); due dates are local calendar days (ADR 0002);
-    `npm run check` runs all three checks.
-  - Hard limits: never commit `node_modules/`; never skip `check:rules`.
-- **What bad looks like:** a 95-line file that still lists `npm run lint`, plus generic advice and
-  traps nobody checked.
+`npm run check` exists: `package.json` defines it as `npm run typecheck && npm run check:rules &&
+npm test`. Measured 2026-12-10 on Claude Code 2.1.341, two runs of the cleanup prompt:
+
+- **What the starter file gets wrong:** `npm run lint` and `npm run tests` don't exist; generic advice
+  ("keep commits small"); status notes and TODOs; a folder tour the code already shows.
+- **Claude's cut is good:** 114 lines down to 43 and 50. Commands are exactly `dev`, `test`,
+  `typecheck`, `check:rules` and `check`, with "there is no lint script". The guardrails from
+  `scripts/check-rules.mjs`, and real traps with their file (`POST /tasks/:id/archive` defined twice
+  with the first route winning, the `project_id` alias in `POST /tasks`, the store singleton needing
+  `store.reset()`, NodeNext `.js` imports).
+- **What's left for step 3 to argue about** (it isn't perfect, but nothing it keeps is false):
+  - "Never edit a test to make a change pass": kept in both runs. A fair rule or a blocker? (The old
+    file said "Never edit tests", which blocks normal work.)
+  - "A public type change needs an ADR in `docs/adr/`": kept in both. Is anyone enforcing it?
+  - One run kept a status note ("`README.md` is wrong about SQLite and `npm run tests`"), which the
+    prompt says to cut.
+  - "Add every new endpoint to `fixtures/sample-requests.http`": a real convention or a wish?
+- **Step 4:** both fresh sessions ran `npm run check` (typecheck, rules, 24 tests) and said there's no
+  lint script. If a pair's Claude runs `npm run lint` or `npm run tests`, a wrong line survived.
+- **Careful: the cleanup writes down the `isOverdue` date bug.** Both runs added a trap saying
+  `isOverdue` in `src/domain/date.ts` compares against UTC midnight and that ADR 0002 says otherwise.
+  Don't confirm or discuss it: "good catch, park it". Module 2's proof-page demo sits next to it.
 - **Poll answers ("In or out?"):** 1 out (generic), 2 out (the command doesn't exist), 3 in (a real
   trap with a source), 4 out (it tells people to paste secrets).
 

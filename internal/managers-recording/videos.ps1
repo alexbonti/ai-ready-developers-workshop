@@ -94,6 +94,35 @@ switch ($Video) {
     UsageStep 'What it cost: time, tokens and money'
     RecStop
   }
+  'F4b' {
+    Prep 'demo/foundations'
+    New-Item -ItemType Directory -Force "$T\.claude\skills\spec-first" | Out-Null
+    [IO.File]::WriteAllText("$T\.claude\skills\spec-first\SKILL.md", (Get-Content "$ROOT\spec-first-SKILL.md" -Raw))
+    Rec 'F4b-skill-build'
+    Launch 'Step 2: a fresh session. The same rushed one-liner.'
+    Say 'Step 2: a fresh session. The same rushed one-liner.' 'Add pagination to GET /tasks.'
+    Caption 'SPEC'; Hold 8
+    Say 'Step 3: build it, with Claude''s recommendations.' 'Build it, with your recommendations.'
+    Caption 'BUILT'; Hold 6
+    UsageStep 'END-USAGE'
+    RecStop
+  }
+  'F7aLines' {
+    Prep 'demo/bloated-agents'
+    Rec 'F7a-lines'
+    Caption 'LINES'
+    TypeSlow 'Get-Content AGENTS.md | Select-Object -Skip 21 -First 11'; K '{ENTER}'; Hold 7
+    RecStop
+  }
+  'F7bDiff' {
+    Prep 'demo/bloated-agents'
+    Copy-Item "$ROOT\clean-AGENTS.md" "$T\AGENTS.md" -Force
+    TypeSlow '[Console]::OutputEncoding=[Text.Encoding]::UTF8; clear'; K '{ENTER}'; Start-Sleep 2
+    Rec 'F7b-diff'
+    Caption 'DIFF'
+    TypeSlow 'git --no-pager diff --color=always AGENTS.md | Select-Object -Skip 24 -First 32'; K '{ENTER}'; Hold 7
+    RecStop
+  }
   'F7a' {
     Prep 'demo/bloated-agents'; Rec 'F7a-bloated-agents'
     Caption 'F7a · This repo''s AGENTS.md is 114 lines long'; Hold 3

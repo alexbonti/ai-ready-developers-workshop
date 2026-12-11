@@ -16,3 +16,7 @@ csv-import fixtures; 43-line accurate AGENTS.md) and `demo/bloated-agents` (+ th
   Hence the input-box check and `promptSuggestionEnabled: false`.
 - Gotcha: `/usage` is taller than the screen; scroll up to the Session block (6 notches when the
   session made calls, fewer when it made none).
+- `make-cap.py` (2026-12-11, managers' cut): step, skip, result. Every segment is a held frame with
+  one caption and a yellow box on the line that proves it; waits become "Claude works… (N s)".
+  F4 uses `F4b` (fresh session, spec, then "Build it, with your recommendations.") for end-to-end
+  numbers; F7a adds a plain `Get-Content` clip of the commands section. Same style for every future video.

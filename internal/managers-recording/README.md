@@ -20,3 +20,25 @@ csv-import fixtures; 43-line accurate AGENTS.md) and `demo/bloated-agents` (+ th
   one caption and a yellow box on the line that proves it; waits become "Claude works… (N s)".
   F4 uses `F4b` (fresh session, spec, then "Build it, with your recommendations.") for end-to-end
   numbers; F7a adds a plain `Get-Content` clip of the commands section. Same style for every future video.
+
+## Agentic AI recordings (V1–V9, `agentic/`)
+
+Recorded 2026-12-11 on Claude Code 2.1.345, Opus 5.5, Auto mode, in two private copies of the
+template: `taskflow-agentic-rec` (every video) and `taskflow-agentic-without` (the comparison run, no
+video). Never on `taskflow` itself.
+
+- `run.ps1 -Id V1 -RecName V1-decide [-NoLaunch]` records one session (ffmpeg gdigrab, primary
+  monitor) and pauses at every turn end for a judge file; `ans.sh ID N '{json}'` answers it. Actions:
+  send (prompt + caption), paste (lead-in + a file pasted from the clipboard), browser, term, usage,
+  fresh, key, quit, done. `agt.ps1` holds the keyboard and hook-event helpers.
+- Never send `!cmd` through the driver: bash mode fires no UserPromptSubmit, so the driver throws.
+- Question menus (AskUserQuestion) show as "CLICK NEEDED" and are answered with Enter; permission
+  prompts are never approved by the driver.
+- Browser scrolls run from the Chrome extension (`window.__scrollTo([[y, holdMs], …])`), at 125% zoom.
+  `tscroll.ps1` scrolls the terminal with the wheel. `txtsrv.py PORT DIR` serves `.md` as text.
+- `sheet.sh VIDEO t1 t2 …` makes a contact sheet to pick cut points; `make-agentic.py [V1 …]` renders
+  the managers' cut: held stills, hard-cut "Claude works… (N)" cards, live scroll clips sped to at
+  most 9 s. Captions are the brief's, word for word. It masks Claude Code's orange weekly-limit
+  warning and the extension's "Claude is working here" badge. `/usage` is recorded, never shown.
+- V4 (guardrails) was recorded last: its ask/deny rules and Stop hook would have stalled later
+  sessions at commit prompts only a person may approve.

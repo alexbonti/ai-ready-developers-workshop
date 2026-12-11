@@ -21,15 +21,16 @@ function dayFromToday(offset: number, today: Date): string {
 
 const SEED: Record<string, SeedTask[]> = {
   'Website relaunch': [
-    { title: 'Write copy for the pricing page', status: 'doing', priority: 'high', dueInDays: 2 },
-    { title: 'Collect customer logos', status: 'done', priority: 'low', dueInDays: -6 },
-    { title: 'Fix broken links in the footer', status: 'todo', priority: 'normal', dueInDays: -2 },
-    { title: 'Review the new homepage design', status: 'todo', priority: 'high', dueInDays: 0 },
+    { title: 'Draft launch email', status: 'todo', priority: 'normal', dueInDays: 3 },
+    { title: 'Update pricing page', status: 'todo', priority: 'high', dueInDays: 3 },
+    { title: 'Plan Q1 roadmap', status: 'todo', priority: 'low', dueInDays: null },
     { title: 'Set up redirects from old URLs', status: 'todo', priority: 'normal', dueInDays: 9 },
+    { title: 'Fix login on mobile', status: 'doing', priority: 'high', dueInDays: 1 },
+    { title: 'Review the new homepage design', status: 'doing', priority: 'normal', dueInDays: 2 },
+    { title: 'Ship v1.2', status: 'done', priority: 'normal', dueInDays: -1 },
+    { title: 'Collect customer logos', status: 'done', priority: 'low', dueInDays: -6 },
     { title: 'Compress hero images', status: 'done', priority: 'low', dueInDays: -12, archived: true },
-    { title: 'Add the cookie banner', status: 'todo', priority: 'normal', dueInDays: null },
-    { title: 'Test the contact form on mobile', status: 'doing', priority: 'normal', dueInDays: 1 },
-    { title: 'Publish the launch blog post', status: 'todo', priority: 'high', dueInDays: 14 },
+    { title: 'Translate the site into German', status: 'todo', priority: 'low', dueInDays: null, archived: true },
   ],
   'Customer support': [
     { title: 'Reply to the refund backlog', status: 'doing', priority: 'high', dueInDays: -1 },
@@ -38,7 +39,7 @@ const SEED: Record<string, SeedTask[]> = {
     { title: 'Triage login complaints', status: 'done', priority: 'high', dueInDays: -3 },
     { title: 'Write macros for common questions', status: 'todo', priority: 'low', dueInDays: null },
     { title: 'Review last month\'s satisfaction survey', status: 'todo', priority: 'normal', dueInDays: -9 },
-    { title: 'Close tickets older than 90 days', status: 'done', priority: 'low', dueInDays: -20, archived: true },
+    { title: 'Close tickets older than 90 days', status: 'done', priority: 'low', dueInDays: -20 },
     { title: 'Escalate the billing outage report', status: 'todo', priority: 'high', dueInDays: 0 },
     { title: 'Draft the holiday hours notice', status: 'doing', priority: 'low', dueInDays: 7 },
   ],

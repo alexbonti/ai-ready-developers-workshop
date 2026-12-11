@@ -16,10 +16,5 @@ due date. It also carries `createdAt`, `updatedAt` and `archivedAt` timestamps.
 
 ## Archive
 
-Moving a task out of the active board without deleting it. Archiving sets
-`archivedAt` and keeps the record readable; it is not the same as deleting.
-
-"Archive" is also used informally in planning conversations to mean "done".
-The API keeps the two ideas apart: `status: "done"` marks work that finished,
-while `archivedAt` marks a task that left the board. When a brief says
-"archived", check which sense is meant.
+A task that is finished and has left the list: its status is `done` and its `archivedAt`
+timestamp is set. An archived task stays readable; archiving is not deleting.

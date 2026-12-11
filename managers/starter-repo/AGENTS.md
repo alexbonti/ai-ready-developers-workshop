@@ -26,6 +26,7 @@ npm run check       # typecheck + repo rules + tests: must pass before every com
 | `tests/` | vitest, one file per area; tests start the server on a random port |
 | `docs/adr/` | Decisions; read the one for the area you change |
 | `docs/agents/` | How skills use the issue tracker (GitHub) and the domain docs |
+| `scripts/` | `check-rules.mjs` (repo rules) and `probe.sh` (repo state, runs at session start) |
 
 ## Traps
 

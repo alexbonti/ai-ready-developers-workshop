@@ -24,3 +24,22 @@ everything; check it works with `gh auth status` first.
 
 The pull request closes it: its body ends with `Closes #<ticket>` (the `/pr` skill does this).
 Never close a ticket by hand and never merge a pull request: a person reviews and merges.
+
+## Wayfinding operations
+
+Used by `/wayfinder`. A map and its tickets are local files, not GitHub issues: they hold open
+questions, not work to build.
+
+- **Map**: `.scratch/<effort>/map.md`, with the sections Destination, Notes, Decisions so far,
+  Open tickets, Not yet specified and Out of scope.
+- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question
+  in the body, a `Type:` line (`research`, `prototype`, `grilling` or `task`) and a `Status:` line
+  (`open`, `claimed` or `resolved`).
+- **Open tickets**: the map lists every open ticket under `## Open tickets`, one line each: the
+  ticket's title as a link to its file. When none is left, the section says `None.`
+- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it
+  lists is `resolved`.
+- **Frontier**: open, unblocked, unclaimed tickets; first by number wins.
+- **Claim**: set `Status: claimed` and save before any work.
+- **Resolve**: append the answer under `## Answer`, set `Status: resolved`, remove its line from
+  Open tickets and add a line to Decisions so far: the title as a link, then a one-line gist.

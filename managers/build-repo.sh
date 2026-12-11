@@ -5,8 +5,11 @@
 #   main                    commit 1  chore: initial commit   managers/starter-repo/
 #                           commit 2  docs: add the workbook  managers/workbooks/*.md, plus a Read
 #                                     deny rule for workbooks/ so the agent never reads them
-#   demo/foundations        main without .claude/skills/ (videos F1-F4: no skill may load)
-#   demo/bloated-agents     main with the old teaching AGENTS.md (videos F7a, F7b)
+#   demo/foundations        only with DEMO=1: main without .claude/skills/ (videos F1-F4)
+#   demo/bloated-agents     only with DEMO=1: main with the old teaching AGENTS.md (F7a, F7b)
+#
+# The published repo has main only; the demo branches are for re-recording Foundations in a
+# local copy.
 #
 # Fixed authors and dates: the same kit commit always builds the same hashes. It reads committed
 # files only: commit your changes first.
@@ -63,6 +66,7 @@ else
   echo "warning: no workbooks in $pre/workbooks/; main has no workbook" >&2
 fi
 
+if [ "${DEMO:-0}" = 1 ]; then
 git -C "$out" switch --quiet -c demo/foundations
 git -C "$out" rm --quiet -r .claude/skills
 git -C "$out" commit --quiet -m "chore: no skills on this branch"
@@ -73,6 +77,7 @@ git -C "$out" add AGENTS.md
 git -C "$out" commit --quiet -m "docs: agent guide"
 
 git -C "$out" switch --quiet main
+fi
 echo "built: $out"
-for b in main demo/foundations demo/bloated-agents; do echo "$b: $(git -C "$out" log --oneline -1 "$b")"; done
+for b in $(git -C "$out" for-each-ref --format='%(refname:short)' refs/heads); do echo "$b: $(git -C "$out" log --oneline -1 "$b")"; done
 echo "tracked files on main: $(git -C "$out" ls-files | wc -l | tr -d ' ')"

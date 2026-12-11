@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Proof: saved filters (branch slice)</title>
+<html lang="en"><head><meta charset="utf-8"><title>Proof: saved filters (branch module-2)</title>
 <style>
 body{font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#1b1f24;background:#fff}
 h1{font-size:1.5rem;margin-bottom:.2rem}h2{font-size:1.1rem;margin-top:2.2rem;border-top:1px solid #d0d7de;padding-top:1rem}
@@ -12,7 +12,7 @@ pre.cmd{background:#0d1117;color:#e6edf3;border-color:#0d1117}
 code{font:13px ui-monospace,Consolas,monospace;background:#eff1f3;padding:.1em .3em;border-radius:3px}
 </style></head><body>
 <h1>Proof: saved filters</h1>
-<div>Branch <code>slice</code> @ <code>b7389ed</code> vs <code>main</code> @ <code>5b8885a</code>. Run on 2026-12-09, Windows 11, Node v22.23.2.</div>
+<div>Branch <code>module-2</code> @ <code>b7389ed</code> vs <code>main</code> @ <code>5b8885a</code>. Run on 2026-12-09, Windows 11, Node v22.23.2.</div>
 
 <div class="summary">
 <p><strong>What changed.</strong> <code>POST /filters</code> saves a named set of task criteria (<code>projectId</code>, <code>status</code>), and <code>GET /tasks?filter=&lt;id&gt;</code> applies it. An unknown id returns 404. Files: <code>src/routes/filters.ts</code> (new), <code>src/routes/tasks.ts</code>, <code>src/store/memory.ts</code>, <code>src/server.ts</code>, <code>tests/filters.test.ts</code> (3 tests), plus docs and fixtures.</p>

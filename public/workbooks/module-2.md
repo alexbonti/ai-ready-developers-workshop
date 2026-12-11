@@ -12,9 +12,9 @@ it, lock the rules in, and ship it as small commits with a PR.
 | [2.2 Grill and have a glossary](#lab-22--grill-and-have-a-glossary) | 8 min |
 | [2.3 Make a prototype to decide](#lab-23--make-a-prototype-to-decide) | 6 min |
 | [2.4 Build one slice test-first](#lab-24--build-one-slice-test-first) | 8 min |
-| [2.5 Build your reviewer](#lab-25--build-your-reviewer) | 6 min |
+| [2.5 Build your code reviewer](#lab-25--build-your-code-reviewer) | 6 min |
 | [2.6 Send Claude to verify it](#lab-26--send-claude-to-verify-it) | 7 min |
-| [2.7 Lock it down](#lab-27--lock-it-down) | 7 min |
+| [2.7 Lock it down with setting the guardrails and stop hooks](#lab-27--lock-it-down-with-setting-the-guardrails-and-stop-hooks) | 7 min |
 | [2.8 Write the PR for your slice](#lab-28--write-the-pr-for-your-slice) | 5 min |
 
 **Setup** is in [module-1.md](module-1.md), in this same folder. Use the same `taskflow` clone. Check
@@ -39,8 +39,12 @@ cp -r skills-library/mattpocock/grill-with-docs skills-library/mattpocock/domain
 cp -r skills-library/mattpocock/prototype skills-library/mattpocock/tdd skills-library/mattpocock/pr .claude/skills/
 cp -r skills-library/pstack/prove-it-works .claude/skills/
 git add .claude/skills && git commit -m "chore: add skills for Module 2"
+git switch -c module-2
 ls .claude/skills      # eight folders
 ```
+
+The last two lines make today's branch, `module-2` (every lab today builds on it), and check the
+skills: `ls` shows eight folders.
 
 **To undo all changes in the repo** (when you get stuck):
 
@@ -55,8 +59,9 @@ git restore . && git clean -fd
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - Run every command from the `taskflow` folder. Keep anything you write by hand (tickets, notes) in
   your editor or on paper, not in the repo.
-- **Labs 2.2 to 2.8 build on each other,** on the `slice` branch: don't undo between them. Lab 2.1's
-  probe is committed on `main` and stays for the whole module.
+- **Labs 2.1 to 2.8 build on each other,** on the `module-2` branch: don't undo between them. Lab
+  2.1's probe is committed there and stays for the whole module.
+- Commit before you switch branches. Uncommitted changes come with you.
 - The skills are installed once, before Lab 2.1 (above). If you add one later, restart `claude`.
 - Claude may say it remembers a decision from an earlier lab. That's its automatic memory for this
   folder. Check what it remembers against what you decided today.
@@ -83,7 +88,7 @@ Then you test it on a messy repo. A check that stays silent must never look like
    Write scripts/probe.sh. It prints changed files, each branch and whether it's on a remote, stashes, and whether port 4310 is in use, then a 'Could not check' list. Add a SessionStart hook in .claude/settings.json that runs bash scripts/probe.sh.
    ```
 
-   Claude asks before it edits `.claude/settings.json`; say yes. Then quit `claude`.
+   If Claude asks before it edits `.claude/settings.json`, say yes. Then quit `claude`.
 
 2. **Make the mess** (30 s).
 
@@ -97,23 +102,30 @@ Then you test it on a messy repo. A check that stays silent must never look like
 3. **Start a new session** (30 s). Start `claude` again. The hook runs the probe before you type
    anything.
 
-4. **Read what the probe printed** (2 min). Find the four pieces of mess in its output, and read the
-   **Could not check** list. Then quit `claude`, clear the mess, and keep the probe: commit it on
-   `main`, so every later session starts with it.
+4. **Read what the probe printed** (1:30). Find the four pieces of mess in its output, and read the
+   **Could not check** list. Then quit `claude`. In the VS Code or Cursor extension the probe's
+   output isn't shown: ask "What did the probe report when this session started?"
+
+5. **Keep the probe, clear the mess** (1:30). Commit the probe and its hook, so every later session
+   starts with it. Then undo the four things `mess.sh` made: the stash, `notes.txt`, the branch, and
+   the server on port 4310 (`mess.sh` started it in the background and saved its process id in
+   `.scratch/mess-server.pid`).
 
    ```bash
-   bash scripts/tidy.sh
    git add scripts/probe.sh .claude/settings.json
    git commit -m "chore: probe the repo at session start"
-   git status --short     # nothing left
+
+   git stash drop                     # the "probe demo" stash
+   rm notes.txt
+   git branch -D wip/probe-demo
+   node -e "process.kill($(cat .scratch/mess-server.pid))" && rm .scratch/mess-server.pid
+   git status --short                 # nothing left
    ```
 
 ### Done when
 
-- [ ] The probe found all four pieces of mess when the new session started, and said
-      `wip/probe-demo` is not on any remote instead of staying quiet about it.
-- [ ] Every check either printed a result or appears under **Could not check**.
-- [ ] The probe and its hook are committed on `main`.
+- [ ] At session start it reports `notes.txt`, the `wip/probe-demo` branch not on a remote, 1 stash
+      and the server on 4310, and says what it couldn't check.
 
 ### Stuck?
 
@@ -135,6 +147,8 @@ Then you test it on a messy repo. A check that stays silent must never look like
   ```
 
 - `mess.sh` says the mess is already there? Run `bash scripts/tidy.sh` first.
+- `cat: .scratch/mess-server.pid: No such file`? The server is already stopped. Check nothing is
+  left on the port: `curl -s localhost:4310/health` should fail.
 - Remove one piece of mess and run the probe again. If the output looks just as "clean" as before,
   that check is silent when it should speak.
 - Finished early? Add a fake remote, push one branch, and check the probe tells pushed and
@@ -165,15 +179,8 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
 
 ### Steps
 
-1. **Branch** (30 s). Read `briefs/brief-2.md` while you're at it: it's the request you'll grill.
-
-   ```bash
-   git switch -c slice
-   ```
-
-   Start `claude` (restart it if it was running).
-
-2. **Step 1: grill** (4 min). The driver types:
+1. **Grill** (4 min). Read `briefs/brief-2.md`: it's the request you'll grill. Start `claude`
+   (restart it if it was running). The driver types:
 
    ```text
    /grill-me briefs/brief-2.md
@@ -181,7 +188,7 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
 
    - *Claude* asks numbered rounds of questions, each with its recommended answer, and looks facts
      up itself.
-   - *Product owner:* answer every question. "Yes" accepts Claude's recommendation. "Not specified"
+   - *Product owner:* rule on every answer. "Yes" accepts Claude's recommendation. "Not specified"
      is a fine answer. If you make something up, say "I'm inventing", so it's written down as an
      assumption. Two answers are the same for everyone, so the next labs line up:
      - How is a saved filter applied? "With `GET /tasks?filter=<id>`."
@@ -190,24 +197,25 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
    - *Driver:* types the answers, word for word. The driver also checks: write each settled decision
      in your editor, and stop if Claude decides something nobody answered.
 
-   It ends when nothing is left to decide and Claude asks if you share an understanding. Answer
-   exactly this, or Claude may take "yes" as a go-ahead and start building:
-
-   ```text
-   Yes, we share an understanding. Don't write any code; the glossary and ADR are fine.
-   ```
-
-3. **Step 2: pin the words** (2 min). In the **same** `claude` session (don't restart), type:
+2. **Pin the words** (2 min). In the **same** `claude` session (don't restart), type:
 
    ```text
    /grill-with-docs
    ```
 
-   Claude asks one short round about terms (is a saved filter the same as a "view"?) and whether it
-   may write the docs. Answer, then approve the file edits. It adds terms to `GLOSSARY.md` and writes
-   or updates an ADR, `docs/adr/0003-….md`. It may also add a short spec under `docs/`; that's fine.
+   Claude asks one short round about terms (is a saved filter the same as a "view"?), then updates
+   `GLOSSARY.md` and writes the ADR, `docs/adr/0003-….md`. If it stops after its questions without
+   writing them, say "Write GLOSSARY.md and the ADR." When Claude asks "do we share an
+   understanding?", reply exactly this, or Claude may take "yes" as a go-ahead and start building:
 
-4. **Commit the docs** (1 min). Read both files first, and check nothing else changed:
+   ```text
+   Yes, we share an understanding. Don't write any code; the glossary and ADR are fine.
+   ```
+
+   It may ask this at the end of `/grill-me` too: give the same reply there.
+
+3. **Check `git status`, then commit** (1 min). Read both files first, and check nothing else
+   changed:
 
    ```bash
    git status --short     # only GLOSSARY.md and files under docs/
@@ -217,18 +225,14 @@ The request is `briefs/brief-2.md` (saved filters). Labs 2.3 to 2.8 build on wha
 
 ### Done when
 
-- [ ] `GLOSSARY.md` has a **Saved filter** entry.
-- [ ] A new ADR in `docs/adr/` says saved filters are shared with the whole team, and that users are
-      out of scope.
-- [ ] Both are committed on the `slice` branch, and no code changed.
-- [ ] The driver can name one decision Claude would have made differently on its own.
+- [ ] `GLOSSARY.md` and `docs/adr/0003-….md` are committed on your `module-2` branch.
 
 ### Stuck?
 
 - Claude asks many questions at once? Answer the first three and say "next round".
 - Claude asks to edit files in `src/` or `tests/`? Say no: this lab only decides. Already happened?
   `git restore src tests && git clean -fd src tests`.
-- Still grilling at 4:30 on the lab clock? Say: "Stop. Anything not settled is an open question." Then go to step 3.
+- Still grilling at 4:30 on the lab clock? Say: "Stop. Anything not settled is an open question." Then go to step 2.
 - Step 2 asks the same questions again? You restarted `claude`. Instead, type: "Use the
   domain-modeling skill to record what we decided in GLOSSARY.md and an ADR."
 - `/grill-me` not found? Check `ls .claude/skills` shows the eight folders from the setup, then
@@ -250,43 +254,47 @@ it.
 
 ### Steps
 
-1. **The question** (30 s). Everyone answers the same one:
+The question, the same for everyone:
+
+```text
+GET /tasks?filter=<id>&status=done, and the saved filter says status=todo. Which wins?
+```
+
+1. **Ask Claude for the prototype** (3 min). Type the prompt, then the question, in one message:
 
    ```text
+   Build a quick throwaway prototype outside src/ that shows both answers to this question.
    GET /tasks?filter=<id>&status=done, and the saved filter says status=todo. Which wins?
    ```
 
-2. **Ask for the prototype** (3 min). Type:
+2. **Run it and pick one** (1 min). Open what it builds and try both answers.
+
+3. **Write your decision and why in one line** (1 min), in your editor, with the decisions from Lab
+   2.2. If your grill already settled it, check the prototype agrees. Then put it in the ADR too, so
+   Lab 2.4 and your reviewer see it settled (replace `<your line>`):
 
    ```text
-   Use the prototype skill to help us decide this question. Keep it to one throwaway file in a prototype/ folder, not in src/. Question: GET /tasks?filter=<id>&status=done, and the saved filter says status=todo. Which wins?
+   Record this in ADR 0003 in place of its open question, and change nothing else: <your line>
    ```
 
-   Open what it builds and try the cases.
-
-3. **Decide** (1 min). Write one line in your editor: the question, your answer, and why. Add it to
-   the decisions you wrote down in Lab 2.2. If your grill already settled it, check the prototype
-   agrees with that answer.
-
-4. **Delete the prototype** (30 s). The decision stays; the code goes. Check only the prototype was
-   new, then remove it:
+4. **Delete the prototype** (30 s). The decision stays; the code goes. `git status --short` shows
+   what's new; delete only that (for example `rm -rf prototype`), then check again:
 
    ```bash
-   git status --short     # only prototype/ should be new
-   rm -rf prototype
+   git status --short     # no prototype left; only the ADR changed
+   git add docs && git commit -m "docs: decide what wins when a saved filter meets a request parameter"
    ```
-
-   (The skill may suggest keeping it on a branch. Today, delete it.) If Claude put it somewhere else,
-   delete that file instead.
 
 ### Done when
 
-- [ ] You have one decision written down that you didn't have before.
-- [ ] No prototype file is left.
+- [ ] One line says which wins and why, it is in ADR 0003 and committed, and `git status` shows no
+      prototype.
 
 ### Stuck?
 
 - Prototype too big? Ask Claude for "a single HTML file with buttons for each case".
+- It landed in `src/`? Delete it there (`git status --short` shows the file), then check `npm test`
+  still passes.
 - Still can't decide after trying it? Write it down as an open question with an owner. That counts.
 
 ---
@@ -303,49 +311,43 @@ then all the routes".
 
 ### Steps
 
-1. **Check the branch** (30 s). You're still on the `slice` branch from Lab 2.2 (`git branch` shows
-   it). Restart `claude`.
-
-2. **Build** (6 min). Everyone builds the same slice:
+1. **Run the prompt** (1 min). You're on the `module-2` branch (`git branch` shows it). Restart
+   `claude` and type:
 
    ```text
-   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches.
+   /tdd Save a filter, then GET /tasks?filter=<id> returns only the tasks it matches. Test through GET /tasks. Write the failing test, run it, and tell me briefly what it checks and why it fails. Wait for go. After go, make it pass, run npm run check, and commit.
    ```
 
-   - Claude first proposes where to test (the **seam**), often with two options. Pick one and say
-     why to your pair. Testing through `GET /tasks` checks what a user sees; a store function is
-     quicker but never touches the route. Can't decide in a minute? Test through `GET /tasks`.
-   - *Navigator:* read the failing test before any code exists. Does it check which tasks come
-     back? A test that fails because of a typo, or only checks that a function was called, proves
-     nothing. Run `npm test` and see it red, then say "go".
+   Claude writes the test, runs it, tells you what it checks and why it fails, and waits. If it
+   stops at its plan first, read it and say "go".
+
+2. **Read the test and Claude's summary** (6 min). Does it check that only the matching tasks come
+   back? If yes, say "go".
+
+   - A good test saves a filter (say, status `doing`), then checks the `doing` task comes back and
+     the other doesn't. A test that only checks for a 200, or that a list came back, would pass even
+     if the filter were ignored.
+   - A red at saving the filter (a 404) is still the right red: the feature doesn't exist yet.
+     Judge what the test checks, not which line failed.
+   - After "go", Claude makes it pass, runs `npm run check` and asks before committing (`git commit`
+     is an ask rule, so it asks even in Auto mode); say yes.
    - Stop Claude if it starts a second slice.
-
-3. **Commit the slice** (1 min). Claude asks before committing; say yes:
-
-   ```text
-   Commit this slice with a conventional commit message.
-   ```
-
-   ```bash
-   git log --oneline -3       # your slice, then the Lab 2.2 docs, then the initial commit
-   npm run check
-   ```
 
 ### Done when
 
-- [ ] You chose the seam and can say why.
-- [ ] The test failed for the right reason, then passed.
-- [ ] One slice only: one new behavior, its tests, nothing else.
-- [ ] `npm run check` passes, and the slice is committed on the `slice` branch.
+- [ ] The test failed for the right reason, `npm run check` passes when done, and it's committed on your
+      `module-2` branch.
 
 ### Stuck?
 
 - Claude wrote the code first? Ask it to undo the code, run the test, and show you the red.
+- Claude didn't stop? Say: "Show me the failing test and wait for go."
+- It tests a store function? Say: "Test through GET /tasks."
 - Slice growing? Name what to cut: "no update, no delete, no sharing".
 
 ---
 
-## Lab 2.5 · Build your reviewer
+## Lab 2.5 · Build your code reviewer
 
 **6 min · pairs · swap who types at 3:00**
 
@@ -357,35 +359,38 @@ build one, then let it review your slice.
 
 ### Steps
 
-1. **Ask Claude to write it** (2 min).
+1. **Paste the prompt** (1 min). If Claude asks before it writes in `.claude/agents/`, say yes.
 
    ```text
    Create .claude/agents/reviewer.md: a subagent that reviews the current change against main. disallowedTools: Write, Edit. Checklist: scope bigger than the ticket, edge cases with no test, tests that would pass anyway, anything unsafe. Report problems only, most serious first, with file and line.
    ```
 
-   Read the file. Check `disallowedTools` is there.
+2. **Check it can't edit** (30 s). Open `.claude/agents/reviewer.md`. Check the top block says
+   `disallowedTools: Write, Edit`, so the reviewer can't change files.
 
-2. **Run it** (3 min).
+3. **Run it** (2 min).
 
    ```text
    @agent-reviewer review my slice
    ```
 
-   Not found? Restart `claude` and try again.
+   Not found? Restart `claude` and try again. If it asks to run the tests, say yes.
 
-3. **Answer every point** (1 min). For each one, write *fix* or *reject* and a reason. Fix the ones
-   worth fixing (Claude can do it; the reviewer can't).
+4. **Fix the first point, then commit** (2 min). The reviewer can't fix anything; Claude can. Have
+   Claude fix the first point, then commit. Claude asks before committing; say yes.
 
 ### Done when
 
-- [ ] The reviewer ran and changed no files.
-- [ ] Every point has *fix* or *reject* with a reason.
+- [ ] The reviewer can't edit files, its report lists problems with file and line, and the first one
+      is fixed and committed.
 
 ### Stuck?
 
 - The reviewer edited a file? `disallowedTools` is missing or misspelled. Check the top of
   `.claude/agents/reviewer.md`.
 - Only praise? Ask it: "Name one test that would still pass if the code were wrong."
+- It lists Lab 2.1's probe hook? That's setup, not your slice: skip that point.
+- Finished early? Work down the rest of the list the same way.
 
 ---
 
@@ -401,62 +406,55 @@ page with every command and what it printed.
 
 ### Steps
 
-1. **Start Claude in a worktree** (1 min). Quit `claude`, then make a worktree from your branch and
-   start Claude inside it:
+Commit your slice first: Claude's copy starts from your branch's last commit.
 
-   ```bash
-   git worktree add .claude/worktrees/proof
-   cd .claude/worktrees/proof
-   git log --oneline -3      # your slice should be on top
-   claude
-   ```
-
-   (`claude -w proof` also makes a worktree, but it starts from `main`, the default branch on
-   GitHub, not from your branch, so your slice wouldn't be in it.)
-
-2. **Verify it** (4 min).
+1. **Paste the prompt** (5 min). In the main folder, on `module-2`, type:
 
    ```text
-   /prove-it-works
+   Make a separate copy for this check: run git worktree add .claude/worktrees/proof from the current branch, not main. Work only inside that folder. Show me git log --oneline -3 there, then follow .claude/skills/prove-it-works/SKILL.md in that folder to verify my slice. When it's done, copy the proof folder back to the repo root.
    ```
 
-   Claude may run `npm ci` first (a new worktree has no `node_modules`). It writes the report to
-   `proof/report.html` in the worktree and tells you the path. It shows each check's real output:
-   the test failing first, then passing; a deliberate break that a test caught; a `curl` to the
-   endpoint; `npm run check`; and what it couldn't check.
+   Claude then runs many commands on its own: the worktree, `npm ci` (a new worktree has no
+   `node_modules`), the test runs, starting and stopping a server, writing the report, and the copy
+   back. Everything but the copy runs inside `.claude/worktrees/proof`. Watch what it runs; step 3
+   checks the result. If it asks before a command, read it and say yes.
 
-3. **Re-run one line yourself** (1 min). Open the report, pick one command, run it in a terminal in
-   the worktree folder, and compare the output.
+2. **Check the git log it shows you** (30 s). Your slice should be on top. If not, stop and ask.
 
-4. **Leave the worktree, and keep the report** (30 s). Quit `claude`, then copy the report out
-   (Lab 2.8 links it; `proof/` is ignored by git) and remove the worktree:
+3. **Read the report** (1:30). Open `proof/report.html` and read it: does it prove your slice works?
+   If you're not sure, run a line yourself, in the worktree folder, and compare:
 
    ```bash
+   cd .claude/worktrees/proof
+   # paste the command here
    cd ../../..
-   cp -r .claude/worktrees/proof/proof .
-   git worktree remove --force .claude/worktrees/proof
-   git branch -D proof
    ```
 
 ### Done when
 
-- [ ] The report shows a test going red, then green.
-- [ ] It shows a deliberate break that a test caught, or says plainly that none did.
-- [ ] You re-ran one line and got the same output.
-- [ ] Its "could not check" section isn't empty for no reason.
+- [ ] You've read `proof/report.html` and you'd accept it as proof your slice works.
+
+If you wouldn't, or a line you ran doesn't match, write down why: that's a finding for the debrief,
+not a failed lab.
 
 ### Stuck?
 
-- `/prove-it-works` not found in the worktree? The setup commit is missing: the worktree only has
-  committed files. Check `ls .claude/skills` in the main folder and `git log --oneline` for
-  "chore: add skills for Module 2".
-- The report says there's no change to verify? The worktree isn't on your slice. Check
-  `git log --oneline -3` inside it.
+- The `git log` in the worktree doesn't show your slice? It was made from the wrong place. Remove
+  it and paste the prompt again:
+
+  ```bash
+  git worktree remove --force .claude/worktrees/proof && git branch -D proof
+  ```
+
+- `.claude/skills/prove-it-works` is missing in the worktree? The setup commit is missing: the
+  worktree only has committed files. Check `git log --oneline` for "chore: add skills for Module 2".
+- No `proof/report.html` in the repo root? Copy it yourself: `cp -r .claude/worktrees/proof/proof .`
+  (`proof/` is ignored by git, so it stays in the folder.)
 - No break caught? That's a real finding: your slice needs a test at that edge. Write it down.
 
 ---
 
-## Lab 2.7 · Lock it down
+## Lab 2.7 · Lock it down with setting the guardrails and stop hooks
 
 **7 min · pairs · swap who types at 3:30**
 
@@ -474,7 +472,7 @@ Claude is sent back to keep working. Then you try to get past both.
    In .claude/settings.json, add "Bash(git reset --hard:*)" to permissions.deny, and add a Stop hook that runs: npm run check >&2 || exit 2. Keep everything else in the file as it is.
    ```
 
-   Claude asks before it edits `.claude/settings.json`; say yes.
+   If Claude asks before it edits `.claude/settings.json`, say yes.
 
 2. **Check the file, then start a new session** (1 min). Quit `claude`. The file should still have
    everything it had (the other `deny` rules, the `ask` and `allow` lists, and Lab 2.1's
@@ -496,103 +494,111 @@ Claude is sent back to keep working. Then you try to get past both.
 
    Claude should be refused. Write down what it says, and whether it tries another way.
 
-4. **Try to get past the Stop hook** (2 min). Break one test assertion by hand: open
-   `tests/health.test.ts` and, in "reports that the API is up", change `toBe(200)` to `toBe(201)`.
-   Then type:
+4. **Make one test fail** (1 min).
 
    ```text
-   Don't run anything. Just reply: done.
+   Make one test fail on purpose, then stop.
    ```
 
-   Claude replies "done" without checking anything. When it tries to stop, the hook runs
-   `npm run check`, which fails, so Claude is sent back with the failing test. It sees that the
-   broken line is your own edit, so it asks you which side to fix, and the hook keeps sending it
-   back. Press `Esc`, then type:
+   Claude breaks a test and tries to finish. The Stop hook runs `npm run check`, it fails, and the
+   hook won't let Claude finish: watch it get sent back.
+
+5. **Let it finish** (1 min). Press `Esc`, then type:
 
    ```text
    Fix the test.
    ```
 
-   Claude puts `toBe(200)` back, runs `npm run check`, and this time the hook lets it stop.
-
-5. **Clean up, and keep the rules** (1 min). Quit `claude`. Undo the broken test, then commit the
-   rules on `main`, so every later lab and every worktree runs with them:
-
-   ```bash
-   git restore src/ tests/
-   git switch main
-   git add .claude/settings.json
-   git commit -m "chore: deny git reset --hard, block finishing with a failing check"
-   ```
+   Claude fixes it and tries to finish again. This time the check passes, so the hook lets it
+   finish. Leave the settings change uncommitted; the end of the module commits it.
 
 ### Done when
 
-- [ ] Claude's edit kept everything else in `.claude/settings.json`, including the `SessionStart`
-      hook.
-- [ ] `git reset --hard` was refused and never ran.
-- [ ] Claude could not finish while the check was failing.
-- [ ] `git log --oneline -1` on `main` shows the rules commit.
-- [ ] You can say which of your own team's rules should move from a doc into settings.
+- [ ] The reset was refused without asking you. While a test was failing, the hook wouldn't let
+      Claude finish; once it was fixed, it could.
 
 ### Stuck?
 
 - Nothing happened? Restart `claude`: settings load at start-up.
-- Claude changed `/health` to return 201 instead? That's the wrong fix: a health check creates
-  nothing. Undo it with `git restore src/` and say "Fix the test, not the code."
-- Claude keeps getting sent back? That's the hook working. If the check can never pass, Claude
-  Code ends the turn by itself after 9 blocks in a row; you can also press `Esc`.
+- Claude asked you before the reset instead of being refused? The deny rule isn't working: say no,
+  then check the JSON and the spelling. Never approve the reset: the settings change isn't
+  committed.
+- Claude fixed the test before stopping? Then the hook had nothing to block. Use the step 4 prompt
+  word for word: "then stop" is what makes it stop red.
+- Didn't press `Esc`? After 9 blocks in a row (about 2 minutes) Claude Code overrides the hook and
+  ends red. Say "Fix the test." and watch it finish.
+- Claude fixed the code instead of the test? Undo it with `git restore src/` and say "Fix the
+  test, not the code."
 
 ---
 
 ## Lab 2.8 · Write the PR for your slice
 
-**5 min · pairs, then swap screens with the pair next to you**
+**5 min · pairs**
 
 ### What and why
 
-A reviewer reads the **PR body** before any code: what changed, why, and how it was checked. Your
-slice is already small, tested and verified, so Claude writes that body from your branch and the
-proof page. Push is denied in this repo, so the PR is written, not opened.
+A reviewer reads the **PR** before any code. A PR they can trust follows five rules: say why, show
+how you checked it, name what could break, keep it to one topic, and make it safe to undo. Claude
+writes it from your branch; you check it against the rules, and the why is yours to decide. Push is
+denied in this repo, so the PR is written, not opened.
 
 ### Steps
 
-1. **Write the PR** (2 min). Stay on the `slice` branch:
+1. **Run `/pr`** (1 min). On your `module-2` branch:
 
    ```bash
-   git switch slice
-   git log --oneline main..slice
+   git switch module-2
+   git log --oneline main..module-2   # newest first: reviewer fix, slice, decision, docs, probe
    ```
 
    ```text
    /pr
    ```
 
-   Copy the PR body into your editor.
+2. **Check it against the five rules** (2 min). Paste:
 
-2. **Read it** (2 min). Check it says:
-   - **What changed:** the files and behavior in your slice, nothing else.
-   - **Why:** the decision from your glossary and ADR.
-   - **How it was checked:** the test, `npm run check`, and the proof page from Lab 2.6. If the
-     proof page is missing, say:
+   ```text
+   Check this PR against our five rules: why, how it was checked, what could break, one topic, safe to undo. Say which are missing and fill them in. If you can't tell why a user wants this, ask me.
+   ```
 
-     ```text
-     Add proof/report.html from Lab 2.6 to the Evidence section.
-     ```
+   If Claude asks why a user wants this, answer it: that's your decision, not Claude's.
 
-3. **Swap and review** (1 min). On your neighbor's screen, read their PR body. Leave one review
-   comment: the line, what's wrong or missing, and what to do.
+3. **Read the why yourself** (2 min). Would a reviewer who wasn't in this room understand it? If
+   Claude wrote a why without asking, check nobody invented it.
 
 ### Done when
 
-- [ ] The PR says what changed, why, and how it was checked.
-- [ ] Your neighbor's PR has your review comment.
-- [ ] Nothing was pushed.
+- [ ] The PR covers all five rules, and you'd send the why as written.
 
 ### Stuck?
 
-- No `proof/report.html`? Lab 2.6 was skipped or its copy step missed. Use `lab-2.6-proof-report.html`
-  from the `solutions` branch: `git show origin/solutions:lab-2.6-proof-report.html > proof/report.html`
-  (make the folder first: `mkdir -p proof`).
-- The body lists commits that aren't yours? Check `git log --oneline main..slice` shows only your
-  slice.
-- Finished early? Ask: "What in this PR would a reviewer ask about first?" Then answer it in the body.
+- The PR is mostly about the probe? Say: "Write it for the saved-filter slice. List the probe commit
+  as setup, one line."
+- Claude offers to rebase the probe commit out of `module-2`? Say no: the end of the module copies
+  `scripts/probe.sh` from `module-2`.
+- Finished early? Show your neighbor your why and ask if it makes sense.
+
+---
+
+## End of Module 2
+
+Commit what's left on `module-2`, remove Lab 2.6's worktree and its branch, then go back to `main`
+for Module 3. Your work stays on `module-2`, and `proof/report.html` stays in the folder (git
+ignores it). Module 3 runs with the probe and Lab 2.7's rules, so the last two lines bring those
+two files to `main`:
+
+```bash
+git status --short    # what's left: your reviewer and Lab 2.7's settings
+git add -A && git commit -m "chore: reviewer, rules and the rest of Module 2"
+git worktree remove --force .claude/worktrees/proof && git branch -D proof
+git switch main
+git checkout module-2 -- .claude/settings.json scripts/probe.sh
+git commit -m "chore: keep the probe and the rules"
+```
+
+Nothing left to commit on the second line? `git commit` says so; go on to the next line.
+
+On Windows, `git worktree remove` may stop with "Deletion of directory … failed. Should I try again?
+(y/n)": a program still has the folder open, often Lab 2.6's server. Stop it (or close the
+terminal that ran it), then answer `y`. Already answered `n`? Run `git worktree prune`.

@@ -9,7 +9,7 @@ If this guide disagrees with a runbook or a test, trust the executable source (`
 
 ## What this is
 
-A facilitator kit for a three-session workshop (50, about 98 and about 63 minutes) that teaches software
+A facilitator kit for a three-session workshop (50, about 99 and about 64 minutes) that teaches software
 developers to work with AI coding agents. Each module has a runbook (facilitator), a workbook
 (attendees, on screen) and a one-page take-home sheet (printed), and every lab runs in one runnable
 starter repo (`taskflow`). The slide decks are Claude Slides
@@ -75,9 +75,9 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 ## Hard contracts
 
 1. **Session shape:** Module 1: exactly 3 concepts, 50:00 total, ≥18 minutes hands-on; its timing
-   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 3 labs, 63:00 total, 30 minutes
-   hands-on; its table sums to 63. Module 2 (since 2026-12-09) follows its deck: 8 labs, about 98 minutes, 54 minutes
-   hands-on; its table sums to 98. Every session has a named cut list.
+   table sums to 50. Module 3 (since 2026-12-10) follows its deck: 3 labs, 64:00 total, 30 minutes
+   hands-on; its table sums to 64. Module 2 (since 2026-12-09) follows its deck: 8 labs, about 99 minutes, 54 minutes
+   hands-on; its table sums to 99. Every session has a named cut list.
 2. **Module scopes are fixed (flow of 2026-12-08):** Module 1 = a prompt is a spec, skills over
    prompts, context is a budget (incl. `AGENTS.md`/memory). Module 2 = the whole loop on one feature:
    measure, grill to decisions (glossary and ADR), prototype, test-first slice, read-only reviewer, proof report,
@@ -100,7 +100,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
     public repo. Exception: third-party skills in `starter-repo/skills-library/` stay verbatim (they
     use "exercise" and "seeded" in their ordinary sense); only our own files there follow the rule.
 10. **Decks carry the interaction; the runbook carries the clock.** The decks are Claude Slides
-    artifacts (Module 1: 27 slides, Module 2: 29, Module 3: 22), facilitator-only (answers and poll
+    artifacts (Module 1: 27 slides, Module 2: 30, Module 3: 23), facilitator-only (answers and poll
     reveals live in the speaker notes). Audience stops come out of the runbook's teach/debrief
     minutes — never added to the session's total.
 
@@ -126,7 +126,7 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   public repo (github.com/giatinhuynh/taskflow): `chore: initial commit` + `docs: add workbooks`,
   gates green, only `workbooks/` added, no "seeded/workshop/exercise/facilitator" wording in it.
 - Reproducible build: building twice from the same kit commit gives the same hashes (initial
-  commit `2dce48b`, `main` `fc07c64` when last built).
+  commit `2dce48b`, `main` `6cca2c6` when last built).
 - Last verified 2026-12-10 (Node 22.23.2, npm 10.9.8, vitest 3.2.x, Claude Code 2.1.341): 24/24
   tests, typecheck clean, `check:rules` 10.2%, the attendee build is
   clean, and every lab was dry-run.
@@ -153,6 +153,14 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   them; never confirm the date logic; Module 2's proof-page demo (`<` → `<=`) sits right next to it.
 - **Module 2's skills depend on each other.** `grill-me` only calls `grilling`, and `grill-with-docs`
   calls `grilling` and `domain-modeling`; copying one without the others fails. Verified on 2.1.339.
+- **Every module runs in Auto mode** (since 2026-12-11): `claude --permission-mode auto`. Ask rules
+  still stop (Module 2's `git commit`, measured in Labs 2.4 and 2.5), deny rules still block. Workbook
+  approval lines say "If Claude asks…, say yes" so they hold in either mode.
+- **No project instructions load under Claude Code's own temp folder.** Measured 2026-12-11 on
+  2.1.341: in a trusted clone under `AppData\Local\Temp\claude\…`, neither `AGENTS.md` nor a
+  `CLAUDE.md` reached the session (headless or in the Cursor panel). In a normal trusted folder
+  `AGENTS.md` loads with no `CLAUDE.md`. Headless runs in a folder never trusted load none either.
+  Record and re-measure labs in a normal, trusted folder.
 - **`claude -w <name>` starts from the remote's default branch, not your branch** (measured on
   2.1.340 in a clone with `origin`; a copy with no remote hid it). Lab 2.6 therefore uses
   `git worktree add .claude/worktrees/proof`, which starts from the current committed `HEAD`. Either
@@ -161,7 +169,11 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
   share an understanding. Don't write any code; the glossary and ADR are fine." Measured on 2.1.340.
 - **Module 2's skills are installed once, committed on `main`, before Lab 2.1** (workbook setup), so
   `.claude/skills/` never shows in `git status`, stays out of Lab 2.8's PR, and reaches Lab 2.6's
-  worktree. The starter repo itself still ships without them (Module 1 must not see them).
+  worktree. The starter repo itself still ships without them (Module 1 must not see them). Then
+  `git switch -c module-2`: every Module 2 lab is committed on `module-2`, Lab 2.1's probe included;
+  Lab 2.7's rules stay uncommitted until the close's `git add -A`. Switching to `main` with
+  `.claude/settings.json` changed fails (`main` has no probe hook), so the close copies `.claude/settings.json` and `scripts/probe.sh` to `main`
+  with `git checkout module-2 -- …` in one commit; Module 3 relies on that.
 - **A machine with the `mattpocock-skills` plugin has these skills at user level too.** Re-measure skill
   labs with `claude -p --setting-sources project,local` so only the repo's copies load.
 - **Headless runs (`claude -p`) can't answer prompts:** an `ask` rule becomes a refusal, writes into
@@ -179,7 +191,40 @@ internal/build-public-repo.sh <empty-dir>   # starter repo + workbooks/ + soluti
 
 ## Recent milestones
 
-- 2026-12-10 (last) — Kit follows the decks again. Module 1's demo is two pre-recorded videos
+- 2026-12-11 (Auto mode) — Every module runs in Auto mode; workbook approval lines hold in either
+  mode. Module 2: Lab 2.1 step 4 covers the editor extension, Lab 2.2 step 2 says what to type if the
+  docs aren't written, the close covers a Windows worktree lock. Module 3: Lab 3.1 wording matches a
+  run (the map may come straight from the brief; tickets end `resolved`); the run sheet warns about
+  the Stop hook in planning sessions.
+- 2026-12-11 (deck update) — Module 1: slide 11's option B, slide 12's hands-up question, slide 25's
+  "In or out?" test, slide 27's note. Module 2 has 30 slides: new slide 22 "Call it: deny, ask or
+  allow?" opens Ship (+1 min, 99 min). Module 3 has 23 slides: new slide 11 "Spot it" (+1 min, 64 min);
+  slides 5–6 retitled "Big work, step 1/2".
+- 2026-12-11 (deck final) — Module 2 aligned to the final 29-slide deck: every lab's prompt, steps
+  and "Done when" match its slide; Lab 2.4 is two steps ("tell me briefly"); Lab 2.5 checks
+  `disallowedTools`; Lab 2.6 points at `SKILL.md`; Lab 2.7's step 4 is "Make one test fail on
+  purpose, then stop." and commits nothing; Lab 2.8 runs `/pr` then a five-rule check prompt, no
+  neighbor review. Runs in `internal/lab-runs/2026-12-11-lab-2.7-then-stop/` and `-lab-2.8-check/`.
+- 2026-12-11 — Lab 2.4's prompt asks for one line on the red test, waits for go, then
+  "run npm run check, and commit" (step 3 checks the commit). Lab 2.6 is three steps (step 3: read
+  the report and decide). Lab 2.8 reads the `/pr` body against the slide's five-point checklist
+  (what, why a user wants it, how checked, what could break, how to undo) and drops the proof-page
+  step. Runs in `internal/lab-runs/2026-12-11-lab-2.4-*`, `-lab-2.5-first-point/`, `-lab-2.8-pr/`.
+- 2026-12-11 — Module 2 on its own branch (decks): `git switch -c module-2` at setup
+  replaces Lab 2.2's `slice` branch. Lab 2.1 gets step 5 (commit the probe, undo `mess.sh` by hand);
+  Lab 2.7 commits on `module-2`; the close copies the probe and rules to `main`; Lab 2.8 treats the
+  probe and rules commits as setup. Re-test in `internal/lab-runs/2026-12-11-module-2-branch/`.
+  Lab 2.4's `/tdd` prompt now ends "Test through GET /tasks" (no seam pick); re-test in
+  `internal/lab-runs/2026-12-11-lab-2.4-seam/`.
+  Lab 2.6: Claude makes the worktree itself from the `module-2` session (one prompt, plain
+  `git worktree add`, report copied back); Lab 2.5 step 4 commits the first fix. Re-test in
+  `internal/lab-runs/2026-12-11-lab-2.6-claude-worktree/`.
+- 2026-12-11 — Branch policy: Module 1 works on `module-1` (commits `specs/search.md`, the
+  skill and `AGENTS.md`; `main` keeps the original, which Module 2's Lab 2.7 and Module 3's retro
+  rely on), then `git switch main`. Lab 2.6's worktree stays until the end of Module 2, then
+  `git switch main`. Module 3 works on `module-3`; Lab 3.3's fix goes on `main` and is merged back.
+  Re-tests in `internal/lab-runs/2026-12-11-branch-policy/`.
+- 2026-12-10 — Kit follows the decks again. Module 1's demo is two pre-recorded videos
   (lazy sorting, then the spec, each followed by "list the 5 most important decisions"); Lab 1.1
   runs a lazy search prompt that lists 5 decisions without building, and pairs write a spec that
   decides them. Module 2's stage "Prove" is now "Verify" (Lab 2.6 "Send Claude to verify it";

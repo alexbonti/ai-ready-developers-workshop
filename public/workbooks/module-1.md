@@ -1,7 +1,8 @@
 # Module 1 · Claude Foundations
 
 Everything you need for Module 1 is on this page: setup, then three labs. Work top to bottom.
-**Nothing in these labs gets committed.** You try things, look at what Claude did, then undo.
+You work on a `module-1` branch and commit after each lab, so your work stays and `main` stays as
+it was for Modules 2 and 3.
 
 | Lab | Time |
 |---|---|
@@ -23,16 +24,19 @@ npm ci
 npm test               # should end with: Tests  24 passed (24)
 ```
 
-Stay on `main`. There is no lab branch, because nothing here gets committed.
-
-**Undo a lab's changes** (also deletes new files, like your skill):
+Then make your branch for today:
 
 ```bash
-git restore . && git clean -fd
+git switch -c module-1
 ```
 
-After Lab 1.2, this deletes your skill too. Copy `.claude/skills/<name>/SKILL.md` somewhere outside
-the repo first if you want to keep it.
+Commit before you switch branches. Uncommitted changes come with you.
+
+Then set Claude Code to **Auto mode** for all three modules: start it with
+`claude --permission-mode auto`, or pick **Auto** in the mode menu under the prompt box in the VS Code
+or Cursor extension. In Auto mode Claude edits files and runs commands without asking each time.
+Deny rules still block, and ask rules still stop and wait for your yes. No Auto in your mode list?
+Use the default mode and say yes when Claude asks.
 
 ## How every lab works
 
@@ -40,7 +44,8 @@ the repo first if you want to keep it.
   (the navigator). Swap halfway.
 - Each lab has the same parts: **What and why**, **Steps**, **Done when**, and **Stuck?**
 - The agent is set up not to read this folder, so the labs stay a fair test. Read them yourself.
-- Keep anything you write (prompts, counts, notes) in your editor or on paper, not in the repo.
+- Keep notes (prompts, counts) in your editor or on paper. The repo gets one commit per lab: your
+  spec, your skill, your `AGENTS.md`.
 
 ---
 
@@ -52,7 +57,8 @@ the repo first if you want to keep it.
 
 When you give Claude a lazy prompt, it still writes code that works. But it quietly makes the
 important decisions for you. In this lab Claude lists those decisions before it builds anything,
-then you write a spec prompt that makes them yourself. Nobody builds or commits in this lab.
+then you write a spec prompt that makes them yourself. Nobody builds in this lab: the spec file is
+the only commit.
 
 ### Steps
 
@@ -69,9 +75,15 @@ then you write a spec prompt that makes them yourself. Nobody builds or commits 
 3. **Swap.** Your partner reads your spec as if they were Claude: what would Claude still decide for
    you? Write each one down.
 
-4. **Fix those gaps.** Add a line for each, then swap back if there's time.
+4. **Fix those gaps. Save it as `specs/search.md` and commit.** Add a line for each gap, then:
 
-**Keep your spec text.** Lab 1.2 turns it into a skill.
+   ```bash
+   mkdir -p specs
+   # save your spec as specs/search.md
+   git add specs/search.md && git commit -m "docs: spec for search"
+   ```
+
+**Keep your spec.** Lab 1.2 turns the habit into a skill.
 
 ### The five parts of a spec
 
@@ -88,15 +100,13 @@ The example is sorting, the one from the demo. Write your own for search.
 ### Done when
 
 - [ ] Your partner can't find a decision Claude would still make for you.
+- [ ] `git log --oneline -1` shows your spec commit, and `git status` shows no code changes.
 
 ### Stuck?
 
-- Claude started coding anyway? Press `Esc`, undo with `git restore . && git clean -fd`, and run the
-  prompt again in plan mode: `claude --permission-mode plan`.
+- Claude started writing code anyway? Press `Esc`, undo it with `git restore . && git clean -fd`,
+  and run the prompt again in plan mode: `claude --permission-mode plan`. Nobody builds in this lab.
 - A rule like "handle edge cases sensibly"? It decides nothing. Say which case, and what happens.
-- Finished early? Run your spec in a new session, ending it the same way (*"Don't write any code
-  yet … list the 5 most important decisions you'd make that I haven't specified"*), and compare the
-  two lists.
 
 ---
 
@@ -149,9 +159,16 @@ it loads without you naming it.
    a spec with the five parts, and ask before building. **Stop there: don't build.** Say no, then
    quit `claude`.
 
+5. **Commit the skill:**
+
+   ```bash
+   git add .claude/skills/spec-first && git commit -m "chore: add spec-first skill"
+   ```
+
 ### Done when
 
 - [ ] Your skill loaded on its own, and Claude showed you a spec and asked before building.
+- [ ] The skill is committed on `module-1`, and no code changed.
 
 ### Stuck?
 
@@ -159,7 +176,8 @@ it loads without you naming it.
   `name:` and `description:` between the two `---` lines, and that you restarted `claude`.
 - Still nothing? Type `/spec-first` to check the skill itself works. If it does, the description is
   the problem: rewrite it with the words you just typed, restart, and try again.
-- Want to keep the skill? Copy it outside the repo before you undo.
+- Claude built anyway? Press `Esc`, then `git restore . && git clean -fd` (your committed skill
+  stays), and try again.
 
 ---
 
@@ -201,12 +219,33 @@ line by line. Shorter is a side effect; the goal is that every line is true and 
 
    Watch which commands it runs.
 
+5. **Commit it on `module-1`.** The original stays on `main`:
+
+   ```bash
+   git add AGENTS.md && git commit -m "docs: short, accurate AGENTS.md"
+   ```
+
 ### Done when
 
 - [ ] You agree with every line left in `AGENTS.md`.
 - [ ] Claude ran checks that exist.
+- [ ] `AGENTS.md` is committed on `module-1`.
 
 ### Stuck?
 
 - Not sure about a line? Ask of it: *"Would this be true in any repo?"* If yes, it's generic: cut it.
 - Claude ran a command that doesn't exist? Something wrong survived the cleanup. Find the line.
+
+---
+
+## End of Module 1
+
+Commit anything left, then go back to `main` for the next module:
+
+```bash
+git status            # nothing to commit? good
+git switch main
+```
+
+Commit before you switch branches. Uncommitted changes come with you. Your work stays on
+`module-1`: `git log --oneline main..module-1` shows your three commits.

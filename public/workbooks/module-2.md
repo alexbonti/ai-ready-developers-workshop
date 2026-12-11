@@ -270,18 +270,25 @@ GET /tasks?filter=<id>&status=done, and the saved filter says status=todo. Which
 2. **Run it and pick one** (1 min). Open what it builds and try both answers.
 
 3. **Write your decision and why in one line** (1 min), in your editor, with the decisions from Lab
-   2.2. If your grill already settled it, check the prototype agrees.
+   2.2. If your grill already settled it, check the prototype agrees. Then put it in the ADR too, so
+   Lab 2.4 and your reviewer see it settled (replace `<your line>`):
+
+   ```text
+   Record this in ADR 0003 in place of its open question, and change nothing else: <your line>
+   ```
 
 4. **Delete the prototype** (30 s). The decision stays; the code goes. `git status --short` shows
    what's new; delete only that (for example `rm -rf prototype`), then check again:
 
    ```bash
-   git status --short     # no prototype left
+   git status --short     # no prototype left; only the ADR changed
+   git add docs && git commit -m "docs: decide what wins when a saved filter meets a request parameter"
    ```
 
 ### Done when
 
-- [ ] One line says which wins and why, and `git status` shows no prototype.
+- [ ] One line says which wins and why, it is in ADR 0003 and committed, and `git status` shows no
+      prototype.
 
 ### Stuck?
 
@@ -542,7 +549,7 @@ denied in this repo, so the PR is written, not opened.
 
    ```bash
    git switch module-2
-   git log --oneline main..module-2   # newest first: reviewer fix, slice, docs, probe
+   git log --oneline main..module-2   # newest first: reviewer fix, slice, decision, docs, probe
    ```
 
    ```text

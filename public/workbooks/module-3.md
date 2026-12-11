@@ -110,7 +110,13 @@ decide. No code is written in this lab.
    the ticket, closes it, adds one line to the map's **Decisions so far**, and stops.
 
 3. **Repeat step 2** until no ticket is open and **Not yet specified** is empty. If you feel the pull
-   to start building, you've reached the edge of the map: stop there.
+   to start building, you've reached the edge of the map: stop there. A ticket may also change files
+   outside `.scratch/` (often `GLOSSARY.md`); commit those now, so Lab 3.2's build commit stays clean:
+
+   ```bash
+   git status --short     # .scratch/ is ignored; anything listed came from a ticket
+   git add -A && git commit -m "docs: what the map decided"
+   ```
 
 ### Done when
 
@@ -118,6 +124,7 @@ decide. No code is written in this lab.
       to the ticket that holds the reasoning.
 - [ ] Every ticket in `.scratch/<name>/issues/` is resolved: its status line says so.
 - [ ] You wrote down the map's path. Lab 3.2 starts from it.
+- [ ] `git status --short` is empty: anything a ticket changed outside `.scratch/` is committed.
 
 ### Stuck?
 

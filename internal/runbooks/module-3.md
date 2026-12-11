@@ -149,6 +149,9 @@ fog, not a ticket?" Take two answers. Close: "The map is finished, nothing left 
 - **Watch for:** Claude offering to skip the map or answer everything now ("Write the map and its
   tickets, and stop"), or starting to write code ("Stop. We are only deciding"). No `/handoff`: the
   map is the handoff. Skills won't load: write the map by hand from the template in the workbook.
+- **Files outside `.scratch/`:** tickets can edit tracked files. In the 2026-12-11 recording, two
+  tickets (glossary words, the handoff check) wrote `GLOSSARY.md`. Step 3 commits them, so Lab 3.2's
+  `/implement` commit and Lab 3.3's "nothing to commit on module-3" stay clean.
 - **Out of time:** note what's open; Lab 3.2 starts from the prepared map, so nobody falls behind.
 
 ## Build chain (0:22–0:38)

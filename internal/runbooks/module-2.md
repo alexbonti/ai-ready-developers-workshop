@@ -275,6 +275,9 @@ prototype answers a question, then it's deleted.*
 
 ### Lab 2.3 answers
 
+- **The decision goes in ADR 0003 (since 2026-12-11).** Step 3 has Claude replace the ADR's open
+  question with the pair's line, and step 4 commits it. In the 2026-12-11 recording the line only went
+  in the notes, and Lab 2.5's reviewer then flagged the code as "built before the ADR settled it".
 - **The question is fixed:** "GET /tasks?filter=<id>&status=done, and the saved filter says
   status=todo. Which wins?" (The slide's wording says `status=open`; taskflow's statuses are `todo`,
   `doing` and `done`, so the workbook says `todo`.) It has three defensible answers: the saved filter wins, the request wins, or both apply

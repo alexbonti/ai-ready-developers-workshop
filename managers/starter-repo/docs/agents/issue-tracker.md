@@ -14,11 +14,13 @@ everything; check it works with `gh auth status` first.
 - A spec: `gh issue create --title "Spec: <feature>" --label spec --body-file <file>`.
 - Tickets: one issue per ticket, blockers first, each with `--label ready-for-agent`. The body
   starts with `Part of #<spec>` and lists its acceptance criteria as `- [ ]` checkboxes.
+- Link each ticket to the spec as a sub-issue, and to the tickets that block it with GitHub's
+  "blocked by" link, so the issue page shows what blocks what.
 - Write bodies to a temporary file outside the repo and pass `--body-file`.
 
 ## When a skill says "fetch the relevant ticket"
 
-`gh issue view <number> --comments`. The user will normally give the number.
+`gh issue view <number> --json title,body,labels,comments`. The user will normally give the number.
 
 ## When a ticket's work is done
 

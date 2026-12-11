@@ -123,6 +123,31 @@ switch ($Video) {
     TypeSlow 'git --no-pager diff --color=always AGENTS.md | Select-Object -Skip 24 -First 32'; K '{ENTER}'; Hold 7
     RecStop
   }
+  'F56' {
+    Prep 'demo/foundations'
+    Copy-Item -Recurse -Force 'C:\Users\Welcome\Documents\GitHub\ai-ready-developers-workshop\managers\starter-repo\.claude\skills\handoff' "$T\.claude\skills\handoff"
+    Rec 'F56-long-session'
+    Launch 'Fresh session. Cost: $0.'
+    $n = 0
+    while ($true) {
+      $j = Judge "F56-$n" 'Next: {send, caption} or {action: context|usage|compact|handoff|fresh|wait|done, caption, arg}.'
+      $n++
+      if ($j.action -eq 'done') { break }
+      switch ($j.action) {
+        'context' { Caption "MARK context $n"; Slash $j.caption '/context' 4; Caption "MARK context-shown $n"; Peek ([int]$(if ($j.arg) { $j.arg } else { 9 })) 8 }
+        'usage'   { Caption "MARK usage $n"; Slash $j.caption '/usage' 4
+                    Front; [GK]::SetCursorPos(900, 500) | Out-Null
+                    for ($i = 0; $i -lt [int]$(if ($j.arg) { $j.arg } else { 6 }); $i++) { [GK]::mouse_event(0x0800, 0, 0, 120, [IntPtr]::Zero); Start-Sleep -m 60 }
+                    [GK]::SetCursorPos(1700, 500) | Out-Null; Caption "MARK usage-shown $n"; Hold 6; K '{ESC}'; Start-Sleep 1 }
+        'compact' { Caption "MARK compact $n"; Slash $j.caption '/compact' 5 }
+        'handoff' { Caption "MARK handoff $n"; $script:sub = Get-Date; Slash $j.caption "/handoff $($j.arg)" 2; WaitTurn; Caption "MARK handoff-done $n" }
+        'fresh'   { Caption "MARK fresh $n"; Quit; Launch $j.caption }
+        'wait'    { Hold ([int]$j.arg) }
+        default   { Caption "MARK say $n"; Say $j.caption $j.send; Caption "MARK said $n"; Hold 3 }
+      }
+    }
+    RecStop
+  }
   'F7a' {
     Prep 'demo/bloated-agents'; Rec 'F7a-bloated-agents'
     Caption 'F7a · This repo''s AGENTS.md is 114 lines long'; Hold 3

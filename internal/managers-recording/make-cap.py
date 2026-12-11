@@ -26,12 +26,12 @@ def seg(name, i, src, t, d, cap='', boxes=(), mask=None, work=False):
         tf = os.path.join(WORK, f'{name}-{i}.txt')
         open(tf, 'w', encoding='utf-8', newline='\n').write('\n'.join(textwrap.wrap(cap, 78)))
         size = 64 if work else 40; y = f'(h-th)/2-{BH // 2}' if work else f'{H}+({BH}-th)/2'
-        vf.append(f"drawtext=fontfile='{FONT}':textfile='{esc(tf)}':fontcolor=white:fontsize={size}:line_spacing=10:x=(w-tw)/2:y={y}")
+        vf.append(f"drawtext=fontfile='{FONT}':textfile='{esc(tf)}':expansion=none:fontcolor=white:fontsize={size}:line_spacing=10:x=(w-tw)/2:y={y}")
     p = os.path.join(WORK, f'{name}-{i}.mp4')
     run(['-loop', '1', '-t', f'{d:.2f}', '-i', png, '-vf', ','.join(vf), '-r', '15', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-an', p])
     return p
 
-def W(src, t, secs): return dict(src=src, t=t, d=1.5, cap=f'Claude works… ({secs} s)', work=True)
+def W(src, t, secs): return dict(src=src, t=t, d=1.5, cap=f'Claude works… ({secs} s)' if isinstance(secs, int) else f'Claude works… ({secs})', work=True)
 def C(src, t, d, cap, *boxes, mask=None): return dict(src=src, t=t, d=d, cap=cap, boxes=boxes, mask=mask)
 
 V = {
@@ -87,6 +87,36 @@ V = {
   C('F7b-clean-agents.orig', 190, 4.5, 'Result: 1.3k tokens. Barely smaller, but now every line is true.', (40, 175, 150, 16)),
   C('F7b-clean-agents.orig', 158, 3.5, 'The clean-up cost $0.57, once.', (186, 603, 82, 16)),
   C('F7b-clean-agents', 216, 4, '', mask=455)],
+ 'F5-long-session': [
+  C('F56-long-session', 9.5, 2.5, 'Fresh session. Cost: $0.'),
+  C('F56-long-session', 24.8, 3.5, 'Step 1: pagination, with one early decision: the response stays a plain list.', (12, 128, 1185, 16)),
+  W('F56-long-session', 67, 37),
+  C('F56-long-session', 67, 3, 'Result: built. The list stays plain.', (12, 190, 890, 16)),
+  C('F56-long-session', 707, 3.5, 'Steps 2–10: nine more tasks in the same session: search, sorting, a total count, docs, a review and more.'),
+  W('F56-long-session', 707, '7 min'),
+  C('F56-long-session', 728.9, 5, 'Result: 28% full. Every message re-reads 111.5k tokens; 78.6k of them are the conversation.', (170, 175, 150, 16), (170, 282, 145, 16)),
+  C('F56-long-session', 763.4, 3, 'Step 11: a quick question, late in the session.', (12, 450, 700, 16)),
+  W('F56-long-session', 771, 2),
+  C('F56-long-session', 771, 4, 'Result: 2 s. It still knows the early decision, and why.', (12, 481, 940, 30)),
+  C('F56-long-session', 744.7, 4, 'So far: 12 min 16 s, $2.03.', (20, 52, 260, 46), mask=310)],
+ 'F6-compact-handoff': [
+  C('F56-long-session', 794, 3, 'Same session, 28% full. Step 1: compact it.', (12, 282, 65, 16)),
+  W('F56-long-session', 868.8, 'under 1 min'),
+  C('F56-long-session', 868.8, 4.5, 'Result: 10% full. Each message re-reads 42k tokens, down from 111.5k.', (170, 236, 135, 16), (170, 328, 140, 16)),
+  C('F56-long-session', 887.6, 3, 'Step 2: the same quick question.', (12, 450, 700, 16)),
+  W('F56-long-session', 895, 2),
+  C('F56-long-session', 895, 3.5, 'Result: 2 s. Decision and reason kept.', (12, 481, 1075, 30)),
+  C('F56-long-session', 910.3, 3, 'Step 3: write a handoff note for a fresh session.', (12, 282, 255, 16)),
+  W('F56-long-session', 940, 24),
+  C('F56-long-session', 940, 3, 'Result: a 52-line note.', (12, 358, 850, 16)),
+  C('F56-long-session', 956, 3.5, 'The long session in total: $2.46, compact and handoff included.', (20, 52, 260, 46), mask=310),
+  C('F56-long-session', 990.7, 3, 'Step 4: a fresh session reads the note.', (12, 128, 815, 16)),
+  W('F56-long-session', 1020.6, 4),
+  C('F56-long-session', 1020.6, 4.5, 'Result: 9% full. Each message re-reads 35.9k tokens.', (170, 175, 150, 16), (170, 282, 145, 16)),
+  C('F56-long-session', 1039.4, 3, 'Step 5: the same quick question.', (12, 450, 700, 16)),
+  W('F56-long-session', 1047, 2),
+  C('F56-long-session', 1047, 5, 'Result: 2 s. The decision is kept, but not the reason: it guessed why.', (12, 481, 1100, 30)),
+  C('F56-long-session', 1105.3, 4, 'Fresh session so far: $0.18.', (20, 52, 260, 46), mask=310)],
 }
 names = [n for n in V if not sys.argv[1:] or n.split('-')[0] in sys.argv[1:]]
 for name in names:

@@ -108,7 +108,7 @@ echo
 if [ ! -d node_modules ]; then
   echo "Tests: not run"
   could_not+=("tests: node_modules is missing, run npm ci")
-elif out=$(npm test --silent 2>&1); then
+elif out=$(NO_COLOR=1 FORCE_COLOR=0 npm test --silent 2>&1); then
   echo "Tests: pass ($(printf '%s\n' "$out" | grep -E '^ +Tests ' | sed 's/^ *Tests *//' | head -1))"
 else
   echo "Tests: FAIL"

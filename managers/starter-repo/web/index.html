@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>taskflow</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>taskflow</h1>
+    <label>Project
+      <select id="project"></select>
+    </label>
+  </header>
+  <main>
+    <table>
+      <thead>
+        <tr><th>Title</th><th>Status</th><th>Priority</th><th>Due date</th></tr>
+      </thead>
+      <tbody id="tasks"></tbody>
+    </table>
+    <p id="message" hidden></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

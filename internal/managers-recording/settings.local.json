@@ -1,0 +1,116 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//c/Users/Welcome/Documents/GitHub/**)",
+      "Bash(*Documents/GitHub*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require('fs').appendFileSync('C:/Users/Welcome/Documents/taskflow-foundations/flags/events.log','stop '+Date.now()+'\\n')\""
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require('fs').appendFileSync('C:/Users/Welcome/Documents/taskflow-foundations/flags/events.log','ask '+Date.now()+'\\n')\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require('fs').appendFileSync('C:/Users/Welcome/Documents/taskflow-foundations/flags/events.log','submit '+Date.now()+'\\n')\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require('fs').appendFileSync('C:/Users/Welcome/Documents/taskflow-foundations/flags/events.log','pre '+Date.now()+'\\n')\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require('fs').appendFileSync('C:/Users/Welcome/Documents/taskflow-foundations/flags/events.log','tool '+Date.now()+'\\n')\""
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node C:/Users/Welcome/Documents/taskflow-foundations/statusline.mjs",
+    "padding": 0
+  },
+  "claudeMdExcludes": [
+    "C:/Users/Welcome/.claude/CLAUDE.md",
+    "C:\\Users\\Welcome\\.claude\\CLAUDE.md",
+    "**/Welcome/.claude/CLAUDE.md"
+  ],
+  "skillOverrides": {
+    "anthropic-skills:deep-research": "off",
+    "built-in-browser": "off",
+    "chrome-browser": "off",
+    "computer-use": "off",
+    "docs": "off",
+    "docx": "off",
+    "google-workspace": "off",
+    "import-memory": "off",
+    "morning": "off",
+    "pdf": "off",
+    "pptx": "off",
+    "skill-creator": "off",
+    "xlsx": "off",
+    ".trash": "off",
+    "architect": "off",
+    "blast-radius": "off",
+    "code-review": "off",
+    "codebase-design": "off",
+    "diagnosing-bugs": "off",
+    "domain-modeling": "off",
+    "implement": "off",
+    "new-project": "off",
+    "principle-attack-the-premise": "off",
+    "principle-laziness-protocol": "off",
+    "principle-minimize-reader-load": "off",
+    "principle-never-block-on-the-human": "off",
+    "principle-prove-it-works": "off",
+    "principle-test-behavior-not-implementation": "off",
+    "principle-type-system-discipline": "off",
+    "project-sync": "off",
+    "security-audit": "off",
+    "tdd": "off",
+    "typescript-best-practices": "off"
+  },
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": false,
+    "vercel@claude-plugins-official": false
+  },
+  "env": {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false"
+  },
+  "promptSuggestionEnabled": false
+}

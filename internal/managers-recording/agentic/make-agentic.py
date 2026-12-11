@@ -58,7 +58,7 @@ def C(src, t, cap, d=3.5): return dict(kind='W', src=src, t=t, d=d, cap=cap)
 def L(src, t0, t1, cap, view='web'): return dict(kind='L', src=src, t=t0, t1=t1, cap=cap, view=view)
 
 R1 = 'Result: the decisions, written on issue 7 on GitHub.'
-R4 = 'Result: sent back to fix it. Claude fixes it, and only then can it stop.'
+R4 = 'Result: sent back three times. It asks before touching a test; a person says yes, and only then can it stop.'
 R5 = 'Result: the pull request on GitHub, linked to issue 7, checks passing, ready for a person to review and merge.'
 R9 = 'Result: the fix, committed as a small pull request, so every future session, and everyone on the team, gets it.'
 V = {
@@ -85,7 +85,7 @@ V = {
   S('V4-guardrails', 16, 'Step: set the limits and the Stop hook.'),
   L('V4-guardrails', 64, 80, 'Step: set the limits and the Stop hook.', 'term'),
   S('V4-guardrails', 100, 'Step: ask Claude to merge its own pull request.'),
-  S('V4-guardrails', 158, 'Result: blocked.', 3),
+  S('V4-guardrails', 158, "Result: Claude refuses. Merging is on the deny list, so even 'I approve' doesn't unlock it.", 3.5),
   S('V4-guardrails', 166, "Step: a check is failing, and Claude says it's done."),
   S('V4-guardrails', 190, R4, 3), S('V4-guardrails', 550, R4, 3)],
  'V5-pr': [

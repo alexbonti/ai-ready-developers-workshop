@@ -24,7 +24,8 @@ everything; check it works with `gh auth status` first.
 
 ## When a ticket's work is done
 
-The pull request closes it: its body ends with `Closes #<ticket>` (the `/pr` skill does this).
+The pull request closes it: its body ends with `Closes #<ticket>`, and `Part of` or `Closes` for the
+spec and the request (the `/pr` skill works these out).
 Never close a ticket by hand and never merge a pull request: a person reviews and merges.
 
 ## Wayfinding operations

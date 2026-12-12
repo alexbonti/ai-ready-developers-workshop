@@ -80,10 +80,11 @@ Done when Claude says it's done and the first part of the dashboard shows on the
 ## Review & ship: a pull request a person approves (4 min)
 1. Type `/pr`. Claude pushes the branch and opens the pull request.
 2. Open your repo on GitHub → **Pull requests** tab. Read the summary, the evidence and the risks.
+   At the bottom it says Closes #<your ticket>, and Part of for the spec and the request. Nothing closes until a person merges. Don't merge it today.
 3. Would you approve it? **Don't merge**: that's your team's call, after review.
 4. Optional: type `/usage` to see what your whole session cost.
 
-Done when your pull request is open on GitHub and links to its ticket.
+Done when your pull request is open on GitHub and closes its ticket.
 
 ## Stuck?
 - Claude started writing code during the grill: press **Esc**, then run `git restore . && git clean -fd`.

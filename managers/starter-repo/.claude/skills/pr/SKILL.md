@@ -176,13 +176,35 @@ The blast radius is the potential impact or scope of the changes introduced by t
 
 This repo's tracker is GitHub Issues, so the pull request is the last step of a ticket.
 
-1. Find the ticket: the issue number the work was for (from the user, the branch name, or the
-   commits). Ask if you can't tell. Add `Closes #<ticket>` as the last line of the body, so merging
-   the PR closes the issue.
+1. Find what the PR closes and what it only links (see **Closing issues** below), and end the body
+   with those lines.
 2. Check you are on the feature branch, not `main`, and that `npm run check` passes and everything
    is committed. Stop and say so if not.
 3. Push the branch: `git push -u origin <branch>`. Never force-push.
 4. Save the body to a temporary file outside the repo and open the PR:
    `gh pr create --base main --head <branch> --title "<short title>" --body-file <file>`.
    The title says what a user gets, in plain words.
-5. Reply with the PR's URL (`gh pr view --json url`). Never merge it: a person reviews and merges.
+5. Reply with the PR's URL (`gh pr view --json url`), then two short lists: the issues it will
+   close when merged, and the issues it only links. Never merge it: a person reviews and merges.
+
+## Closing issues
+
+The user types plain `/pr`; work out the issues yourself. Ask only if you can't find any ticket.
+
+1. **Tickets.** Find the issues this branch builds: the ticket(s) passed to `/implement`, the
+   number in the branch name, and the numbers in the commit messages
+   (`git log main..HEAD --format=%B`). Add `Closes #<n>` for every ticket the branch completes.
+2. **Spec.** Follow each ticket up to its spec: its parent issue
+   (`gh api repos/{owner}/{repo}/issues/<n> --jq .parent_issue_url`) or the `Part of #<spec>` line
+   in its body. List the spec's tickets (`gh api repos/{owner}/{repo}/issues/<spec>/sub_issues`).
+   If every one of them is closed already or closed by this PR, add `Closes #<spec>`; otherwise
+   add `Part of #<spec>`.
+3. **Request.** Follow the spec up to the original request, if there is one: its parent issue or the
+   issue its body names (for example `Spec for #<n>`). Add `Closes #<request>` only if this PR
+   completes the spec's last open ticket and the request has no other open spec or ticket;
+   otherwise add `Part of #<request>`.
+4. Put one issue on each line at the end of the body: the `Closes` lines first, then the
+   `Part of` lines.
+
+Nothing closes when the PR is opened: GitHub closes the `Closes` issues when a person merges it.
+Never close an issue yourself (`gh issue close`), and never edit one to mark it done.

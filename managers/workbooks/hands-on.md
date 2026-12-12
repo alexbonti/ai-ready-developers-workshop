@@ -19,9 +19,13 @@ Done when it says "Logged in to github.com account *your-name*".
 gh repo create my-taskflow --private --template giatinhuynh/taskflow --clone
 cd my-taskflow
 npm ci
+```
+It ends with a line about "vulnerabilities". Ignore it; that's normal for a demo project.
+```
 npm run dev
 ```
 Open **localhost:4310** in your browser. Then, in a second terminal in the same folder, type `claude`.
+The first time, Claude Code asks whether you trust this folder. It's your own copy, so choose Yes.
 
 Done when the task list shows in your browser and Claude is open in your repo.
 
@@ -50,6 +54,7 @@ Done when every question is answered by you, and no code was written.
 
 ### Plan 2 · Spec: your decisions, written up (4 min)
 1. In the same session, type `/to-spec`.
+   It stops once to ask "Is that testing approach OK?" Say yes.
 2. Open your repo on GitHub → **Issues** tab → the new spec issue.
 3. Check it says only what you decided. Anything you didn't agree to? Tell Claude, and it fixes the issue.
 
@@ -65,9 +70,10 @@ Done when the tickets are on GitHub and you know the first one's number.
 
 ## Build: the first ticket, test first (12 min)
 1. Type `/implement #<number>`, for example `/implement #3`.
-2. Say yes when it asks to commit.
+2. Say yes when it asks to commit. It may ask twice: once for the ticket, once for the fixes from its own review.
 3. Watch it work: a failing test first, then the code, then every check. It can't stop while a check fails.
 4. When it says it's done, refresh **localhost:4310**.
+   Page doesn't load? Claude may have restarted the server while it tested. Run `npm run dev` again in the first terminal.
 
 Done when Claude says it's done and the first part of the dashboard shows on the page.
 

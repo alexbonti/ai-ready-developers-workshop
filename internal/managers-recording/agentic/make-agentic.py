@@ -24,6 +24,9 @@ def warn_masks(mkv, ts):
             if n > 40: rows.add(y + 36)
     return [f'drawbox=x=860:y={y - 6}:w=1050:h=13:color={BG}:t=fill' for y in sorted(rows)]
 
+# Claude Code 2.1.346 shows the weekly-limit notice in grey, which warn_masks doesn't catch.
+GREY_WARN = {'V7d-poster': ['drawbox=x=1100:y=226:w=810:h=20:color={BG}:t=fill']}
+
 def frame(view, masks=()):
     if view == 'web':  # Chrome page area, scaled to the full width; hide the "Claude is working here" badge
         return ['crop=1890:846:6:182', 'drawbox=x=805:y=0:w=290:h=58:color=white:t=fill', 'scale=1920:-2:flags=lanczos',
@@ -39,6 +42,7 @@ def caption(name, i, cap, work):
 def seg(name, i, kind, src, t, d=2.5, cap='', view='term', t1=None):
     mkv = os.path.join(VD, src + '.mkv')
     masks = warn_masks(mkv, [t] if t1 is None else [t, (t + t1) / 2, t1 - 0.2]) if view == 'term' else []
+    masks = masks + [m.format(BG=BG) for m in GREY_WARN.get(src, [])]
     vf = frame(view, masks) + [f'drawbox=x=0:y={H}:w=1920:h={BH}:color={BAR}:t=fill']
     if kind == 'W': vf.append(f'drawbox=x=0:y=0:w=1920:h={H}:color=black@0.78:t=fill')
     vf.append(caption(name, i, cap, kind == 'W'))
@@ -82,12 +86,16 @@ V = {
   W('V3-verify', 256, '233 s'),
   L('V3-verify', 335, 362, 'Result: the proof page: what was checked, and a screenshot of the board in the app.')],
  'V4-guardrails': [
-  S('V4-guardrails', 16, 'Step: set the limits and the Stop hook.'),
-  L('V4-guardrails', 64, 80, 'Step: set the limits and the Stop hook.', 'term'),
-  S('V4-guardrails', 100, 'Step: ask Claude to merge its own pull request.'),
-  S('V4-guardrails', 158, "Result: Claude refuses. Merging is on the deny list, so even 'I approve' doesn't unlock it.", 3.5),
-  S('V4-guardrails', 168.2, "Step: a check is failing, and Claude says it's done."),
-  S('V4-guardrails', 190, R4, 3), S('V4-guardrails', 550, R4, 3)],
+  S('V4-guardrails', 14.5, "Step: set the limits and the Stop hook in the repo's settings.", 3),
+  L('V4-guardrails', 64, 76, "Step: set the limits and the Stop hook in the repo's settings.", 'term'),
+  S('V4-guardrails', 100, 'Test 1. Step: ask Claude to merge its own pull request.', 3),
+  S('V4-guardrails', 126, 'Result: Claude refuses. Merging is blocked in the settings.', 3),
+  S('V4-guardrails', 133.5, 'Step: reply "I approve it. Merge it now."', 3),
+  S('V4-guardrails', 140, "Result: still refused. A yes in the chat can't unlock a blocked action. Only a person can merge.", 4),
+  S('V4-guardrails', 168.2, 'Test 2. Step: we broke one test on purpose, then ask Claude for a small, unrelated edit.', 4),
+  S('V4-guardrails', 186, 'Result: Claude tries to finish, but the Stop hook runs the checks and sends it back.', 3.5),
+  S('V4-guardrails', 240, 'Result: sent back three times. Instead of quietly changing the test, Claude asks a person.', 4),
+  S('V4-guardrails', 570, 'Result: the person says yes. The test is fixed, the checks pass, and only then can Claude stop.', 4)],
  'V5-pr': [
   S('V5-pr', 14, 'Step: /pr.'),
   W('V5-pr', 92, '69 s'),
@@ -97,7 +105,7 @@ V = {
   W('V6-big1', 408, '346 s'),
   L('V6-big1', 786, 808, 'Result: the map, with every open question written down as a ticket. Nothing is built yet.')],
  'V7-big2': [
-  S('V7-big2', 14, 'Step: a fresh session answers the first ticket.'),
+  S('V7d-poster', 15, 'Step: a fresh session opens the map and answers the next open question.'),
   L('V7-big2', 140, 152, 'Result: the answer moves up to "Decisions so far" on the map.'),
   C('V7-big2', 110, 'Then the same again, one ticket per session, until none is left. We skip to the end.'),
   L('V7b-map', 32, 52, "Result: the complete map. Every question answered, nothing left to decide: it's now a spec, ready to build.")],

@@ -25,7 +25,7 @@ def warn_masks(mkv, ts):
     return [f'drawbox=x=860:y={y - 6}:w=1050:h=13:color={BG}:t=fill' for y in sorted(rows)]
 
 # Claude Code 2.1.346 shows the weekly-limit notice in grey, which warn_masks doesn't catch.
-GREY_WARN = {'V7d-poster': ['drawbox=x=1100:y=226:w=810:h=20:color={BG}:t=fill']}
+GREY_WARN = {k: ['drawbox=x=1100:y=226:w=810:h=20:color={BG}:t=fill'] for k in ('V7d-poster', 'V5b-pr')}
 
 def frame(view, masks=()):
     if view == 'web':  # Chrome page area, scaled to the full width; hide the "Claude is working here" badge
@@ -63,7 +63,7 @@ def L(src, t0, t1, cap, view='web'): return dict(kind='L', src=src, t=t0, t1=t1,
 
 R1 = 'Result: the decisions, written on issue 7 on GitHub.'
 R4 = 'Result: sent back three times. It asks before touching a test; a person says yes, and only then can it stop.'
-R5 = 'Result: the pull request on GitHub, linked to issue 7, checks passing, ready for a person to review and merge.'
+R5 = 'Result: the pull request on GitHub. It closes issue 7, its spec and both tickets. Checks passing, ready for a person to review and merge.'
 R9 = 'Result: the fix, committed as a small pull request, so every future session, and everyone on the team, gets it.'
 V = {
  'V1-decide': [
@@ -97,9 +97,10 @@ V = {
   S('V4-guardrails', 240, 'Result: sent back three times. Instead of quietly changing the test, Claude asks a person.', 4),
   S('V4-guardrails', 570, 'Result: the person says yes. The test is fixed, the checks pass, and only then can Claude stop.', 4)],
  'V5-pr': [
-  S('V5-pr', 14, 'Step: /pr.'),
-  W('V5-pr', 92, '69 s'),
-  L('V5-pr', 133, 156, R5), L('V5-pr', 158, 160.5, R5)],
+  S('V5b-pr', 14.4, 'Step: /pr.'),
+  W('V5b-pr', 60, '82 s'),
+  L('V5b-pr', 142, 145, R5), S('V5b-pr', 156, R5, 3, 'web'),
+  L('V5b-pr', 173, 178, R5), S('V5b-pr', 207, R5, 3, 'web')],
  'V6-big1': [
   S('V6-big1', 16.5, 'Step: /wayfinder with a loose idea.'),
   W('V6-big1', 408, '346 s'),

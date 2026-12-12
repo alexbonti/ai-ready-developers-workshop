@@ -133,9 +133,10 @@ function Quit { K '{ESC}'; Start-Sleep -m 400; TypeSlow '/exit'; Start-Sleep -m 
 function Hold([int]$s) { Start-Sleep $s }
 # ---- reading the session and asking for a judgement ----
 $JD = "$ROOT\judge"
-function Proj { (Get-ChildItem "$env:USERPROFILE\.claude\projects" -Directory | ? Name -like '*taskflow-foundations-taskflow' | select -First 1).FullName }
+function Proj { $pat = if ($env:REC_PROJ) { $env:REC_PROJ } else { '*taskflow-foundations-taskflow' }; (Get-ChildItem "$env:USERPROFILE\.claude\projects" -Directory | ? Name -like $pat | select -First 1).FullName }
 function LastText {
   $f = Get-ChildItem "$(Proj)\*.jsonl" | sort LastWriteTime | select -Last 1
+  if (-not $f) { return "" }
   $txt = ''
   foreach ($l in (Get-Content $f.FullName -Encoding utf8)) {
     try { $j = $l | ConvertFrom-Json } catch { continue }

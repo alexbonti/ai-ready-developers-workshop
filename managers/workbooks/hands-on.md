@@ -45,6 +45,7 @@ I'm a manager, not a developer. Ask me only product questions, in plain words. D
 ### Plan 1 · Requirements: you decide (10 min)
 1. Type `/grill-me`, a space, then paste the problem.
 2. Answer every question. Keep or change each recommended answer.
+   End every reply with "Don't write any code yet." After a round, Claude sometimes says "say so and I'll start building", and a plain "Yes to all" starts the build in the middle of the grill.
    Stuck? Ask: "What would a user see with each option?"
    Keep it small: one page, no filters.
 3. When it asks if you share an understanding, reply exactly:
@@ -88,5 +89,6 @@ Done when your pull request is open on GitHub and closes its ticket.
 
 ## Stuck?
 - Claude started writing code during the grill: press **Esc**, then run `git restore . && git clean -fd`.
+- If Claude asks to commit during the grill, choose No. If a commit went in anyway, ask a facilitator.
 - A command asks for permission: read it, and say yes to anything in these steps.
 - Still stuck: put your hand up, or watch the facilitator's run.

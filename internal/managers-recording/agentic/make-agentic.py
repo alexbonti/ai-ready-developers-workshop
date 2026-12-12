@@ -63,12 +63,12 @@ R5 = 'Result: the pull request on GitHub, linked to issue 7, checks passing, rea
 R9 = 'Result: the fix, committed as a small pull request, so every future session, and everyone on the team, gets it.'
 V = {
  'V1-decide': [
-  S('V1-decide', 22, 'Step: /grill-me on issue 7.'),
+  S('V1-decide', 23.2, 'Step: /grill-me on issue 7.'),
   S('V1-decide', 62.5, 'Claude asks, a person answers.', 3), S('V1-decide', 80, 'Claude asks, a person answers.'),
   W('V1-decide', 150, '74 s'),
   L('V1-decide', 244.5, 256, R1), L('V1-decide', 224, 230, R1)],
  'V2-build': [
-  S('V2-build', 13.5, 'Step: /to-spec.'),
+  S('V2-build', 14.7, 'Step: /to-spec.'),
   L('V2-build', 136, 156, 'Result: the spec, as a GitHub issue.'),
   S('V2-build', 165, 'Step: /to-tickets.'),
   L('V2-build', 270, 276, 'Result: small tickets, as GitHub issues.'), L('V2-build', 283, 285.5, 'Result: small tickets, as GitHub issues.'),
@@ -78,7 +78,7 @@ V = {
   S('V2-build', 701, 'Step: /code-review.'),
   L('V2-build', 808, 836, "Result: the review's findings.", 'term')],
  'V3-verify': [
-  S('V3-verify', 14, 'Step: Claude checks its work.'),
+  S('V3-verify', 15.2, 'Step: Claude checks its work.'),
   W('V3-verify', 256, '233 s'),
   L('V3-verify', 335, 362, 'Result: the proof page: what was checked, and a screenshot of the board in the app.')],
  'V4-guardrails': [
@@ -86,14 +86,14 @@ V = {
   L('V4-guardrails', 64, 80, 'Step: set the limits and the Stop hook.', 'term'),
   S('V4-guardrails', 100, 'Step: ask Claude to merge its own pull request.'),
   S('V4-guardrails', 158, "Result: Claude refuses. Merging is on the deny list, so even 'I approve' doesn't unlock it.", 3.5),
-  S('V4-guardrails', 166, "Step: a check is failing, and Claude says it's done."),
+  S('V4-guardrails', 168.2, "Step: a check is failing, and Claude says it's done."),
   S('V4-guardrails', 190, R4, 3), S('V4-guardrails', 550, R4, 3)],
  'V5-pr': [
   S('V5-pr', 14, 'Step: /pr.'),
   W('V5-pr', 92, '69 s'),
   L('V5-pr', 133, 156, R5), L('V5-pr', 158, 160.5, R5)],
  'V6-big1': [
-  S('V6-big1', 14, 'Step: /wayfinder with a loose idea.'),
+  S('V6-big1', 16.5, 'Step: /wayfinder with a loose idea.'),
   W('V6-big1', 408, '346 s'),
   L('V6-big1', 786, 808, 'Result: the map, with every open question written down as a ticket. Nothing is built yet.')],
  'V7-big2': [
@@ -108,7 +108,7 @@ V = {
   W('V8-parallel', 396, '32 min'),
   L('V8-parallel', 2164, 2185, 'Result: the work brought back together and reviewed, waiting as a pull request on GitHub for a person.')],
  'V9-retro': [
-  S('V9-retro', 7, 'Step: /retro at the end of a piece of work.'),
+  S('V9-retro', 8.2, 'Step: /retro at the end of a piece of work.'),
   W('V9-retro', 106, '90 s'),
   L('V9-retro', 118, 150, 'Result: the corrections it found, and where each fix should live, most serious first.', 'term'),
   S('V9-retro', 152, 'A person picks one.'),

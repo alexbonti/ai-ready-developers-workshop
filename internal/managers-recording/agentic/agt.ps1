@@ -178,8 +178,8 @@ function UsageStep([string]$caption) {
 }
 
 # ---- windows: terminal (Cursor) or browser (Chrome) in front ----
-$CH = [IntPtr]264078
+$CH = [IntPtr]263168
 function Click([int]$x, [int]$y) { [GK]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -m 150; [GK]::mouse_event(2, 0, 0, 0, [IntPtr]::Zero); [GK]::mouse_event(4, 0, 0, 0, [IntPtr]::Zero); Start-Sleep -m 600 }
 function ToTerm { [GK]::ShowWindow($CH, 6) | Out-Null; Start-Sleep -m 400; [GK]::ShowWindow($H, 9) | Out-Null; [GK]::ShowWindow($H, 3) | Out-Null; Start-Sleep -m 400; Front; [GK]::SetCursorPos(1700, 500) | Out-Null }
 function ToBrowser { [GK]::ShowWindow($H, 6) | Out-Null; Start-Sleep -m 400; [GK]::ShowWindow($CH, 9) | Out-Null; [GK]::ShowWindow($CH, 3) | Out-Null; Start-Sleep -m 500
-  if ([GK]::GetForegroundWindow() -ne $CH) { Click 1136 1056 }; if ([GK]::GetForegroundWindow() -ne $CH) { throw 'chrome not in front' }; [GK]::SetCursorPos(1915, 600) | Out-Null }
+  if ([GK]::GetForegroundWindow() -ne $CH) { Click 1158 1056 }; if ([GK]::GetForegroundWindow() -ne $CH) { throw 'chrome not in front' }; [GK]::SetCursorPos(1915, 600) | Out-Null }

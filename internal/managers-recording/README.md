@@ -42,3 +42,22 @@ video). Never on `taskflow` itself.
   warning and the extension's "Claude is working here" badge. `/usage` is recorded, never shown.
 - V4 (guardrails) was recorded last: its ask/deny rules and Stop hook would have stalled later
   sessions at commit prompts only a person may approve.
+
+## SDLC hands-on recordings (S1–S3, `agentic/`)
+
+Recorded 2026-12-12 on Claude Code 2.1.346, Opus 5.5, Auto mode, with the same driver, each in a
+fresh "Use this template" copy: `my-taskflow-s1` (S1, the facilitator run, renamed after recording),
+`my-taskflow-full` (S3, every ticket) and `my-taskflow` (S2, made on camera by `gh repo create`).
+S2 logs in with a separate `GH_CONFIG_DIR`, so the machine's own gh login is untouched.
+
+- `run.ps1` gained a `type` action (types a shell line slowly, then Enter) for S2's plain-terminal
+  steps; `s3next.sh N '{json}'` answers judge file N and waits for the next turn end.
+- Every commit stops at the `git commit` ask rule; a person approves it. Each `/implement` ends its
+  turn while its two reviews still run, then commits the review fixes: up to two approvals a ticket.
+- Keyboard actions bring Cursor to the front. Don't send keys while a person is working in the
+  browser (S2's device-code step), or the recording cuts back to the terminal.
+- `make-sdlc.py [S1 S2 S3]` renders the cut. S1 is built from the `.cuts` file: idle turns cut to a
+  4 s hold, Claude turns over 60 s sped up 3x, step names as captions. S3 uses the brief's captions
+  word for word, a still of the issues list (`shots/S3-issues.png`, taken after the run) and the
+  clean dashboard screenshot. GitHub's "Authorize GitHub CLI" page shows the IP, city and
+  organizations: never show it.

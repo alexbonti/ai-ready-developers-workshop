@@ -22,6 +22,7 @@ while ($true) {
     'term'    { ToTerm; Caption "MARK term $n" }
     'browser' { ToBrowser; Caption "MARK browser $n" }
     'key'     { K $j.arg; Start-Sleep 1 }
+    'type'    { if ($j.caption) { Caption $j.caption }; TypeSlow $j.arg; Start-Sleep -m 400; K '{ENTER}'; Hold ([int]$(if ($j.hold) { $j.hold } else { 2 })) }
     'paste'   { Caption "MARK say $n"; SayPaste $j.caption $j.send $j.arg; Caption "MARK said $n"; Hold 2 }
     'fresh'   { Caption "MARK fresh $n"; Quit; Launch 'MARK launch' }
     'quit'    { Quit }

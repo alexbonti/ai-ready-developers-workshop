@@ -25,7 +25,8 @@ csv-import fixtures; 43-line accurate AGENTS.md) and `demo/bloated-agents` (+ th
 
 Recorded 2026-12-11 on Claude Code 2.1.345, Opus 5.5, Auto mode, in two private copies of the
 template: `taskflow-agentic-rec` (every video) and `taskflow-agentic-without` (the comparison run, no
-video). Never on `taskflow` itself.
+video). Never on `taskflow` itself. Both copies were deleted on 2026-12-15; to re-record, make a fresh
+private copy of the template.
 
 - `run.ps1 -Id V1 -RecName V1-decide [-NoLaunch]` records one session (ffmpeg gdigrab, primary
   monitor) and pauses at every turn end for a judge file; `ans.sh ID N '{json}'` answers it. Actions:
@@ -48,6 +49,7 @@ video). Never on `taskflow` itself.
 Recorded 2026-12-12 on Claude Code 2.1.346, Opus 5.5, Auto mode, with the same driver, each in a
 fresh "Use this template" copy: `my-taskflow-s1` (S1, the facilitator run, renamed after recording),
 `my-taskflow-full` (S3, every ticket) and `my-taskflow` (S2, made on camera by `gh repo create`).
+All three, and the test copies `my-taskflow-prtest` and `my-taskflow-grilltest`, were deleted on 2026-12-15.
 S2 logs in with a separate `GH_CONFIG_DIR`, so the machine's own gh login is untouched.
 
 - `run.ps1` gained a `type` action (types a shell line slowly, then Enter) for S2's plain-terminal
